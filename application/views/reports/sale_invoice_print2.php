@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>INVOICE</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href='https://fonts.googleapis.com/css?family=Barlow' rel='stylesheet'>
+    <style>
+       
+
+
+
+        html,
+        body {
+            font-family: 'Barlow';font-size: 22px;
+            font-size: 12px;
+            line-height: 1.41;
+
+            letter-spacing: 2px;
+            font-weight: 300;
+
+            margin: 5px;
+            height: 99%;
+            width: 99%;
+        }
+
+        table,
+        th,
+        td {
+            /* border: 1px solid #d6d3d0; */
+            border-collapse: collapse;
+        }
+
+        .td-h {
+            border-top: 1px solid #d6d3d0;
+            border-bottom: 1px solid #d6d3d0;
+
+        }
+
+        .tr-h {
+            border: 1px solid #d6d3d0;
+            text-align: left;
+        }
+
+        th {
+            text-align: left;
+        }
+
+        td p span {
+            display: inline-block;
+        }
+
+        .b-btm {
+            border-bottom: 1px solid;
+        }
+
+        .b-top {
+            border-top: 1px solid;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+        @import url(https://fonts.googleapis.com/css?family=Lato:700);
+
+
+/* common */
+.ribbon {
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  position: absolute;
+}
+.ribbon::before,
+.ribbon::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  display: block;
+  border: 5px solid red;
+}
+.ribbon span {
+  position: absolute;
+  display: block;
+  width: 225px;
+  padding: 15px 0;
+  background-color: red;
+  box-shadow: 0 5px 10px rgba(0,0,0,.1);
+  color: #fff;
+  font: 700 18px/1 'Lato', sans-serif;
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* top right*/
+.ribbon-top-right {
+  top: -10px;
+  right: -10px;
+}
+.ribbon-top-right::before,
+.ribbon-top-right::after {
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+.ribbon-top-right::before {
+  top: 0;
+  left: 0;
+}
+.ribbon-top-right::after {
+  bottom: 0;
+  right: 0;
+}
+.ribbon-top-right span {
+  left: -25px;
+  top: 30px;
+  transform: rotate(45deg);
+}
+
+    </style>
+
+</head>
+
+<body style="background-color: #fff;" onload =print();>
+
+    <div class="container-fluid" style="margin-bottom: 20px; margin-left: 20px; margin-right: 20px; margin-top: 3px">
+
+        <?php
+        $file = 'logo.PNG';
+        $org = $this->db->where('org_id', 1)->get('orgs')->row();
+        $customer_supplier = $this->db->where('entity_id', $order_profile->customer_supplier_id)->get('entitys')->row();
+        ?>
+
+        <div class="row" style="width: 100%; height: 145px; background-color: #fff;">
+            <div style="float:left; width: 55%; color: #403591">
+                <p style="font-size: 18px; font-weight: 900; padding-top:100px; color:#800000">
+                    INVOICE
+                   
+                </p>
+
+            </div>
+
+            <div style="float:right; width:40%; padding-top:10px; text-align:left" class="box">
+            <div class="ribbon ribbon-top-right" ><span>UNPAID</span></div>
+            <p style="font-size: 18px; font-weight: 900">
+                    <img src="<?= base_url('assets/' . $file) ?>" style="max-height: 45px; padding-top:70px;" />
+            
+              
+                   
+                </p>
+            </div>
+        </div>
+        <br/> <br/>
+        <div class="row" style="background:	#F0F0F0; margin-top:35px;">
+        <div style="width: 100%;">
+
+<p style="float: right; width: 15%;">
+
+                    <b>
+                        Invoice #: <?= str_pad($order_profile->order_id, 5, '0', STR_PAD_LEFT); ?> </b>
+                        <br />
+                        Purchase order #: <?= $order_profile->bill_no ?>
+                        <br />
+                        Date: <?= date('d-m-Y', strtotime($order_profile->time_stamp)) ?>
+                        <br />
+                        Due date: <?= date('d-m-Y', strtotime($order_profile->time_stamp)) ?>
+                   
+        
+</p>
+
+<p style="float: left; width: 30%;  padding: 5px; margin-right: 5px;">
+<b>IOSOFT SOLUTIONS</b><br />
+                    P O BOX 20900 <br />
+                    NAIROBI, KENYA <br />
+                   
+                    PHONE +254 738 383899/ 07373883 <br />
+            
+                    EMAIL: sales@iosoftsolutions.co.ke <br />
+                    WEBSITE: iosoftsolutions.co.ke 
+                </p>
+</div>
+                  
+                </div>
+        <hr style="width: 100%; color: #403591" />
+
+        <div class="row">
+
+            <div style="width: 100%;">
+
+               
+
+                <p style="float: left; width: 30%; padding: 5px; margin-right: 5px;">
+                    <b>BILL TO</b>
+                    <br />
+                    <strong>Name:</strong> <?= $order_profile->customer_supplier_name ?>
+                    <br />
+                    <strong>Email: </strong><?= $customer_supplier->email ?>
+                    <br>
+                    <strong> Phone:</strong> <?= $customer_supplier->phone ?>
+                    <br />
+                    <strong> Address:</strong> <?= $customer_supplier->entity_address ?>
+                    <br />
+                    
+                </p>
+
+                
+
+                <div class="row" >
+                    <div class="" style="width: 100%; padding-top: 10px; padding-bottom: 10px; min-height: 300px;">
+                        <table style="width: 100%; ">
+                            <thead class="b-btm b-top" style="background:#800000; border:2px solid #800000; color:white">
+                                <tr>
+                                  
+                                    <th style="width: 19%;">DESCRIPTION</th>
+                                  
+                                    <th style="width: 8%;">QTY</th>
+                                  
+                                    <th style="width: 11%;">UNIT PRICE</th>
+                                    <th style="width: 8%;">Disc(%)</th>
+                                    <th style="width: 10%;">TAX</th>
+                                    <th style="width: 11%;">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $total_amount = $total_tax = $total_rate = $total_qty = $total_discount = 0;
+                                $x = 0;
+                                foreach ($order_items as $dt) {
+                                    $total_tax += $dt->tax_id;
+                                    $total_rate += $dt->rate * $dt->qty;
+                                    $total_discount += $dt->discount;
+                                    $total_qty += $dt->qty;
+                                    $total_amount += $dt->amount;
+                                ?>
+                                    <tr style="line-height: 15px">
+                                      
+                                        <td><?= $dt->item_name ?></td>
+                                       
+                                        <td><?= $dt->qty ?></td>
+                                 
+                                        <td><?= number_format($dt->rate, 2) ?></td>
+                                        <td><?= number_format($dt->discount_percentage) ?></td>
+                                        <td><?= number_format($dt->tax_id, 2) ?></td>
+                                        <td><?= number_format($dt->amount, 2) ?></td>
+                                    </tr>
+                                <?php
+                                }
+                                ?>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div style="width: 100%; padding-bottom: 10px; ">
+                    <div class="row" style="background:	#F0F0F0; margin-top:35px; padding:20px">
+                    <p style="font-size:12px;float:left;width:45%; padding-left:20px" >
+                           
+                           
+                          Payments can be done by mpesa,cash or cheque via paybill no:1234 or Bank Accnt: 02342424242. 
+                       All invoices are to be within 15 days of receipt.A 3% interest per month will be charged on all overduew accounts
+                       </p>
+                     <p style="float:right">
+                        <table >
+                            <tbody>
+                                <tr style="line-height: 15px">
+                                    <th style="width: 5%;"></th>
+                                    <th style="width: 19%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 11%;"></th>
+                                    <th style="width:20%;">Sub Total</th>
+                                    <th style="width: 11%;"><?= number_format($total_rate, 2) ?></th>
+                                </tr>
+                                <tr style="line-height: 15px">
+                                    <th style="width: 5%;"></th>
+                                    <th style="width: 19%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 11%;"></th>
+                                    <th style="width: 18%;">Discount</th>
+                                    <th style="width: 11%;"><?= number_format($total_discount, 2) ?></th>
+                                </tr>
+                                <tr style="line-height: 15px">
+                                    <th style="width: 5%;"></th>
+                                    <th style="width: 19%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 11%;"></th>
+                                    <th style="width: 18%;">Tax(VAT)</th>
+                                    <th style="width: 11%;"><?= number_format($total_tax, 2) ?></th>
+                                </tr>
+                                <tr style="line-height: 15px">
+                                    <th style="width: 5%;"></th>
+                                    <th style="width: 19%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 11%;"></th>
+                                    <th style="width: 18%; font-weight:900">GRAND TOTAL</th>
+                                    <th style="width: 11%;font-weight:900"><?= number_format($total_amount, 2) ?></th>
+                                </tr>
+                            </tbody>
+                        </table></p>
+                    </div>
+                    </div>
+                    <div style="width: 100%; padding-top: 10px; padding-left:10px;  ">
+  
+                    <p style="text-align:center; background:#800000;color:white">
+                            Prepared by:  <?= $org->org_name ?>
+                        </p>
+                        <p style="text-align: right;" class="no-print">
+                            <button onclick="window.print()">Print</button>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+</body>
+<pagebreak />
+
+</html>
