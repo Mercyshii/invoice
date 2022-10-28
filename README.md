@@ -1,4 +1,4 @@
-# Invoicing System
+# invoice_system
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/rejianto/invoicing-system.git
+git remote add origin https://gitlab.com/semekatech/invoice_system.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://gitlab.com/rejianto/invoicing-system/-/settings/integrations)
+- [ ] [Set up project integrations](https://gitlab.com/semekatech/invoice_system/-/settings/integrations)
 
 ## Collaborate with your team
 

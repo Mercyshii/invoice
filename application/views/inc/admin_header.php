@@ -240,7 +240,7 @@ $_SESSION['orgname'] = $org->org_name;
                             <li class="nav-item">
                                 <a href="<?php echo site_url(); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> ">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
-                                    <p> Dashboard </p>
+                                    <p>DASHBOARD </p>
                                 </a>
                             </li>
                         <?php } ?>
@@ -251,7 +251,7 @@ $_SESSION['orgname'] = $org->org_name;
                             <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link ">
                                     <i class="nav-icon fas fa-shopping-basket"></i>
-                                    <p>Products <i class="fas fa-angle-left right"></i></p>
+                                    <p>PRODUCTS <i class="fas fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
 
@@ -271,7 +271,7 @@ $_SESSION['orgname'] = $org->org_name;
                             <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
-                                    <p>Clients <i class="fas fa-angle-left right"></i></p>
+                                    <p>CLIENTS <i class="fas fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
 
@@ -290,107 +290,118 @@ $_SESSION['orgname'] = $org->org_name;
 
                 
                         <?php if ($CI->permissions('salesgeneral_view')) { ?>
-                            <li class="nav-item has-treeview">
-                                <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
-                                    <i class="nav-icon fas fa-file-pdf"></i>
-                                    <p>Invoices<i class="fas fa-angle-left right"></i></p>
+                                          <li class="nav-item">
+                                          <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
+                                    <i class="nav-icon fas fa-calculator"></i>
+                                    <p>BILLING<i class="fas fa-angle-left right"></i></p>
+                                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <i class=" fas fa-file-text nav-icon"></i>
+                      <p>
+                        Invoices
+                        <i class="fas fa-angle-left right"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+
+<?php if ($CI->permissions('sale_add')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('order/add_order'); ?>" target="_blank" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>New Invoice</p>
+        </a>
+    </li>
+<?php } ?>
+
+<?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('business/sales'); ?>" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Invoice List </p>
+        </a>
+    </li>
+<?php } ?>
+<?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('Planner/index'); ?>" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Invoices Calendar </p>
+        </a>
+    </li>
+<?php } ?>
+
+<!-- <?php if ($CI->permissions('sale_view')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('order/generate_invoice'); ?>" target="_blank" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Invoice Generator </p>
+        </a>
+    </li>
+<?php } ?> -->
+
+</ul>
+                  </li>
+                  <li class="nav-item">
+                  <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
+                                    <i class="nav-icon fa fa-calendar-check-o"></i>
+                                    <p>Quotes<i class="fa fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
 
-                                    <?php if ($CI->permissions('sale_add')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('order/add_order'); ?>" target="_blank" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>New Invoice</p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    
-                                    <?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('business/sales'); ?>" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Invoice List </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('Planner/index'); ?>" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Invoices Calendar </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                   
-                                   <!-- <?php if ($CI->permissions('sale_view')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('order/generate_invoice'); ?>" target="_blank" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Invoice Generator </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?> -->
+<?php if ($CI->permissions('sale_add')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('order/add_quote'); ?>" target="_blank" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>New Quote</p>
+        </a>
+    </li>
+<?php } ?>
 
-                                </ul>
-                            </li>
+<?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('business/quotes'); ?>" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Quotes List </p>
+        </a>
+    </li>
+<?php } ?>
+
+<?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('Planner/quotes'); ?>" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Quotes Calendar </p>
+        </a>
+    </li>
+<?php } ?>
+<!-- <?php if ($CI->permissions('sale_view')) { ?>
+    <li class="nav-item">
+        <a href="<?php echo site_url('order/generate_invoice'); ?>" target="_blank" class="nav-link">
+            <i class="nav-icon far fa-dot-circle-o"></i>
+            <p>Invoice Generator </p>
+        </a>
+    </li>
+<?php } ?> -->
+
+</ul>
+                  </li>
+                
+                </ul>
+              </li>
+
+                           
                         <?php } ?>
                  
-                        <?php if ($CI->permissions('salesgeneral_view')) { ?>
-                            <li class="nav-item has-treeview">
-                                <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
-                                    <i class="nav-icon fas fa-calendar-plus"></i>
-                                    <p>Quotes<i class="fas fa-angle-left right"></i></p>
-                                </a>
-                                <ul class="nav nav-treeview">
-
-                                    <?php if ($CI->permissions('sale_add')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('order/add_quote'); ?>" target="_blank" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>New Quote</p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    
-                                    <?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('business/quotes'); ?>" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Quotes List </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-
-                                    <?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('Planner/quotes'); ?>" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Quotes Calendar </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                   <!-- <?php if ($CI->permissions('sale_view')) { ?>
-                                        <li class="nav-item">
-                                            <a href="<?php echo site_url('order/generate_invoice'); ?>" target="_blank" class="nav-link">
-                                                <i class="nav-icon far fa-dot-circle-o"></i>
-                                                <p>Invoice Generator </p>
-                                            </a>
-                                        </li>
-                                    <?php } ?> -->
-
-                                </ul>
-                            </li>
-                        <?php } ?>
- 
-                       
+                        
                        
 
                         <?php if ($CI->permissions('reports_view')) : ?>
                             <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link <?php if ($page == 'Reports') echo 'active'; ?>">
                                     <i class="nav-icon fas fa-server"></i>
-                                    <p>Reports <i class="fas fa-angle-left right"></i></p>
+                                    <p>REPORTS <i class="fas fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
 
@@ -425,7 +436,7 @@ $_SESSION['orgname'] = $org->org_name;
                                 <li class="nav-item">
                                     <a href="<?php echo site_url('backups/index') ?>" class="nav-link <?php if ($page == 'Backups') echo 'active'; ?>"">
                                         <i class=" fa fa-database nav-icon"></i>
-                                        <p>Backups</p>
+                                        <p>BACKUPS</p>
                                     </a>
                                 </li>
                             <?php endif; ?>
@@ -435,7 +446,7 @@ $_SESSION['orgname'] = $org->org_name;
                                 <?php if ($CI->permissions('users_view') || $CI->permissions('users_add')) : ?>
                                     <a href="#" class="nav-link <?php if ($page == 'Users' || $page == 'System Roles') echo 'active'; ?>">
                                         <i class="nav-icon fas fa-users"></i>
-                                        <p>System Users <i class="fas fa-angle-left right"></i></p>
+                                        <p>SYSTEM USERS <i class="fas fa-angle-left right"></i></p>
                                     </a>
                                     <ul class="nav nav-treeview">
                                         <?php if ($CI->permissions('users_view') || $CI->permissions('users_add')) : ?>
@@ -481,7 +492,7 @@ $_SESSION['orgname'] = $org->org_name;
                             <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link <?php if ($page == 'Configurations') echo 'active'; ?>">
                                     <i class="nav-icon fas fa-cog"></i>
-                                    <p>Configurations <i class="fas fa-angle-left right"></i></p>
+                                    <p>CONFIGURATIONS <i class="fas fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
 
