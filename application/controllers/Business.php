@@ -87,9 +87,11 @@ class Business extends MY_Controller
         $data = array();
         foreach ($sales as $r) {
             // $narrative = $r->narrative;
+            $current=date("Y-m-d");
             // $active = ($r->active == 1 ? "True" : "False");
-            if ($r->paid_status == 1) $paid = '<label class="btn btn-success btn-xs">Paid</label>';
-            elseif ($r->paid_status == 0) $paid = '<label class="btn btn-danger btn-xs">Unpaid</label>';
+            if ($r->paid_status == 1) $paid = '<label <i class="fas fa-check-double" style="color:#99cc33"></a> Paid</label>';
+            elseif ($r->paid_status == 0 && $r->date_due<$current) $paid = '<label "><i class="fas fa-clock-o"  style="color:red"></a> Overdue</label>';
+            elseif ($r->paid_status == 0 && $r->date_due>$current) $paid = '<label "><i class="fa fa-close" style="color:#ff9966"></a> Unpaid</label>';
             elseif ($r->paid_status == 2) $paid = 'Cancelled';
 
             $url = site_url('business/sales_receipt_only/' . $r->order_id);
@@ -97,21 +99,17 @@ class Business extends MY_Controller
             $action = "window.open('" . $url . "','receipt','width=350')";
             $action2 = "window.open('" . $url2 . "','receipt','width=350')";
             $void_sale = null;
-
             $this->permissions('void_sale');
-           
-
             $discount = 0;
             if ($r->discount != null || $r->discount != '') $discount = $r->discount;
 
             $delete = null;
             if ($_SESSION['userid'] < 3) $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li>';
-
             $captain = null;
             // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
 
             $data[] = array(
-                '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '"> ' . $r->bill_no . ' </a>',
+                '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '" style="color:dodgerblue"> ' . $r->bill_no . ' </a>',
                 '<a href="' . site_url('users/profile/' .$r->customer_supplier_id) . '"> ' . $r->customer_supplier_name . ' </a>',
             
                 'KSH'.' ' .number_format((float)$r->net_amount, 2),

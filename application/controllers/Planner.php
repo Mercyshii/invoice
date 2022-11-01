@@ -70,7 +70,7 @@ class Planner extends MY_Controller {
 	 foreach($event_data->result_array() as $row) {
 		$t=$row['bill_no'];
 		// if ($row['paid_status'] == 1) 
-		// $title ='"<label class="btn btn-success btn-xs">'.$row['bill_no'].'</label>"';
+		// $title ='<label class="btn btn-success btn-xs">'.$row['bill_no'].'</label>';
 		// else 
 		// $title = '<label class="btn btn-danger btn-xs">'.$row['bill_no'].'</label>';
 		

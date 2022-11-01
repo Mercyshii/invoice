@@ -1,5 +1,7 @@
 <script type="text/javascript" src="https://www.google.com/jsapi"></script>
-
+<script>
+src="https://www.gstatic.com/charts/loader.js">
+</script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 <?php
@@ -94,6 +96,8 @@ $get_paid = $this->db->query("SELECT
                     WHERE
                        paid_status = 1 ")->row();
 $paid = $get_paid->paid;
+
+
 ?>
 
 <style>
@@ -223,80 +227,16 @@ $paid = $get_paid->paid;
 
             <div class="row">
                
-            <?php if ($CI->permissions('general_add')) : ?>
-                    <div class="col-md-12">
-                        <div class="card direct-chat direct-chat-warning">
-                            <div class="card-body">
-                                <p class="m-3">
-                                <a class="btn btn-app" href="<?php echo site_url('users/customers'); ?>">
-                                        <i class="fa fa-users" style="color: green;"></i> Clients
-                                    </a>
-                                   
-                                    <a class="btn btn-app" href="<?php echo site_url('sys/items'); ?>">
-                                        <i class="fa fa-cube"></i> Products
-                                    </a>
-                                    <a class="btn btn-app" href="<?php echo site_url('sys/categories'); ?>">
-                                        <i class="fa fa-tags"></i> Categories
-                                    </a>
-                                          
-
-                                </p>
-                            </div><!-- /.card-body -->
-                        </div>
-
-                    </div>
-                <?php endif; ?>
+         
                 <?php if ($CI->permissions('reports_view')) : ?>
-                    <div class="col-md-6">
- 
-                    <script type="text/javascript">
- google.load("visualization", "1", {packages:["corechart"]});
- google.setOnLoadCallback(drawChart);
- function drawChart() {
- var data = google.visualization.arrayToDataTable([
+                    
+                   
 
- ['class Name','Students'],
- <?php 
-			$query = "SELECT * from class";
-
-			 $exec = mysqli_query($con,$query);
-			 while($row = mysqli_fetch_array($exec)){
-
-			 echo "['".$row['class_name']."',".$row['students']."],";
-			 }
-			 ?> 
- <?php
-                                    foreach ($prods as $prod) {
-                                   	 echo "['".$prod->item_name."',".$prod->tt_qty."],";
-                                    }
-                                    ?>
- ]);
-
- var options = {
- title: '',
-  pieHole: 0.5,
-          pieSliceTextStyle: {
-            color: 'black',
-          },
-          legend:{
-position:'top',
-maxLines: 15,
-      textStyle: {
-        fontSize: 10,
-        bold: true
-      }
-          } 
-          
- };
- 
- var chart = new google.visualization.PieChart(document.getElementById("columnchart12"));
- chart.draw(data,options);
- }
-	
-    </script>
+                    <div class="col-md-3">
+                        
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title">Top Moving Products/Sales Per Product</h3>
+                                <h3 class="card-title">QUICK LINKS</h3>
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
                                     <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
@@ -304,15 +244,43 @@ maxLines: 15,
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
-                            <div id="columnchart12" style="width: 100%; height: 500px;"></div>
- </div>
+                            <div class="info-box mb-3 bg-warning">
+              <div class="info-box-content">
+             
+                <span class="info-box-number"><a href="<?php echo site_url('users/customers'); ?>" style="color:black">
+                                        <i class="fa fa-users" ></i> New Client
+                                    </a></span>
+              </div>
+              <!-- /.info-box-content -->
+            </div>
+            <!-- /.info-box -->
+            <div class="info-box mb-3 bg-success">
+               <div class="info-box-content">
+              
+                <span class="info-box-number">  <a  href="<?php echo site_url('sys/items'); ?>" style="color:black">
+                                        <i class="fa fa-cube"></i> New Product
+                                    </a></span>
+              </div>
+              <!-- /.info-box-content -->
+            </div>
+            <!-- /.info-box -->
+            <div class="info-box mb-3  bg-info">
+              
+              <div class="info-box-content">
+               
+                <span class="info-box-number"> <a  href="<?php echo site_url('sys/categories'); ?>" style="color:black">
+                                        <i class="fa fa-tags"></i> New Categories
+                                    </a></span>
+              </div>
+              <!-- /.info-box-content -->
+            </div>
+            <!-- /.info-box -->
+          
+            <!-- /.info-box -->
+                          
                             </div><!-- /.card-body -->
+                 
                         </div>
-
-                   
-
-                    <div class="col-md-6">
-                        
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
                                 <h3 class="card-title">Today's Invoices summary</h3>
@@ -356,8 +324,117 @@ maxLines: 15,
                                 </ul>
                             </div><!-- /.card-body -->
                         </div>
-
                     </div>
+                    <div class="col-md-9" >
+ 
+                    <script type="text/javascript">
+
+
+google.charts.load('current',{packages:['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+
+function drawChart() {
+// Set Data
+var data = google.visualization.arrayToDataTable([
+  ['Price', 'Size'],
+  <?php
+
+  $t = $this->db->select("SUM(net_amount) AS net_amount,DAY(time_stamp) as time_stamp")
+      ->from('orders')
+      ->where('MONTH(time_stamp)',Date("m"))
+      ->where('YEAR(time_stamp)', date('Y'))
+      ->group_by('time_stamp')
+     ->get()->result();
+                 foreach ($t as $tsales) {
+                    $m=Date('M');
+                    $date=$tsales->time_stamp." "."-"." "."$m";
+                     echo "['".$date."',$tsales->net_amount],";
+                 }
+                 ?>
+]);
+// Set Options
+var options = {
+  title: 'Monthly Net sales summary',
+  hAxis: {title: 'Date of Month'},
+  vAxis: {title: 'Amount in Ksh'},
+  legend: 'none'
+};
+// Draw
+var chart = new google.visualization.LineChart(document.getElementById('myChart'));
+chart.draw(data, options);
+}
+
+    </script>
+                        <div class="card " >
+                            <div class="card-header">
+                                <h3 class="card-title">Monthly Net Sales Summary</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body" >
+                            <div id="myChart" style="width:100%;  height:500px; padding:0 !important  "></div>
+ </div>
+                            </div><!-- /.card-body -->
+                        </div>
+<!-- 
+                    <div class="col-md-6">
+ 
+ <script type="text/javascript">
+google.load("visualization", "1", {packages:["corechart"]});
+google.setOnLoadCallback(drawChart);
+function drawChart() {
+var data = google.visualization.arrayToDataTable([
+
+['class Name','Students'],
+
+<?php
+                 foreach ($prods as $prod) {
+                     echo "['".$prod->item_name."',".$prod->tt_qty."],";
+                 }
+                 ?>
+]);
+
+var options = {
+title: '',
+pieHole: 0.5,
+pieSliceTextStyle: {
+color: 'black',
+},
+legend:{
+position:'top',
+maxLines: 15,
+textStyle: {
+fontSize: 10,
+bold: true
+}
+} 
+
+};
+
+var chart = new google.visualization.PieChart(document.getElementById("columnchart12"));
+chart.draw(data,options);
+}
+
+</script>
+     <div class="card direct-chat direct-chat-warning">
+         <div class="card-header">
+             <h3 class="card-title">Top Moving Products/Sales Per Product</h3>
+             <div class="card-tools">
+                 <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
+                 <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+             </div>
+         </div>
+         
+         <div class="card-body">
+         <div id="columnchart12" style="width: 100%; height: 500px;"></div>
+</div>
+         </div>
+     </div> -->
+                  
+                    
                 <?php endif; ?>
 
             </div>

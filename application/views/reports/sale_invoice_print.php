@@ -6,6 +6,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href='https://fonts.googleapis.com/css?family=Barlow' rel='stylesheet'>
+    
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
        
 
@@ -22,9 +25,12 @@
             font-weight: 300;
             margin: 5px;
             height: 99%;
-            width: 99%;
+           
         }
-
+        .ui-button{
+ padding:5px;   
+ border:none;
+}
         table,
         th,
         td {
@@ -123,9 +129,28 @@
     </style>
 
 </head>
+<script>
+    
+			function generatePDF() {
+                document.getElementById("btn1").remove();
+                document.getElementById("btn2").remove();
+                document.getElementById("btn3").remove();
+                
+//                 var style = "<style>";
+//   style = style + "#ui-button {display: none !important;}";
+				// Choose the element that our invoice is rendered in.
+				const element = document.getElementById('invoice');
+				// Choose the element and save the PDF for our user.
+				html2pdf().from(element).save();
+			}
+		</script>
+<body style="background-color: #fff;" id="invoice">
+<div class="no-print" >
+        <button  class="ui-button" id="btn1" data-exclude="true"  onclick="generatePDF()" style="background: dodgerblue; color:white;"><i class="fa  fa-file-pdf-o"><span style="margin-left:5px">Download</span></i></button>
+        <button class="ui-button" id="btn2" style="background: #E1341E; color:white;" onclick="window.print()"><i class="fa  fa-print"><span style="margin-left:5px">Print</span></i></button>
+        <button class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></button>
 
-<body style="background-color: #fff;">
-
+    </div>
     <div class="container-fluid" style="margin-bottom: 20px; margin-left: 20px; margin-right: 20px; margin-top: 3px">
 
         <?php
@@ -320,9 +345,7 @@
                         All invoices are to be within 15 days of receipt.A 3% interest per month will be charged on all overduew accounts
                         </p>
                       
-                        <p style="text-align: right;" class="no-print">
-                            <button onclick="window.print()">Print</button>
-                        </p>
+                      
                     </div>
                 </div>
 
@@ -337,9 +360,3 @@
 <pagebreak />
 
 </html>
-<script>
-    window.onload = function() {
-        window.print();
-};
-
-</script>
