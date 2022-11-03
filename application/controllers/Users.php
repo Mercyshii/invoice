@@ -242,6 +242,7 @@ class Users extends MY_Controller {
 
     public function add_supplier_customer ($role) {
         $email = trim($this->input->post('email'));
+        $company_name = trim($this->input->post('company_name'));
         $phone = trim($this->input->post('phone'));
         $id_passport = trim($this->input->post('id_passport'));
         $name = $_POST['name'];
@@ -253,6 +254,7 @@ class Users extends MY_Controller {
         $lname = ($str1[2]) ? $str1[2] : '';
 
         $form_data = array(
+            "company_name"        => $company_name,
             "firstname"        =>  $fname,
             "secondname"       =>  $sname,
             "lastname"         =>  $lname,
@@ -264,8 +266,8 @@ class Users extends MY_Controller {
             "active"           =>  1,
             "super_user"       =>  0,
             "system_role"      =>  $role,
-            "org_id"           =>  $_SESSION['orgid'],
-            "sub_department_id"=>  1,
+           "org_id"           =>  $_SESSION['orgid'],
+            //"sub_department_id"=>  1,
             "credit_limit"     =>  (isset($_POST['credit_limit']) ? $_POST['credit_limit'] : 0),
             "kra_pin"          =>  (isset($_POST['kra_pin']) ? $_POST['kra_pin'] : 0),
             // "exchange_rate"    =>  (isset($_POST['exchange_rate']) ? $_POST['exchange_rate'] : null),
@@ -293,7 +295,7 @@ class Users extends MY_Controller {
         $email = trim($this->input->post('email'));
         $phone = trim($this->input->post('phone'));
         $id_passport = trim($this->input->post('id_passport'));
-
+        $company_name = trim($this->input->post('company_name'));
         $name = $_POST['name'];
         $fname = $sname = $lname = null;
 
@@ -303,6 +305,7 @@ class Users extends MY_Controller {
         $lname = ($str1[2]) ? $str1[2] : '';
 
         $form_data = array(
+            "company_name"        => $company_name,
             "firstname"        =>  $fname,
             "secondname"       =>  $sname,
             "lastname"         =>  $lname,

@@ -325,9 +325,35 @@
                                     <th style="width: 8%;"></th>
                                     <th style="width: 10%;"></th>
                                     <th style="width: 11%;"></th>
-                                    <th style="width: 18%;">Grand TOTAL</th>
+                                    <th style="width: 18%;">TOTAL DUE</th>
                                     <th style="width: 11%;"><?= number_format($total_amount, 2) ?></th>
                                 </tr>
+                                <?php if ($order_profile->paid_status == 2) echo
+                                        '  <tr> 
+                                        <th style="width: 5%;"></th>
+                                    <th style="width: 19%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 8%;"></th>
+                                    <th style="width: 10%;"></th>
+                                    <th style="width: 11%;"></th>
+                                        <th style="width: 18%; font-weight:900">AMOUNT PAID</th>
+                                        <th style="width: 11%;font-weight:900"> '.number_format($order_profile->paid_amount, 2).'</th>
+                                        </tr> 
+                                        <tr>
+                                        <th style="width: 5%;"></th>
+                                        <th style="width: 19%;"></th>
+                                        <th style="width: 8%;"></th>
+                                        <th style="width: 10%;"></th>
+                                        <th style="width: 8%;"></th>
+                                        <th style="width: 10%;"></th>
+                                        <th style="width: 11%;"></th>
+                                        <th style="width: 18%;">TOTAL DUE:</th>
+                                       
+                                        <th style="width: 11%;">'.number_format($order_profile->paying_balance, 2).' </th>
+                                        </tr>
+                                      '
+                                        ?>
                             </tbody>
                         </table>
                     </div>

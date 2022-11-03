@@ -118,7 +118,7 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <div class="col-md-7 col-sm-12">
+                <div class="col-md-5 col-sm-12">
                     <div class="card card-outline card-warning">
                         <div class="card-header">
                             <h3 class="card-title">Item</h3>
@@ -132,15 +132,21 @@ $CI = &get_instance();
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-6"><b>Name:</b> <?= $item_name ?></div>
-                                       <div class="col-md-6"><b>Category:</b> <?= $category_name ?></div>
-                                  <div class="col-md-6"><b>Purchase Price:</b> <?= $buying_price ?></div>
+                                       
+                                  <div class="col-md-6"><b>Price:</b> <?= $buying_price ?></div>
+                                  <div class="col-md-6"><b>Tax Type:</b> <?= $tax_type_name ?></div>
                                     <div class="col-md-6"><b>Status:</b> <?= ($active == 1) ? 'Active' : 'Inactive' ?></div>
                                       <div class="col-md-6"><b>Narrative:</b> <?= $narrative ?></div>
                             </div>
                         </div><!-- /.card-body -->
                     </div>
 
-                    <div class="card card-outline card-warning">
+    
+
+                </div>
+
+                <div class="col-md-7 col-sm-12">
+                <div class="card card-outline card-warning">
                         <h3 style="text-align:center; color:#56be78">Edit Details</h3>
                     <form action="<?php echo site_url('submitform/update_item/' . $item_id); ?>" method="post" enctype="multipart/form-data">
                                     <div class="row">
@@ -160,23 +166,7 @@ $CI = &get_instance();
                                             </select>
                                         </div>
 
-                                        <div class="col-md-4 col-sm-4 col-xs-6">
-                                            <label for="">Category <span class="text text-danger">*</span> </label>
-                                            <select name="category_id" class="select2 form-control" required>
-                                                <option value="">Select category</option>
-                                                <?php
-                                                foreach ($all_categories as $category) {
-                                                ?>
-                                                    <option value="<?= $category->cat_id; ?>" <?php if ($category_id == $category->cat_id) echo "selected"; ?>>
-                                                        <?= $category->cat_name; ?>
-                                                    </option>
-                                                <?php
-                                                }
-                                                ?>
-                                            </select>
-                                        </div>
-
-                                        <div class="col-md-4 col-sm-4 col-xs-6">
+                                        <div class="col-md-6 col-sm-4 col-xs-6">
                                             <label for="">Tax Type <span class="text text-danger">*</span> </label>
                                             <select name="tax_type_id" class="select2 form-control" required tabindex="-1">
                                                 <option value="">Select tax type</option>
@@ -190,7 +180,7 @@ $CI = &get_instance();
                                             </select>
                                         </div>
 
-                                        <div class="col-md-4 col-sm-4 col-xs-6">
+                                        <div class="col-md-6 col-sm-4 col-xs-6">
                                             <label for="">Item Name</label>
                                             <input type="text" name="itemname" id="itemname" class="form-control" value="<?php echo $item_name; ?>" />
                                         </div>
@@ -202,32 +192,10 @@ $CI = &get_instance();
 
                                     <div class="row">
 
-                                        <div class="col-md-4 col-sm-4 col-xs-6">
-                                            <label for="">Buying Price</label>
+                                        <div class="col-md-6 col-sm-4 col-xs-6">
+                                            <label for=""> Price</label>
                                             <input type="number" name="buying_price" id="buying_price" class="form-control" value="<?php echo $buying_price; ?>" />
                                         </div>
-
-                                      
-
-                                        <div class="col-md-4 col-sm-4 col-xs-6" hidden>
-                                            <label for="">Marked Price <span class="text text-danger">*</span> </label>
-                                            <input type="number" name="marked_price" id="marked_price" class="form-control" value="<?php echo $marked_price; ?>" required />
-                                        </div>
-
-                                     
-
-                                    
-
-
-                                      
-
-                                    
-
-                                       
-
-                                    </div>
-
-                                    <div class="row">
                                         <div class="col-md-4 col-sm-4 col-xs-6">
                                             <label> Active </label>
                                             <p>
@@ -235,17 +203,9 @@ $CI = &get_instance();
                                             </p>
                                         </div>
 
-                                        <div class="col-md-4 col-sm-4 col-xs-6">
-                                            <label for="">Availability <span class="text text-danger">*</span> </label>
-                                            <p>
-                                                Yes: <input type="radio" class="flat" name="availability" id="availability" value="1" <?php if ($availability == 1) echo "checked";; ?> />
-                                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                                No: <input type="radio" class="flat" name="availability" id="availability" value="0" <?php if ($availability == 0) echo "checked";; ?> />
-                                            </p>
-                                        </div>
-
-                                      
                                     </div>
+
+                                  
 
                                     <div class="row">
                                         <div class="col-md-12">
@@ -286,27 +246,6 @@ $CI = &get_instance();
                                 </div>
                             </div>
                         </div>/.card-body -->
-                    </div>
-
-                </div>
-
-                <div class="col-md-5 col-sm-12">
-                    <div class="card card-outline card-warning">
-                        <div class="card-body">
-                            <br><br>
-                            <div class="col-md-3 col-sm-2"></div>
-                            <div class="col-md-6 col-sm-8" style=" text-align: center;">
-                                <img src="<?php echo base_url('assets/images/items/' . $image); ?>" alt="<?php echo $image; ?>" style="max-width: 300px;" />
-                                <br><br><br><br>
-                                <form action="<?php echo site_url('submitform/update_item_image/' . $item_id); ?>" method="post" enctype="multipart/form-data">
-                                    <label for="">Change item picture</label>
-                                    <input type="file" name="image" required="required" class="form-control" />
-                                    <br>
-                                    <input type="submit" class="btn btn-primary " value="Change" />
-                                </form>
-                            </div>
-                            <div class="col-md-3 col-sm-2"></div>
-                        </div><!-- /.card-body -->
                     </div>
                 </div>
 

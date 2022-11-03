@@ -131,7 +131,7 @@ $org = $this->db->where('org_id', 1)->get('orgs')->row();
 
   <strong><?= $company->company_name ?></strong>
   <div class="float-right d-none d-sm-inline-block">
-    <b><a href="#">Invoice System</a> Version 2.0 | Copyright &copy; <?= date('Y') ?></b> All rights reserved.
+    <b><a href="#" style="color: #F56617;font-weight:900">Invoice System</a> Version 2.0 | Copyright &copy; <?= date('Y') ?></b> All rights reserved.
   </div>
 </footer>
 </div>

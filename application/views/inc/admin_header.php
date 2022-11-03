@@ -238,7 +238,7 @@ $_SESSION['orgname'] = $org->org_name;
 
                         <?php if ($CI->permissions('dashboard_view')) { ?>
                             <li class="nav-item">
-                                <a href="<?php echo site_url(); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> ">
+                                <a href="<?php echo site_url(); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> " style="background: #F56617;f">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
                                     <p>DASHBOARD </p>
                                 </a>
@@ -412,7 +412,7 @@ $_SESSION['orgname'] = $org->org_name;
                                     <li class="nav-item">
                                         <a href="<?php echo site_url('sys/sales_report'); ?>" class="nav-link ">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
-                                            <p> General Invoices </p>
+                                            <p> General Bills </p>
                                         </a>
                                     </li>
 
@@ -422,7 +422,12 @@ $_SESSION['orgname'] = $org->org_name;
                                             <p> Clients List </p>
                                         </a>
                                     </li>
-
+                                    <li class="nav-item">
+                                        <a href="<?php echo site_url('sys/payments_report'); ?>" class="nav-link ">
+                                            <i class="nav-icon far fa-dot-circle-o"></i>
+                                            <p> Payments Report</p>
+                                        </a>
+                                    </li>
                                     
 
                                 </ul>
@@ -549,7 +554,7 @@ $_SESSION['orgname'] = $org->org_name;
 
 
                         <li class="nav-item">
-                            <a href="<?php echo site_url('pages/logout'); ?>" class="nav-link text-orange">
+                            <a href="<?php echo site_url('pages/logout'); ?>" class="nav-link" style="color: #F56617;">
                                 <i class="nav-icon fas fa-sign-out-alt"></i>
                                 <p><b>Logout</b></p>
                             </a>

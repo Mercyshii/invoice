@@ -70,7 +70,7 @@ $CI = &get_instance();
                             <div class="row">
                                 <div class="col-md-12">
                                     <br />
-                                    <button class="btn btn-primary" name="submit" onclick="generate_rpt()" type="button">Generate Invoices Report</button>
+                                    <button class="btn btn-primary" name="submit" onclick="generate_rpt()" type="button">Generate Bills Report</button>
                                 </div>
                             </div>
                         </div><!-- /.card-body -->
@@ -88,14 +88,15 @@ $CI = &get_instance();
                                             <thead>
                                                 <tr>
                                                     <th>Bill No</th>
-                                                    <th>Customer Name</th>
+                                                    <th>Type</th>
+                                                    <th>Client Name</th>
                                                  
-                                                    <th>Date</th>
-                                                  
-                                                    <th>Net Amount</th>
-                                                    <th>Paid Amount</th>
+                                                    <th>Bill Date</th>
+                                                    <th>Date Due</th>
+                                                    <th>Amount</th>
+                                                    <th>Paid</th>
                                                     <th>Balance</th>
-                                                    <th>Discount</th>
+                                                  
                                                     <th>Payment Status</th>
                                                 </tr>
                                             </thead>

@@ -66,10 +66,9 @@ $CI = &get_instance();
                                                 <!-- <th>Image</th> -->
                                                     <th>Name</th>
                               
-                                          
-                                               
-                                                <th>Price</th>
-                                                <th class=" no-link last"><span class="nobr">Action</span></th>
+                                                    <th>Price</th>
+                                                    <th>Tax Type</th>
+                                                <th >Action</th>
                                             </tr>
                                         </thead>
 

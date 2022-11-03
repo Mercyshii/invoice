@@ -623,6 +623,7 @@ class Sys extends MY_Controller
                  
                   
                 number_format($r->buying_price, 2),
+                $r->tax_type_name,
                 // number_format($r->marked_price, 2),
 
                 '<div class="dropdown">
@@ -880,7 +881,7 @@ class Sys extends MY_Controller
     public function sales_report()
     {
         #get sales report
-        $this->data['page'] = 'Invoice Report';
+        $this->data['page'] = 'Bills Report';
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['orgs'] = $this->Organization->organizations();
@@ -890,7 +891,18 @@ class Sys extends MY_Controller
         $this->load->view('inc/footer');
     }
     /* REPORTS END */
+    public function payments_report()
+    {
+        #get sales report
+        $this->data['page'] = 'Payments Report';
+        $this->session->set_userdata('referred_from', current_url());
 
+        $this->data['orgs'] = $this->Organization->organizations();
+
+        $this->load->view('inc/admin_header', $this->data);
+        $this->load->view('reports/payments_report', $this->data);
+        $this->load->view('inc/footer');
+    }
 
 
     #========================Another Items Section Start ======================

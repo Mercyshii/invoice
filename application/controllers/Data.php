@@ -125,28 +125,95 @@ class Data extends MY_Controller
 
         $data['report'] = $this->business->sales($orgid, $from, $to);
         foreach ($data['report'] as $r) {
-            if ($r->paid_status == 1) $paid = 'Paid';
-            elseif ($r->paid_status == 0) $paid = 'Pending';
-            elseif ($r->paid_status == 2) $paid = 'Cancelled';            
+           
+            if ($r->paid_status == 1)
+            $paid = '<label <i class="fas fa-check-double" style="color:#99cc33"></a> Paid</label>';
+  
+          elseif ($r->paid_status == 0) $paid = '<label " style="color:#ff9966">Pending</label>';
+        elseif ($r->paid_status == 2) $paid = $paid = '<label " style="color:#2192FF">Partial</label>';
+
+        
 
             if ($r->discount != null || $r->discount != '') $discount = $r->discount;
 
             $tt_net_amount += (float)$r->net_amount;
-            $tt_paid_amount += (float)$r->total_paid;
+            $tt_paid_amount += (float)$r->paid_amount;
             $tt_paying_balance += (float)$r->paying_balance;
             $tt_discount += (float)$discount;
 
         ?>
             <tr>
                 <td><a href="<?=site_url('business/sale_profile/' . $r->order_id)?>"> <?= $r->bill_no ?> </a></td>
+                <td><?=$r->type ?></td>
+                <td><?= $r->customer_supplier_name ?></td>
+                
+                <td><?= $r->date_time ?></td>
+                <td><?= $r->date_due ?></td>
+                <td><?= number_format((float)$r->net_amount, 2) ?></td>
+                <td><?= number_format((float)$r->paid_amount, 2) ?></td>
+                <td><?= number_format((float)$r->paying_balance, 2) ?></td>
+                <!-- <td><?= number_format((float)$discount, 2) ?></td> -->
+                <td><?= $paid ?></td>
+            </tr>
+        <?php
+        }
+
+        ?>
+        <!-- <tr>
+            <th colspan="4">TOTALS</th>
+            <th><?= number_format((float)$tt_net_amount, 2) ?></th>
+            <th><?= number_format((float)$tt_paid_amount, 2) ?></th>
+            <th><?= number_format((float)$tt_paying_balance, 2) ?></th>
+            <th><?= number_format((float)$tt_discount, 2) ?></th>
+            <td></td>
+        </tr>-->
+        <?php
+    }
+
+    public function invoice_payments_rpt()
+    {
+        /** get the sales report based on
+         * Store/ Org
+         * From date
+         * To date
+         * Paid status
+         **/
+        $orgid = $_POST['store'];
+        $from = $_POST['from'];
+        $to = $_POST['to'];
+        $paid = 1;
+        $discount = $tt_net_amount = $tt_paid_amount = $tt_paying_balance = $tt_discount = 0;
+
+        $data['report'] = $this->business->invoice_payments($orgid, $from, $to);
+        foreach ($data['report'] as $r) {
+         
+            if ($r->paid_status == 1)
+            $paid = '<label <i class="fas fa-check-double" style="color:#99cc33"></a> Paid</label>';
+  
+          elseif ($r->paid_status == 0) $paid = '<label " style="color:#ff9966">Pending</label>';
+        elseif ($r->paid_status == 2) $paid = $paid = '<label " style="color:#2192FF">Partial</label>';
+
+        
+
+            if ($r->discount != null || $r->discount != '') $discount = $r->discount;
+
+            $tt_net_amount += (float)$r->net_amount;
+            $tt_paid_amount += (float)$r->paid_amount;
+            $tt_paying_balance += (float)$r->paying_balance;
+            $tt_discount += (float)$discount;
+
+        ?>
+            <tr>
+                <td><a href="<?=site_url('business/sale_profile/' . $r->order_id)?>"> <?= $r->bill_no ?> </a></td>
+                <td><?=$r->type ?></td>
                 <td><?= $r->customer_supplier_name ?></td>
                 
                 <td><?= $r->date_time ?></td>
        
                 <td><?= number_format((float)$r->net_amount, 2) ?></td>
-                <td><?= number_format((float)$r->total_paid, 2) ?></td>
+                <td><?= number_format((float)$r->paid_amount, 2) ?></td>
                 <td><?= number_format((float)$r->paying_balance, 2) ?></td>
-                <td><?= number_format((float)$discount, 2) ?></td>
+                <!-- <td><?= number_format((float)$discount, 2) ?></td> -->
                 <td><?= $paid ?></td>
             </tr>
         <?php
@@ -154,16 +221,15 @@ class Data extends MY_Controller
 
         ?>
         <tr>
-            <th colspan="3">TOTALS</th>
+            <th colspan="4">TOTALS</th>
             <th><?= number_format((float)$tt_net_amount, 2) ?></th>
             <th><?= number_format((float)$tt_paid_amount, 2) ?></th>
             <th><?= number_format((float)$tt_paying_balance, 2) ?></th>
-            <th><?= number_format((float)$tt_discount, 2) ?></th>
+            <!-- <th><?= number_format((float)$tt_discount, 2) ?></th> -->
             <td></td>
         </tr>
         <?php
     }
-
     public function staff_sales_rpt()
     {
         /** get the sales report based on

@@ -63,15 +63,17 @@ $currencies = $this->db->get('currencies')->result();
                                         <table id="example1" class="table table-striped responsive-utilities table-sm">
                                             <thead>
                                                 <tr class="headings">
-                                                    <th>Name</th>
+                                                <th>##</th>
+                                                    <th>Company</th>
+                                                    <th>Client</th>
                                                     <th>Email </th>
                                                     <th>Phone </th>
                                                     <th>ID/Passport </th>
                                                     <th>PIN </th>
                                                     <th>Address</th>
-                                                    <th>Points</th>
+
                                                     <th>Currency</th>
-                                                    <th>Credit Limit</th>
+                                               
                                                     <th>Active </th>
                                                     <th class=" no-link last"><span class="nobr">Action</span></th>
                                                 </tr>
@@ -86,6 +88,8 @@ $currencies = $this->db->get('currencies')->result();
                                                     if ($usr->email != $_SESSION['username']) {
                                                 ?>
                                                         <tr class="even pointer">
+                                                        <td><?= $c; ?></td>
+                                                        <td><?= $usr->company_name; ?></td>
                                                             <td>
                                                                 <a href="#" data-toggle="modal" data-target="#editUser<?= $usr->entity_id; ?>">
                                                                     <?= $usr->firstname . ' ' . $usr->secondname . ' ' . $usr->lastname; ?>
@@ -96,9 +100,9 @@ $currencies = $this->db->get('currencies')->result();
                                                             <td><?= $usr->id_passport; ?></td>
                                                             <td><?= $usr->kra_pin; ?></td>
                                                             <td><?= $usr->entity_address; ?></td>
-                                                            <td><?= $usr->loyalty_points; ?></td>
+                                                        
                                                             <td><?= $usr->currency_code; ?></td>
-                                                            <td><?= number_format($usr->credit_limit, 2); ?></td>
+                                                          
                                                             <td class="a-right a-right ">
                                                                 <?php
                                                                 if ($usr->active == 1) echo "True";
@@ -130,8 +134,12 @@ $currencies = $this->db->get('currencies')->result();
                                                                             <div class="row">
                                                                                 <form action="<?= site_url('users/update_supplier_customer/' . $usr->entity_id); ?>" method="post">
                                                                                     <div class="row">
-                                                                                        <div class="col-md-12 col-sm-12 col-xs-12">
-                                                                                            <label for="">Full Name <span class="text text-danger">*</span> </label>
+                                                                                        <div class="col-md-6 col-sm-12 col-xs-12">
+                                                                                            <label for="">Company Name <span class="text text-danger">*</span> </label>
+                                                                                            <input type="text" name="company_name" class="form-control"  value="<?= $usr->company_name; ?>" />
+                                                                                        </div>
+                                                                                        <div class="col-md-6 col-sm-12 col-xs-12">
+                                                                                            <label for="">Client Name <span class="text text-danger">*</span> </label>
                                                                                             <input type="text" name="name" class="form-control" required value="<?= $usr->firstname . ' ' . $usr->secondname . ' ' . $usr->lastname; ?>" />
                                                                                         </div>
                                                                                         <div class="col-md-6 col-sm-12">
@@ -154,10 +162,7 @@ $currencies = $this->db->get('currencies')->result();
                                                                                             <label for="">KRA PIN </label>
                                                                                             <input type="text" name="kra_pin" class="form-control" value="<?= $usr->kra_pin; ?>" />
                                                                                         </div>
-                                                                                        <div class="col-md-6 col-sm-12">
-                                                                                            <label for="">Credit Limit </label>
-                                                                                            <input type="number" step="0.01" name="credit_limit" value="<?= $usr->credit_limit ?>" class="form-control" />
-                                                                                        </div>
+                                                                                       
                                                                                         <div class="col-md-6 col-sm-6 col-xs-6">
                                                                                             <label for="">Currency </label>
                                                                                             <select class="form-control select2" name="currency_id">
@@ -226,8 +231,12 @@ $currencies = $this->db->get('currencies')->result();
                 <div class="row">
                     <form action="<?= site_url('users/add_supplier_customer/4'); ?>" method="post">
                         <div class="row">
-                            <div class="col-md-12 col-sm-12">
-                                <label for="">Full Name <span class="text text-danger">*</span> </label>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                          <label for="">Company Name <span class="text text-danger">*</span> </label>
+                        <input type="text" name="company_name" class="form-control" value="" />
+                         </div>
+                            <div class="col-md-6 col-sm-12">
+                                <label for="">Client Name <span class="text text-danger">*</span> </label>
                                 <input type="text" name="name" class="form-control" required />
                             </div>
                             <div class="col-md-6 col-sm-12">
@@ -250,10 +259,7 @@ $currencies = $this->db->get('currencies')->result();
                                 <label for="">KRA PIN </label>
                                 <input type="text" name="kra_pin" class="form-control" />
                             </div>
-                            <div class="col-md-6 col-sm-12">
-                                <label for="">Credit Limit </label>
-                                <input type="number" step="0.01" name="credit_limit" class="form-control" />
-                            </div>
+                           
                             <div class="col-md-6 col-sm-6 col-xs-6">
                                 <label for="">Currency </label>
                                 <select class="form-control select2" name="currency_id">

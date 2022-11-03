@@ -21,6 +21,7 @@ $tax_charge = $header->tax_charge;
 $net_amount = $header->net_amount;
 $discount = $header->discount;
 $paid_status = $header->paid_status;
+
 $entity_id = $header->entity_id;
 $transaction_type_id = $header->transaction_type_id;
 $payment_mode_id = $header->payment_mode_id;
@@ -42,13 +43,20 @@ $customer_name = $header->customer_supplier_name;
 #get customer_supplier details
 $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('entitys')->row();
 ?>
+ <link href='https://fonts.googleapis.com/css?family=Barlow' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <style>
     .tb-rr {
         text-align: left;
         border: unset !important;
     }
-
+    .ui-button{
+ padding:5px;   
+ border:none;
+}
     .tb-ru {
         border: unset !important;
     }
@@ -63,9 +71,23 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
 }
 
 </style>
-
+<script>
+    
+			function generatePDF() {
+                document.getElementById("btn1").remove();
+                document.getElementById("btn2").remove();
+                document.getElementById("btn3").remove();
+                
+//                 var style = "<style>";
+//   style = style + "#ui-button {display: none !important;}";
+				// Choose the element that our invoice is rendered in.
+				const element = document.getElementById('invoice');
+				// Choose the element and save the PDF for our user.
+				html2pdf().from(element).save();
+			}
+		</script>
 <!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
+<div class="content-wrapper" id="invoice">
     <!-- Content Header (Page header) -->
     <div class="content-header">
         <div class="container-fluid">
@@ -99,12 +121,12 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                     <div class="invoice p-3 mb-3" style="border: 1px solid rgba(0,0,0,.125) !important;">
                     <div class="row no-print">
                             <div class="col-12">
-                              
-                                
-                                <button type="button"  onclick="printPageArea()" class="btn btn-primary float-right" style="margin-right: 5px;">
-                                    <i class="fas fa-print"></i> print
-                                </button>
-                                
+                            <div class="no-print" >
+        <button  class="ui-button" data-exclude="true"  onclick="generatePDF()" style="background: dodgerblue; color:white;"><i class="fa  fa-file-pdf-o"><span style="margin-left:5px">Download</span></i></button>
+        <button class="ui-button" id="btn2" style="background: #E1341E; color:white;" onclick="window.print()"><i class="fa  fa-print"><span style="margin-left:5px">Print</span></i></button>
+        <button class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></button>
+
+    </div> 
                             </div>
                         </div>
                         <div class="row">
@@ -156,6 +178,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                 <b>Payment Due:</b> <?= date('d-m-Y', strtotime($date_time)) ?><br>
                                <?php  if ($paid_status == 1) echo '<label class="btn btn-success btn-xs">Paid</label>';
             elseif ($paid_status == 0) echo '<label class="btn btn-danger btn-xs">Unpaid</label>';
+            else echo '<label class="btn btn-primary btn-xs">Partial</label>';
        ?>
                             </div>
 
@@ -181,7 +204,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                     </thead>
                                     <tbody>
                                         <?php
-                                        $total_amount = $total_tax = $total_rate = $total_qty = $tt_discount = 0;
+                                        $total_amount = $total_tax= $total_rate = $total_qty = $tt_discount = 0;
                                         $till_no = 860915;
                                         $x = 0;
                                         foreach ($order_items as $dt) {
@@ -189,6 +212,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                             $total_rate += $dt->rate;
                                             $total_qty += $dt->qty;
                                             $total_amount += $dt->amount;
+                                           
                                             $tt_discount += $dt->discount;
                                         ?>
                                             <tr style="line-height: 15px ;background:#cccccc">
@@ -245,9 +269,19 @@ Swift Code: KCBLKENX</p>
                                             <td class="tb-ru"> <?= number_format($discount, 2) ?> </td>
                                         </tr>
                                         <tr>
-                                            <th class="tb-rr">Grand Total:</th>
+                                            <th class="tb-rr">Total Due:</th>
                                             <td class="tb-ru"> <?= number_format($total_amount, 2) ?> </td>
                                         </tr>
+                                        <?php if ($paid_status == 2) echo
+                                        '<tr>
+                                            <th class="tb-rr">Amount Paid :</th>
+                                            <td class="tb-ru"> '.number_format($paid_amount, 2).'</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="tb-rr">Total Due:</th>
+                                            <td class="tb-ru">'.number_format($paying_balance, 2).' </td>
+                                        </tr>'
+                                        ?>
                                     </table>
                                 </div>
                             </div>

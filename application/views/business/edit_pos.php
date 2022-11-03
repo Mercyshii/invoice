@@ -190,7 +190,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                                         <td style="min-width: 100px"><b>Tax</b></td>
                                                         <td style="min-width: 120px"><b>Amount + Tax</b></td>
                                                         <td>
-                                                            <button type="button" class="btn btn-default btn-xs" id="add_row_button" onclick="add_row(null)"><span class="fa fa-plus"></span></button>
+                                                            <button type="button"  disabled class="btn btn-xs" title="Disabled" id="add_row_button" onclick="add_row(null)"><span class="fa fa-plus"></span></button>
                                                         </td>
                                                     </tr>
                                                 </thead>
@@ -376,88 +376,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
     });
 </script>
 
-<script type="text/javascript">
-    function add_row(e) {
-        //where 'e' is the item_id
-        console.log("ItemID: " + e);
 
-        $rowno = $("#order_table tr").length;
-        $rowno = $rowno + 1;
-
-        $("#order_table tr:last").after("<tr id='row" + $rowno + "' >  " +
-            "<td class='td'> " +
-            "<input type='hidden' name='is_editted[]' value='1' readonly required /> " +
-            "<input type='hidden' name='print_session[]' value='<?= $print_session ?>' readonly required />" +
-            "<td class='td'>" +
-            "<select name='item[]' class='rm select2 form-control' onchange='select_item(" + $rowno + ")' id='item_" + $rowno + "' required style='width: 100%' >" +
-            "<option value=''>Select item</option> <?= $select_items ?> " +
-            "</select>" +
-            
-            "</td>" +   "<input name='item_name[]' class='rm form-control' id='item_name" + $rowno + "' style='pointer-events: none;'  required />" +
-            "</td> " +
-            "<td><input type='number' class='rm form-control' onkeyup=qty('" + $rowno + "') onchange=qty('" + $rowno + "') name='qty[]' id='qty_" + $rowno + "' value='1'></td> " +
-            "<td> " +
-            "<input type='text' class='rm form-control' onkeyup='set_amount(" + $rowno + ")' name='rate[]' id='rate_" + $rowno + "' style='pointer-events: none;' > " +
-            "<input type='hidden' class='rm form-control' readonly id='rateb_" + $rowno + "' style='pointer-events: none;' >" +
-            "<input type='hidden' class='rm form-control' readonly id='ratec_" + $rowno + "' name='buying_price[]' style='pointer-events: none;' >" +
-            "</td> " +
-            "<td> " +
-            "<input type='text' class='rm form-control tax' name='tax[]' id='tax_" + $rowno + "' style='pointer-events: none;' >" +
-            "<input type='hidden' readonly class='rm form-control' id='taxrate_" + $rowno + "' style='pointer-events: none;' >" +
-            "</td> " +
-            "<td><input type='text' class='rm form-control total' name='amount[]' id='amount_" + $rowno + "' style='pointer-events: none;' ></td> " +
-            "<td><button type='button' class='btn btn-xs btn-rgd' title='Remove Item?' onclick=delete_row('" + $rowno + "')><span class='fa fa-minus'></span></button></td> " +
-            "</tr>");
-
-        if (e != null || e != 0) {
-            //get item details
-            $.ajax({
-                url: '<?php echo site_url('data/specific_item'); ?>',
-                type: 'POST',
-                cache: false,
-                data: 'data=' + e,
-                success: function(data) {
-                    console.log("Resp: " + data);
-                    var obj = JSON.parse(data);
-                    if (obj.data_control == '0') {
-                        //no data available
-                    } else {
-                        //data available
-                        //$("#item_"+e).val(obj.item_id);
-                        var amountt = (obj.marked_price * (obj.tax_rate / 100)) + Number(obj.marked_price);
-                        $("#barcode_" + $rowno).val(obj.barcode);
-                        $("#item_" + $rowno).val(obj.item_id).change();
-                        $("#item_name" + $rowno).val(obj.item_name + ' - ' + obj.barcode);
-                        $("#qty_" + $rowno).val(1);
-                        $("#rate_" + $rowno).val(obj.marked_price);
-                        $("#rateb_" + $rowno).val(obj.marked_price);
-                        $("#ratec_" + $rowno).val(obj.buying_price);
-                        $("#tax_" + $rowno).val(obj.marked_price * (obj.tax_rate / 100));
-                        $("#taxrate_" + $rowno).val(obj.marked_price * (obj.tax_rate / 100));
-                        $("#amount_" + $rowno).val(amountt);
-                        console.log("Cell Amount Value1: " + amountt);
-                        console.log("Cell Amount Value2: " + $("#amount_" + $rowno).val());
-
-                        refresh_table();
-                    }
-                }
-            });
-        } else {
-            //do nothing
-        }
-
-        //$("#order_table tr:last").after(html);
-        $(".select2").select2({
-            placeholder: "Select a state",
-            allowClear: true
-        });
-
-        //remove focus from the button
-        //document.getElementById("add_row_button").blur(); 
-        //focus on the input field
-        //document.getElementById("barcode_"+$rowno).focus(); 
-    }
-</script>
 
 <script type="text/javascript">
     function delete_row(rowno) {
@@ -715,21 +634,12 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                     if (obj.resp == '1') {
                         //success. then print receipt
                         success_sound();
-                        
-                        if(obj.print_option == 'Both') {
-                            window.open("<?php echo site_url('business/sales_receipt/' . $order_profile->order_id); ?>", "receipt", "width=400, height=800");
-                        } else if(obj.print_option == 'Captain Only') {
-                            window.open("<?php echo site_url('business/sales_receipt_captain/' . $order_profile->order_id); ?>", "receipt", "width=400, height=800");
-                        } else if(obj.print_option == 'Receipt Only') {
-                            window.open("<?php echo site_url('business/sales_receipt_only/' . $order_profile->order_id); ?>", "receipt", "width=400, height=800");
-                        } else {
-                            window.open("<?php echo site_url('business/sales_receipt/' . $order_profile->order_id); ?>", "receipt", "width=400, height=800");
-                        }
+                    
 
-                        if (orgtype == 'Restaurant') {
+                      
                             // logout now
-                            window.location.replace("<?= site_url('pages/pos_signin') ?>");
-                        }
+                            window.location.replace("<?= site_url('business/sales') ?>");
+               
 
                     } else {
 

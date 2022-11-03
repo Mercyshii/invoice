@@ -1096,15 +1096,15 @@ class Submitform extends MY_Controller
         $form_data = array(
             "item_name"      => trim($this->input->post('itemname')),
             "org_id"         => $this->input->post('org_id'),
-            "supplier_id"    => $this->input->post('supplier_id'),
-            "manufacturer"   => $this->input->post('manufacturer'),
-            "purchase_date"  => $this->input->post('purchase_date'),
+            // "supplier_id"    => $this->input->post('supplier_id'),
+            // "manufacturer"   => $this->input->post('manufacturer'),
+            // "purchase_date"  => $this->input->post('purchase_date'),
             // "category_id"    => json_encode($this->input->post('category_id')),
-            "category_id"    => $this->input->post('category_id'),
-            "unit_id"        => trim($this->input->post('unit_id')),
-            "brand_id"       => trim($this->input->post('brand_id')),
-            "brand_model_id" => trim($this->input->post('brand_model_id')),
-            "attribute_id"   => json_encode($this->input->post('attribute_id')),
+            // "category_id"    => $this->input->post('category_id'),
+            // "unit_id"        => trim($this->input->post('unit_id')),
+            // "brand_id"       => trim($this->input->post('brand_id')),
+            // "brand_model_id" => trim($this->input->post('brand_model_id')),
+            // "attribute_id"   => json_encode($this->input->post('attribute_id')),
             "tax_type_id"    => trim($this->input->post('tax_type_id')),
             #"package_type_id"=> trim($this->input->post('package_type_id')),
             #"model_year"     => trim($this->input->post('model_year')),
@@ -1124,9 +1124,9 @@ class Submitform extends MY_Controller
             "for_purchase"   => trim($this->input->post('for_purchase')),
             "for_bar"        => trim($this->input->post('for_bar')),
             "narrative"      => trim($this->input->post('narrative')),
-            "availability"   => trim($this->input->post('availability')),
-            "available_qty"  => trim($this->input->post('available_qty')),
-            "reorder_level"  => trim($this->input->post('reorder_level')),
+            // "availability"   => trim($this->input->post('availability')),
+            // "available_qty"  => trim($this->input->post('available_qty')),
+            // "reorder_level"  => trim($this->input->post('reorder_level')),
             "active"         => $active
         );
 
@@ -1136,64 +1136,8 @@ class Submitform extends MY_Controller
         if ($store) {
             $default_sp = $store->default_sp;
         }
-        $item_ledger = array();
-
+    
         if ($this->db->insert('items', $form_data)) {
-            $barcode = 'PROD_';
-            $insertID = $this->db->insert_id();
-            $barcode = 'PROD_' . str_pad($insertID, 4, '0', STR_PAD_LEFT);
-            // $this->db->update('items', array('barcode' => $barcode), array('item_id' => $insertID));
-
-            if($opening_stock > 0) {
-                // item ledger
-                $item_ledger[] = array(
-                    "org_id" => $_POST['org_id'],
-                    "item_id" => $insertID,
-                    "qty" => $opening_stock,
-                    "entity_id" => $_SESSION['userid'],
-                    "username" => $_SESSION['username'],
-                    "ledger_type" => 'in',
-                    "table_id" => $insertID,
-                    "table_name" => 'items',
-                    "narrative" => 'Item registration.'
-                );
-            }
-
-            // insert the item into store iff there exist a default store
-            if ($default_sp != null) {
-                $store_items = array(
-                    "org_id"        => $_SESSION['orgid'],
-                    "store_id"      => $store->org_id,
-                    "item_id"       => $insertID,
-                    "item_name"     => trim($this->input->post('itemname')),
-                    "available_qty" => trim($this->input->post('available_qty')),
-                    "buying_price"  => trim($this->input->post('price')),
-                    "marked_price"  => trim($this->input->post('price')),
-                    "selling_price" => trim($this->input->post('price')),
-                    "barcode"       => $barcode,
-                );
-                $this->db->insert('items_store', $store_items);
-
-                if($opening_stock > 0) {
-                    // store sitem ledger
-                    $item_ledger[] = array(
-                        "org_id" => $_POST['org_id'],
-                        "item_id" => $insertID,
-                        "qty" => $opening_stock,
-                        "entity_id" => $_SESSION['userid'],
-                        "username" => $_SESSION['username'],
-                        "ledger_type" => 'in',
-                        "table_id" => $this->db->insert_id(),
-                        "table_name" => 'items_store',
-                        "narrative" => 'Item store registration.'
-                    );
-                }
-            }
-
-            if(count($item_ledger) > 0) {
-                $this->db->insert_batch('item_ledger', $item_ledger);
-            }
-
             $this->session->set_flashdata('alert', '<div class="alert alert-success">Product successfully added. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
             // redirect($this->session->userdata('referred_from'));
             redirect(site_url('sys/items'));

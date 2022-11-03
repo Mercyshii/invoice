@@ -147,8 +147,8 @@ $paid = $get_paid->paid;
             <div class="row">
 
                 <?php if ($CI->permissions('users_view')) : ?>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
+                    <div class="col-12 col-sm-6 col-md-3" >
+                        <div class="info-box" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
 
                             <div class="info-box-content">
@@ -166,7 +166,7 @@ $paid = $get_paid->paid;
 
                 <?php if ($CI->permissions('bookings_view')) : ?>
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
+                        <div class="info-box mb-3" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
 
                             <div class="info-box-content">
@@ -187,7 +187,7 @@ $paid = $get_paid->paid;
 
                 <?php if ($CI->permissions('payments_view')) : ?>
                     <div class="col-12 col-sm-6 col-md-3"> 
-                        <div class="info-box mb-3">
+                        <div class="info-box mb-3" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
 
                             <div class="info-box-content">
@@ -203,7 +203,7 @@ $paid = $get_paid->paid;
                     <!-- /.col -->
 
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
+                        <div class="info-box mb-3" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-calendar"></i></span>
 
                             <div class="info-box-content">
@@ -236,15 +236,15 @@ $paid = $get_paid->paid;
                         
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title">QUICK LINKS</h3>
+                                <h3 class="card-title" style="color: #F56617;font-weight:900">QUICK LINKS</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
-                            <div class="info-box mb-3 bg-warning">
+                            <div class="info-box mb-3 bg-orange elevation-1">
               <div class="info-box-content">
              
                 <span class="info-box-number"><a href="<?php echo site_url('users/customers'); ?>" style="color:black">
@@ -254,7 +254,7 @@ $paid = $get_paid->paid;
               <!-- /.info-box-content -->
             </div>
             <!-- /.info-box -->
-            <div class="info-box mb-3 bg-success">
+            <div class="info-box mb-3 bg-primary elevation-1">
                <div class="info-box-content">
               
                 <span class="info-box-number">  <a  href="<?php echo site_url('sys/items'); ?>" style="color:black">
@@ -264,7 +264,7 @@ $paid = $get_paid->paid;
               <!-- /.info-box-content -->
             </div>
             <!-- /.info-box -->
-            <div class="info-box mb-3  bg-info">
+            <div class="info-box mb-3  bg-warning elevation-1">
               
               <div class="info-box-content">
                
@@ -283,17 +283,17 @@ $paid = $get_paid->paid;
                         </div>
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title">Today's Invoices summary</h3>
+                                <h3 class="card-title" style="color: #F56617;font-weight:900">Daily  summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
                                 <ul class="todo-list" data-widget="todo-list">
                                     <li>
-                                        <span>Net Payment</span>
+                                        <span>Total Amount</span>
 
                                         <div class="tools" style="display: block !important;">
                                             <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($today_sales->net_amount, 2) ?> </small>
@@ -308,14 +308,14 @@ $paid = $get_paid->paid;
                                         </div>
                                     </li>
                                     <li>
-                                        <span>Invoice Balance (today)</span>
+                                        <span>Total Balance (today)</span>
 
                                         <div class="tools" style="display: block !important;">
                                             <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($today_balance->paying_balance, 2) ?> </small>
                                         </div>
                                     </li>
                                     <li>
-                                        <span>Total Accumulative Payments</span>
+                                        <span>Overall Amount</span>
 
                                         <div class="tools" style="display: block !important;">
                                             <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $sales->paying_balance, 2) ?> </small>
@@ -367,10 +367,10 @@ chart.draw(data, options);
     </script>
                         <div class="card " >
                             <div class="card-header">
-                                <h3 class="card-title">Monthly Net Sales Summary</h3>
+                                <h3 class="card-title" style="color: #F56617;font-weight:900">Monthly Net Sales Summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->

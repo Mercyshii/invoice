@@ -92,7 +92,7 @@ class Users_Model extends CI_Model
             entitys.entity_id, entitys.org_id, entitys.email, entitys.firstname, entitys.secondname, 
             entitys.lastname, entitys.phone, entitys.gender, entitys.id_passport, entitys.active, 
             entitys.system_role, entitys.super_user, entitys.profile_picture, entitys.entity_address,
-            entitys.loyalty_points, entitys.currency_id, entitys.credit_limit, entitys.kra_pin,
+            entitys.loyalty_points, entitys.currency_id, entitys.credit_limit,entitys.company_name, entitys.kra_pin,
 
             roles.role_name,
             orgs.org_name, orgs.address,
