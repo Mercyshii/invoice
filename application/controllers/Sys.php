@@ -606,10 +606,11 @@ class Sys extends MY_Controller
         $draw = intval($this->input->get("draw"));
         $start = intval($this->input->get("start"));
         $length = intval($this->input->get("length"));
-
+$c=0;
         $items = $this->Majorselects->all_items();
         $data = array();
         foreach ($items as $r) {
+            $c++;
             $narrative = $r->narrative;
             $active = ($r->active == 1 ? "True" : "False");
 
@@ -619,6 +620,7 @@ class Sys extends MY_Controller
 
             $data[] = array(
                 // '<img src="' . base_url('assets/images/items/' . $r->image) . '" height="50px" />',
+                $c,
                 $r->item_name,
                  
                   
@@ -626,14 +628,10 @@ class Sys extends MY_Controller
                 $r->tax_type_name,
                 // number_format($r->marked_price, 2),
 
-                '<div class="dropdown">
-                        <button class="btn btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Action
-                        <span class="caret"></span></button>
-                        <ul class="dropdown-menu">
-                            <li><a href="' . site_url('sys/item_profile/' . $r->item_id) . '">View</a></li>
-                            <li><a href="' . site_url('delete/item/' . $r->item_id) . '"> Delete</a></li>
-                        </ul>
-                    </div> '
+                '
+                       
+                <a  href="' . site_url('sys/item_profile/' . $r->item_id) . '" class="btn btn-primary btn-xs">Edit</a>
+                   <a href="' . site_url('delete/item/' . $r->item_id) . '" class="btn btn-danger btn-xs"> Delete</a>'
             );
         }
         $output = array(

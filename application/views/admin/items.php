@@ -60,10 +60,10 @@ $CI = &get_instance();
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-12 table-responsive">
-                                    <table id="itemtable" class="table table-condensed table-sm table-hover">
+                                    <table id="itemtable" class="table table-striped  ">
                                         <thead>
                                             <tr class="headings">
-                                                <!-- <th>Image</th> -->
+                                               <th>#</th> 
                                                     <th>Name</th>
                               
                                                     <th>Price</th>
