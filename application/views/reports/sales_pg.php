@@ -70,7 +70,7 @@ $CI = &get_instance();
                             <div class="row">
                                 <div class="col-md-12">
                                     <br />
-                                    <button class="btn btn-primary" name="submit" onclick="generate_rpt()" type="button">Generate Bills Report</button>
+                                    <button class="btn btn-primary" name="submit" onclick="generate_rpt()" type="button" style="background:#F56617;border:none">Generate Bills Report</button>
                                 </div>
                             </div>
                         </div><!-- /.card-body -->

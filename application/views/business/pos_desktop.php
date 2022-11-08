@@ -123,7 +123,7 @@ foreach ($all_items as $dt) {
   
                                         <div class="col-md-4" >
                                             <label class="">Invoice Date <span class="text text-danger">*</span> </label>
-                                            <input type="date" class="form-control input-sm"   name="invoice_date" id="invoice_date"  required>
+                                            <input type="date" class="form-control input-sm"   name="invoice_date" id="invoice_date"  required >
                                         </div>
                                         <div class="col-md-4" >
                                             <label class="">Date Due<span class="text text-danger">*</span> </label>
@@ -138,18 +138,18 @@ foreach ($all_items as $dt) {
 
 
                                     <div class="row">
-                                        <div class="col-md-12 col-lg-12 table-responsive">
+                                        <div class="col-md-12 col-lg-12 table-responsive-sm">
                                             <table class="table table-bordered table-striped table-sm" id="order_table">
                                                 <thead>
                                                     <tr id="row1">
                                                    
                                                     <td style="min-width: 70px;"><b>Product</b></td>
                                                    
-                                                         <td style="min-width: 70px;"><b>Qty</b></td>
-                                                        <td style="min-width: 100px;"><b>Unit Price</b></td>
-                                                        <td style="min-width: 100px"><b>Disc(%)</b></td>
-                                                        <td style="min-width: 100px"><b>Tax</b></td>
-                                                        <td style="min-width: 120px"><b>Amount + Tax</b></td>
+                                                         <td ><b>Qty</b></td>
+                                                        <td ><b>Unit Price</b></td>
+                                                        <td ><b>Disc(%)</b></td>
+                                                        <td ><b>Tax</b></td>
+                                                        <td ><b>Amount + Tax</b></td>
                                                         <td>
                                                             <button type="button" class="btn btn-default btn-xs" id="add_row_button" onclick="add_row(null)"><span class="fa fa-plus"></span></button>
                                                         </td>
@@ -188,7 +188,7 @@ foreach ($all_items as $dt) {
                                         </div>
                                     </div>
 
-                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px; border: 2px solid #800000">
+                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px; border: 2px solid #F56617">
                                     <div class="col-md-12" style="float:right">
                                           <div class="col-md-4 pull-right">
                                             <label>Tax: </label>                                                                                                              
@@ -217,7 +217,7 @@ foreach ($all_items as $dt) {
                                         <div class="col-xs-12 col-md-12">
 <br/>
                                             <p style="padding-right: 30px" id="action_buttons">
-                                                <button type="btnSubmit" class="btn btn-primary btn-lg pull-left" onclick="parentNode.submit();" id="btnSubmit" disabled style="background:#800000; border:none">Submit Invoice</button>
+                                                <button type="btnSubmit" class="btn btn-primary btn-lg pull-left" onclick="parentNode.submit();" id="btnSubmit" disabled style="background:#F56617; border:none">Submit Invoice</button>
                                             </p>
                                         </div>
                                     </div>

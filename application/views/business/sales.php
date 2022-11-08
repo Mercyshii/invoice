@@ -204,7 +204,7 @@ $CI = &get_instance();
         $('#data_table').DataTable({
             
             "pageLength": 10, //specify the number of rows to be displayed
-            "responsive": true,
+            //"responsive": true,
             "autoWidth": false,
             "order": [3, 'desc'],
          

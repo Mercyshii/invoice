@@ -90,14 +90,14 @@ class Business extends MY_Controller
             $current=date("Y-m-d");
             // $active = ($r->active == 1 ? "True" : "False");
             if ($r->paid_status == 1)
-                $paid = '<label <i class="fas fa-check-double" style="color:#99cc33"></a> Paid</label>';
+                $paid = '<label style="color:#99cc33">Paid</label>';
      
               elseif($r->paid_status == 0 && $r->date_due<$current) 
            {
-            $paid = '<label "><i class="fas fa-clock-o"  style="color:red"></a> Overdue</label>';
+            $paid = '<label " style="color:red">Overdue</label>';
                  }  
-              elseif ($r->paid_status == 0 && $r->date_due>$current) $paid = '<label "><i class="fa fa-close" style="color:#ff9966"></a> Unpaid</label>';
-            elseif ($r->paid_status == 2) $paid = $paid = '<label "><i class="fa fa-send" style="color:#2192FF"></a> Partial</label>';
+              elseif ($r->paid_status == 0 && $r->date_due>$current) $paid = '<label " style="color:#ff9966"> Unpaid</label>';
+            elseif ($r->paid_status == 2) $paid = $paid = '<label " style="color:#2192FF"> Partial</label>';
 if($r->paying_balance != 0){
     $pay = '<li ><a href="#" data-toggle="modal" data-target="#addPayment'.$r->order_id.'">Receive Payment</a></li >';            
 }
@@ -312,11 +312,13 @@ public function send_invoice(){
         $length = intval($this->input->get("length"));
 
         $sales = $this->Business_Model->quotes();
-
+$c=0;
         $data = array();
         foreach ($sales as $r) {
+            $c++;
             // $narrative = $r->narrative;
             // $active = ($r->active == 1 ? "True" : "False");
+           
           $status= '<label class="btn btn-success btn-xs">Quoted</label>';
           
             $url = site_url('business/sales_receipt_only/' . $r->order_id);
@@ -332,18 +334,19 @@ public function send_invoice(){
             if ($r->discount != null || $r->discount != '') $discount = $r->discount;
 
             $delete = null;
-            if ($_SESSION['userid'] < 3) $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Quote</a></li>';
+            if ($_SESSION['userid'] < 3) $delete = '<a href="' . site_url('delete/order/' . $r->order_id) . '"> <i class="fas fa-trash text-danger"></i></a>';
 
             $captain = null;
             // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
 
             $data[] = array(
-                '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '"> ' . $r->bill_no . ' </a>',
+                $c,
+                '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '" style="color:dodgerblue"> ' . $r->bill_no . ' </a>',
                 '<a href="' . site_url('users/profile/' .$r->customer_supplier_id) . '"> ' . $r->customer_supplier_name . ' </a>',
             
                 'KSH'.' ' .number_format((float)$r->net_amount, 2),
                 'KSH'.' ' .number_format((float)$r->paying_balance, 2),
-               
+              
                 // $r->eating_table_name,
                 $r->date_time,
               
@@ -360,20 +363,17 @@ public function send_invoice(){
                 // <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> Print invoice 1 </a></li>
                 // <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> Print invoice 2</a></li>
 
-                '<div class="dropdown">
-                    <button class="btn btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Action
-                    <span class="caret"></span></button>
-                    <ul class="dropdown-menu p-2">
-        
+                '<div class="d-flex">
+                    
                                  '.$delete.'
                        
-                                 <div class="dropdown-divider"></div>
-                                 <li ><a href="' . site_url('business/sale_quote_print/' . $r->order_id) . '"> Print Quote </a></li>
+                              &nbsp; &nbsp;
+                               <a href="' . site_url('business/sale_quote_print/' . $r->order_id) . '"><i class="fas fa-print" style="color:dodgerblue"></i></a>
 
                  
                        
                 </div>
-                        </ul>
+                     
 
 
 

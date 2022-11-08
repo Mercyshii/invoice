@@ -158,17 +158,17 @@ $CI = &get_instance();
                                     </div>
 
                                     <div class="row" style="margin-top: 30px;">
-                                        <div class="col-md-12 table-responsive">
+                                        <div class="col-md-12 table-responsive-sm">
                                         <table class="table table-bordered table-striped table-sm" id="order_table">
                                                 <thead>
                                                     <tr id="row1">
                                                         <td class="td" hidden><b>Barcode</b></td>
-                                                        <td style="min-width: 100px;"><b>Item</b></td>
-                                                        <td style="min-width: 70px;"><b>Qty</b></td>
-                                                        <td style="min-width: 100px;"><b>Unit Price</b></td>
-                                                        <td style="min-width: 100px"><b>Disc(%)</b></td>
-                                                        <td style="min-width: 100px"><b>Tax</b></td>
-                                                        <td style="min-width: 100px"><b>Amount + Tax</b></td>
+                                                        <td ><b>Item</b></td>
+                                                        <td ><b>Qty</b></td>
+                                                        <td ><b>Unit Price</b></td>
+                                                        <td ><b>Disc(%)</b></td>
+                                                        <td ><b>Tax</b></td>
+                                                        <td ><b>Amount + Tax</b></td>
                                                         <td>
                                                             <button type="button" class="btn btn-default btn-xs" id="add_row_button" onclick="add_row(null)"><span class="fa fa-plus"></span></button>
                                                         </td>
@@ -203,7 +203,7 @@ $CI = &get_instance();
                                         </div>
                                     </div>
 
-                                    <div class="row" style="margin: 50px; padding: 15px; background-color: aliceblue; border-radius: 5px;">
+                                    <div class="row" style="margin: 50px; padding: 15px; background-color: aliceblue; border-radius: 5px solid #F56617">
                                         <div class="col-md-6">
                                             <label>Tax: <small>(In %)</small> </label>
                                             <input type="text" readonly name="itemstax" id="itemstax" class="money form-control">

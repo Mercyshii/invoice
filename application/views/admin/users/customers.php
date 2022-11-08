@@ -49,7 +49,7 @@ $currencies = $this->db->get('currencies')->result();
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
-                                <h3 class="card-title">List</h3>
+                                <h3 class="card-title">Clients List</h3>
                                 <div class="card-tools">
                                     <?php if ($CI->permissions('customer_add')) : ?>
                                         <button class="btn btn-xs btn-info pull-right" data-toggle="modal" data-target="#addCustomer">New Client</button>
@@ -59,11 +59,11 @@ $currencies = $this->db->get('currencies')->result();
                             <!-- /.card-header -->
                             <div class="card-body">
                                 <div class="row">
-                                    <div class="col-md-12 table-responsive">
-                                        <table id="example1" class="table table-striped responsive-utilities table-sm">
+                                    <div class="table-responsive">
+                                        <table id="example1 tb" class="table">
                                             <thead>
                                                 <tr class="headings">
-                                                <th>##</th>
+                                                <th>#</th>
                                                     <th>Company</th>
                                                     <th>Client</th>
                                                     <th>Email </th>
@@ -74,8 +74,8 @@ $currencies = $this->db->get('currencies')->result();
 
                                                     <th>Currency</th>
                                                
-                                                    <th>Active </th>
-                                                    <th class=" no-link last"><span class="nobr">Action</span></th>
+                                                    <th>Status </th>
+                                                    <th class=""><span class="nobr">Action</span></th>
                                                 </tr>
                                             </thead>
 
@@ -87,7 +87,7 @@ $currencies = $this->db->get('currencies')->result();
                                                     #skip me as the user logged in
                                                     if ($usr->email != $_SESSION['username']) {
                                                 ?>
-                                                        <tr class="even pointer">
+                                                        <tr >
                                                         <td><?= $c; ?></td>
                                                         <td><?= $usr->company_name; ?></td>
                                                             <td>
@@ -103,24 +103,26 @@ $currencies = $this->db->get('currencies')->result();
                                                         
                                                             <td><?= $usr->currency_code; ?></td>
                                                           
-                                                            <td class="a-right a-right ">
+                                                            <td class="">
                                                                 <?php
                                                                 if ($usr->active == 1) echo "True";
                                                                 else echo "False";
                                                                 ?>
                                                             </td>
-                                                            <td class=" last">
-                                                                <div class="dropdown">
-                                                                    <button class="btn btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Action
-                                                                        <span class="caret"></span></button>
-                                                                    <ul class="dropdown-menu">
+                                                            <td class="">
+                                                                <div class="d-flex" >
+                                                                  
+                                                                       
+                                                                   
                                                                         <?php if ($CI->permissions('customer_edit')) : ?>
-                                                                            <li><a href="#" data-toggle="modal" data-target="#editUser<?= $usr->entity_id; ?>"><span class="fa fa-pencil"></span> Edit</a></li>
+                                                                           <a href="<?= $usr->entity_id; ?>"><span class="fa fa-pencil" style="color:dodgerblue"></span></a>
                                                                         <?php endif; ?>
-                                                                        <li><a href="<?= site_url('business/user_orders/' . $usr->entity_id); ?>"><span class="fa fa-shopping-cart"></span> Invoices</a></li>
+                                                                        &nbsp; &nbsp; &nbsp;
+                                                                       <a href="<?= site_url('business/user_orders/' . $usr->entity_id); ?>" ><span class="fas fa-file-pdf text-primary" ></span></a>
                                                                         <!-- <li><a href="<?= site_url('users/user_payments/' . $usr->entity_id); ?>"><span class="fa fa-money"></span> Payments</a></li> -->
-                                                                        <?php if ($CI->permissions('customer_delete')) : ?>
-                                                                            <li><a href="#" onclick="delete_user(<?= $usr->entity_id ?>);"><span class="fa fa-trash"></span> Delete</a></li>
+                                                                        &nbsp; &nbsp; &nbsp;
+                                                                         <?php if ($CI->permissions('customer_delete')) : ?>
+                                                                           <a href="#" onclick="delete_user(<?= $usr->entity_id ?>);"><span class="fa fa-trash text-danger" ></span></a>
                                                                         <?php endif; ?>
                                                                     </ul>
                                                                 </div>
@@ -290,7 +292,19 @@ $currencies = $this->db->get('currencies')->result();
     </div>
 </div>
 
+<script type="text/javascript">
+    $(document).ready(function() {
 
+        $('#tb').DataTable({
+            "pageLength": 10, //specify the number of rows to be displayed
+            // "responsive": true,
+            language: {
+                processing: '<div class="text-primary bg-primary" style="position: relative;z-index:100;overflow: visible;">Processing...</div>'
+            },
+           
+        });
+    });
+</script>
 <script>
     function delete_user(e) {
         swal("Are you sure you want to delete this record?", {

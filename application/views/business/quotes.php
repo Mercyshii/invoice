@@ -44,7 +44,7 @@ $CI = &get_instance();
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
-                                <h3 class="card-title">Quotes</h3>
+                                <h3 class="card-title">Quotes List</h3>
                                 <div class="card-tools">
                                     <!-- <a href="<?=site_url('business/new_sale'); ?>" class="btn btn-primary btn-xs">New Sale</a> -->
                                    
@@ -59,11 +59,12 @@ $CI = &get_instance();
                                         <table id="data_table" class="table table-striped jambo_table">
                                             <thead>
                                                 <tr class="headings">
-                                                    <th>Quote #</th>
+                                                    <th>#</th>
+                                                    <th>No</th>
                                                     <th>Client</th>
                                                     <th>Total</th>
                                                     <th>Pending Amount</th>
-                                                    <th>Invoice Date</th>
+                                                    <th>Quote Date</th>
                                                   
                                                     <th>Date Due</th>
                                                    <th>Status</th>
@@ -171,7 +172,7 @@ $CI = &get_instance();
 
         $('#data_table').DataTable({
             "pageLength": 10, //specify the number of rows to be displayed
-            "responsive": true,
+           // "responsive": true,
             "autoWidth": false,
             "order": [3, 'desc'],
             "ajax": {

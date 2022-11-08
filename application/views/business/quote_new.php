@@ -137,7 +137,7 @@ foreach ($all_items as $dt) {
 
 
                                     <div class="row">
-                                        <div class="col-md-12 col-lg-12 table-responsive">
+                                        <div class="col-md-12 col-lg-12 table-responsive-sm">
                                             <table class="table table-bordered table-striped table-sm" id="order_table">
                                                 <thead>
                                                     <tr id="row1">
@@ -187,7 +187,7 @@ foreach ($all_items as $dt) {
                                         </div>
                                     </div>
 
-                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px; border: 2px solid #800000">
+                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px; border: 2px solid #F56617">
                                     <div class="col-md-12" style="float:right">
                                           <div class="col-md-4 pull-right">
                                             <label>Tax: </label>                                                                                                              
@@ -216,7 +216,7 @@ foreach ($all_items as $dt) {
                                         <div class="col-xs-12 col-md-12">
 <br/>
                                             <p style="padding-right: 30px" id="action_buttons">
-                                                <button type="btnSubmit" class="btn btn-primary btn-lg pull-left" onclick="parentNode.submit();" id="btnSubmit" disabled style="background:#800000; border:none">Submit Quote</button>
+                                                <button type="btnSubmit" class="btn btn-primary btn-lg pull-left" onclick="parentNode.submit();" id="btnSubmit" disabled style="background:#F56617; border:none">Submit Quote</button>
                                             </p>
                                         </div>
                                     </div>

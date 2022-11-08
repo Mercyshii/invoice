@@ -87,15 +87,15 @@ class Planner extends MY_Controller {
 		$event_data = $this->planner->fetch_all_quotes();
 		foreach($event_data->result_array() as $row) {
 		   $t=$row['bill_no'];
-		   // if ($row['paid_status'] == 1) 
-		   // $title ='"<label class="btn btn-success btn-xs">'.$row['bill_no'].'</label>"';
-		   // else 
-		   // $title = '<label class="btn btn-danger btn-xs">'.$row['bill_no'].'</label>';
+		 if ($row['paid_status'] == 1) 
+		  $title ='"<span class="btn btn-success btn-xs">'.$row['bill_no'].'</span>"';
+		   else 
+		    $title = '<span class="btn btn-danger btn-xs">'.$row['bill_no'].'</span>';
 		   
 		 $data[] = array(
 		  'id' => $row['order_id'],
 		  
-		  'title' =>$row['bill_no'],
+		  'title' =>$title,
 		  'start' => $row['date_due'],
 		 
 		 );

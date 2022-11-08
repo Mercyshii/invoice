@@ -59,13 +59,12 @@ $CI = &get_instance();
                         <?php if ($CI->permissions('item_view')) : ?>
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-md-12 table-responsive">
-                                    <table id="itemtable" class="table table-striped  ">
+                                <div class="table-responsive">
+                                    <table id="itemtable" class="table">
                                         <thead>
                                             <tr class="headings">
                                                <th>#</th> 
                                                     <th>Name</th>
-                              
                                                     <th>Price</th>
                                                     <th>Tax Type</th>
                                                 <th >Action</th>
@@ -105,7 +104,7 @@ $CI = &get_instance();
 
         $('#itemtable').DataTable({
             "pageLength": 10, //specify the number of rows to be displayed
-            "responsive": true,
+            // "responsive": true,
             language: {
                 processing: '<div class="text-primary bg-primary" style="position: relative;z-index:100;overflow: visible;">Processing...</div>'
             },
