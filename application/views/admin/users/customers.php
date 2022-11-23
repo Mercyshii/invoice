@@ -9,8 +9,7 @@ $currencies = $this->db->get('currencies')->result();
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1 class="m-0 text-dark"><button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"> </i></button>
-                    Clients</h1>
+               
                     <script>
                         function goBack() {
                             window.history.back();
@@ -53,6 +52,8 @@ $currencies = $this->db->get('currencies')->result();
                                 <div class="card-tools">
                                     <?php if ($CI->permissions('customer_add')) : ?>
                                         <button class="btn btn-xs btn-info pull-right" data-toggle="modal" data-target="#addCustomer">New Client</button>
+                                        <a href="<?php echo site_url('SysCsvs/clients'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
+  
                                     <?php endif; ?>
                                 </div>
                             </div>
@@ -72,7 +73,7 @@ $currencies = $this->db->get('currencies')->result();
                                                     <th>PIN </th>
                                                     <th>Address</th>
 
-                                                    <th>Currency</th>
+                                                    <!-- <th>Currency</th> -->
                                                
                                                     <th>Status </th>
                                                     <th class=""><span class="nobr">Action</span></th>
@@ -95,13 +96,13 @@ $currencies = $this->db->get('currencies')->result();
                                                                     <?= $usr->firstname . ' ' . $usr->secondname . ' ' . $usr->lastname; ?>
                                                                 </a>
                                                             </td>
-                                                            <td><a href="mailto:<?= $usr->email; ?>" target="_blank"> <?= $usr->email; ?></a></td>
-                                                            <td><a href="tel:<?= $usr->phone; ?>"><?= $usr->phone; ?></a> </td>
+                                                            <td> <?= $usr->email; ?></td>
+                                                            <td><?= $usr->phone; ?></td>
                                                             <td><?= $usr->id_passport; ?></td>
                                                             <td><?= $usr->kra_pin; ?></td>
                                                             <td><?= $usr->entity_address; ?></td>
                                                         
-                                                            <td><?= $usr->currency_code; ?></td>
+                                                            <!-- <td><?= $usr->currency_code; ?></td> -->
                                                           
                                                             <td class="">
                                                                 <?php

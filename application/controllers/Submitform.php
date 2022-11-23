@@ -1095,7 +1095,7 @@ class Submitform extends MY_Controller
 
         $form_data = array(
             "item_name"      => trim($this->input->post('itemname')),
-            "org_id"         => $this->input->post('org_id'),
+            "org_id"         =>  $_SESSION['orgid'],
             // "supplier_id"    => $this->input->post('supplier_id'),
             // "manufacturer"   => $this->input->post('manufacturer'),
             // "purchase_date"  => $this->input->post('purchase_date'),

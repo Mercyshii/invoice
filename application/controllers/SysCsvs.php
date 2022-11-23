@@ -21,7 +21,8 @@ class SysCsvs extends CI_Controller {
             #echo "Success";
             $this->load->model('Stations_Model');
             $this->load->model('Organization');
-            $this->load->model('Majorselects');
+            $this->load->model('Majorselects'); 
+            $this->load->model('Business_Model');
             $this->load->model('Users_Model');
             $this->load->model('Inserts');
             $this->load->model('Deletes');
@@ -87,17 +88,51 @@ class SysCsvs extends CI_Controller {
 
         header('Content-type: text/csv');
         header('Content-disposition: attachment;filename=items_list.csv');
-        echo "No, Item Name, Buying Price, Marked Price, Tax Type, Brand, Units, Narrative".PHP_EOL;
+        echo "No, Item Name, Price,Tax Type,Narrative".PHP_EOL;
 
         $x= 1;
         foreach($items as $dt) {
-            echo  $x.','.$dt->item_name.','.$dt->buying_price.','.$dt->marked_price.','.$dt->tax_type_name.','.$dt->brand_name.','.$dt->unit_name.','.$dt->narrative.''.PHP_EOL;
+            echo  $x.','.$dt->item_name.','.$dt->buying_price.','.$dt->tax_type_name.','.$dt->narrative.''.PHP_EOL;
             $x++;
         }
     }
+    public function clients() {
+        $users = $this->Users_Model->business_users(4);
+        header('Content-type: text/csv');
+        header('Content-disposition: attachment;filename=items_list.csv');
+        echo "No, Company, Full Name,Phone,Id,KRA Pin".PHP_EOL;
 
+        $x= 1;
+        foreach($users as $dt) {
+            echo  $x.','.$dt->company_name.','.$dt->firstname. $dt->secondname .','.$dt->phone.','.$dt->id_passport.','.$dt->kra_pin.''.PHP_EOL;
+            $x++;
+        }
+    } 
     /* TEMPLATES END */
+    public function invoices() {
+        $sales = $this->Business_Model->sales();
+        header('Content-type: text/csv');
+        header('Content-disposition: attachment;filename=items_list.csv');
+        echo "No,Client, Invoice No, Total,Pending,Date,Date Due".PHP_EOL;
 
+        $x= 1;
+        foreach($sales as $dt) {
+            echo  $x.','.$dt->customer_supplier_name.','.$dt->bill_no .','.$dt->net_amount.','.$dt->paying_balance.','.$dt->date_time.','.$dt->date_due.''.PHP_EOL;
+            $x++;
+        }
+    }
+    public function quotes() {
+        $sales = $this->Business_Model->quotes();
+        header('Content-type: text/csv');
+        header('Content-disposition: attachment;filename=items_list.csv');
+        echo "No,Client, Quote No, Total,Pending,Date,Date Due".PHP_EOL;
+
+        $x= 1;
+        foreach($sales as $dt) {
+            echo  $x.','.$dt->customer_supplier_name.','.$dt->bill_no .','.$dt->net_amount.','.$dt->paying_balance.','.$dt->date_time.','.$dt->date_due.''.PHP_EOL;
+            $x++;
+        }
+    }
     #=============================================================================
 
     /* Imports Start */

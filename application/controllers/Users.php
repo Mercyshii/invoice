@@ -254,12 +254,12 @@ class Users extends MY_Controller {
         $lname = ($str1[2]) ? $str1[2] : '';
 
         $form_data = array(
+            "entity_name"        => 'Customer',
             "company_name"        => $company_name,
             "firstname"        =>  $fname,
             "secondname"       =>  $sname,
             "lastname"         =>  $lname,
             "currency_id"      =>  $_POST['currency_id'],
-
             "email"            =>  $email,
             "id_passport"      =>  $id_passport,
             "phone"            =>  $phone,

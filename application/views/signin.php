@@ -55,9 +55,9 @@
         <p class="login-box-msg">Sign in to start your session </p>
   
 
-        <form action="<?php echo site_url('user/signin_auth'); ?>" method="post">
+        <form action="<?php echo site_url('user/login'); ?>" method="post">
           <div class="input-group mb-3">
-            <input type="text" maxlength="50" name="username" id="username" class="form-control" placeholder="Email" required />
+            <input type="email" maxlength="50" name="email" id="username" class="form-control" placeholder="Email" required />
             <div class="input-group-append">
               <div class="input-group-text">
                 <span class="fas fa-envelope"></span>
@@ -90,6 +90,9 @@
         </form>
 
         <p class="mb-1">
+        <p class="mb-1">
+          <a href="<?php echo site_url('pages/register') ?>">Register Here</a>
+        </p>
           <a href="<?php echo site_url('pages/reset_password') ?>">I forgot my password</a>
         </p>
 

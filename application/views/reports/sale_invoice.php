@@ -15,6 +15,7 @@ $org_phone = $header->org_phone;
 $org_address = $header->org_address;
 $customer_supplier_id = $header->customer_supplier_id;
 $date_time = $header->date_time;
+$date_due = $header->date_due;
 $payment_due = $header->payment_due;
 $service_charge = $header->service_charge;
 $tax_charge = $header->tax_charge;
@@ -172,10 +173,10 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                 <b>Invoice #<?= str_pad($order_id, 4, '0', STR_PAD_LEFT); ?></b><br>
                              
                                 <b>Order ID:</b> <?= $bill_no ?><br>
-                                <b>Invoice Date:</b> <?= date('d-m-Y', strtotime($invoice_date)) ?><br>
+                                <b>Invoice Date:</b> <?= date('d-m-Y', strtotime($date_due)) ?><br>
                              
                                 <b>Payment Due:</b> <?= date('d-m-Y', strtotime($date_time)) ?><br>
-                                <b>Payment Due:</b> <?= date('d-m-Y', strtotime($date_time)) ?><br>
+                               
                                <?php  if ($paid_status == 1) echo '<label class="btn btn-success btn-xs">Paid</label>';
             elseif ($paid_status == 0) echo '<label class="btn btn-danger btn-xs">Unpaid</label>';
             else echo '<label class="btn btn-primary btn-xs">Partial</label>';

@@ -78,11 +78,11 @@ $db['default'] = array(
 	'hostname' => 'localhost',
 	'username' => 'root',
 	'password' => '',
-	'database' => 'jipos',
+	'database' => 'invoice_system',
 	// 'database' => 'jipos_spirealm',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
-	'port'=>3307,
+	//'port'=>'3307',
 	'pconnect' => FALSE,
 	'db_debug' => (ENVIRONMENT !== 'production'),    #if active, shows the errors on the page
 	// 'db_debug' => FALSE,

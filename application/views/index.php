@@ -97,7 +97,9 @@ $get_paid = $this->db->query("SELECT
                        paid_status = 1 ")->row();
 $paid = $get_paid->paid;
 
-
+$balance = $this->db->select("SUM(paying_balance) as paying_balance")
+->from('orders')
+->get()->row();
 ?>
 
 <style>
@@ -185,7 +187,6 @@ $paid = $get_paid->paid;
                 <!-- fix for small devices only -->
                 <div class="clearfix hidden-md-up"></div>
 
-                <?php if ($CI->permissions('payments_view')) : ?>
                     <div class="col-12 col-sm-6 col-md-3"> 
                         <div class="info-box mb-3" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
@@ -218,7 +219,6 @@ $paid = $get_paid->paid;
                     </div>
                     <!-- /.col -->
 
-                <?php endif; ?>
 
             </div>
             <!-- /.row -->
@@ -228,7 +228,7 @@ $paid = $get_paid->paid;
             <div class="row">
                
          
-                <?php if ($CI->permissions('reports_view')) : ?>
+               
                     
                    
 
@@ -257,8 +257,8 @@ $paid = $get_paid->paid;
             <div class="info-box mb-3 bg-primary elevation-1">
                <div class="info-box-content">
               
-                <span class="info-box-number">  <a  href="<?php echo site_url('sys/items'); ?>" style="color:black">
-                                        <i class="fa fa-cube"></i> New Product
+                <span class="info-box-number">  <a  href="<?php echo site_url('business/new_sale'); ?>" style="color:black">
+                                        <i class="fa fa-cube"></i> New Invoice
                                     </a></span>
               </div>
               <!-- /.info-box-content -->
@@ -268,8 +268,8 @@ $paid = $get_paid->paid;
               
               <div class="info-box-content">
                
-                <span class="info-box-number"> <a  href="<?php echo site_url('sys/categories'); ?>" style="color:black">
-                                        <i class="fa fa-tags"></i> New Categories
+                <span class="info-box-number"> <a  href="<?php echo site_url('order/add_quote'); ?>" style="color:black">
+                                        <i class="fa fa-calendar"></i> New Quote
                                     </a></span>
               </div>
               <!-- /.info-box-content -->
@@ -318,7 +318,7 @@ $paid = $get_paid->paid;
                                         <span>Overall Amount</span>
 
                                         <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $sales->paying_balance, 2) ?> </small>
+                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $balance->paying_balance, 2) ?> </small>
                                         </div>
                                     </li>
                                 </ul>
@@ -435,7 +435,7 @@ chart.draw(data,options);
      </div> -->
                   
                     
-                <?php endif; ?>
+      
 
             </div>
 

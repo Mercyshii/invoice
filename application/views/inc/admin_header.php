@@ -15,11 +15,9 @@ foreach ($active_user as $user) {
 $org = $this->db->select('a.*, b.currency_code, b.exchange_rate')->from('orgs as a')->join('currencies as b', 'a.currency_id = b.currency_id')->where('a.org_id', $_SESSION['orgid'])->get()->row();
 $_SESSION['orgname'] = $org->org_name;
 // $page = str_replace('_', ' ', $page);
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,9 +67,14 @@ $_SESSION['orgname'] = $org->org_name;
     <link rel="shortcut icon" type="image/x-icon" href="<?php echo base_url('assets/POS-JiPOS-icon.png'); ?>" />
 
     <!-- Others Start -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" rel="stylesheet" />
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" rel="stylesheet" />
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script> -->
+
+    <script src="<?= base_url() ?>assets/plugins/jquery/jquery.js"></script>
+    <script src="<?= base_url() ?>assets/plugins/jquery/jquery.min.js"></script>
+    <script src="<?= base_url() ?>assets/plugins/jquery-ui.js"></script>
+    <script src="<?= base_url() ?>assets/plugins/jquery-ui/jquery-ui.min.js"></script>
     <!-- Others End -->
 
     <!-- Toaster alert -->
@@ -437,14 +440,13 @@ $_SESSION['orgname'] = $org->org_name;
                         <?php if ($CI->permissions('general_view') || $CI->permissions('users_view') || $CI->permissions('users_add')) : ?>
                             <li class="nav-header">Settings</li>
 
-                            <?php if ($_SESSION['superuser'] == 1 || $CI->permissions('backup_view')) : ?>
-                                <li class="nav-item">
+                                 <li class="nav-item">
                                     <a href="<?php echo site_url('backups/index') ?>" class="nav-link <?php if ($page == 'Backups') echo 'active'; ?>"">
                                         <i class=" fa fa-database nav-icon"></i>
                                         <p>BACKUPS</p>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                           
 
                             <li class="nav-item has-treeview">
 
@@ -503,12 +505,12 @@ $_SESSION['orgname'] = $org->org_name;
 
                                     
 
-                                    <li class="nav-item">
+                                    <!-- <li class="nav-item">
                                         <a href="<?php echo site_url('sys/categories'); ?>" class="nav-link">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
                                             <p> Categories </p>
                                         </a>
-                                    </li>
+                                    </li> -->
 
 
 
@@ -534,16 +536,22 @@ $_SESSION['orgname'] = $org->org_name;
                                             <p> Tax Types </p>
                                         </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a href="<?php echo site_url('sys/invoice'); ?>" class="nav-link">
+                                            <i class="nav-icon far fa-dot-circle-o"></i>
+                                            <p> Invoice Templates </p>
+                                        </a>
+                                    </li>
 
 
                                 
-
+<!-- 
                                     <li class="nav-item">
                                         <a href="<?php echo site_url('sys/fiscal_years'); ?>" class="nav-link">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
                                             <p> Fiscal Years </p>
                                         </a>
-                                    </li>
+                                    </li> -->
 
 
                                 </ul>

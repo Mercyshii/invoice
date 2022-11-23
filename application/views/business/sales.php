@@ -18,15 +18,16 @@ $CI = &get_instance();
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1 class="m-0 text-dark"><a href="<?= site_url('order/add_order') ?>" class="pull-left backbtn" title="Back" ><i class="fa fa-arrow-left" aria-hidden="true"> </i></a>
+                    <!-- <h1 class="m-0 text-dark"><a href="<?= site_url('order/add_order') ?>" class="pull-left backbtn" title="Back" ><i class="fa fa-arrow-left" aria-hidden="true"> </i></a>
                       New Invoice</h1>
-                  
+                   -->
                 </div><!-- /.col -->
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="<?=base_url(); ?>">Home</a></li>
                         <li class="breadcrumb-item active">Invoices</li>
                     </ol>
+                    
                 </div><!-- /.col -->
             </div><!-- /.row -->
         </div><!-- /.container-fluid -->
@@ -56,11 +57,10 @@ $CI = &get_instance();
                             <div class="card-header">
                                 <h3 class="card-title">Invoices</h3>
                                 <div class="card-tools">
-                                    <!-- <a href="<?=site_url('business/new_sale'); ?>" class="btn btn-primary btn-xs">New Sale</a> -->
-                                   
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i> </button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
-                                </div>
+                                  <a href="<?=site_url('business/new_sale'); ?>" class="btn btn-primary btn-xs">New Invoice</a>
+                                    <a href="<?php echo site_url('SysCsvs/invoices'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
+  
+                            </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">

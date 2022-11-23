@@ -109,35 +109,11 @@ class Sys extends MY_Controller
         }
 
 
-        if ($_SESSION['superuser'] == 1 || $this->permission_check('dashboard_view')) {
-            #super admin
+     
             $this->load->view('inc/admin_header', $this->data);
             $this->load->view('index', $this->data);
             $this->load->view('inc/footer');
-        } elseif ($_SESSION['userrole'] == 5) {
-            //receptionist
-            redirect(site_url('rooms/book_room'), 'refresh');
-        } else {
-            #other users
-            $this->data['payment_modes'] = $this->Majorselects->payment_modes();
-            $this->data['eating_tables'] = $this->Majorselects->all_eating_tables();
-            $this->data['all_items'] = $this->Majorselects->all_items();
 
-
-            if (isset($_SESSION['wapi']) && $_SESSION['superuser'] != 1) {
-                if ($_SESSION['wapi'] == 1) {
-                    #go to hotel
-                    redirect(site_url('posale/home'));
-                } elseif ($_SESSION['wapi'] == 2) {
-                    #go to bar
-                    redirect(site_url('posale/bar'));
-                }
-            } elseif ($_SESSION['userrole'] == 7) {
-                redirect(site_url('business/sales'));
-            } else {
-                redirect(site_url('posale/home'));
-            }
-        }
     }
     /*** End Index ***/
 
@@ -348,7 +324,31 @@ class Sys extends MY_Controller
         $this->load->view('inc/footer');
     }
     /* Units End */
+    public function invoice()
+    {
+        #countries
+        $this->data['page'] = 'Invoices';
+        $this->permission_check('general_view');
+        $this->session->set_userdata('referred_from', current_url());
 
+        //$this->data['all_countries'] = $this->Majorselects->all_countries();
+
+        $this->load->view('inc/admin_header', $this->data);
+        $this->load->view('admin/invoice', $this->data);
+        $this->load->view('inc/footer');
+    }
+    public function invoice_profile($id)
+    {
+        #country profile
+        $this->data['page'] = 'Invoice View';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['invoice'] = $this->Majorselects->this_invoice($id);
+
+        $this->load->view('inc/admin_header', $this->data);
+        $this->load->view('admin/invoice_profile', $this->data);
+        $this->load->view('inc/footer');
+    }
     /* Countries Start */
     public function countries()
     {
@@ -363,6 +363,7 @@ class Sys extends MY_Controller
         $this->load->view('admin/countries', $this->data);
         $this->load->view('inc/footer');
     }
+    
     public function country_profile($id)
     {
         #country profile

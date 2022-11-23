@@ -7,15 +7,15 @@ $CI = &get_instance();
     <div class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0 text-dark"><button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"> </i></button>
+                <!-- <div class="col-sm-6">
+                    <h1 class="m-0 text-dark"><button class="pull-left backbtn" title="Back" onclick="goBack()" style="border:1px solid #F56617;"><i class="fa fa-arrow-left" aria-hidden="true" style="color:#F56617"> </i></button>
                     Products</h1>
                     <script>
                         function goBack() {
                             window.history.back();
                         }
                     </script>
-                </div><!-- /.col -->
+                </div>/.col -->
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
@@ -51,8 +51,8 @@ $CI = &get_instance();
                             <div class="card-tools">
                                 <a href="<?php echo site_url('sys/add_item'); ?>" class="btn btn-primary btn-xs">Add Item</a>
 
-                                <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i> </button>
-                                <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                <a href="<?php echo site_url('SysCsvs/items'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
+  
                             </div>
                         </div>
                         <!-- /.card-header -->

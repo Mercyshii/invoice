@@ -24,7 +24,6 @@ class Pages extends MY_Controller {
     public function register() {
         $this->load->view('register');
     }
-
     public function reset_password() {
         $this->session->sess_destroy();
         $this->data['page'] = 'Reset Password';
