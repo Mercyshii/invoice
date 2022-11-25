@@ -41,14 +41,14 @@ class User extends MY_Controller {
                    
 				} else {
 					$this->session->set_flashdata('alert', 'Invalid username & password.');
-                    redirect(site_url('pages/register'), 'refresh');
+                    redirect(site_url('sys/login'), 'refresh');
 					// echo "jinga";
 					// exit();
 				}
 			} else {
 				//return false;
 				$this->session->set_flashdata('alert', 'Invalid username & password!');
-                redirect(site_url('pages/register'), 'refresh');
+                redirect(site_url('sys/login'), 'refresh');
 			}
 		}
         function getHashedPassword($pass)
@@ -198,7 +198,7 @@ class User extends MY_Controller {
 
     public function personal_info () {
         #personal_information
-
+        // extract($this->security->xss_clean(html_escape(array_merge($_POST))));
         if($_POST){
             $password =  trim($this->input->post('password'));
             $cpassword =  trim($this->input->post('cpassword'));
@@ -207,6 +207,32 @@ class User extends MY_Controller {
                 $this->session->set_flashdata('alert', '<div class="alert alert-danger">Password does not match.<span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
                 redirect(site_url('pages/register'), 'refresh');
             }
+              #add seller product
+        $file = $_FILES["image"]["name"];      #get the file name
+        if ($file != '') {
+            #if a file is uploaded
+            $config['upload_path']   = './assets/images/profiles/';
+            $config['allowed_types'] = 'jpg|png|PNG|JPG|GIF';
+            $config['max_size']      = 1024;
+            $config['max_width']     = 1000;
+            $config['max_height']    = 1000;
+            $this->load->library('upload', $config);
+            $this->upload->initialize($config);
+
+            if (!$this->upload->do_upload('image')) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger">' . $this->upload->display_errors() . '  <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+                redirect($this->session->userdata('referred_from'));
+            } else {
+                $upload_data     =   $this->upload->data();      #returns upload data
+                $file            =   $upload_data['file_name'];  #get the file name
+                $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
+            }
+        } else {
+            #asign image default image
+            $file = 'default.png';
+        }
+                    
+                 
 
             $form_data = array(
                 "org_name"       => trim($this->input->post('name')),
@@ -217,7 +243,7 @@ class User extends MY_Controller {
                
                 "phone"             =>  trim($this->input->post('company_phone')),
                 "country_id"       =>  trim($this->input->post('ccountry_id')),
-                //"logo"            =>  trim($this->input->post('logo')),
+                "logo"            =>  $file ,
                 "active"         =>  1,
          
                
@@ -243,8 +269,8 @@ class User extends MY_Controller {
                 // print_r($form_data2);
               
                 if( $this->db->insert('entitys',$form_data2)){
-                    $this->session->set_flashdata('alert', '<div class="alert alert-success">Personal information saved temporarily. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                    redirect(site_url('pages/register'), 'refresh');
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success">Account Created Successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+                    redirect(site_url('sys/signin'), 'refresh');
                 }
             }
            
@@ -257,7 +283,38 @@ class User extends MY_Controller {
             redirect(site_url('pages/register'), 'refresh');
         }
     }
-         
+    // public function upload_logo($logo)
+	// {
+	// 	$resp = array();
+	// 	$field_name = $logo;
+	// 	$config['upload_path'] = 'images';
+	// 	$config['allowed_types'] = 'gif|jpg|png|jpeg';
+	// 	$config['max_size'] = '2048';
+	// 	#$config['max_width'] = '3000';
+	// 	#$config['max_height'] = '2900';
+	// 	$config['encrypt_name'] = false;
+
+	// 	// $this->load->library('upload',$config);
+	// 	$this->upload->initialize($config);
+	// 	if (!$this->upload->do_upload($field_name)) {
+	// 		$this->session->set_flashdata('alert', '<div class="alert alert-danger">Error occurred while processing the request.<button class="close" data-dismiss="alert" >&times;</button></div>');
+	// 	} else {
+	// 		$file_data = $this->upload->data();
+	// 		$filename = $file_data['file_name'];
+	// 		$full_path = $file_data['full_path'];
+	// 		$ext = $file_data['file_ext'];
+
+	// 		$naked_filename = pathinfo($full_path, PATHINFO_FILENAME);
+
+	// 		$resp = array(
+	// 			"filename" 		 => $filename,
+	// 			"full_path"	     => $full_path,
+	// 			"naked_filename" => $naked_filename,
+	// 			"file_extension" => $ext
+	// 		);
+	// 		return $resp;
+	// 	}
+	// }   
     public function register () {
 
         if($_POST){

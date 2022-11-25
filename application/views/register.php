@@ -83,7 +83,7 @@
 					<h3>REGISTRATION FORM</h3>
 				</div>
         
-				<form class="form-register" action="<?php echo base_url('User/personal_info') ?>" method="post">
+				<form class="form-register" action="<?php echo base_url('User/personal_info') ?>" method="post" enctype="multipart/form-data">
 					<div id="form-total">
           <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
@@ -207,7 +207,7 @@
                                                                                         </div>
                                                                                         <div class="col-md-6 col-sm-6 col-xs-6">
                                                                                             <label for="">Logo </label>
-                                                                                            <input type="file" name="logo" class="form-control" value="" />
+                                                                                            <input type="file" name="image" class="form-control" value="" required />
                                                                                         </div>
                                                                                       
                                                                                        

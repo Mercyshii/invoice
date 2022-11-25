@@ -13,8 +13,8 @@ class Business_Model extends CI_Model
         
         #get all items
         $this->db->select ('
-           items_store.*,
-           items.brand_id, items.brand_id, items.color_id, items.tax_type_id, items.for_sale, items.for_purchase, items.image,
+          
+           items.*,
 
            orgs.org_name, orgs.address,
            units.unit_name,
@@ -23,18 +23,16 @@ class Business_Model extends CI_Model
            package_types.package_type_name,
            tax_types.tax_type_name, tax_types.tax_rate
 
-           FROM items_store
+           FROM items
         ', FALSE);
-        $this->db->join('items', 'items_store.item_id = items.item_id');
         $this->db->join('tax_types', 'tax_types.tax_type_id = items.tax_type_id','left');
         $this->db->join('package_types', 'package_types.package_type_id = items.package_type_id','left');
-        $this->db->join('orgs', 'orgs.org_id = items_store.store_id');
+        $this->db->join('orgs', 'orgs.org_id = items.org_id');
         $this->db->join('units', 'units.unit_id = items.unit_id', 'left');
         $this->db->join('brands', 'brands.brand_id = items.brand_id', 'left');
         $this->db->join('brand_models', 'brand_models.brand_model_id = items.brand_model_id', 'left');
         $this->db->join('colors', 'colors.color_id = items.color_id', 'left');
-
-        if(isset($_SESSION['shop_id'])) $this->db->where("items_store.store_id", $_SESSION['shop_id']); //selecct only items from the shop
+  $this->db->where("items.org_id", $_SESSION['orgid']);
 
         $result = $this->db->get();
         return $result->result();
@@ -63,7 +61,7 @@ class Business_Model extends CI_Model
         $this->db->join('brands', 'brands.brand_id = items.brand_id', 'left');
         $this->db->join('brand_models', 'brands.brand_id = brand_models.brand_id', 'left');
         $this->db->join('item_status', 'item_status.item_status_id = items.item_status_id', 'left');
-        #if($_SESSION['superuser'] != 1) { $this->db->where("items.org_id = '".$_SESSION['orgid']."' "); }
+         $this->db->where("items.org_id = '".$_SESSION['orgid']."' ");
         $this->db->where("items.item_status_id = '".$statusID."' ");
         $this->db->order_by('items.item_name ASC');
         $result = $this->db->get();
@@ -215,10 +213,32 @@ class Business_Model extends CI_Model
       FROM orders
         ", FALSE);
         $this->db->join('entitys', 'entitys.entity_id = orders.entity_id');
-       
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
+        $this->db->where('orders.type','Invoice'); 
         if($from_date != null && $to_date != null)
             $this->db->where("orders.date_time BETWEEN '$from_date' AND '$to_date' "); 
         $this->db->order_by('orders.time_stamp DESC');
+        $result = $this->db->get();
+        return $result->result();
+        #return $this->db->last_query();
+    }
+    public function sales_r ($orgid = null, $from_date = null, $to_date = null) {
+        #all sales
+        $this->db->select ("
+            orders.*,
+            
+            entitys.firstname, entitys.secondname, entitys.lastname, entitys.phone, entitys.id_passport, entitys.email,
+           
+            (SELECT CONCAT(ifnull(entitys.firstname,''),' ',ifnull(entitys.secondname,''),' ',ifnull(entitys.lastname,'')) FROM entitys WHERE entitys.entity_id = orders.customer_supplier_id ) AS customer_supplier_name
+      FROM orders
+        ", FALSE);
+        $this->db->join('entitys', 'entitys.entity_id = orders.entity_id');
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
+        // $this->db->where('orders.type','Invoice'); 
+        if($from_date != null && $to_date != null)
+            $this->db->where("orders.date_time BETWEEN '$from_date' AND '$to_date' "); 
+        $this->db->order_by('orders.time_stamp DESC');
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
         $result = $this->db->get();
         return $result->result();
         #return $this->db->last_query();
@@ -234,10 +254,11 @@ class Business_Model extends CI_Model
             FROM orders
         ", FALSE);
         $this->db->join('entitys', 'entitys.entity_id = orders.entity_id');
-       
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
         if($from_date != null && $to_date != null)
             $this->db->where("orders.date_time BETWEEN '$from_date' AND '$to_date' "); 
         $this->db->order_by('orders.time_stamp DESC');
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
         $result = $this->db->get();
         return $result->result();
         #return $this->db->last_query();
@@ -257,7 +278,7 @@ class Business_Model extends CI_Model
         ", FALSE);
         $this->db->where('orders.type','Quote'); 
         $this->db->join('entitys', 'entitys.entity_id = orders.entity_id');
-       
+        $this->db->where('orders.org_id', $_SESSION['orgid']); 
         if($from_date != null && $to_date != null)
             $this->db->where("orders.date_time BETWEEN '$from_date' AND '$to_date' "); 
         $this->db->order_by('orders.time_stamp DESC');

@@ -117,13 +117,13 @@ class Data extends MY_Controller
          * To date
          * Paid status
          **/
-        $orgid = $_POST['store'];
+        $orgid = $_SESSION['orgid'];
         $from = $_POST['from'];
         $to = $_POST['to'];
         $paid = 1;
         $discount = $tt_net_amount = $tt_paid_amount = $tt_paying_balance = $tt_discount = 0;
 
-        $data['report'] = $this->business->sales($orgid, $from, $to);
+        $data['report'] = $this->business->sales_r($orgid, $from, $to);
         foreach ($data['report'] as $r) {
            
             if ($r->paid_status == 1)
@@ -178,7 +178,7 @@ class Data extends MY_Controller
          * To date
          * Paid status
          **/
-        $orgid = $_POST['store'];
+        $orgid = $_SESSION['orgid'];
         $from = $_POST['from'];
         $to = $_POST['to'];
         $paid = 1;

@@ -20,7 +20,7 @@ class Order extends MY_Controller {
         $this->data['page'] = 'Invoices';
 
         if (!isset($_SESSION['shop_id']))
-            $_SESSION['shop_id'] = $this->db->where("default_sp", 'yes')->get("orgs")->row('org_id');
+            $_SESSION['shop_id'] = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('org_id');
 
         $this->data['all_items'] = $this->Business_Model->all_items();
         $this->data['payment_modes'] = $this->db->where("is_paymentmode", 1)->get('vw_accounts')->result();
@@ -30,14 +30,13 @@ class Order extends MY_Controller {
         //get the pos mode
         $pos = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('pos_mode');
 
-        if ($_SESSION['superuser'] == 1) {
-            #super admin
+        #super admin
             // $this->load->view('inc/pos_header', $this->data);
             $this->load->view('inc/admin_header', $this->data);
             if ($pos == 1) $this->load->view('business/pos_desktop', $this->data);
             else $this->load->view('business/pos_desktop', $this->data);
             $this->load->view('inc/footer');
-        } 
+        
  
       } 
       public function add_quote()
@@ -57,14 +56,14 @@ class Order extends MY_Controller {
           //get the pos mode
           $pos = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('pos_mode');
   
-          if ($_SESSION['superuser'] == 1) {
+        
               #super admin
               // $this->load->view('inc/pos_header', $this->data);
               $this->load->view('inc/admin_header', $this->data);
               if ($pos == 1) $this->load->view('business/quote_new', $this->data);
               else $this->load->view('business/quote_new', $this->data);
               $this->load->view('inc/footer');
-          } 
+          
    
         } 
 

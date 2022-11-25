@@ -35,10 +35,6 @@ class Sys extends MY_Controller
                 $_SESSION['loggedin'] = 'true';
             }
         }
-
-        if ($_SESSION['userid'] != 1) {
-            if (!$this->check()) redirect(site_url('pages/logout'));
-        }
     }
 
     function log_details()
@@ -349,6 +345,25 @@ class Sys extends MY_Controller
         $this->load->view('admin/invoice_profile', $this->data);
         $this->load->view('inc/footer');
     }
+    public function invoice_status($id)
+    {
+    if($id){
+        $data1= array('status' => 0);
+        $k=$this->db->where('status',1);
+       $this->db->update('invoice_templates', $data1);
+
+       $data = array('status' => 1);
+       $k=$this->db->where('id', $id);
+      $this->db->update('invoice_templates', $data);
+    }
+ 
+      if($k){
+        $this->session->set_flashdata('alert', '<div class="alert alert-success">Template successfully Set to Default. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+        // redirect($this->session->userdata('referred_from'));
+        redirect(site_url('sys/invoice'));
+      }
+     
+    }
     /* Countries Start */
     public function countries()
     {
@@ -570,7 +585,6 @@ class Sys extends MY_Controller
         $this->data['page'] = 'Add Item';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['all_stores'] = $this->Organization->organizations();
         $this->data['all_categories'] = $this->Majorselects->all_categories();
         $this->data['all_brands'] = $this->Majorselects->all_brands();
         $this->data['all_attributes'] = $this->Majorselects->all_attributes();

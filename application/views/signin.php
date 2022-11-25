@@ -43,10 +43,10 @@
 
 </head>
 
-<body class="hold-transition login-page">
+<body class="hold-transition login-page" style="background-image: url('<?php echo base_url(); ?>assets/images/wizard-v10-bg.jpg')" >
   <div class="login-box" style="min-height: 500px;">
     <div class="login-logo">
-      <a href="<?php echo base_url('#'); ?>" style="color: #a70000; font-weight: 900"><b style="color: #007d76;">INVOICE</b>SYSTEM</a>
+      <a href="<?php echo base_url('#'); ?>" style="color:#007d76; font-weight: 900"><b style="color: #F56617;">JI</b>INVOICE</a>
      
     </div>
     <!-- /.login-logo -->
@@ -55,7 +55,7 @@
         <p class="login-box-msg">Sign in to start your session </p>
   
 
-        <form action="<?php echo site_url('user/login'); ?>" method="post">
+        <form action="<?php echo site_url('user/login'); ?>" enctype= multipart/form-data method="post">
           <div class="input-group mb-3">
             <input type="email" maxlength="50" name="email" id="username" class="form-control" placeholder="Email" required />
             <div class="input-group-append">
@@ -75,10 +75,8 @@
           <div class="row">
             <div class="col-8">
               <div class="icheck-primary">
-                <input type="checkbox" id="remember">
-                <label for="remember">
-                  Remember Me
-                </label>
+              <a href="<?php echo site_url('pages/reset_password') ?>">I forgot my password</a>
+               
               </div>
             </div>
             <!-- /.col -->
@@ -90,11 +88,9 @@
         </form>
 
         <p class="mb-1">
-        <p class="mb-1">
-          <a href="<?php echo site_url('pages/register') ?>">Register Here</a>
-        </p>
-          <a href="<?php echo site_url('pages/reset_password') ?>">I forgot my password</a>
-        </p>
+        <p class="mb-1" style="text-align:center;color:blue">
+          <a href="<?php echo site_url('pages/register') ?>" style="color:dodgerblue; font-weight:900px">Create new account </a>
+        
 
       </div>
       <!-- /.login-card-body -->
@@ -102,7 +98,7 @@
   </div>
   <!-- /.login-box -->
 
-  <div class="footer">
+  <div >
     <p>©<?php echo date('Y'); ?>, JiPOS. All Rights Reserved.</p>
   </div>
 

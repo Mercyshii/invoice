@@ -11,41 +11,42 @@ $CI = &get_instance();
 
 <?php
 $sales = $this->db->select("SUM(net_amount) as net_amount")
-->from('orders')->get()->row();
+->from('orders')->where('org_id',$_SESSION['orgid'])->get()->row();
 $today=Date("Y-m-d");
 
 $today_sales = $this->db->select("SUM(net_amount) as net_amount")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 
     $today_balance = $this->db->select("SUM(paying_balance) as paying_balance")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 
     $today_discount = $this->db->select("SUM(discount) as discount")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 //declarations
 $today = date('Y-m-d');
 if (isset($_SESSION['filterdate'])) {
     $today = $_SESSION['filterdate'];
 }
-//get the data queries
-
-$supplier_balances = $this->db->select_sum('paying_balance')
-    ->where('transaction_type_id IN (2,4)')
-    ->get('orders')->row('paying_balance');
 
 
-#fast moving products
-$qry = 'SELECT a.item_id, SUM(a.qty) AS tt_qty, COUNT(a.item_id) AS tt_count, b.item_name, b.barcode 
-	        FROM order_items AS a 
-                JOIN items AS b ON a.item_id = b.item_id 
-                GROUP BY a.item_id 
-                ORDER BY tt_qty DESC LIMIT 15';
-$prods = $this->db->query($qry)->result();
+
+// #fast moving products
+// $qry = 'SELECT a.item_id, SUM(a.qty) AS tt_qty, COUNT(a.item_id) AS tt_count, b.item_name, b.barcode 
+// 	        FROM order_items AS a
+//                 JOIN items AS b ON a.item_id = b.item_id 
+//                 -- WHERE a.store_id=
+//                 GROUP BY a.item_id 
+//                 ORDER BY tt_qty DESC LIMIT 15';
+// $prods = $this->db->query($qry)->result();
 
 #get profit
+$org_id=$_SESSION['orgid'];
 $get_profit = $this->db->query("SELECT
                     SUM(amount -(a.buying_price * a.qty)) AS profit,
                     b.date_time, b.paid_amount, b.paying_balance
@@ -53,29 +54,34 @@ $get_profit = $this->db->query("SELECT
                         order_items as a
                     JOIN 
                         orders as b ON b.order_id = a.order_id
+                        
                     WHERE
-                        a.transaction_type_id IN(1, 3) AND b.date_time = '$today' ")->row();
+                        a.transaction_type_id IN(1, 3) AND b.date_time = '$today' AND a.store_id='$org_id' ")->row();
 $profit = $get_profit->profit;
 
-$outbox = $this->db->where('sent', 0)->get('sms')->num_rows();
+
 
 $this->db->select('entity_id');
 $this->db->from('entitys');
-$this->db->where('currency_id',1);
+$this->db->where('system_role',4);
+$this->db->where('org_id',$_SESSION['orgid']);
 $customers= $this->db->count_all_results();		
 
 $this->db->select('item_id');
 $this->db->from('items');
+$this->db->where('org_id',$_SESSION['orgid']);
 $products= $this->db->count_all_results();
 
 $this->db->select('order_id');
 $this->db->from('orders');
 $this->db->where('paid_status',1);
+$this->db->where('org_id',$_SESSION['orgid']);
 $paid_invoices= $this->db->count_all_results();
 
 $this->db->select('order_id');
 $this->db->from('orders');
 $this->db->where('paid_status',0);
+$this->db->where('org_id',$_SESSION['orgid']);
 $unpaid_invoices= $this->db->count_all_results();
 
 
@@ -85,7 +91,7 @@ $get_unpaid = $this->db->query("SELECT
                     FROM
                         orders
                     WHERE
-                       paid_status = 0 ")->row();
+                       paid_status = 0 AND org_id='$org_id' ")->row();
 $un = $get_unpaid->pending;
 
 #get updaid
@@ -94,11 +100,12 @@ $get_paid = $this->db->query("SELECT
                     FROM
                         orders
                     WHERE
-                       paid_status = 1 ")->row();
+                       paid_status = 1 AND org_id='$org_id' ")->row();
 $paid = $get_paid->paid;
 
 $balance = $this->db->select("SUM(paying_balance) as paying_balance")
 ->from('orders')
+->where('org_id',$_SESSION['orgid'])
 ->get()->row();
 ?>
 
@@ -343,6 +350,7 @@ var data = google.visualization.arrayToDataTable([
       ->from('orders')
       ->where('MONTH(time_stamp)',Date("m"))
       ->where('YEAR(time_stamp)', date('Y'))
+      ->where('org_id',$_SESSION['orgid'])
       ->group_by('time_stamp')
      ->get()->result();
                  foreach ($t as $tsales) {

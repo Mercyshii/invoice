@@ -6,12 +6,7 @@ $name = null;
 $email = null;
 $phone = null;
 $pic = null;
-foreach ($active_user as $user) {
-    $name = $user->firstname . ' ' . $user->lastname;
-    $email = $user->email;
-    $phone = $user->phone;
-    $pic = $user->profile_picture;
-}
+
 $org = $this->db->select('a.*, b.currency_code, b.exchange_rate')->from('orgs as a')->join('currencies as b', 'a.currency_id = b.currency_id')->where('a.org_id', $_SESSION['orgid'])->get()->row();
 $_SESSION['orgname'] = $org->org_name;
 // $page = str_replace('_', ' ', $page);
@@ -202,7 +197,7 @@ $_SESSION['orgname'] = $org->org_name;
                 <li class="nav-item dropdown">
                     <a class="nav-link" data-toggle="dropdown" href="#">
                         <img src="<?php echo base_url('assets/images/profile/' . $pic); ?>" class="img-dot-circle-o elevation-2" style="width: 30px;" alt="User Image">
-                        <?= $name ?>
+                        <!-- <?= $name ?> -->
                     </a>
                     <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                         <div class="dropdown-divider"></div>
@@ -226,11 +221,10 @@ $_SESSION['orgname'] = $org->org_name;
         <aside class="main-sidebar sidebar-dark-primary elevation-4">
             <!-- Brand Logo -->
             <a href="<?php echo site_url('') ?>" class="brand-link">
-                <?php if ($org->show_logo == 1) : ?>
-                    <img src="<?php echo base_url('assets/' . $org->logo); ?>" alt="jtlSales Logo" class="brand-image img-dot-circle-o elevation-3" style="opacity: .8; background-color: #fff; max-width: 200px;">
-                <?php endif; ?>
-                <span class="brand-text font-weight-light"> <?= ($org->show_name == 1) ? $org->org_name : null ?> </span>
-            </a>
+               
+                    <img src="<?php echo base_url('assets/images/profile/'. $org->logo); ?>" class="brand-image img-dot-circle-o elevation-3" style="opacity: .8; background-color: #fff; max-width: 200px;">
+               
+               </a>
 
             <!-- Sidebar -->
             <div class="sidebar">
@@ -247,18 +241,14 @@ $_SESSION['orgname'] = $org->org_name;
                                 </a>
                             </li>
                         <?php } ?>
-
-
-
-                        <?php if ($CI->permissions('general_product_view')) { ?>
+<?php if ($CI->permissions('general_product_view')) { ?>
                             <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link ">
                                     <i class="nav-icon fas fa-shopping-basket"></i>
                                     <p>PRODUCTS <i class="fas fa-angle-left right"></i></p>
                                 </a>
                                 <ul class="nav nav-treeview">
-
-                                    <?php if ($CI->permissions('item_add') || $CI->permissions('item_view') || $CI->permissions('item_delete') || $CI->permissions('item_breakdown')) { ?>
+                            <?php if ($CI->permissions('item_add') || $CI->permissions('item_view') || $CI->permissions('item_delete') || $CI->permissions('item_breakdown')) { ?>
                                         <li class="nav-item">
                                             <a href="<?php echo site_url('sys/items'); ?>" class="nav-link">
                                                 <i class="nav-icon far fa-dot-circle-o"></i>
@@ -290,14 +280,12 @@ $_SESSION['orgname'] = $org->org_name;
                                 </ul>
                             </li>
                             <?php endif; ?>
-
-                
                         <?php if ($CI->permissions('salesgeneral_view')) { ?>
-                                          <li class="nav-item">
-                                          <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
-                                    <i class="nav-icon fas fa-calculator"></i>
-                                    <p>BILLING<i class="fas fa-angle-left right"></i></p>
-                                </a>
+                <li class="nav-item">
+                <a href="#" class="nav-link <?php if ($page == 'Document Types') echo 'active'; ?>">
+                 <i class="nav-icon fas fa-calculator"></i>
+                <p>BILLING<i class="fas fa-angle-left right"></i></p>
+                </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
@@ -308,7 +296,6 @@ $_SESSION['orgname'] = $org->org_name;
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
-
 <?php if ($CI->permissions('sale_add')) { ?>
     <li class="nav-item">
         <a href="<?php echo site_url('order/add_order'); ?>" target="_blank" class="nav-link">
@@ -317,7 +304,6 @@ $_SESSION['orgname'] = $org->org_name;
         </a>
     </li>
 <?php } ?>
-
 <?php if ($CI->permissions('sale_view') || $CI->permissions('sale_edit') || $CI->permissions('sale_delete')) { ?>
     <li class="nav-item">
         <a href="<?php echo site_url('business/sales'); ?>" class="nav-link">
@@ -480,14 +466,14 @@ $_SESSION['orgname'] = $org->org_name;
                                             </li>
                                         <?php endif; ?> -->
 
-                                        <?php if ($_SESSION['superuser'] == 1 && $_SESSION['userid'] < 3) : ?>
+                                       
                                             <li class="nav-item">
                                                 <a href="<?php echo site_url('sys/general_audit') ?>" class="nav-link">
                                                     <i class="fa fa-cogs nav-icon"></i>
                                                     <p>Audit Trails</p>
                                                 </a>
                                             </li>
-                                        <?php endif; ?>
+                                    
 
                                     </ul>
                                 <?php endif; ?>

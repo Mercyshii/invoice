@@ -63,7 +63,7 @@ $CI = &get_instance();
                           
                             <!-- /.card-header -->
                             <div class="card-body">
-                            <img style="height: 100%; width:100%; display: block;" src="<?php echo base_url().'assets/invoice_templates/'. $image; ?>" alt="image" />
+                            <img style="height: 100%; width:100%; display: block;" src="<?php echo base_url().'assets/images/invoices/'. $image; ?>" alt="image" />
             
                             </div><!-- /.card-body -->
                         </div>

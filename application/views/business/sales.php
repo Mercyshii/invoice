@@ -57,7 +57,7 @@ $CI = &get_instance();
                             <div class="card-header">
                                 <h3 class="card-title">Invoices</h3>
                                 <div class="card-tools">
-                                  <a href="<?=site_url('business/new_sale'); ?>" class="btn btn-primary btn-xs">New Invoice</a>
+                                  <a href="<?=site_url('Order/add_order'); ?>" class="btn btn-primary btn-xs">New Invoice</a>
                                     <a href="<?php echo site_url('SysCsvs/invoices'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
   
                             </div>

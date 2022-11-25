@@ -1054,7 +1054,6 @@ class Submitform extends MY_Controller
     /* Item Start */
     public function add_item()
     {
-        $opening_stock = $_POST['available_qty'];
         
         #add seller product
         $file = $_FILES["image"]["name"];      #get the file name
@@ -1085,13 +1084,8 @@ class Submitform extends MY_Controller
         $active = $this->input->post('active');
         if ($active == '') $active = 0;
 
-        #For redistribution
-        $for_sale = $this->input->post('for_sale');
-        if ($for_sale == '') $for_sale = 0;
-
-        #for purchase
-        $for_purchase = $this->input->post('for_purchase');
-        if ($for_purchase == '') $for_purchase = 0;
+    
+      
 
         $form_data = array(
             "item_name"      => trim($this->input->post('itemname')),
@@ -1119,11 +1113,11 @@ class Submitform extends MY_Controller
             "barcode"        => trim($this->input->post('barcode')),
             "serial_number"  => trim($this->input->post('serial_number')),
             // "hscode"         => trim($this->input->post('hscode')),
-            "image"          => $file,
-            "for_sale"       => trim($this->input->post('for_sale')),
-            "for_purchase"   => trim($this->input->post('for_purchase')),
-            "for_bar"        => trim($this->input->post('for_bar')),
-            "narrative"      => trim($this->input->post('narrative')),
+            // "image"          => $file,
+            // "for_sale"       => 0,
+            // "for_purchase"   => 0,
+            // "for_bar"        => trim($this->input->post('for_bar')),
+            // "narrative"      => trim($this->input->post('narrative')),
             // "availability"   => trim($this->input->post('availability')),
             // "available_qty"  => trim($this->input->post('available_qty')),
             // "reorder_level"  => trim($this->input->post('reorder_level')),
@@ -1131,12 +1125,7 @@ class Submitform extends MY_Controller
         );
 
         // get default store
-        $default_sp = null;
-        $store = $this->db->where('default_sp', 'yes')->get('orgs')->row();
-        if ($store) {
-            $default_sp = $store->default_sp;
-        }
-    
+     
         if ($this->db->insert('items', $form_data)) {
             $this->session->set_flashdata('alert', '<div class="alert alert-success">Product successfully added. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
             // redirect($this->session->userdata('referred_from'));

@@ -86,12 +86,14 @@ class Business extends MY_Controller
         $org = $this->db->where('org_id', 1)->get('orgs')->row();
         $data = array();
         foreach ($sales as $r) {
+            
             // $narrative = $r->narrative;
             $current=date("Y-m-d");
             // $active = ($r->active == 1 ? "True" : "False");
             if ($r->paid_status == 1)
                 $paid = '<label style="color:#99cc33">Paid</label>';
      
+
               elseif($r->paid_status == 0 && $r->date_due<$current) 
            {
             $paid = '<label " style="color:red">Overdue</label>';
@@ -112,7 +114,7 @@ if($r->paying_balance != 0){
             if ($r->discount != null || $r->discount != '') $discount = $r->discount;
 
             $delete = null;
-            if ($_SESSION['userid'] < 3) $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li>';
+            $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li>';
             $captain = null;
             // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
 
@@ -145,14 +147,11 @@ if($r->paying_balance != 0){
                     <ul class="dropdown-menu p-2">
         
                     '.$pay.'  
-                        <li ><a href="' . site_url('business/share_invoice/' . $r->order_id) . '">Share Via Email</a></li >
-                        '.$delete.'
+                         '.$delete.'
                        
                                  <div class="dropdown-divider"></div>
-                                 <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> View Template 1 </a></li>
-                                 <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '">View Template 2 </a></li>
-                              <li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '">View   Template  3</a></li>
-                 
+                                 <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> view </a></li>
+                       
                        
                 </div>
                         </ul>
@@ -1206,6 +1205,8 @@ $c=0;
     ## Place order start
     public function place_order()
     {
+        $complementary_sale='sasa';
+        $fiscalyearid=2;
         $resp = null;
         $lastID = null;
         $message = null;        
@@ -1283,12 +1284,6 @@ $c=0;
         // do the loyalty points
         $points = floor($total_order / 100);
 
-        if($complementary_sale == 'complementary_sale') {
-            $transactionType = 8;
-            $paidStatus = 1;
-            $discount = $change_return = $paying_balance = 0;
-            $paid_amount = $total_order;
-        }
 
         $form_data = array(
             "bill_no"             => $code,
@@ -1596,7 +1591,7 @@ $c=0;
                     "account_code"          => $Inventory->account_code,
                     "account_type_id"       => $Inventory->account_type_id,
                     "subaccount_type_id"    => $Inventory->subaccount_type_id,
-                    "fiscal_year_id"        => $_SESSION['fiscalyearid'],
+                    "fiscal_year_id"        =>1,
                     "customer_supplier_id"  => $customer_supplier_id,
                     "shift_id"              => $shiftid,
                     "table_id"              => $order_id,
@@ -1641,7 +1636,7 @@ $c=0;
                         "account_code"          => $Sales->account_code,
                         "account_type_id"       => $Sales->account_type_id,
                         "subaccount_type_id"    => $Sales->subaccount_type_id,
-                        "fiscal_year_id"        => $_SESSION['fiscalyearid'],
+                        "fiscal_year_id"        =>0,
                         "customer_supplier_id"  => $customer_supplier_id,
                         "shift_id"              => $shiftid,
                         "table_id"              => $order_id,
@@ -1661,7 +1656,7 @@ $c=0;
                         "account_code"          => $Sales_receivable->account_code,
                         "account_type_id"       => $Sales_receivable->account_type_id,
                         "subaccount_type_id"    => $Sales_receivable->subaccount_type_id,
-                        "fiscal_year_id"        => $_SESSION['fiscalyearid'],
+                        "fiscal_year_id"        => 0,
                         "customer_supplier_id"  => $customer_supplier_id,
                         "shift_id"              => $shiftid,
                         "table_id"              => $order_id,
@@ -1940,7 +1935,8 @@ $c=0;
 
         $this->db->trans_complete(); 
 
-        echo json_encode($respose);
+        $this->session->set_flashdata('alert', '<div class="alert alert-success">Invocie Created Successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+        redirect(site_url('Business/sales'));
     }
     ## Place order end
  ## Place order start

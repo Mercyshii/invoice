@@ -87,7 +87,7 @@ $CI = &get_instance();
 <span style="color:green">Default</span>
                                                            <?php }else{ ?>
                                                            
-                                                                <a href='<?php echo site_url('sys/invoice_profile/' . $invoice->id); ?>' class='btn btn-xs btn-rgp' >Make Default</a>
+                                                                <a href='<?php echo site_url('sys/invoice_status/' . $invoice->id); ?>' class='btn btn-xs btn-rgp' >Make Default</a>
                                                          <?php }   ?>
                                                         </td>
                                                     </tr>

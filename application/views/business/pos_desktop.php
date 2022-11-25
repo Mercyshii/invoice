@@ -1,6 +1,6 @@
 <?php
 $CI = &get_instance();
-
+$active_user=$this->db->where('entity_id', $_SESSION['userid'] )->get('entitys')->result();
 foreach ($active_user as $usr) {
     $entity_id = $usr->entity_id;
     $firstname = $usr->firstname;
@@ -8,8 +8,8 @@ foreach ($active_user as $usr) {
     $lastname = $usr->lastname;
     $name = $usr->firstname . ' ' . $usr->secondname . ' ' . $usr->lastname;
     $profile_picture = $usr->profile_picture;
-    $role_name = $usr->role_name;
-    $org_name = $usr->org_name;
+   // $role_name = $usr->role_name;
+   // $org_name = $usr->org_name;
 }
 // find any active shift
 $shift = $this->db->where('active', 1)->get('work_shifts')->row();
@@ -82,9 +82,7 @@ foreach ($all_items as $dt) {
 
                         <div class="card-body">
                          
-
-                            <?php if (isset($_SESSION['shop_id'])) { ?>
-                                <form class="form-horizontal form-label-left" id="place_order_form" method="post" enctype="multipart/form-data" onsubmit="return false;" onkeydown="return !(event.keyCode==13)">
+                                <form class="form-horizontal form-label-left" action="<?php echo base_url('Business/place_order'); ?>" method="post" enctype="multipart/form-data" >
                                 <input type="hidden" class="form-control input-sm" readonly name="type" value="Invoice" required />
                                  
                                 <input type="hidden" name="order_type" value="sale" required readonly>
@@ -111,7 +109,7 @@ foreach ($all_items as $dt) {
                                             <select class="select2 form-control" name="customer_id"  id="customer_id" required style="width: 100%">
                                                 <option value="0" selected>Walk in customer</option>
                                                 <?php
-                                                $customers = $this->db->select('entity_id, firstname, secondname, lastname, phone, email')->from('entitys')->where("system_role = 4 ")->get()->result();
+                                                $customers = $this->db->select('entity_id, firstname, secondname, lastname, phone, email')->from('entitys')->where("system_role = 4 ")->where('org_id',$_SESSION['orgid'])->get()->result();
                                                 foreach ($customers as $c) {
                                                 ?>
                                                     <option value="<?= $c->entity_id ?>"> <?= $c->firstname . ' ' . $c->secondname . ' ' . $c->lastname ?> </option>
@@ -216,20 +214,14 @@ foreach ($all_items as $dt) {
                                         </div>
                                         <div class="col-xs-12 col-md-12">
 <br/>
-                                            <p style="padding-right: 30px" id="action_buttons">
-                                                <button type="btnSubmit" class="btn btn-primary btn-lg pull-left" onclick="parentNode.submit();" id="btnSubmit" disabled style="background:#F56617; border:none">Submit Invoice</button>
+                                            <p style="padding-right: 30px" >
+                                                <button type="submit" class="btn btn-primary btn-lg pull-left" style="background:#F56617; border:none">Submit Invoice</button>
                                             </p>
                                         </div>
                                     </div>
 
                                 </form>
-                            <?php } else { ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <span class="text-danger fa fa-warning"> No selling point selected. Kindly click the button at the top-right to select your selling point. <i class="fa fa-external-link"></i> </span>
-                                    </div>
-                                </div>
-                            <?php } ?>
+
 
                         </div><!-- /.card-body -->
                     </div>
