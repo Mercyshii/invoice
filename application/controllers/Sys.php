@@ -118,7 +118,7 @@ class Sys extends MY_Controller
     {
         #add user
         $this->data['page'] = 'Users';
-        $this->permission_check('users_view');
+      
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['system_roles'] = $this->Majorselects->system_roles();
@@ -262,7 +262,7 @@ class Sys extends MY_Controller
     /* Eating Tables Start */
     public function eating_tables()
     {
-        $this->permission_check('general_view');
+      
         $this->data['page'] = 'Eating Tables';
         #eating tables
         $this->session->set_userdata('referred_from', current_url());
@@ -580,8 +580,7 @@ class Sys extends MY_Controller
     /* Items Start */
     public function add_item()
     {
-        #add_item
-        $this->permission_check('item_add');
+      
         $this->data['page'] = 'Add Item';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -598,8 +597,7 @@ class Sys extends MY_Controller
     }
     public function items()
     {
-        #manage item
-        $this->permission_check('item_view');
+       
         $this->data['page'] = 'Items';
 
         $this->session->set_userdata('referred_from', current_url());
@@ -724,8 +722,7 @@ $c=0;
 
     public function item_profile($id)
     {
-        #manage item profile
-        $this->permission_check('item_view');
+       
         $this->data['page'] = 'Item Profile';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -792,8 +789,7 @@ $c=0;
     /* Stores Start */
     public function item_stock()
     {
-        #get the stock of stores' items and update stock
-        $this->permission_check('stock_view');
+     
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['page'] = 'Item Stock';
@@ -841,7 +837,7 @@ $c=0;
     public function move_stock()
     {
         #move stock from store to store
-        $this->permission_check('stock_move');
+      
         $this->data['page'] = 'Move Stock';
         $this->session->set_userdata('referred_from', current_url());
 

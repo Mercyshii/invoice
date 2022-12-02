@@ -326,7 +326,7 @@ $c=0;
             $action2 = "window.open('" . $url2 . "','receipt','width=350')";
             $void_sale = null;
 
-            $this->permissions('void_sale');
+       
            
 
             $discount = 0;
@@ -1205,6 +1205,8 @@ $c=0;
     ## Place order start
     public function place_order()
     {
+        $orgname=$this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('org_name');
+      
         $complementary_sale='sasa';
         $fiscalyearid=2;
         $resp = null;
@@ -1263,14 +1265,15 @@ $c=0;
 
         #generate the code
         $day = date('d');
+        $year = date("y");
         $permitted_chars    = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $random_code        =  substr(str_shuffle($permitted_chars), 0, 10);
         #get last order id
         $data['last_order'] = $this->Majorselects->last_order();
         $last_order = null;
+        $j=substr($orgname, 0, 3);
         foreach ($data['last_order'] as $lh_id) $last_order = $lh_id->order_id;
-        $code = 'J' . $day . 'T' . $last_order . $random_code;
-        $code = substr($code, 0, 10); #get the final code to a string of 10 characters
+        strtoupper($code = $j.'/'.$year.'/'.$day.'/'.$last_order);
         #End of code generation
 
 

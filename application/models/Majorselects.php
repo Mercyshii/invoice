@@ -116,7 +116,7 @@ class Majorselects extends CI_Model
     public function system_roles()
     {
         $this->db->from('roles');
-        if($_SESSION['superuser'] != 1) $this->db->where("active = '1' ");
+        $this->db->where("active = '1' ");
         $result = $this->db->get();
         return $result->result();
     }

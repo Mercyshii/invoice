@@ -51,7 +51,7 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('sale_view')) : ?>
+          
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
@@ -76,17 +76,14 @@ $CI = &get_instance();
                                                     <th>Total</th>
                                                     <th>Pending Amount</th>
                                                     <th>Invoice Date</th>
-                                                  
+                                                    <th>Status</th>
                                                     <th>Date Due</th>
                                                    <th>Status</th>
-                                                 
                                                     <th class=" no-link last"><span class="nobr">Action</span></th>
                                                 </tr>
                                             </thead>
-
                                             <tbody id="orders">
                                             </tbody>
-
                                         </table>
                                     </div>
                                 </div>
@@ -96,7 +93,7 @@ $CI = &get_instance();
                     </div>
          
 
-                <?php endif; ?>
+              
 
                 <br />
                 <br />
@@ -210,7 +207,7 @@ $CI = &get_instance();
          
             "buttons": ["csv", "excel", "pdf"],
             "ajax": {
-                "url": "<?php echo site_url("business/all_sales") ?>",
+                "url": "<?php echo site_url("business/all_sale") ?>",
                 type: 'GET'
             },
             

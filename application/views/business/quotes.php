@@ -40,7 +40,7 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('sale_view')) : ?>
+
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
@@ -83,7 +83,7 @@ $CI = &get_instance();
                     </div>
          
 
-                <?php endif; ?>
+             
 
                 <br />
                 <br />

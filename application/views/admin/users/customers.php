@@ -44,17 +44,17 @@ $currencies = $this->db->get('currencies')->result();
 
             <div class="row">
 
-                <?php if ($CI->permissions('customer_view')) : ?>
+                
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
                                 <h3 class="card-title">Clients List</h3>
                                 <div class="card-tools">
-                                    <?php if ($CI->permissions('customer_add')) : ?>
+                                  
                                         <button class="btn btn-xs btn-info pull-right" data-toggle="modal" data-target="#addCustomer">New Client</button>
                                         <a href="<?php echo site_url('SysCsvs/clients'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
   
-                                    <?php endif; ?>
+                                  =
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -114,17 +114,11 @@ $currencies = $this->db->get('currencies')->result();
                                                                 <div class="d-flex" >
                                                                   
                                                                        
-                                                                   
-                                                                        <?php if ($CI->permissions('customer_edit')) : ?>
-                                                                           <a href="<?= $usr->entity_id; ?>"><span class="fa fa-pencil" style="color:dodgerblue"></span></a>
-                                                                        <?php endif; ?>
-                                                                        &nbsp; &nbsp; &nbsp;
-                                                                       <a href="<?= site_url('business/user_orders/' . $usr->entity_id); ?>" ><span class="fas fa-file-pdf text-primary" ></span></a>
+                                                                           <a href="<?= site_url('business/user_orders/' . $usr->entity_id); ?>" ><span class="fas fa-file-pdf text-primary" ></span></a>
                                                                         <!-- <li><a href="<?= site_url('users/user_payments/' . $usr->entity_id); ?>"><span class="fa fa-money"></span> Payments</a></li> -->
                                                                         &nbsp; &nbsp; &nbsp;
-                                                                         <?php if ($CI->permissions('customer_delete')) : ?>
-                                                                           <a href="#" onclick="delete_user(<?= $usr->entity_id ?>);"><span class="fa fa-trash text-danger" ></span></a>
-                                                                        <?php endif; ?>
+                                                                              <a href="#" onclick="delete_user(<?= $usr->entity_id ?>);"><span class="fa fa-trash text-danger" ></span></a>
+                                                                       
                                                                     </ul>
                                                                 </div>
                                                             </td>
@@ -209,7 +203,7 @@ $currencies = $this->db->get('currencies')->result();
                         </div>
 
                     </div>
-                <?php endif; ?>
+              
 
             </div>
 

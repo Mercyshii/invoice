@@ -35,9 +35,7 @@ class Pages extends MY_Controller {
          #var_dump($this->session->all_userdata()); exit();
         $this->session->sess_destroy();
         $this->data['page'] = 'Login';
-        if( !$this->check() ) {
-            $this->session->set_flashdata('alert', '<span class="text text-danger">Your licence has expired. Contact 0739698964 for assistance. </span>');
-        }
+      
         $this->load->view('signin', $this->data);
     }
 

@@ -155,7 +155,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
            <!-- Tiles Begin -->
             <div class="row">
 
-                <?php if ($CI->permissions('users_view')) : ?>
+               
                     <div class="col-12 col-sm-6 col-md-3" >
                         <div class="info-box" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
@@ -170,10 +170,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                         </div>
                         <!-- /.info-box -->
                     </div>
-                <?php endif; ?>
-                <!-- /.col -->
-
-                <?php if ($CI->permissions('bookings_view')) : ?>
+              
                     <div class="col-12 col-sm-6 col-md-3">
                         <div class="info-box mb-3" style="border:1px solid #F56617">
                             <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
@@ -188,7 +185,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                         </div>
                         <!-- /.info-box -->
                     </div>
-                <?php endif; ?>
+                
                 <!-- /.col -->
 
                 <!-- fix for small devices only -->

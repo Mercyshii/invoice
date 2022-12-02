@@ -56,7 +56,7 @@ $CI = &get_instance();
                             </div>
                         </div>
                         <!-- /.card-header -->
-                        <?php if ($CI->permissions('item_view')) : ?>
+                       
                         <div class="card-body">
                             <div class="row">
                                 <div class="table-responsive">
@@ -78,7 +78,7 @@ $CI = &get_instance();
                                 </div>
                             </div>
                         </div><!-- /.card-body -->
-                        <?php endif;?>
+                      
                     </div>
 
                 </div>
