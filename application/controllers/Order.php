@@ -6,12 +6,24 @@ class Order extends MY_Controller {
     function __construct()
     {
         parent::__construct();
+
+        $this->role = $_SESSION['userrole'];
+        $this->username = $this->session->userdata('username');
+        if(!isset($_SESSION['username']) ){
+            //session is not set. cancel back to login page
+            redirect(site_url('pages/logout'));
+        }
+        else{
         $this->load->model('Majorselects');
             $this->load->model('Business_Model');
             $this->load->model('Users_Model');
             $this->load->model('Inserts');
-        //$this->load->model('Order_model');
-    }
+        //$this->load->model('Order_model');\
+        $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+        if ($active==0 && isset($_SESSION['username'])) {
+            redirect(site_url('Activation/home'));
+        }
+    }}
 
     public function add_order()
 	{

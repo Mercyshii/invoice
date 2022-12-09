@@ -13,7 +13,7 @@ class Users extends MY_Controller {
 
         $this->role = $_SESSION['userrole'];
         $this->username = $this->session->userdata('username');
-        if( !isset($_SESSION['userrole']) || !isset($_SESSION['username']) ){
+        if(!isset($_SESSION['username']) ){
             //session is not set. cancel back to login page
             redirect(site_url('pages/logout'));
         }
@@ -31,6 +31,10 @@ class Users extends MY_Controller {
             $this->load->model('Business_Model');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
+            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
         }
     }
 

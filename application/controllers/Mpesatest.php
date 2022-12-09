@@ -97,12 +97,6 @@ class Mpesatest extends CI_Controller
         $curl_response = curl_exec($curl);        
         print_r($curl_response); //print response       
         curl_close($curl);
-		
-    	// store feedback start
-    	$resp_data = json_decode($curl_response);
-        $MerchantRequestID = $resp_data->MerchantRequestID;
-        $CheckoutRequestID = $resp_data->CheckoutRequestID;
-        $ResponseCode = $resp_data->ResponseCode;
 
         try {
             // get response and store the details in the order table/ledger_header tbl

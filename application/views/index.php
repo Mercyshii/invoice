@@ -152,6 +152,18 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                     ?>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-12 mb-2">
+                <div class="alert alert-success alert-dismissible">
+                    <?php
+                     $next=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('expiry');
+          
+                    ?>
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+   Next Account Activation<strong> <?php echo $next ?></strong>
+  </div>
+                </div>
+            </div>
            <!-- Tiles Begin -->
             <div class="row">
 

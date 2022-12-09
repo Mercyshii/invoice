@@ -30,6 +30,10 @@ class Planner extends MY_Controller {
             $this->data['active_user'] = $this->Majorselects->get_user();
 
             date_default_timezone_set('Africa/Nairobi');
+			$active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
         }
     }
 	public function index(){

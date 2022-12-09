@@ -235,7 +235,7 @@ $_SESSION['orgname'] = $org->org_name;
 
                        
                             <li class="nav-item">
-                                <a href="<?php echo site_url(); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> " style="background: #F56617;f">
+                                <a href="<?php echo site_url('Sys/index'); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> " style="background: #F56617;f">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
                                     <p>DASHBOARD </p>
                                 </a>
@@ -264,10 +264,16 @@ $_SESSION['orgname'] = $org->org_name;
                                 </a>
                                 <ul class="nav nav-treeview">
 
-                                                         <li class="nav-item">
+                                            <li class="nav-item">
                                                 <a href="<?php echo site_url('users/customers'); ?>" class="nav-link ">
                                                     <i class="far fa-dot-circle-o nav-icon"></i>
                                                     <p>Clients List</p>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a href="<?php echo site_url('activation/home'); ?>" class="nav-link ">
+                                                    <i class="far fa-dot-circle-o nav-icon"></i>
+                                                    <p>Activation</p>
                                                 </a>
                                             </li>
                                        
@@ -376,17 +382,17 @@ $_SESSION['orgname'] = $org->org_name;
 
                                 </ul>
                             </li>
-                               <li class="nav-header">Settings</li>
+                               <!-- <li class="nav-header">Settings</li> -->
 
-                                 <li class="nav-item">
+                                 <!-- <li class="nav-item">
                                     <a href="<?php echo site_url('backups/index') ?>" class="nav-link <?php if ($page == 'Backups') echo 'active'; ?>"">
                                         <i class=" fa fa-database nav-icon"></i>
                                         <p>BACKUPS</p>
                                     </a>
-                                </li>
+                                </li> -->
                            
 
-                            <li class="nav-item has-treeview">
+                            <!-- <li class="nav-item has-treeview">
 
                                          <a href="#" class="nav-link <?php if ($page == 'Users' || $page == 'System Roles') echo 'active'; ?>">
                                         <i class="nav-icon fas fa-users"></i>
@@ -399,21 +405,14 @@ $_SESSION['orgname'] = $org->org_name;
                                                     <p>System Users</p>
                                                 </a>
                                             </li>
-                                      
-
-                                       
-                                            <li class="nav-item">
+                                             <li class="nav-item">
                                                 <a href="<?php echo site_url('sys/general_audit') ?>" class="nav-link">
                                                     <i class="fa fa-cogs nav-icon"></i>
                                                     <p>Audit Trails</p>
                                                 </a>
                                             </li>
-                                    
-
-                                    </ul>
-                           
-
-                            </li>
+                                    </ul>                          
+                            </li> -->
                               <li class="nav-item has-treeview">
                                 <a href="#" class="nav-link <?php if ($page == 'Configurations') echo 'active'; ?>">
                                     <i class="nav-icon fas fa-cog"></i>
