@@ -15,6 +15,7 @@ $org_phone = $header->org_phone;
 $org_address = $header->org_address;
 $customer_supplier_id = $header->customer_supplier_id;
 $date_time = $header->date_time;
+$date_due= $header->date_due;
 $payment_due = $header->payment_due;
 $service_charge = $header->service_charge;
 $tax_charge = $header->tax_charge;
@@ -123,7 +124,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                     <img src="<?= base_url('assets/' . $file) ?>" style="height: 40px;" />
             
             
-                                    <small class="float-right">System Generated at: <?= date('d-m-Y H:i:s') ?></small>
+                                    <small class="float-right">Quote Generated at: <?= date('d-m-Y H:i:s') ?></small>
                                 </h4>
                             </div>
 
@@ -156,7 +157,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                 <b>Quote #<?= str_pad($order_id, 4, '0', STR_PAD_LEFT); ?></b><br>
                              
                                 <b>Quote ID:</b> <?= $bill_no ?><br>
-                                <b>Quote Date:</b> <?= date('d-m-Y', strtotime($invoice_date)) ?><br>
+                                <b>Quote Date:</b> <?= date('d-m-Y', strtotime($date_due)) ?><br>
                              
                                 <b>Payment Due:</b> <?= date('d-m-Y', strtotime($date_time)) ?><br>
                                

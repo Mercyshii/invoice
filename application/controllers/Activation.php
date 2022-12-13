@@ -96,7 +96,7 @@ class Activation extends MY_Controller
         // $Timestamp = date('YYYYMMDDHHis');
         $PartyA = $phone;
         $Amount = $amount;
-        $CallBackURL = 'http://kredomall.com/dmin/callbackin.php';
+        $CallBackURL = 'https://portal2.tnhlab.org/chudo/rudi';
         $AccountReference = $ref;
         $TransactionDesc = 'Activate';
         $Passkey = 'c9709b1046bb3beb5e27d0248404c0a6175c7bd6eaec64734beab71b00369db7';
@@ -134,9 +134,15 @@ class Activation extends MY_Controller
         $CheckoutRequestID = $resp_data->CheckoutRequestID;
         $ResponseCode = $resp_data->ResponseCode;
         try {
+            $expr=$this->db->where('org_id',$_SESSION['orgid'])->get('subscriptions')->row('expiry');
             $d=Date("Y-m-d h:i:sa");
-            $expiry= date('Y-m-d h:i:sa', strtotime($d. ' + 30 days'));
-            // get response and store the details in the order table/ledger_header tbl
+            if(strtotime($expr) >= strtotime($d)){
+                $expiry= date('Y-m-d h:i:sa', strtotime($expr. ' + 30 days'));
+            }else{
+                $expiry= date('Y-m-d h:i:sa', strtotime($d. ' + 30 days'));
+          
+            }
+              // get response and store the details in the order table/ledger_header tbl
             $update_data = array(
 
                 "org_id" => $_SESSION['orgid'],

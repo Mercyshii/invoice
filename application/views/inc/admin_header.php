@@ -270,12 +270,7 @@ $_SESSION['orgname'] = $org->org_name;
                                                     <p>Clients List</p>
                                                 </a>
                                             </li>
-                                            <li class="nav-item">
-                                                <a href="<?php echo site_url('activation/home'); ?>" class="nav-link ">
-                                                    <i class="far fa-dot-circle-o nav-icon"></i>
-                                                    <p>Activation</p>
-                                                </a>
-                                            </li>
+                                           
                                        
                                 </ul>
                             </li>
@@ -433,12 +428,12 @@ $_SESSION['orgname'] = $org->org_name;
 
 
                                    
-                                    <li class="nav-item">
+                                    <!-- <li class="nav-item">
                                         <a href="<?php echo site_url('sys/countries'); ?>" class="nav-link">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
                                             <p> Countries </p>
                                         </a>
-                                    </li>
+                                    </li> -->
 
                                     <li class="nav-item">
                                         <a href="<?php echo site_url('sys/currencies'); ?>" class="nav-link">
@@ -469,6 +464,43 @@ $_SESSION['orgname'] = $org->org_name;
                                             <p> Fiscal Years </p>
                                         </a>
                                     </li> -->
+
+
+                                </ul>
+                            </li>
+                            <li class="nav-item has-treeview">
+                                <a href="#" class="nav-link <?php if ($page == 'Configurations') echo 'active'; ?>">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>ACCOUNT SETUP <i class="fas fa-angle-left right"></i></p>
+                                </a>
+                                <ul class="nav nav-treeview">
+
+                                    
+
+                                    <!-- <li class="nav-item">
+                                        <a href="<?php echo site_url('sys/categories'); ?>" class="nav-link">
+                                            <i class="nav-icon far fa-dot-circle-o"></i>
+                                            <p> Categories </p>
+                                        </a>
+                                    </li> -->
+
+
+
+
+                                   
+                                
+                                    <li class="nav-item">
+                                      <a href="<?php echo site_url('activation/home'); ?>" class="nav-link ">
+                                                    <i class="far fa-dot-circle-o nav-icon"></i>
+                                                    <p>Activation</p>
+                                       </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<?php echo site_url('sys/invoice'); ?>" class="nav-link">
+                                            <i class="nav-icon far fa-dot-circle-o"></i>
+                                            <p>My Profile </p>
+                                        </a>
+                                    </li>
 
 
                                 </ul>

@@ -62,11 +62,11 @@ class Users extends MY_Controller {
         $this->data['page'] = 'User Profile';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['system_roles'] = $this->Majorselects->system_roles();
+       
         $this->data['orgs'] = $this->Organization->organizations();
-        $this->data['all_users'] = $this->Users_Model->all_entitys();
+        // $this->data['all_users'] = $this->Users_Model->all_entitys();
         $this->data['this_user'] = $this->Users_Model->entity($id);
-
+// print_r($this->data['this_user']);
         $this->load->view('inc/admin_header', $this->data);
         $this->load->view('admin/users/user_profile', $this->data);
         $this->load->view('inc/footer');

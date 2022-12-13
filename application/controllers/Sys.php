@@ -329,7 +329,7 @@ class Sys extends MY_Controller
     {
         #countries
         $this->data['page'] = 'Invoices';
-        $this->permission_check('general_view');
+       
         $this->session->set_userdata('referred_from', current_url());
 
         //$this->data['all_countries'] = $this->Majorselects->all_countries();
@@ -374,7 +374,7 @@ class Sys extends MY_Controller
     {
         #countries
         $this->data['page'] = 'Countries';
-        $this->permission_check('general_view');
+        
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['all_countries'] = $this->Majorselects->all_countries();
@@ -401,7 +401,7 @@ class Sys extends MY_Controller
     /* Fiscal Year Start */
     public function fiscal_years()
     {
-        $this->permission_check('general_view');
+    
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['page'] = 'Fiscal Years';
@@ -418,7 +418,7 @@ class Sys extends MY_Controller
     /* Currencies Start */
     public function currencies()
     {
-        $this->permission_check('general_view');
+ 
         $this->data['page'] = 'Currencies';
         #currencies
         $this->session->set_userdata('referred_from', current_url());
@@ -447,7 +447,7 @@ class Sys extends MY_Controller
     public function tax_types()
     {
         #tax_types
-        $this->permission_check('general_view');
+
         $this->data['page'] = 'Tax Types';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -509,7 +509,7 @@ class Sys extends MY_Controller
     public function categories()
     {
         #categories
-        $this->permission_check('general_view');
+      
         $this->data['page'] = 'Categories';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -521,7 +521,7 @@ class Sys extends MY_Controller
     }
     public function category_profile($id)
     {
-        $this->permission_check('general_view');
+    
         $this->data['page'] = 'Category profile';
         #category profile
         $this->session->set_userdata('referred_from', current_url());
@@ -537,7 +537,7 @@ class Sys extends MY_Controller
     /* Colors Start */
     public function colors()
     {
-        $this->permission_check('general_view');
+   
         $this->data['page'] = 'Colors';
         $this->session->set_userdata('referred_from', current_url());
 

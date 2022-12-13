@@ -83,7 +83,7 @@ foreach ($all_items as $dt) {
 
                         <div class="card-body">
      
-                                <form class="form-horizontal form-label-left" action="<?php echo site_url('business/place_order'); ?>"  method="post" enctype="multipart/form-data">
+                                <form class="form-horizontal form-label-left" action="<?php echo site_url('business/place_quote'); ?>"  method="post" enctype="multipart/form-data">
                                     <input type="hidden" name="order_type" value="sale" required readonly>
                                     <div class="row">
                                         <div class="col-md-4">
@@ -640,7 +640,7 @@ foreach ($all_items as $dt) {
 
            
             $.ajax({
-                url: '<?php echo site_url('business/place_order'); ?>', //this is the submit URL
+                url: '<?php echo site_url('business/place_quote'); ?>', //this is the submit URL
                 type: 'POST',
                 data: $('#place_order_form').serialize(),
                 success: function(data) {

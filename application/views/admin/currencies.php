@@ -44,7 +44,6 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('general_add')) : ?>
                     <div class="col-md-5 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
@@ -90,9 +89,9 @@ $CI = &get_instance();
                         </div>
 
                     </div>
-                <?php endif; ?>
+      
 
-                <?php if ($CI->permissions('general_view')) : ?>
+           
                     <div class="col-md-7 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
@@ -152,8 +151,7 @@ $CI = &get_instance();
                         </div>
 
                     </div>
-                <?php endif; ?>
-
+               
             </div>
 
 
