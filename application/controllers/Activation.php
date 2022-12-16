@@ -96,7 +96,9 @@ class Activation extends MY_Controller
         // $Timestamp = date('YYYYMMDDHHis');
         $PartyA = $phone;
         $Amount = $amount;
-        $CallBackURL = 'https://portal2.tnhlab.org/chudo/rudi';
+        $CallBackURL = 'https://site_url.com/call/callback';
+        
+    
         $AccountReference = $ref;
         $TransactionDesc = 'Activate';
         $Passkey = 'c9709b1046bb3beb5e27d0248404c0a6175c7bd6eaec64734beab71b00369db7';
@@ -146,10 +148,11 @@ class Activation extends MY_Controller
             $update_data = array(
 
                 "org_id" => $_SESSION['orgid'],
-                "amount" => $amount,
+                "amount" => 0,
                 "start" => $d,
                 "expiry" =>  $expiry,
-                "status" => 1,
+                 "reference" =>  $MerchantRequestID,
+                "status" => 0,
             );
             $condition = array(
                 "org_id" => $_SESSION['orgid']
@@ -163,4 +166,147 @@ class Activation extends MY_Controller
 
 }
 
+public function reconcile()
+{
+$callbackJSONData = file_get_contents('php://input');
+  $logFile = "jiistkPushCallbackResponse.json";
+  $log = fopen($logFile, "a");
+  fwrite($log, $callbackJSONData);
+  fclose($log);
+ 
+  $callbackData= json_decode($callbackJSONData);
+    $MerchantRequestID=$callbackData->Body->stkCallback->MerchantRequestID;
+    $CheckoutRequestID=$callbackData->Body->stkCallback->CheckoutRequestID;
+    $ResultCode = $callbackData->Body->stkCallback->ResultCode;
+    $ResultDesc= $callbackData->Body->stkCallback->ResultDesc;
+    $Amount    = $callbackData->Body->stkCallback->CallbackMetadata->Item[0]->Value;
+    $MpesaReceiptNumber = $callbackData->Body->stkCallback->CallbackMetadata->Item[1]->Value;
+   $Balance = $callbackData->stkCallback->Body->CallbackMetadata->Item[2]->Value;
+    $TransactionDate = $callbackData->Body->stkCallback->CallbackMetadata->Item[3]->Value;;
+   $PhoneNumber   = $callbackData->Body->stkCallback->CallbackMetadata->Item[4]->Value;
+
+// $sql="INSERT INTO callback_push(MerchantRequestID,CheckoutRequestID,ResultCode,ResultDesc,Amount,MpesaReceiptNumber,Balance,TransactionDate,PhoneNumber
+// )
+//     VALUES('$MerchantRequestID','$CheckoutRequestID','$ResultCode','$ResultDesc','$Amount','$MpesaReceiptNumber','$Balance','$TransactionDate','$PhoneNumber')";
+//     if($conn->query($sql)===TRUE);
+// {
+// echo "<script>alert('Your Registration Request has been sent.Wait for Approval'); window.location='affiliate-logn.php'</script>";    
+
+// }
+//         if(isset($response['stkCallback']['CallbackMetadata'])){
+//             $CallbackMetadata       = $response['stkCallback']['CallbackMetadata']['Item'];
+
+//             $amount                 = $CallbackMetadata[0]['Value'];
+//             $mpesaReceiptNumber     = $CallbackMetadata[1]['Value'];
+//             $phone                  = $CallbackMetadata[4]['Value'];
+//         }
+//  $update_data = array(
+
+//                 "org_id" => $_SESSION['orgid'],
+//                 "amount" => $amount,
+//                 "start" => $d,
+//                 "expiry" =>  $expiry,
+//                 "status" => 1,
+//             );
+//             $condition = array(
+//                 "org_id" => $_SESSION['orgid']
+//             );
+       
+//       $this->db->update('subscriptions', $update_data, $condition);
+
+//         return true;
+//     });
+
+//     echo json_encode($result);
+//     $callbackJSONData = file_get_contents('php://input');
+//     $logFile = "stkPushCallbackResponse.json";
+//     $log = fopen($logFile, "a");
+//     fwrite($log, $callbackJSONData);
+//     fclose($log);
+}
+ public function rudi()
+    {
+        #get content
+        $data = file_get_contents('php://input');
+        if($data != null) {
+            #some transaction took place
+            echo "Data is available";
+        } else {
+            #no transaction
+            echo "Data is null";
+        }
+        
+        #whole data
+        if($this->db->insert("mpesa_callbacks", array ("callback_data"  => $data))) {
+            echo "Data Inserted Successfully";
+        } else {
+            echo "Data Not Inserted";
+        }
+
+        
+        $data = json_decode($data);
+        
+        $stkCallback = $data->Body->stkCallback;
+
+        echo "One /";
+
+        $MerchantRequestID = $stkCallback->MerchantRequestID;
+        $CheckoutRequestID = $stkCallback->CheckoutRequestID;
+        $ResultCode        = $stkCallback->ResultCode;
+        $ResultDesc        = $stkCallback->ResultDesc;
+        $CallbackMetadata  = $stkCallback->CallbackMetadata;
+        #$item              = $CallbackMetadata->item;
+
+        echo "Two /";
+
+        $Amount = null; $MpesaReceiptNumber = null; $Balance = null; $TransactionDate = null; $PhoneNumber = null;
+
+        foreach($CallbackMetadata as $dt) {
+            foreach($dt as $k) {
+                $j = 0;
+                $key = null;
+                foreach($k as $x) {
+                    #echo " // ";
+                    if($j == 0) {
+                        $key = $x;
+                    }
+                    elseif($j == 1) {
+                        if($key == "Amount") $Amount = $x;
+                        if($key == "MpesaReceiptNumber") $MpesaReceiptNumber = $x;
+                        if($key == "Balance") $Balance = $x;
+                        if($key == "TransactionDate") $TransactionDate = $x;
+                        if($key == "PhoneNumber") $PhoneNumber = $x;
+                    }
+                    $j++;
+                }
+            }
+        }
+
+        $insert_data = array(
+            "merchantrequestid"     => $MerchantRequestID,
+            "checkoutrequestid"     => $CheckoutRequestID,
+            "businessshortcode"     => '208004',
+            "resultcode"            => $ResultCode,
+            "resultdesc"            => $ResultDesc,
+            #"item"                  => $item,
+            "phonenumber"           => $PhoneNumber,
+            "mpesareceiptnumber"    => $MpesaReceiptNumber,
+            "balance"               => $Balance,
+            "transactiondate"       => $TransactionDate,
+            "amount"                => $Amount
+        );
+
+        echo ' // Amount:='.$Amount.' - MerchantRequestID:='.$MerchantRequestID.' - MpesaReceiptNumber:='.$MpesaReceiptNumber.' - Balance:='.$Balance.' - TransactionDate:='.$TransactionDate.' - PhoneNumber:='.$PhoneNumber;
+
+        if($this->db->insert("mpesa_payments", $insert_data)) {
+            
+            echo "Data Inserted Successfully";
+        } else {
+            echo "Data Not Inserted";
+        }
+
+        
+
+    }
+    
 }

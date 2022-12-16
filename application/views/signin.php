@@ -46,7 +46,7 @@
 <body class="hold-transition login-page" style="background-image: url('<?php echo base_url(); ?>assets/images/wizard-v10-bg.jpg')" >
   <div class="login-box" style="min-height: 500px;">
     <div class="login-logo">
-      <a href="<?php echo base_url('#'); ?>" style="color:#007d76; font-weight: 900"><b style="color: #F56617;">JI</b>INVOICE</a>
+      <a href="<?php echo base_url('#'); ?>" style="color:#007d76; font-weight: 900"><b style="color: #a70000;">JI</b>INVOICE</a>
      
     </div>
     <!-- /.login-logo -->

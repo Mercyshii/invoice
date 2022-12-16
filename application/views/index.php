@@ -124,13 +124,13 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <h1 class="m-0 text-dark"><?= $page; ?></h1>
-                </div><!-- /.col -->
+                </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
                         <li class="breadcrumb-item active"><?= $page; ?></li>
                     </ol>
-                </div><!-- /.col -->
+                </div>
             </div><!-- /.row -->
         </div><!-- /.container-fluid -->
     </div>
@@ -154,13 +154,13 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
             </div>
             <div class="row">
                 <div class="col-md-12 mb-2">
-                <div class="alert alert-success alert-dismissible">
+                <div class="alert alert-success alert-dismissible" style="background:#007d76; border:none">
                     <?php
                      $next=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('expiry');
           
                     ?>
     <button type="button" class="close" data-dismiss="alert">&times;</button>
-   Next Account Activation<strong> <?php echo $next ?></strong>
+   Next Account Activation Before<strong> <?php echo $next ?></strong> click <a href="<?php echo base_url('activation/home')?>">here</a> to activate
   </div>
                 </div>
             </div>
@@ -169,7 +169,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
 
                
                     <div class="col-12 col-sm-6 col-md-3" >
-                        <div class="info-box" style="border:1px solid #F56617">
+                        <div class="info-box" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
 
                             <div class="info-box-content">
@@ -184,7 +184,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                     </div>
               
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
 
                             <div class="info-box-content">
@@ -204,7 +204,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                 <div class="clearfix hidden-md-up"></div>
 
                     <div class="col-12 col-sm-6 col-md-3"> 
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
 
                             <div class="info-box-content">
@@ -220,7 +220,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                     <!-- /.col -->
 
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-calendar"></i></span>
 
                             <div class="info-box-content">
@@ -252,10 +252,10 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                         
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">QUICK LINKS</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">QUICK LINKS</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -299,10 +299,10 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                         </div>
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">Daily  summary</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">Daily  summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -384,10 +384,10 @@ chart.draw(data, options);
     </script>
                         <div class="card " >
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">Monthly Net Sales Summary</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">Monthly Net Sales Summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->

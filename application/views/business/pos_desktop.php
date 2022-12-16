@@ -186,7 +186,7 @@ foreach ($all_items as $dt) {
                                         </div>
                                     </div>
 
-                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px; border: 2px solid #F56617">
+                                    <div class="row" style="margin-top: 20px  ; padding: 15px; background-color: aliceblue; border-radius: 5px;">
                                     <div class="col-md-12" style="float:right">
                                           <div class="col-md-4 pull-right">
                                             <label>Tax: </label>                                                                                                              

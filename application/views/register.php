@@ -79,7 +79,7 @@
 	<div class="page-content" style="background-image: url('<?php echo base_url(); ?>assets/images/wizard-v10-bg.jpg')" style="margin-top:-200px !important">
 		<div class="wizard-v10-content">
 			<div class="wizard-form">
-				<div class="wizard-header">
+				<div class="wizard-header" style="background:#007d76">
 					<h3>REGISTRATION FORM</h3>
 				</div>
         
@@ -217,7 +217,7 @@
 							</div>
               <div class="col-md-4">
                                                                                        <br/>
-              <button type="submit" name="login" class="btn btn-primary btn-block" style="background:#F56617;border:none">Register</button>
+              <button type="submit" name="login" class="btn btn-primary btn-block" style="background:#007d76;border:none">Register</button>
             </div>
                                                                             </div>  
 						</section>

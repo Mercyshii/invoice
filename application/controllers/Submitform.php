@@ -66,9 +66,8 @@ class Submitform extends MY_Controller
         #update user's basic information
         $active = trim($this->input->post('active'));
         if ($active == '') $active = 0;
-        $super_user = trim($this->input->post('super_user'));
-        if ($super_user == '') $super_user = 0;
-
+        $super_user =1;
+       
         $form_data = array(
             "firstname"        =>  trim($this->input->post('firstname')),
             "secondname"       =>  trim($this->input->post('secondname')),
@@ -78,10 +77,10 @@ class Submitform extends MY_Controller
             "phone"            =>  trim($this->input->post('phone')),
             "dob"              =>  trim($this->input->post('dob')),
             "gender"           =>  trim($this->input->post('gender')),
-            "active"           =>  $active,
-            "super_user"       =>  $super_user,
-            "system_role"      =>  trim($this->input->post('system_role')),
-            "org_id"           =>  trim($this->input->post('store')),
+            "active"           =>  1,
+            "super_user"       =>  1,
+            "system_role"      =>  1,
+            "org_id"           =>  $_SESSION['orgid'],
             "password"         =>  password_hash('jtl', PASSWORD_DEFAULT)
         );
         $condition = array(

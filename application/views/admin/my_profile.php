@@ -93,13 +93,7 @@ $CI = &get_instance();
                         <div class="card-header">
                             <h3 class="card-title">Details</h3>
                             <div class="card-tools">
-                                <?php
-                                if ($_SESSION['superuser'] == 1) {
-                                ?>
-                                    <a href="<?php echo site_url('sys/users'); ?>" class="btn btn-primary btn-xs">See users <span class="fa fa-users"></span> </a>
-                                <?php
-                                }
-                                ?>
+                             
                                 <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i> </button>
                                 <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
                             </div>
@@ -204,7 +198,7 @@ $CI = &get_instance();
                     </div>
                 </div>
 
-                <?php if ($_SESSION['superuser'] == 1) : ?>
+            
                     <div class="">
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
@@ -258,7 +252,7 @@ $CI = &get_instance();
                                                     <label for="">Date of birth <span class="text text-danger">*</span> </label>
                                                     <input type="date" class="form-control" required="required" name="dob" value="<?php echo $dob; ?>" />
                                                 </div>
-                                                <div class="col-md-3">
+                                                <!-- <div class="col-md-3">
                                                     <label> Super User <small class="tex text-warning fa fa-warning">changing this might log you out of the system</small> </label>
                                                     <p>
                                                         <input type="checkbox" class="flat" value="1" name="super_user" <?php if ($super_user == '1') echo 'Checked'; ?>>
@@ -270,32 +264,8 @@ $CI = &get_instance();
                                                         <input type="checkbox" class="flat" value="1" name="active" <?php if ($active == '1') echo 'Checked'; ?>>
                                                     </p>
                                                 </div>
-                                                <div class="col-md-3">
-                                                    <label>Store</label>
-                                                    <select name="store" class="form-control" required id="">
-                                                        <option value=""> Select store </option>
-                                                        <?php
-                                                        foreach ($orgs as $org) {
-                                                        ?>
-                                                            <option value="<?php echo $org->org_id; ?>" <?php if ($org->org_id == $org_id) echo "selected"; ?>> <?php echo $org->org_name; ?> </option>
-                                                        <?php
-                                                        }
-                                                        ?>
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <label>System Role <small class="tex text-warning fa fa-warning">changing this might log you out of the system</small> </label>
-                                                    <select name="system_role" class="form-control" required id="">
-                                                        <option value=""> Select user role </option>
-                                                        <?php
-                                                        foreach ($system_roles as $sr) {
-                                                        ?>
-                                                            <option value="<?php echo $sr->role_id; ?>" <?php if ($sr->role_id == $role_id) echo "selected"; ?>> <?php echo $sr->role_name; ?> </option>
-                                                        <?php
-                                                        }
-                                                        ?>
-                                                    </select>
-                                                </div>
+                                                -->
+                                              
                                                 <div class="col-md-12" style="padding-top: 15px; margin-top: 15px;">
                                                     <button type="Submit" class="btn btn-primary">Update</button>
                                                 </div>
@@ -307,7 +277,7 @@ $CI = &get_instance();
                             </div>
                         </div>
                     </div>
-                <?php endif; ?>
+               
 
             </div>
 

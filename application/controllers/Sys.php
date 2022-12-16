@@ -163,15 +163,11 @@ class Sys extends MY_Controller
         $this->data['system_roles'] = $this->Majorselects->system_roles();
         $this->data['orgs'] = $this->Majorselects->all_orgs();
 
-        if ($_SESSION['superuser'] == 1) {
+        
             $this->load->view('inc/admin_header', $this->data);
             $this->load->view('admin/my_profile', $this->data);
             $this->load->view('inc/footer');
-        } else {
-            $this->load->view('inc/pos_header', $this->data);
-            $this->load->view('admin/my_profile', $this->data);
-            $this->load->view('inc/footer');
-        }
+    
     }
 
     /* Users End */
@@ -353,13 +349,10 @@ class Sys extends MY_Controller
     public function invoice_status($id)
     {
     if($id){
-        $data1= array('status' => 0);
-        $k=$this->db->where('status',1);
-       $this->db->update('invoice_templates', $data1);
-
-       $data = array('status' => 1);
-       $k=$this->db->where('id', $id);
-      $this->db->update('invoice_templates', $data);
+   $code=$this->db->where('id',$id)->get('invoice_templates')->row('code');
+       $data = array('invoice_template' => $code );
+       $k=$this->db->where('org_id', $_SESSION['orgid']);
+      $this->db->update('orgs', $data);
     }
  
       if($k){

@@ -57,7 +57,7 @@ $CI = &get_instance();
                                             <thead>
                                                 <tr class="headings">
                                                     <th>No</th>
-                                                    <th>Invoice Name</th>
+                                                    <th>Template Name</th>
                                                   
                                                     <th class=" no-link last"><span class="nobr">Action</span>
                                                     
@@ -69,6 +69,7 @@ $CI = &get_instance();
                                             <tbody>
                                                 <?php
                                                 $all_invoices=$this->db->get('invoice_templates')->result();
+                                                $code=$this->db->where('org_id',$_SESSION['orgid'])->get('orgs')->row('invoice_template');
                                                 $c = 0;
                                                 foreach ($all_invoices as $invoice) {
                                                     $c++;
@@ -83,7 +84,7 @@ $CI = &get_instance();
                                                         <a href="<?php echo site_url('sys/invoice_profile/' . $invoice->id); ?>" class="btn btn-xs btn-rgp" >View </a>
                                                       
                                                             <?php
-                                                            if ($invoice->status == 1){ ?>
+                                                            if ($invoice->code == $code){ ?>
 <span style="color:green">Default</span>
                                                            <?php }else{ ?>
                                                            

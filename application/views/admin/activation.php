@@ -61,7 +61,7 @@ $CI = &get_instance();
                                             <div class="row ">
                                             <div class="col-md-12 col-sm-12 col-xs-12 ">
                                                 <label for="">Activation Amount <span class="text text-danger">*</span> </label>
-                                                <input type="text" name="amount" id="price" value="1000" class="form-control" readonly />
+                                                <input type="text" name="amount" id="price" value="1" class="form-control" readonly />
                                             </div>
                                             </div>
                                         <div class="row">
@@ -94,7 +94,7 @@ $CI = &get_instance();
                                         <table id="example" class="table table-striped responsive-utilities jambo_table">
                                             <thead>
                                                 <tr class="headings">
-                                                    <th>Activation Code</th>
+                                                    <th>Refference</th>
                                                     <th>Amount </th>
                                                     <th>Activation Date </th>
                                     
@@ -103,31 +103,22 @@ $CI = &get_instance();
                                             </thead>
 
                                             <tbody>
-                                                <!-- <?php
+                                                <?php
+                                                $activations=$this->db->where('org_id',$_SESSION['orgid'])->get('mpesa_payments')->result();
                                                 $c = 0;
-                                                foreach ($all_currencies as $sarafu) {
+                                                foreach ($activations as $value) {
                                                     $c++;
                                                 ?>
                                                     <tr class="even pointer">
-                                                        <td><?= $sarafu->currency_code; ?></td>
-                                                        <td><?= $sarafu->narrative; ?></td>
-                                                        <td><?= $sarafu->exchange_rate; ?></td>
-                                                        <td class="a-right a-right ">
-                                                            <?php
-                                                            if ($sarafu->active == 1) echo "<span class='badge badge-success'>Default</span>";
-                                                            else echo "<span class='badge badge-danger'>Not Default</span>";
-                                                            ?>
-                                                        </td>
-                                                        <td class=" last">
-                                                            <a href="<?= site_url('sys/currency_profile/' . $sarafu->currency_id); ?>" class="btn btn-xs btn-rgp"><span class="fa fa-eye"></span></a>
-                                                            <?php if ($sarafu->active != 1) : ?>
-                                                                <a href="<?= site_url('delete/currency/' . $sarafu->currency_id); ?>" class="btn btn-xs btn-rgd"><span class="fa fa-trash"></span></a>
-                                                            <?php endif; ?>
-                                                        </td>
+                                                        <td><?= $value->MpesaReceiptNumber; ?></td>
+                                                        <td><?= $value->Amount; ?></td>
+                                                        <td><?= $value->time_stamp; ?></td>
+                                                      
+                                                        
                                                     </tr>
                                                 <?php
                                                 }
-                                                ?> -->
+                                                ?> 
                                             </tbody>
 
                                         </table>

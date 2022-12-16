@@ -57,7 +57,7 @@ body {
 }
 
 .wizard-form .wizard-header {
-	background: #F56617;
+	background: #007d76;
 	border-top-left-radius: 8px;
 	border-top-right-radius: 8px;
 	padding: 13px 50px;
@@ -146,7 +146,7 @@ body {
 .form-register .steps li.done a::before,
 .form-register .steps li.done a,
 .form-register .steps li.done a:active {
-	background: #F56617;
+	background: #007d76;
 }
 
 .form-register .steps li .current-info {
@@ -288,7 +288,7 @@ body {
 	-ms-align-items: center;
 	-moz-align-items: center;
 	-webkit-align-items: center;
-	background: #F56617;
+	background: #007d76;
 	font-family: 'Montserrat', sans-serif;
 	font-size: 15px;
 	font-weight: 600;
@@ -296,7 +296,7 @@ body {
 }
 
 .actions ul li:hover {
-	background: #F56617;
+	background: #007d76;
 }
 
 .actions ul li a {

@@ -235,7 +235,7 @@ $_SESSION['orgname'] = $org->org_name;
 
                        
                             <li class="nav-item">
-                                <a href="<?php echo site_url('Sys/index'); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> " style="background: #F56617;f">
+                                <a href="<?php echo site_url('Sys/index'); ?>" class="nav-link <?php if ($page == 'Dashboard') echo 'active'; ?> " style="background: #007d76;">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
                                     <p>DASHBOARD </p>
                                 </a>
@@ -496,7 +496,7 @@ $_SESSION['orgname'] = $org->org_name;
                                        </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<?php echo site_url('sys/invoice'); ?>" class="nav-link">
+                                        <a href="<?= site_url('sys/my_profile'); ?>" class="nav-link">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
                                             <p>My Profile </p>
                                         </a>
@@ -508,7 +508,7 @@ $_SESSION['orgname'] = $org->org_name;
                        
 
                         <li class="nav-item">
-                            <a href="<?php echo site_url('pages/logout'); ?>" class="nav-link" style="color: #F56617;">
+                            <a href="<?php echo site_url('pages/logout'); ?>" class="nav-link" style="color: #007d76;">
                                 <i class="nav-icon fas fa-sign-out-alt"></i>
                                 <p><b>Logout</b></p>
                             </a>

@@ -315,7 +315,7 @@ public function send_invoice(){
         $start = intval($this->input->get("start"));
         $length = intval($this->input->get("length"));
 
-        $sales = $this->Business_Model->quotes();
+        $sales = $this->Business_Model->sales();
 $c=0;
         $data = array();
         foreach ($sales as $r) {
@@ -362,7 +362,24 @@ elseif($r->paid_status == 0 && $r->date_due<$current)
 
             $captain = null;
             // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
-
+            $code=$this->db->where('org_id',$_SESSION['orgid'])->get('orgs')->row('invoice_template');
+        if ($code == 100){
+            $template = '<li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> View Invoice </a></li>';
+             }
+            
+        elseif($code==200) 
+       {
+        $template = '<li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> View Invoice</a></li>';
+       
+                }  
+        elseif($code==300){
+           
+            $template = '<li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>';
+        }else{
+            $template = '<li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>';
+       
+        }
+       
             $data[] = array(
              
                 '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '" style="color:dodgerblue"> ' . $r->bill_no . ' </a>',
@@ -384,9 +401,10 @@ elseif($r->paid_status == 0 && $r->date_due<$current)
                 // <li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>
                 $r->date_due,
                 $paid,
+              
                 // <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> Print invoice 1 </a></li>
                 // <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> Print invoice 2</a></li>
-
+ 
                 '<div class="dropdown">
                     <button class="btn btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Action
                     <span class="caret"></span></button>
@@ -394,9 +412,9 @@ elseif($r->paid_status == 0 && $r->date_due<$current)
         
                     '.$pay.'  
                          '.$delete.'
-                       
+                       '.$template.'
                                  <div class="dropdown-divider"></div>
-                                 <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> view Invoice </a></li>
+                                 <li ></li>
                        
                        
                 </div>
