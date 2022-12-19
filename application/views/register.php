@@ -85,8 +85,8 @@
         
 				<form class="form-register" action="<?php echo base_url('User/personal_info') ?>" method="post" enctype="multipart/form-data">
 					<div id="form-total">
-          <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                      <div class="col-md-12 col-sm-12 col-xs-12">
                     <?php
                     if (isset($_SESSION['alert'])) {
                         echo $_SESSION['alert'];
@@ -94,8 +94,8 @@
                     }
                     
                     ?>
-                </div>
-            </div>
+                           </div>
+                           </div>
 						<!-- SECTION 1 -->
 						<h2>1</h2>
 						<section>

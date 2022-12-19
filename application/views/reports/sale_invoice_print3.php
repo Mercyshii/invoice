@@ -1,6 +1,6 @@
 <?php
 $CI = &get_instance();
-$org = $this->db->where('org_id', 1)->get('orgs')->row();
+$org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 ?>
 
 <?php

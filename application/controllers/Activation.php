@@ -97,7 +97,7 @@ class Activation extends MY_Controller
         $PartyA = $phone;
         $Amount = $amount;
         $CallBackURL = 'https://site_url.com/call/callback';
-        
+         
     
         $AccountReference = $ref;
         $TransactionDesc = 'Activate';

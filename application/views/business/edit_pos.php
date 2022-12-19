@@ -1,7 +1,7 @@
 <?php
 $CI = &get_instance();
 $shift = $this->db->where('active', 1)->get('work_shifts')->row();
-$org = $this->db->where('org_id', 1)->get('orgs')->row();
+$org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 $select_items = null;
 $j = 0;
 foreach ($all_items as $dt) {
@@ -114,7 +114,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                         <div class="card-body">
                          
 
-                            <?php if (isset($_SESSION['shop_id'])) { ?>
+                          
                                 <form class="form-horizontal form-label-left" id="place_order_form" method="post" enctype="multipart/form-data" onsubmit="return false;" onkeydown="return !(event.keyCode==13)">
                                     <input type="hidden" name="order_type" value="sale" required readonly>
                                     <div class="row">
@@ -271,13 +271,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                                     </div>
 
                                 </form>
-                            <?php } else { ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <span class="text-danger fa fa-warning"> No selling point selected. Kindly click the button at the top-right to select your selling point. <i class="fa fa-external-link"></i> </span>
-                                    </div>
-                                </div>
-                            <?php } ?>
+                            
 
                         </div><!-- /.card-body -->
                     </div>

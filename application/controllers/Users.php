@@ -37,27 +37,20 @@ class Users extends MY_Controller {
             }
         }
     }
-
-
     /*** Start Index ***/
     public function index() {
-
         $this->data['page'] = 'Users';
-
         $this->data['system_roles'] = $this->Majorselects->system_roles();
         $this->data['orgs'] = $this->Organization->organizations();
         //$this->data['all_users'] = $this->Users_Model->all_entitys();
         $this->data['all_users'] = $this->Users_Model->sys_users();        
         $this->data['stations'] = $this->Majorselects->stations();
-
         $this->load->view('inc/admin_header', $this->data);
         $this->load->view('admin/users/users', $this->data);
         $this->load->view('inc/footer');
-
     }
     /*** End Index ***/
-
-    public function profile ($id) {
+       public function profile ($id) {
         #user profile
         $this->data['page'] = 'User Profile';
         $this->session->set_userdata('referred_from', current_url());
@@ -539,7 +532,6 @@ class Users extends MY_Controller {
     // print_r($data);
 
     }
-
     public function verification_mail($url_code, $email, $password, $userid, $table) {
         #send email verification for new registration
         $subject = "Account Details and Email Verification";
@@ -630,7 +622,6 @@ class Users extends MY_Controller {
     public function update_user_picture ($id) {
         #update user profile picture
         $file = $_FILES["profile_picture"]["name"];      #get the file name
-
         $config['upload_path']   = './assets/images/profile/';
         $config['allowed_types'] = 'jpg|png';
         $config['max_size']      = 400;

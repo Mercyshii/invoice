@@ -36,7 +36,7 @@ class Majorselects extends CI_Model
 
             roles.role_name, roles.permission,
 
-            orgs.org_name, orgs.address
+            orgs.*
 
             FROM entitys
         ', FALSE);

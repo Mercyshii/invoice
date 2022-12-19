@@ -38,8 +38,7 @@ class Sys extends MY_Controller
             if ($active==0 && isset($_SESSION['username'])) {
                 redirect(site_url('Activation/home'));
             }
-        }
-    
+        }  
     }
 
     function log_details()
@@ -169,7 +168,22 @@ class Sys extends MY_Controller
             $this->load->view('inc/footer');
     
     }
+    public function company_profile()
+    {
+        #my profile: active user profiles
+        $this->data['page'] = 'Company Profile';
 
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['system_roles'] = $this->Majorselects->system_roles();
+        $this->data['orgs'] = $this->Majorselects->all_orgs();
+
+        
+            $this->load->view('inc/admin_header', $this->data);
+            $this->load->view('admin/company_profile', $this->data);
+            $this->load->view('inc/footer');
+    
+    }
     /* Users End */
 
     // modules start

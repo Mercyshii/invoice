@@ -1,6 +1,6 @@
 <?php
 $CI = &get_instance();
-$org = $this->db->where('org_id', 1)->get('orgs')->row();
+$org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 ?>
 
 <?php
@@ -125,7 +125,7 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                             <div class="no-print" >
         <button  class="ui-button" data-exclude="true"  onclick="generatePDF()" style="background: dodgerblue; color:white;"><i class="fa  fa-file-pdf-o"><span style="margin-left:5px">Download</span></i></button>
         <button class="ui-button" id="btn2" style="background: #E1341E; color:white;" onclick="window.print()"><i class="fa  fa-print"><span style="margin-left:5px">Print</span></i></button>
-        <button class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></button>
+        <a href="<?php echo base_url('Business/share_invoice/'.$order_profile->order_id )?>" class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></a>
 
     </div> 
                             </div>
@@ -134,10 +134,11 @@ $customer_supplier = $this->db->where('entity_id', $customer_supplier_id)->get('
                             <div class="col-12" style="border-bottom:2px solid#800000">
                                 <h4>
                                     <?php
-                                     $file = 'logo.PNG';
+                                    $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+                                    $file = $org->logo;
                                      ?>
                       
-                    <img src="<?= base_url('assets/' . $file) ?>" style="height: 40px;" />
+                    <img src="<?= base_url('assets/images/profile/' . $file) ?>" style="height: 40px;" />
             
             
                                     <small class="float-right">System Generated at: <?= date('d-m-Y H:i:s') ?></small>

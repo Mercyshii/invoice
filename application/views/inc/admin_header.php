@@ -496,9 +496,9 @@ $_SESSION['orgname'] = $org->org_name;
                                        </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<?= site_url('sys/my_profile'); ?>" class="nav-link">
+                                        <a href="<?= site_url('sys/company_profile'); ?>" class="nav-link">
                                             <i class="nav-icon far fa-dot-circle-o"></i>
-                                            <p>My Profile </p>
+                                            <p>Company Profile </p>
                                         </a>
                                     </li>
 

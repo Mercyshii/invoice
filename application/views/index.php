@@ -173,7 +173,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?php echo site_url('users/customers'); ?>" style="color: #000;">
+                                <a href="<?php echo site_url('business/sales'); ?>" style="color: #000;">
                                     <span class="info-box-text">Paid Invoices</span>
                                     <span class="info-box-number"><?= number_format($paid_invoices); ?></span>
                                 </a>
@@ -188,7 +188,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                             <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?= site_url('sys/items') ?>" style="color: #000;">
+                                <a href="<?= site_url('business/sales') ?>" style="color: #000;">
                                     <span class="info-box-text">Unpaid Invoices</span>
                                     <span class="info-box-number"><?= number_format($unpaid_invoices) ?></span>
                                 </a>
@@ -208,7 +208,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                             <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
 
                             <div class="info-box-content">
-                            <a href="<?php echo site_url('business/sales'); ?>" style="color: #000;">
+                            <a href="<?php echo site_url('sys/payments_report'); ?>" style="color: #000;">
                                 <span class="info-box-text">Paid Amount</span>
                                 <span class="info-box-number"><?= number_format($paid); ?></span>
                 </a>
@@ -224,7 +224,7 @@ $balance = $this->db->select("SUM(paying_balance) as paying_balance")
                             <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-calendar"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?= site_url('users/index') ?>" style="color: #000;">
+                                <a href="<?= site_url('sys/payments_report') ?>" style="color: #000;">
                                     <span class="info-box-text">Unpaid Amount</span>
                                     <span class="info-box-number"><?= number_format($un); ?></span>
                                 </a>

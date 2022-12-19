@@ -94,6 +94,29 @@ class Submitform extends MY_Controller
             redirect($this->session->userdata('referred_from'));
         }
     }
+    public function company_info_update($id)
+    {
+        #update user's basic information
+     
+        $form_data = array(
+            "org_name"        =>  trim($this->input->post('org_name')),
+            "email"            =>  trim($this->input->post('email')),
+            "phone"            =>  trim($this->input->post('phone')),
+            "address"              =>  trim($this->input->post('address')),
+            "box_number"           =>  trim($this->input->post('box')),
+            "active"           =>  1,
+        );
+        $condition = array(
+            "org_id"     => $id,
+        );
+        if ($this->Inserts->update_data('orgs', $form_data, $condition)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success">Information Successfully Updated. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+            redirect($this->session->userdata('referred_from'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">Sorry!!! Something went wrong. Please try again later.</div>');
+            redirect($this->session->userdata('referred_from'));
+        }
+    }
     public function update_user_picture($id)
     {
         #update user profile picture
@@ -129,7 +152,40 @@ class Submitform extends MY_Controller
         }
     }
     /* User Profile Ends */
+    public function update_company_picture($id)
+    {
+        #update user profile picture
+        $file = $_FILES["logo"]["name"];      #get the file name
 
+        $config['upload_path']   = './assets/images/profile/';
+        $config['allowed_types'] = 'jpg|png';
+        // $config['max_size']      = 400;
+        // $config['max_width']     = 400;
+        // $config['max_height']    = 400;
+
+        $this->load->library('upload', $config);
+        $this->upload->initialize($config);
+
+
+        if (!$this->upload->do_upload('logo')) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">' . $this->upload->display_errors() . '</div>');
+            redirect($this->session->userdata('referred_from'));
+        } else $logo = array('upload_data' => $this->upload->data());
+
+        $form_data = array(
+            "logo" => $file
+        );
+        $condition = array(
+            "org_id"     => $id
+        );
+        if ($this->Inserts->update_data('orgs', $form_data, $condition)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success">Logo Changed Successfully.<span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+            redirect($this->session->userdata('referred_from'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">Sorry!!! Something went wrong. Please try again later.</div>');
+            redirect($this->session->userdata('referred_from'));
+        }
+    }
     /* Fiscal Year Start */
     public function add_fiscal_year()
     {

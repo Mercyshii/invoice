@@ -268,36 +268,57 @@ if($r->paying_balance != 0){
  
     
 
-public function send_invoice(){
+   
+  public function send_invoice()
+  {    
+  $to=trim($_POST['email']);
+  $subject=trim($_POST['subject']);
+  $body=trim($_POST['body']);
+      $comp = $this->db->where('id', 1)->get('company')->row();
+      $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 
-    $config = Array(
-        'protocol' => 'smtp',
-        'smtp_host' => 'smtp.gmail.com',
-        'smtp_port' => 465, 
-        'smtp_user' => 'georgemuemah@gmail.com', 
-        'smtp_pass' => 'ererere',
-        'mailtype' => 'html',
-        'charset' => 'iso-8859-1',
-        'wordwrap' => TRUE
-      );
-      $from_email = "georgemuemah@gmail.com";
-      $to_email = "silamary904@gmail.com";
-              $message = 'sdsdsdssds';
-              $this->load->library('email', $config);
-            $this->email->set_newline("\r\n");
-            $this->email->from($from_email);
-            $this->email->to($to_email);
-            $this->email->subject('Resume from JobsBuddy for your Job posting');
-            $this->email->message($message);
-            if($this->email->send())
-           {
-            echo 'Email sent.';
-           }
-           else
-          {
-           show_error($this->email->print_debugger());
-          }
-  }   
+      // $this->load->config('email');
+      $this->load->library('email');
+
+      $config = array();
+      $config['useragent'] = 'CodeIgniter';
+      $config['protocol'] = $comp->mail_protocol;
+      $config['smtp_host'] = $comp->smtp_host;
+      $config['smtp_user'] = $comp->smtp_user;
+      $config['smtp_from_name'] = $org->org_name;
+      $config['smtp_pass'] = $comp->smtp_pass;
+      $config['smtp_port'] = $comp->smtp_port;
+      $config['smtp_crypto'] = $comp->smtp_crypto;
+      $config['smtp_timeout'] = 60;
+      $config['wordwrap'] = TRUE;
+      $config['wrapchars'] = 76;
+      $config['mailtype'] = 'html';
+      $config['charset'] = 'utf-8';
+      $config['validate'] = FALSE;
+      $config['priority'] = 3;
+      $config['crlf'] = "\r\n";
+      $config['newline'] = "\r\n";
+      $config['bcc_batch_mode'] = FALSE;
+      $config['bcc_batch_size'] = 200;
+      $this->email->initialize($config);
+
+      // $from = $this->config->item('smtp_user');
+      // $from = $org->email;
+      $from = $comp->smtp_user;
+      $fromName = $org->org_name;
+
+      $this->email->from($from, $fromName);
+      $this->email->to($to);
+      $this->email->subject($subject);
+      $this->email->message($body);
+      #Send mail
+      if ($this->email->send())
+          return true;
+      else {
+          echo show_error($this->email->print_debugger());
+          return false;
+      }
+  }
     public function quotes()
     {
         $this->data['page'] = 'Quotes';
@@ -418,13 +439,9 @@ elseif($r->paid_status == 0 && $r->date_due<$current)
                        
                        
                 </div>
-                        </ul>
-
-
-
-                     
-<div class="modal fade" id="addPayment'.$r->order_id.'" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+                        </ul>                    
+        <div class="modal fade" id="addPayment'.$r->order_id.'" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+         <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button> -->

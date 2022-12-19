@@ -80,29 +80,31 @@ class User extends MY_Controller {
                 redirect(site_url('pages/register'), 'refresh');
             }
               #add seller product
-        // $file = $_FILES["image"]["name"];      #get the file name
-        // if ($file != '') {
-        //     #if a file is uploaded
-        //     $config['upload_path']   = './assets/images/profiles/';
-        //     $config['allowed_types'] = 'jpg|png|PNG|JPG|GIF';
-        //     $config['max_size']      = 1024;
-        //     $config['max_width']     = 1000;
-        //     $config['max_height']    = 1000;
-        //     $this->load->library('upload', $config);
-        //     $this->upload->initialize($config);
-
-        //     if (!$this->upload->do_upload('image')) {
-        //         $this->session->set_flashdata('alert', '<div class="alert alert-danger">' . $this->upload->display_errors() . '  <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-        //         redirect($this->session->userdata('referred_from'));
-        //     } else {
-        //         $upload_data     =   $this->upload->data();      #returns upload data
-        //         $file            =   $upload_data['file_name'];  #get the file name
-        //         $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
-        //     }
-        // } else {
-        //     #asign image default image
-        //     $file = 'default.png';
-        // }
+        $file = $_FILES["image"]["name"];      #get the file name
+        if ($file != '') {
+            #if a file is uploaded
+            $filePath = './assets/images/profile/';
+            $config['upload_path']   =$filePath;
+            $config['allowed_types'] = 'jpg|png|PNG|JPG|GIF';
+            $config['max_size']      = 1024;
+            $config['max_width']     = 1000;
+            $config['max_height']    = 1000;
+             $config['overwrite'] = true;
+            $this->load->library('upload', $config);
+            $this->upload->initialize($config);
+             $this->upload->initialize($config);
+            if (!$this->upload->do_upload('image')) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger">' . $this->upload->display_errors() . '  <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+                redirect(site_url('pages/register'), 'refresh');
+            } else {
+                $upload_data     =   $this->upload->data();      #returns upload data
+                $file            =   $upload_data['file_name'];  #get the file name
+                $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
+            }
+        } else {
+            #asign image default image
+            $file = 'default.png';
+        }
                     
                  
 
@@ -115,7 +117,7 @@ class User extends MY_Controller {
                
                 "phone"             =>  trim($this->input->post('company_phone')),
                 "country_id"       =>  trim($this->input->post('ccountry_id')),
-                "logo"            =>  12 ,
+                "logo"            =>  $file ,
                 "active"         =>  1,
          
                
