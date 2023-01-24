@@ -2,10 +2,17 @@
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
+<<<<<<<< HEAD:database/invoice.sql
 -- Host: localhost:3307
 -- Generation Time: Jan 24, 2023 at 09:07 AM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.29
+========
+-- Host: 127.0.0.1
+-- Generation Time: Dec 16, 2022 at 12:02 PM
+-- Server version: 10.4.25-MariaDB
+-- PHP Version: 7.4.30
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +25,11 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
+<<<<<<<< HEAD:database/invoice.sql
 -- Database: `invoice`
+========
+-- Database: `invoice_system`
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 --
 
 -- --------------------------------------------------------
@@ -1055,7 +1066,11 @@ CREATE TABLE `entitys` (
 --
 
 INSERT INTO `entitys` (`entity_id`, `pin`, `org_id`, `sub_department_id`, `activation_code`, `entity_name`, `password`, `email`, `firstname`, `company_name`, `secondname`, `lastname`, `phone`, `gender`, `dob`, `id_passport`, `active`, `status_id`, `system_role`, `super_user`, `profile_picture`, `entity_address`, `loyalty_points`, `credit_limit`, `nationality`, `occupation`, `country_id`, `currency_id`, `kra_pin`, `contact_person_name1`, `contact_person_phone1`, `contact_person_email1`, `contact_person_name2`, `contact_person_address1`, `contact_person_phone2`, `contact_person_email2`, `contact_person_address2`, `date_modified`, `time_stamp`) VALUES
+<<<<<<<< HEAD:database/invoice.sql
 (1, NULL, 1, 0, NULL, 'User', '$2y$10$KJ3GcHQ6WYsGUzGaLFb1dOoFfDI/sIpUGc1BLwHKBep9HJVQ0p3qa', 'george@gmail.com', 'George', NULL, 'Muema', 'Kyenze', '4645645745', 'M', '2022-12-27', '1234', 1, 1, 1, 1, 'default.png', '124dwsqa', 0, NULL, NULL, NULL, 119, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-13 08:21:38', '2022-11-23 11:36:33'),
+========
+(1, NULL, 1, 0, NULL, 'User', '$2y$10$qykTq7A2tAfJDNcxkikfFuL8OgmImBsS2mFG658mvD9Rv5N9evXnS', 'george@gmail.com', 'George', NULL, 'Muema', 'Kyenze', '4645645745', 'M', '2022-12-27', '1234', 1, 1, 1, 1, 'default.png', '124dwsqa', 0, NULL, NULL, NULL, 119, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-15 10:03:41', '2022-11-23 11:36:33'),
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 (2, NULL, 1, 0, NULL, 'Customer', '$2y$10$sNPkDgtkvvmen2sE1oOZh.p.RTnnkmH6KQeveUN99MGiL3tILndwK', 'yusu@gmail.com', 'Yusuf', 'Eldas College', 'Mohammed', '', '007657345745', NULL, NULL, '24252', 1, NULL, 4, 0, 'default.png', NULL, 6120, 0, NULL, NULL, NULL, 1, '25252', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-02 09:02:16', '2022-11-23 13:38:38'),
 (3, NULL, 1, 0, NULL, 'Customer', '$2y$10$Ra3X6Fc/ojLkWoTkY5qJzOHSIOWZkHaEon4PmWOTY/DMcc0MLqyYa', 'sameer@gmail.com', 'Sameer', 'Sama Tours', 'Joel', '', '75684584', NULL, NULL, '4235235', 1, NULL, 4, 0, 'default.png', NULL, 3860, 0, NULL, NULL, NULL, 1, '12345', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-02 09:00:10', '2022-11-23 13:41:29'),
 (4, NULL, 2, 0, NULL, 'User', '$2y$10$tEyuz6iPREroJVNpAn1gEegXUjZWBapsgL7tr.ZuWUp4SDDFS7zvS', 'eric@gmail.com', 'Eric', NULL, 'Muia', NULL, '', 'M', NULL, NULL, 1, 1, 1, 1, 'default.png', 'ed33', 0, NULL, NULL, NULL, 119, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-11-24 09:09:01', '2022-11-24 08:59:57'),
@@ -1063,9 +1078,13 @@ INSERT INTO `entitys` (`entity_id`, `pin`, `org_id`, `sub_department_id`, `activ
 (6, NULL, 3, 0, NULL, 'User', '$2y$10$tEyuz6iPREroJVNpAn1gEegXUjZWBapsgL7tr.ZuWUp4SDDFS7zvS', 'admin@admin.com', 'dfsf', NULL, 'gdf7876878', NULL, '', 'M', NULL, NULL, 1, 1, 2, 1, 'default.png', 'sunnygkp10@gmail.com', 0, NULL, NULL, NULL, 75, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-11-25 10:07:09', '2022-11-25 07:34:30'),
 (13, NULL, 9, 0, NULL, 'User', '$2y$10$qykTq7A2tAfJDNcxkikfFuL8OgmImBsS2mFG658mvD9Rv5N9evXnS', 't1@gmail.com', 'safs', NULL, 'sdds', NULL, '', 'M', NULL, NULL, 1, 1, 1, 0, 'default.png', 'sunnygkp10@gmail.com', 0, NULL, NULL, NULL, 20, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-12 13:07:25', '2022-12-12 13:07:25'),
 (14, NULL, 0, NULL, NULL, 'Customer', '$2y$10$t9oZ4fiwouTX9CsneFkJuu1It2S.EnCqzXabfprYViseoE00hPB3y', 'cake@gmail.com', 'George', 'Cakes City', 'mm', 'muema', '0705040325', 'M', '0000-00-00', '4746363', 1, NULL, 0, 0, 'default.png', NULL, 300, 0, NULL, NULL, NULL, 1, '325345345', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-12 14:39:00', '2022-12-12 13:44:02'),
+<<<<<<<< HEAD:database/invoice.sql
 (15, NULL, 1, 0, NULL, 'Customer', '$2y$10$a/Qd4HX/wnNalw.kP4zNluHfNLZk3RpQdf4/PfmFaU05Xyw/OBldG', 'jack@gmail.com', 'Jackline', 'Salsa Safaris', '', '', '070564646', NULL, NULL, '45645745', 1, NULL, 4, 0, 'default.png', NULL, 0, 0, NULL, NULL, NULL, 1, '56', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-13 07:58:32', '2022-12-13 07:58:32'),
 (29, NULL, 21, 0, NULL, 'User', '$2y$10$Vld0v5W978pAqBWaNG9uk.wAHBJzycW6y6WZ3Acr5f4HDrfK6Nq0y', 'ds@gmail.com', 'fdgdsfrgdf', NULL, 'gfhfg', NULL, '', 'M', NULL, NULL, 1, 1, 1, 0, 'default.png', 'sunnygkp10@gmail.com', 0, NULL, NULL, NULL, 20, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-01-24 08:03:18', '2023-01-24 08:03:18'),
 (30, NULL, 21, 0, NULL, 'Customer', '$2y$10$P4V14DzipWt4HEapfHTEteULfPHuVRhbrYxRvvG0VNB3zsbd7vMD2', 'sfsds@gmail.com', 'sfs', 'sfdcs', '', '', '435345', NULL, NULL, '4654645645', 1, NULL, 4, 0, 'default.png', NULL, 0, 0, NULL, NULL, NULL, 1, '', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-01-24 08:04:12', '2023-01-24 08:04:12');
+========
+(15, NULL, 1, 0, NULL, 'Customer', '$2y$10$a/Qd4HX/wnNalw.kP4zNluHfNLZk3RpQdf4/PfmFaU05Xyw/OBldG', 'jack@gmail.com', 'Jackline', 'Salsa Safaris', '', '', '070564646', NULL, NULL, '45645745', 1, NULL, 4, 0, 'default.png', NULL, 0, 0, NULL, NULL, NULL, 1, '56', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2022-12-13 07:58:32', '2022-12-13 07:58:32');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -1197,17 +1216,29 @@ CREATE TABLE `invoice_templates` (
   `invoice_name` varchar(200) NOT NULL,
   `image` varchar(200) NOT NULL,
   `status` varchar(200) NOT NULL DEFAULT '0',
+<<<<<<<< HEAD:database/invoice.sql
   `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6)
+========
+  `timestamp` timestamp(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6),
+  `code` varchar(200) NOT NULL
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `invoice_templates`
 --
 
+<<<<<<<< HEAD:database/invoice.sql
 INSERT INTO `invoice_templates` (`id`, `invoice_name`, `image`, `status`, `timestamp`) VALUES
 (1, 'Template1', 'template1.png', '1', '2022-11-25 10:54:34.133414'),
 (2, 'Template1', 'template2.PNG', '0', '2022-11-25 10:54:27.335438'),
 (4, 'Template3', 'template3.PNG', '0', '2022-11-25 10:54:34.062853');
+========
+INSERT INTO `invoice_templates` (`id`, `invoice_name`, `image`, `status`, `timestamp`, `code`) VALUES
+(1, 'Template1', 'template1.png', '1', '2022-12-16 10:34:52.003925', '100'),
+(2, 'Template1', 'template2.PNG', '1', '2022-12-16 10:34:59.314351', '200'),
+(4, 'Template3', 'template3.PNG', '1', '2022-12-16 10:35:04.225733', '300');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -1272,9 +1303,13 @@ INSERT INTO `items` (`item_id`, `price`, `org_id`, `category_id`, `unit_id`, `br
 (17, '', 1, NULL, 0, 0, 0, NULL, 'null', 2, NULL, 0, 'NA', NULL, 'project management system', '100000.00', 0, '0.00', NULL, NULL, NULL, NULL, 'default.png', '', 0, 0, 0, NULL, '', NULL, '', 2, 1, 1, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, '2022-12-13 07:57:45', '2022-11-25 05:51:54'),
 (18, '', 1, NULL, 1, 0, NULL, NULL, NULL, 2, NULL, 0, 'NA', NULL, 'sacco management system', '250000.00', 250000, '250000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -5, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2022-12-12 14:57:18', '2022-11-25 05:56:01'),
 (19, '', 1, NULL, 1, 0, NULL, NULL, NULL, 2, NULL, 0, 'NA', NULL, 'project system', '12000.00', 12000, '12000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -8, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2022-12-13 08:08:50', '2022-11-25 10:51:10'),
+<<<<<<<< HEAD:database/invoice.sql
 (21, '', 9, NULL, 1, 0, NULL, NULL, NULL, 2, NULL, 0, 'NA', NULL, 'repair', '10000.00', 10000, '10000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -8, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2022-12-12 14:49:43', '2022-12-12 13:44:50'),
 (0, '', 0, NULL, 1, 0, NULL, NULL, NULL, 1, NULL, 0, 'NA', NULL, 'dfdfd', '10000.00', 10000, '10000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -3, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2023-01-24 08:06:32', '2023-01-24 07:56:57'),
 (0, '', 21, NULL, 1, 0, NULL, NULL, NULL, 2, NULL, 0, 'NA', NULL, 'fds', '1000.00', 1000, '1000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -2, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2023-01-24 08:06:32', '2023-01-24 08:03:36');
+========
+(21, '', 9, NULL, 1, 0, NULL, NULL, NULL, 2, NULL, 0, 'NA', NULL, 'repair', '10000.00', 10000, '10000.00', NULL, NULL, NULL, NULL, 'default.png', NULL, 1, -8, 1, NULL, '', NULL, '', 2, 1, 1, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, '2022-12-12 14:49:43', '2022-12-12 13:44:50');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -1876,6 +1911,7 @@ INSERT INTO `mpesa_callbacks` (`mpesa_callback_id`, `callback_data`, `date_modif
 (1, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"17832-1672761-1\",\"CheckoutRequestID\":\"ws_CO_20012022151240998244\",\"ResultCode\":0,\"ResultDesc\":\"The service request is processed successfully.\",\"CallbackMetadata\":{\"Item\":[{\"Name\":\"Amount\",\"Value\":8000.00},{\"Name\":\"MpesaReceiptNumber\",\"Value\":\"QAK8VCWUIK\"},{\"Name\":\"Balance\"},{\"Name\":\"TransactionDate\",\"Value\":20220120151247},{\"Name\":\"PhoneNumber\",\"Value\":254712398198}]}}}}', '2022-10-05 09:22:28', '2022-04-25 18:49:03'),
 (2, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"6355-26355776-1\",\"CheckoutRequestID\":\"ws_CO_21012022210039422351\",\"ResultCode\":1032,\"ResultDesc\":\"Request cancelled by user\"}}}', '2022-10-05 09:22:28', '2022-04-25 18:49:03'),
 (3, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"111290-39208979-1\",\"CheckoutRequestID\":\"ws_CO_22012022091224130351\",\"ResultCode\":1,\"ResultDesc\":\"The balance is insufficient for the transaction\"}}}', '2022-10-05 09:22:28', '2022-04-25 18:49:03'),
+<<<<<<<< HEAD:database/invoice.sql
 (4, '', '2022-12-09 08:57:46', '2022-12-09 08:57:46'),
 (0, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"53284-79671090-1\",\"CheckoutRequestID\":\"ws_CO_14122022143935998705030613\",\"ResultCode\":2001,\"ResultDesc\":\"The initiator information is invalid.\"}}}', '2022-12-14 11:39:43', '2022-12-14 11:39:43'),
 (0, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"25135-33533390-1\",\"CheckoutRequestID\":\"ws_CO_14122022145507342705030613\",\"ResultCode\":2001,\"ResultDesc\":\"The initiator information is invalid.\"}}}', '2022-12-14 11:55:19', '2022-12-14 11:55:19'),
@@ -1888,6 +1924,9 @@ INSERT INTO `mpesa_callbacks` (`mpesa_callback_id`, `callback_data`, `date_modif
 (0, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"59554-81127680-1\",\"CheckoutRequestID\":\"ws_CO_14122022154213103705030613\",\"ResultCode\":1037,\"ResultDesc\":\"DS timeout user cannot be reached\"}}}', '2022-12-14 12:42:15', '2022-12-14 12:42:15'),
 (0, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"6088-81195829-1\",\"CheckoutRequestID\":\"ws_CO_14122022154507434705030613\",\"ResultCode\":8006,\"ResultDesc\":\"The security credential is locked.\"}}}', '2022-12-14 12:45:15', '2022-12-14 12:45:15'),
 (0, '{\"Body\":{\"stkCallback\":{\"MerchantRequestID\":\"8505-82332220-1\",\"CheckoutRequestID\":\"ws_CO_14122022154714244705030613\",\"ResultCode\":0,\"ResultDesc\":\"The service request is processed successfully.\",\"CallbackMetadata\":{\"Item\":[{\"Name\":\"Amount\",\"Value\":1.00},{\"Name\":\"MpesaReceiptNumber\",\"Value\":\"QLE05WKLJS\"},{\"Name\":\"Balance\"},{\"Name\":\"TransactionDate\",\"Value\":20221214154723},{\"Name\":\"PhoneNumber\",\"Value\":254705030613}]}}}}', '2022-12-14 12:47:24', '2022-12-14 12:47:24');
+========
+(4, '', '2022-12-09 08:57:46', '2022-12-09 08:57:46');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -1912,7 +1951,11 @@ CREATE TABLE `mpesa_payments` (
   `ResultCode` varchar(60) DEFAULT NULL,
   `Balance` double DEFAULT NULL,
   `ResultDesc` text DEFAULT NULL,
+<<<<<<<< HEAD:database/invoice.sql
   `Org_id` varchar(200) DEFAULT NULL,
+========
+  `org_id` varchar(200) DEFAULT NULL,
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
   `payment_status` enum('Paid','Unpaid') NOT NULL DEFAULT 'Unpaid',
   `date_modified` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `time_stamp` timestamp NOT NULL DEFAULT current_timestamp()
@@ -1922,6 +1965,7 @@ CREATE TABLE `mpesa_payments` (
 -- Dumping data for table `mpesa_payments`
 --
 
+<<<<<<<< HEAD:database/invoice.sql
 INSERT INTO `mpesa_payments` (`mpesa_payment_id`, `MerchantRequestID`, `PhoneNumber`, `TransID`, `TransactionDate`, `Amount`, `BusinessShortCode`, `BillRefNumber`, `InvoiceNumber`, `ThirdPartyTransID`, `MpesaReceiptNumber`, `CheckoutRequestID`, `MiddleName`, `ResultCode`, `Balance`, `ResultDesc`, `Org_id`, `payment_status`, `date_modified`, `time_stamp`) VALUES
 (1, '14200-7475072-1', '254711232913', NULL, '20210115102614', 10000, '522123', NULL, NULL, 'J25T15K4G9', 'PAF7N03UAL', 'ws_CO_15012021102521104732', NULL, '0', NULL, 'The service request is processed successfully', NULL, 'Unpaid', '2022-10-05 09:22:28', '2022-04-26 08:54:20'),
 (2, '29984-906700-1', '254707363851', NULL, '20210115110306', 2420, '522123', NULL, NULL, 'J26T164YMQ', 'PAF6N1K03O', 'ws_CO_15012021110541439385', NULL, '0', NULL, 'The service request is processed successfully', NULL, 'Paid', '2022-10-05 09:22:28', '2022-04-26 08:54:20'),
@@ -1934,6 +1978,12 @@ INSERT INTO `mpesa_payments` (`mpesa_payment_id`, `MerchantRequestID`, `PhoneNum
 (12, '59554-81127680-1', NULL, NULL, NULL, NULL, '208004', NULL, NULL, NULL, NULL, 'ws_CO_14122022154213103705030613', NULL, '1037', NULL, 'DS timeout user cannot be reached', '9', 'Unpaid', '2022-12-14 12:42:15', '2022-12-14 12:42:15'),
 (13, '6088-81195829-1', NULL, NULL, NULL, NULL, '208004', NULL, NULL, NULL, NULL, 'ws_CO_14122022154507434705030613', NULL, '8006', NULL, 'The security credential is locked.', '9', 'Unpaid', '2022-12-14 12:45:15', '2022-12-14 12:45:15'),
 (14, '8505-82332220-1', '254705030613', NULL, '20221214154723', 1, '208004', NULL, NULL, NULL, 'QLE05WKLJS', 'ws_CO_14122022154714244705030613', NULL, '0', NULL, 'The service request is processed successfully.', '9', 'Unpaid', '2022-12-14 12:47:24', '2022-12-14 12:47:24');
+========
+INSERT INTO `mpesa_payments` (`mpesa_payment_id`, `MerchantRequestID`, `PhoneNumber`, `TransID`, `TransactionDate`, `Amount`, `BusinessShortCode`, `BillRefNumber`, `InvoiceNumber`, `ThirdPartyTransID`, `MpesaReceiptNumber`, `CheckoutRequestID`, `MiddleName`, `ResultCode`, `Balance`, `ResultDesc`, `org_id`, `payment_status`, `date_modified`, `time_stamp`) VALUES
+(1, '14200-7475072-1', '254711232913', NULL, '20210115102614', 10000, '522123', NULL, NULL, 'J25T15K4G9', 'PAF7N03UAL', 'ws_CO_15012021102521104732', NULL, '0', NULL, 'The service request is processed successfully', '1', 'Unpaid', '2022-12-15 10:15:29', '2022-04-26 08:54:20'),
+(2, '29984-906700-1', '254707363851', NULL, '20210115110306', 2420, '522123', NULL, NULL, 'J26T164YMQ', 'PAF6N1K03O', 'ws_CO_15012021110541439385', NULL, '0', NULL, 'The service request is processed successfully', '9', 'Paid', '2022-12-15 09:50:33', '2022-04-26 08:54:20'),
+(3, NULL, NULL, NULL, NULL, NULL, '208004', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Unpaid', '2022-12-09 08:57:47', '2022-12-09 08:57:47');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -1992,10 +2042,14 @@ INSERT INTO `orders` (`order_id`, `type`, `org_id`, `parent_order`, `transaction
 (99, 'Invoice', 1, NULL, 1, 1, 3, 1, NULL, 'Long term', 'SEM/22/12/98', '1', NULL, NULL, '2022-12-12', '0', '0.00', '12000', '0', 0, '0', '12000.00', '0', 1, NULL, 120, '2023-01-07', NULL, NULL, 'jh', '2022-12-12 15:42:25', '2022-12-12', '3'),
 (100, 'Invoice', 1, NULL, 1, 1, 15, 1, NULL, 'Long term', 'SEM/22/13/99', '1', NULL, NULL, '2022-12-13', '0', '0.00', '12000', '0', 0, '0', '12000.00', '0', 1, NULL, 120, '2023-01-07', NULL, NULL, 'sasa', '2022-12-13 08:01:39', '2022-12-13', '15'),
 (101, 'Invoice', 1, NULL, 1, 1, 2, 1, NULL, 'Long term', 'SEM/22/13/100', '1', NULL, NULL, '2022-12-29', '0', '0.00', '12000', '0', 0, '0', '12000.00', '0', 1, NULL, 120, '2023-01-07', NULL, NULL, 'asdasd', '2022-12-13 08:06:17', '2022-12-13', '3'),
+<<<<<<<< HEAD:database/invoice.sql
 (102, 'Quote', 1, NULL, 1, 1, 15, 1, NULL, 'Long term', 'SEM/22/13/101', '1', NULL, NULL, '2022-12-13', '0', '0.00', '12000', '0', 0, '0', '12000.00', '0', 1, NULL, 120, '2023-01-06', NULL, NULL, 'sads', '2022-12-13 08:08:50', '2022-12-13', '15'),
 (103, 'Invoice', 0, NULL, 1, 0, 0, 1, NULL, 'Long term', 'TES/23/24/102', '1', NULL, NULL, '2023-01-24', '0', '1600.00', '11600', '0', 0, '0', '11600.00', '0', 1, NULL, 116, '2023-01-24', NULL, NULL, 'ddvfgdg', '2023-01-24 07:57:19', '2023-01-24', '0'),
 (115, 'Invoice', 21, NULL, 1, 29, 30, 1, NULL, 'Long term', 'DFG/23/24/103', '1', NULL, NULL, '2023-01-24', '0', '0.00', '0', '0', 0, '0', '', '0', 1, NULL, 0, '2023-01-24', NULL, NULL, 'ujkihjkm', '2023-01-24 08:04:27', '2023-01-24', '30'),
 (116, 'Invoice', 21, NULL, 1, 29, 30, 1, NULL, 'Long term', 'DFG/23/24/115', '1', NULL, NULL, '2023-01-24', '0', '0.00', '1000', '0', 0, '0', '1000.00', '0', 1, NULL, 10, '2023-01-24', NULL, NULL, 'ss', '2023-01-24 08:06:54', '2023-01-24', '30');
+========
+(102, 'Quote', 1, NULL, 1, 1, 15, 1, NULL, 'Long term', 'SEM/22/13/101', '1', NULL, NULL, '2022-12-13', '0', '0.00', '12000', '0', 0, '0', '12000.00', '0', 1, NULL, 120, '2023-01-06', NULL, NULL, 'sads', '2022-12-13 08:08:50', '2022-12-13', '15');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -2110,10 +2164,14 @@ INSERT INTO `order_items` (`order_item_id`, `transaction_type_id`, `store_id`, `
 (180, 1, 1, 99, 19, '1', 0, 0, 0, 12000, '12000', 0, 0, '12000', 0, NULL, NULL, NULL, 1, 0, '2022-12-12 15:42:25', '2022-12-12 15:42:25'),
 (181, 1, 1, 100, 19, '1', 0, 0, 0, 12000, '12000', 0, 0, '12000', 0, NULL, NULL, NULL, 1, 0, '2022-12-13 08:01:39', '2022-12-13 08:01:39'),
 (182, 1, 1, 101, 19, '1', 0, 0, 0, 12000, '12000', 0, 0, '12000', 0, NULL, NULL, NULL, 1, 0, '2022-12-13 08:02:31', '2022-12-13 08:02:31'),
+<<<<<<<< HEAD:database/invoice.sql
 (183, 1, 1, 102, 19, '1', 0, 0, 0, 12000, '12000', 0, 0, '12000', 0, NULL, NULL, NULL, 1, 0, '2022-12-13 08:08:50', '2022-12-13 08:08:50'),
 (0, 1, 0, 0, 0, '1', 0, 1600, 16, 10000, '10000', 0, 0, '11600', 0, NULL, NULL, NULL, 0, 0, '2023-01-24 07:57:19', '2023-01-24 07:57:19'),
 (0, 1, 21, 115, 0, '1', 0, 0, 0, 1000, '1000', 0, 0, '1000', 0, NULL, NULL, NULL, 29, 0, '2023-01-24 08:04:27', '2023-01-24 08:04:27'),
 (0, 1, 21, 116, 0, '1', 0, 0, 0, 1000, '1000', 0, 0, '1000', 0, NULL, NULL, NULL, 29, 0, '2023-01-24 08:06:32', '2023-01-24 08:06:32');
+========
+(183, 1, 1, 102, 19, '1', 0, 0, 0, 12000, '12000', 0, 0, '12000', 0, NULL, NULL, NULL, 1, 0, '2022-12-13 08:08:50', '2022-12-13 08:08:50');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 --
 -- Triggers `order_items`
@@ -2343,6 +2401,7 @@ CREATE TABLE `orgs` (
   `show_name` tinyint(1) NOT NULL DEFAULT 1,
   `item_image` varchar(160) NOT NULL DEFAULT 'default.png',
   `narrative` text DEFAULT NULL,
+  `invoice_template` varchar(200) DEFAULT NULL,
   `date_modified` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `time_stamp` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -2351,6 +2410,7 @@ CREATE TABLE `orgs` (
 -- Dumping data for table `orgs`
 --
 
+<<<<<<<< HEAD:database/invoice.sql
 INSERT INTO `orgs` (`org_id`, `parent_org`, `org_name`, `address`, `box_number`, `email`, `phone`, `active`, `currency_id`, `country_id`, `pos_mode`, `default_sp`, `mpesa_details`, `organization_type`, `commission_rate`, `kra_pin`, `vat_no`, `shift_start`, `shift_end`, `print_option`, `table_option`, `default_store`, `logo`, `show_logo`, `show_name`, `item_image`, `narrative`, `date_modified`, `time_stamp`) VALUES
 (1, NULL, 'Semeka Technologies', 'isbania', '200-100', 'semekatech@gmail.com', '0705030613', 1, 1, 119, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'logo.png', 1, 1, 'default.png', NULL, '2022-11-25 08:42:46', '2022-11-23 11:36:33'),
 (2, NULL, 'Wikwatyo Safaris', 'wer234', '3535-700', 'eric@gmail.com', '099574734764', 1, 1, 119, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'POS-JiPOS-logo.png', 1, 1, 'default.png', NULL, '2022-11-24 08:59:57', '2022-11-24 08:59:57'),
@@ -2364,6 +2424,18 @@ INSERT INTO `orgs` (`org_id`, `parent_org`, `org_name`, `address`, `box_number`,
 (10, NULL, 'Test company', 'G', 'V', 'test@gmail.com', '00800888', 1, 1, 9, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', '12', 1, 1, 'default.png', NULL, '2023-01-10 18:24:24', '2023-01-10 18:24:24'),
 (11, NULL, 'etgetg', 'd', 'd', 'tesd@gmail.com', '5464576', 1, 1, 6, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', '4.jpg', 1, 1, 'default.png', NULL, '2023-01-24 07:53:39', '2023-01-24 07:53:39'),
 (21, NULL, 'dfgdg', 'ds@gmail.com', 'ds@gmail.com', 'ds@gmail.com', '5675', 1, 1, 5, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', '4.jpg', 1, 1, 'default.png', NULL, '2023-01-24 08:03:18', '2023-01-24 08:03:18');
+========
+INSERT INTO `orgs` (`org_id`, `parent_org`, `org_name`, `address`, `box_number`, `email`, `phone`, `active`, `currency_id`, `country_id`, `pos_mode`, `default_sp`, `mpesa_details`, `organization_type`, `commission_rate`, `kra_pin`, `vat_no`, `shift_start`, `shift_end`, `print_option`, `table_option`, `default_store`, `logo`, `show_logo`, `show_name`, `item_image`, `narrative`, `invoice_template`, `date_modified`, `time_stamp`) VALUES
+(1, NULL, 'Semeka Technologies', 'isbania', '200-100', 'semekatech@gmail.com', '0705030613', 1, 1, 119, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'logo.png', 1, 1, 'default.png', NULL, '100', '2022-12-16 10:55:05', '2022-11-23 11:36:33'),
+(2, NULL, 'Wikwatyo Safaris', 'wer234', '3535-700', 'eric@gmail.com', '099574734764', 1, 1, 119, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'POS-JiPOS-logo.png', 1, 1, 'default.png', NULL, '', '2022-11-24 08:59:57', '2022-11-24 08:59:57'),
+(3, NULL, 'ada', 'jh', 'yu', 'sunnygkp10@gmail.com', '3534', 1, 1, 119, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', '_thumb', 1, 1, 'default.png', NULL, '', '2022-11-25 07:34:29', '2022-11-25 07:34:29'),
+(4, NULL, 'dsfsg', 'yuyu', 'jhjhjh', 'sdg@gmail.com', '3225346', 1, 1, 13, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'POS-JiPOS-logo.png', 1, 1, 'default.png', NULL, '', '2022-11-25 07:51:01', '2022-11-25 07:51:01'),
+(5, NULL, 'sunnygkp10@gmail.com', 'sunnygkp10@gmail.com', 'sds', 'sunnygkp10@gmail.com', '3453', 1, 1, 6, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'POS-JiPOS-logo.png', 1, 1, 'default.png', NULL, '', '2022-11-25 08:08:30', '2022-11-25 08:08:30'),
+(6, NULL, 'jhjh', 'sunnygkp10@gmail.com', 'sunnygkp10@gmail.com', 'sunnygkp10@gmail.com', '77676', 1, 1, 6, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'POS-JiPOS-logo.png', 1, 1, 'default.png', NULL, '', '2022-11-25 08:18:03', '2022-11-25 08:18:03'),
+(7, NULL, 'sunnygkp10@gmail.com', 'sunnygkp10@gmail.com', 'sdfs', 'sunnygkp10@gmail.com', '43610', 1, 1, 6, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'default.png', 1, 1, 'default.png', NULL, '', '2022-11-25 08:27:26', '2022-11-25 08:27:26'),
+(8, NULL, 'jhjhjh', 'sunnygkp10@gmail.com', 'efe', 'sunnygkp10@gmail.com', '5634645', 1, 1, 5, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', 'FB_IMG_15965612734244973.jpg', 1, 1, 'default.png', NULL, '', '2022-11-25 08:28:58', '2022-11-25 08:28:58'),
+(9, NULL, 't1@gmail.com', 't1@gmail.com', 't1@gmail.com', 't1@gmail.com', '3', 1, 1, 16, 1, 'no', NULL, 'Other', 0, NULL, NULL, NULL, NULL, 'Both', 'Open', 'system_store', '12', 1, 1, 'default.png', NULL, '', '2022-12-12 13:07:25', '2022-12-12 13:07:25');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -3324,20 +3396,31 @@ CREATE TABLE `subscriptions` (
   `amount` varchar(200) NOT NULL,
   `start` varchar(200) NOT NULL,
   `expiry` varchar(200) NOT NULL,
+<<<<<<<< HEAD:database/invoice.sql
   `reference` varchar(200) DEFAULT NULL,
   `status` int(100) NOT NULL DEFAULT 1
+========
+  `status` int(100) NOT NULL DEFAULT 1,
+  `reference` varchar(200) DEFAULT NULL
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `subscriptions`
 --
 
+<<<<<<<< HEAD:database/invoice.sql
 INSERT INTO `subscriptions` (`id`, `org_id`, `amount`, `start`, `expiry`, `reference`, `status`) VALUES
 (1, '1', '1', '2022-12-13 12:09:05pm', '2024-01-03 12:46:16pm', NULL, 1),
 (2, '9', '1', '2022-12-14 03:47:14pm', '2023-08-09 02:07:25pm', '8505-82332220-1', 1),
 (3, '0', '0', '2023-01-10 06:24:25pm', '2023-01-17 06:24:25pm', NULL, 1),
 (4, '0', '0', '2023-01-24 08:53:39am', '2023-01-31 08:53:39am', NULL, 1),
 (5, '21', '0', '2023-01-24 09:03:18am', '2023-01-31 09:03:18am', NULL, 1);
+========
+INSERT INTO `subscriptions` (`id`, `org_id`, `amount`, `start`, `expiry`, `status`, `reference`) VALUES
+(1, '1', '1', '2022-12-13 12:09:05pm', '2024-01-03 12:46:16pm', 1, 'sds'),
+(2, '9', '1000', '2022-12-12 04:37:52pm', '2023-02-10 02:07:25pm', 1, 'sds');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -3668,12 +3751,17 @@ INSERT INTO `sys_logs` (`sys_log_id`, `event_name`, `computer`, `operator`, `sou
 (221, 'login', '{\"hostname\" : \"KINARA\" , \"os\" : \"Windows NT KINARA 10.0 build 19044 (Windows 10) AMD64\" }', '1', '', '', NULL, NULL, '2022-12-12 12:12:33', NULL, NULL, NULL, '2022-12-12 14:53:33'),
 (222, 'login', '{\"hostname\" : \"KINARA\" , \"os\" : \"Windows NT KINARA 10.0 build 19044 (Windows 10) AMD64\" }', '1', '', '', NULL, NULL, '2022-12-13 05:12:18', NULL, NULL, NULL, '2022-12-13 07:46:18'),
 (223, 'edit_item', '{\"hostname\" : \"KINARA\" , \"os\" : \"Windows NT KINARA 10.0 build 19044 (Windows 10) AMD64\" }', '1', 'items', 'george@gmail.com', '17', NULL, '2022-12-13 07:12:45', NULL, '{\"buying_price\":\"100000.00\",\"marked_price\":\"\",\"selling_price\":\"\"}', '{\"item_name\":\"project management system\",\"org_id\":\"1\",\"supplier_id\":null,\"manufacturer\":null,\"purchase_date\":null,\"category_id\":null,\"unit_id\":\"\",\"brand_id\":\"\",\"brand_model_id\":\"\",\"attribute_id\":\"null\",\"tax_type_id\":\"2\",\"buying_price\":\"100000.00\",\"marked_price\":\"\",\"selling_price\":\"\",\"color_id\":\"\",\"barcode\":\"\",\"serial_number\":\"\",\"for_sale\":\"\",\"for_purchase\":\"\",\"for_bar\":\"\",\"narrative\":\"\",\"availability\":\"\",\"available_qty\":\"\",\"reorder_level\":\"\",\"active\":\"1\"}', '2022-12-13 07:57:45'),
+<<<<<<<< HEAD:database/invoice.sql
 (0, 'login', '{\"hostname\" : \"rs2.noc254.com\" , \"os\" : \"Linux rs2.noc254.com 3.10.0-962.3.2.lve1.5.66.el7.x86_64 #1 SMP Mon Feb 7 15:53:01 UTC 2022 x86_64\" }', '13', '', '', NULL, NULL, '2022-12-14 08:12:31', NULL, NULL, NULL, '2022-12-14 11:15:31'),
 (0, 'login', '{\"hostname\" : \"rs2.noc254.com\" , \"os\" : \"Linux rs2.noc254.com 3.10.0-962.3.2.lve1.5.66.el7.x86_64 #1 SMP Mon Feb 7 15:53:01 UTC 2022 x86_64\" }', '13', '', '', NULL, NULL, '2022-12-14 08:12:58', NULL, NULL, NULL, '2022-12-14 11:38:58'),
 (0, 'login', '{\"hostname\" : \"rs2.noc254.com\" , \"os\" : \"Linux rs2.noc254.com 3.10.0-962.3.2.lve1.5.66.el7.x86_64 #1 SMP Mon Feb 7 15:53:01 UTC 2022 x86_64\" }', '0', '', '', NULL, NULL, '2023-01-10 15:01:41', NULL, NULL, NULL, '2023-01-10 18:24:41'),
 (0, 'login', '{\"hostname\" : \"DESKTOP-L6ENQS7\" , \"os\" : \"Windows NT DESKTOP-L6ENQS7 10.0 build 19044 (Windows 10) AMD64\" }', '0', '', '', NULL, NULL, '2023-01-24 05:01:46', NULL, NULL, NULL, '2023-01-24 07:53:46'),
 (0, 'delete_user', '{\"hostname\" : \"DESKTOP-L6ENQS7\" , \"os\" : \"Windows NT DESKTOP-L6ENQS7 10.0 build 19044 (Windows 10) AMD64\" }', '0', 'entitys', 'tesd@gmail.com', '18', NULL, '2023-01-24 05:01:55', NULL, '{\"entity_id\":\"18\",\"pin\":null,\"org_id\":\"0\",\"sub_department_id\":\"0\",\"activation_code\":null,\"entity_name\":\"Customer\",\"password\":\"$2y$10$BocGulnuNy0ug6XYpnoEoOskCca8JC99J5aAPz1mvRvNn3UrO3D4i\",\"email\":\"yht@df.vom\",\"firstname\":\"wrwr\",\"company_name\":\"werwr\",\"secondname\":\"\",\"lastname\":\"\",\"phone\":\"769876\",\"gender\":null,\"dob\":null,\"id_passport\":\"67896\",\"active\":\"1\",\"status_id\":null,\"system_role\":\"4\",\"super_user\":\"0\",\"profile_picture\":\"default.png\",\"entity_address\":null,\"loyalty_points\":\"0\",\"credit_limit\":\"0\",\"nationality\":null,\"occupation\":null,\"country_id\":null,\"currency_id\":\"1\",\"kra_pin\":\"iy\",\"contact_person_name1\":null,\"contact_person_phone1\":null,\"contact_person_email1\":null,\"contact_person_name2\":null,\"contact_person_address1\":null,\"contact_person_phone2\":null,\"contact_person_email2\":null,\"contact_person_address2\":null,\"date_modified\":\"2023-01-24 10:56:30\",\"time_stamp\":\"2023-01-24 10:56:30\"}', '{\"entity_id\":\"18\",\"pin\":null,\"org_id\":\"0\",\"sub_department_id\":\"0\",\"activation_code\":null,\"entity_name\":\"Customer\",\"password\":\"$2y$10$BocGulnuNy0ug6XYpnoEoOskCca8JC99J5aAPz1mvRvNn3UrO3D4i\",\"email\":\"yht@df.vom\",\"firstname\":\"wrwr\",\"company_name\":\"werwr\",\"secondname\":\"\",\"lastname\":\"\",\"phone\":\"769876\",\"gender\":null,\"dob\":null,\"id_passport\":\"67896\",\"active\":\"1\",\"status_id\":null,\"system_role\":\"4\",\"super_user\":\"0\",\"profile_picture\":\"default.png\",\"entity_address\":null,\"loyalty_points\":\"0\",\"credit_limit\":\"0\",\"nationality\":null,\"occupation\":null,\"country_id\":null,\"currency_id\":\"1\",\"kra_pin\":\"iy\",\"contact_person_name1\":null,\"contact_person_phone1\":null,\"contact_person_email1\":null,\"contact_person_name2\":null,\"contact_person_address1\":null,\"contact_person_phone2\":null,\"contact_person_email2\":null,\"contact_person_address2\":null,\"date_modified\":\"2023-01-24 10:56:30\",\"time_stamp\":\"2023-01-24 10:56:30\"}', '2023-01-24 07:59:55'),
 (0, 'login', '{\"hostname\" : \"DESKTOP-L6ENQS7\" , \"os\" : \"Windows NT DESKTOP-L6ENQS7 10.0 build 19044 (Windows 10) AMD64\" }', '29', '', '', NULL, NULL, '2023-01-24 06:01:24', NULL, NULL, NULL, '2023-01-24 08:03:24');
+========
+(224, 'login', '{\"hostname\" : \"KINARA\" , \"os\" : \"Windows NT KINARA 10.0 build 19044 (Windows 10) AMD64\" }', '1', '', '', NULL, NULL, '2022-12-15 08:12:54', NULL, NULL, NULL, '2022-12-15 10:03:54'),
+(225, 'login', '{\"hostname\" : \"KINARA\" , \"os\" : \"Windows NT KINARA 10.0 build 19044 (Windows 10) AMD64\" }', '1', '', '', NULL, NULL, '2022-12-16 08:12:10', NULL, NULL, NULL, '2022-12-16 10:25:10');
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 -- --------------------------------------------------------
 
@@ -4438,6 +4526,36 @@ DROP TABLE IF EXISTS `vw_accounts`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_accounts`  AS SELECT `a`.`account_id` AS `account_id`, `a`.`org_id` AS `org_id`, `a`.`account_type_id` AS `account_type_id`, `a`.`subaccount_type_id` AS `subaccount_type_id`, `a`.`account_code` AS `account_code`, `a`.`account_name` AS `account_name`, `a`.`opening_balance` AS `opening_balance`, `a`.`is_votehead` AS `is_votehead`, `a`.`is_studentaccount` AS `is_studentaccount`, `a`.`is_key` AS `is_key`, `a`.`student_id` AS `student_id`, `a`.`table_id` AS `table_id`, `a`.`table_name` AS `table_name`, `a`.`active` AS `active`, `a`.`narrative` AS `narrative`, `a`.`created_by` AS `created_by`, `a`.`time_stamp` AS `time_stamp`, `b`.`subaccount_type_name` AS `subaccount_type_name`, `b`.`subaccount_type_code` AS `subaccount_type_code`, `b`.`is_paymentmode` AS `is_paymentmode`, `c`.`account_type_name` AS `account_type_name`, `c`.`account_type_code` AS `account_type_code`, `d`.`firstname` AS `firstname`, `d`.`secondname` AS `secondname`, `d`.`lastname` AS `lastname`, `d`.`email` AS `email`, `d`.`phone` AS `phone` FROM (((`accounts` `a` left join `subaccount_types` `b` on(`a`.`subaccount_type_id` = `b`.`subaccount_type_id`)) join `account_types` `c` on(`a`.`account_type_id` = `c`.`account_type_id`)) left join `entitys` `d` on(`a`.`created_by` = `d`.`entity_id`))  ;
 
+<<<<<<<< HEAD:database/invoice.sql
+========
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_balances`
+--
+DROP TABLE IF EXISTS `vw_balances`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_balances`  AS SELECT `a`.`voucher_id` AS `voucher_id`, `a`.`org_id` AS `org_id`, `a`.`account_id` AS `account_id`, `a`.`account_type_id` AS `account_type_id`, `a`.`subaccount_type_id` AS `subaccount_type_id`, `a`.`fiscal_year_id` AS `fiscal_year_id`, `a`.`term_id` AS `term_id`, `a`.`student_id` AS `student_id`, `a`.`table_id` AS `table_id`, `a`.`table_name` AS `table_name`, `a`.`account_code` AS `account_code`, `a`.`voucher_code` AS `voucher_code`, `a`.`reference` AS `reference`, `a`.`voucher_amount` AS `voucher_amount`, `a`.`voucher_type` AS `voucher_type`, `a`.`opening_closing_balance` AS `opening_closing_balance`, `a`.`transaction_date` AS `transaction_date`, `a`.`is_duplicate` AS `is_duplicate`, `a`.`is_ignore` AS `is_ignore`, `a`.`narrative` AS `narrative`, `a`.`created_by` AS `created_by`, `a`.`approved_by` AS `approved_by`, `a`.`time_stamp` AS `time_stamp`, `b`.`account_name` AS `account_name`, `b`.`subaccount_type_name` AS `subaccount_type_name`, `b`.`is_studentaccount` AS `is_studentaccount` FROM (`vouchers` `a` join `vw_accounts` `b` on(`a`.`account_id` = `b`.`account_id`)) WHERE `b`.`is_studentaccount` = 1111  ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_general_ledger`
+--
+DROP TABLE IF EXISTS `vw_general_ledger`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_general_ledger`  AS SELECT `a`.`voucher_id` AS `voucher_id`, `a`.`org_id` AS `org_id`, `a`.`term_id` AS `term_id`, `a`.`shift_id` AS `shift_id`, `a`.`account_id` AS `account_id`, `a`.`account_type_id` AS `account_type_id`, `a`.`subaccount_type_id` AS `subaccount_type_id`, `a`.`fiscal_year_id` AS `fiscal_year_id`, `a`.`customer_supplier_id` AS `customer_supplier_id`, `a`.`student_id` AS `student_id`, `a`.`is_paid` AS `is_paid`, `a`.`table_id` AS `table_id`, `a`.`table_name` AS `table_name`, `a`.`account_code` AS `account_code`, `a`.`voucher_code` AS `voucher_code`, `a`.`voucher_amount` AS `voucher_amount`, `a`.`voucher_balance` AS `voucher_balance`, `a`.`voucher_type` AS `voucher_type`, `a`.`voucher_category` AS `voucher_category`, `a`.`opening_closing_balance` AS `opening_closing_balance`, `a`.`transaction_date` AS `transaction_date`, `a`.`narrative` AS `narrative`, `a`.`created_by` AS `created_by`, `a`.`approved_by` AS `approved_by`, `a`.`time_stamp` AS `time_stamp`, `b`.`subaccount_type_name` AS `subaccount_type_name`, `b`.`subaccount_type_code` AS `subaccount_type_code`, `b`.`is_paymentmode` AS `is_paymentmode`, `c`.`account_type_name` AS `account_type_name`, `c`.`account_type_code` AS `account_type_code`, `d`.`account_name` AS `account_name`, `d`.`is_studentaccount` AS `is_studentaccount`, `e`.`firstname` AS `firstname`, `e`.`secondname` AS `secondname`, `e`.`lastname` AS `lastname`, `e`.`email` AS `email`, `e`.`phone` AS `phone` FROM ((((`vouchers` `a` left join `subaccount_types` `b` on(`a`.`subaccount_type_id` = `b`.`subaccount_type_id`)) join `account_types` `c` on(`a`.`account_type_id` = `c`.`account_type_id`)) join `accounts` `d` on(`a`.`account_id` = `d`.`account_id`)) left join `entitys` `e` on(`a`.`created_by` = `e`.`entity_id`))  ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_my_close_day`
+--
+DROP TABLE IF EXISTS `vw_my_close_day`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_my_close_day`  AS SELECT `order_items`.`order_item_id` AS `order_item_id`, `order_items`.`order_id` AS `order_id`, `order_items`.`item_id` AS `item_id`, `order_items`.`qty` AS `qty`, `order_items`.`tax_id` AS `tax_id`, `order_items`.`rate` AS `rate`, `order_items`.`amount` AS `amount`, `items`.`item_name` AS `item_name`, `items`.`marked_price` AS `marked_price`, `items`.`imei_one` AS `imei_one`, `items`.`imei_two` AS `imei_two`, `items`.`color_id` AS `color_id`, `items`.`capacity` AS `capacity`, `items`.`brand_id` AS `brand_id`, `items`.`brand_model_id` AS `brand_model_id`, `brands`.`brand_name` AS `brand_name`, `colors`.`color_name` AS `color_name`, `brand_models`.`model_name` AS `model_name`, `orders`.`org_id` AS `org_id`, `orders`.`transaction_type_id` AS `transaction_type_id`, `orders`.`entity_id` AS `entity_id`, `orders`.`customer_supplier_id` AS `customer_supplier_id`, `orders`.`payment_mode_id` AS `payment_mode_id`, `orders`.`bill_no` AS `bill_no`, `orders`.`date_time` AS `date_time`, `orders`.`tax_charge` AS `tax_charge`, `orders`.`net_amount` AS `net_amount`, `orders`.`discount` AS `discount`, `orders`.`paid_status` AS `paid_status`, `orders`.`paying_balance` AS `paying_balance`, `orders`.`change_return` AS `change_return`, `orders`.`date_modified` AS `date_modified`, `orders`.`time_stamp` AS `time_stamp`, `transaction_types`.`transaction_type_name` AS `transaction_type_name`, concat(ifnull(`entitys`.`firstname`,''),' ',ifnull(`entitys`.`secondname`,''),' ',ifnull(`entitys`.`lastname`,'')) AS `customer_name`, `payment_modes`.`payment_mode_name` AS `payment_mode_name` FROM ((((((((`order_items` join `items` on(`items`.`item_id` = `order_items`.`item_id`)) left join `brands` on(`brands`.`brand_id` = `items`.`brand_id`)) left join `colors` on(`colors`.`color_id` = `items`.`color_id`)) left join `brand_models` on(`brand_models`.`brand_model_id` = `items`.`brand_model_id`)) join `orders` on(`orders`.`order_id` = `order_items`.`order_id`)) left join `transaction_types` on(`transaction_types`.`transaction_type_id` = `orders`.`transaction_type_id`)) left join `entitys` on(`entitys`.`entity_id` = `orders`.`customer_supplier_id`)) left join `payment_modes` on(`payment_modes`.`payment_mode_id` = `orders`.`payment_mode_id`))  ;
+
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 --
 -- Indexes for dumped tables
 --
@@ -4446,7 +4564,149 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- Indexes for table `entitys`
 --
 ALTER TABLE `entitys`
+<<<<<<<< HEAD:database/invoice.sql
   ADD PRIMARY KEY (`entity_id`);
+========
+  ADD PRIMARY KEY (`entity_id`),
+  ADD UNIQUE KEY `pin` (`pin`),
+  ADD KEY `FK_entitys_sub_department` (`sub_department_id`),
+  ADD KEY `FK_entitys_orgs` (`org_id`);
+
+--
+-- Indexes for table `expenses`
+--
+ALTER TABLE `expenses`
+  ADD PRIMARY KEY (`expense_id`);
+
+--
+-- Indexes for table `expense_types`
+--
+ALTER TABLE `expense_types`
+  ADD PRIMARY KEY (`expense_type_id`);
+
+--
+-- Indexes for table `fiscal_years`
+--
+ALTER TABLE `fiscal_years`
+  ADD PRIMARY KEY (`fiscal_year_id`);
+
+--
+-- Indexes for table `incomes`
+--
+ALTER TABLE `incomes`
+  ADD PRIMARY KEY (`income_id`);
+
+--
+-- Indexes for table `income_payments`
+--
+ALTER TABLE `income_payments`
+  ADD PRIMARY KEY (`income_payment_id`);
+
+--
+-- Indexes for table `invoice_templates`
+--
+ALTER TABLE `invoice_templates`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `items`
+--
+ALTER TABLE `items`
+  ADD PRIMARY KEY (`item_id`);
+
+--
+-- Indexes for table `items_import`
+--
+ALTER TABLE `items_import`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `items_store`
+--
+ALTER TABLE `items_store`
+  ADD PRIMARY KEY (`item_store_id`),
+  ADD UNIQUE KEY `uq_store_item` (`store_id`,`item_id`);
+
+--
+-- Indexes for table `items_three`
+--
+ALTER TABLE `items_three`
+  ADD PRIMARY KEY (`item_id`);
+
+--
+-- Indexes for table `items_two`
+--
+ALTER TABLE `items_two`
+  ADD PRIMARY KEY (`item_id`);
+
+--
+-- Indexes for table `item_batches`
+--
+ALTER TABLE `item_batches`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `item_ledger`
+--
+ALTER TABLE `item_ledger`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `item_recipe_items`
+--
+ALTER TABLE `item_recipe_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `item_requests`
+--
+ALTER TABLE `item_requests`
+  ADD PRIMARY KEY (`item_request_id`);
+
+--
+-- Indexes for table `item_returned`
+--
+ALTER TABLE `item_returned`
+  ADD PRIMARY KEY (`item_return_id`);
+
+--
+-- Indexes for table `item_single`
+--
+ALTER TABLE `item_single`
+  ADD PRIMARY KEY (`item_single_id`);
+
+--
+-- Indexes for table `item_status`
+--
+ALTER TABLE `item_status`
+  ADD PRIMARY KEY (`item_status_id`);
+
+--
+-- Indexes for table `item_wastes`
+--
+ALTER TABLE `item_wastes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `loan_types`
+--
+ALTER TABLE `loan_types`
+  ADD PRIMARY KEY (`loan_type_id`);
+
+--
+-- Indexes for table `movement_records`
+--
+ALTER TABLE `movement_records`
+  ADD PRIMARY KEY (`movement_record_id`),
+  ADD KEY `FK_movement_records_orgs` (`org_id`),
+  ADD KEY `FK_movement_records_entitys` (`entity_id`);
+
+--
+-- Indexes for table `mpesa_callbacks`
+--
+ALTER TABLE `mpesa_callbacks`
+  ADD PRIMARY KEY (`mpesa_callback_id`);
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 --
 -- Indexes for table `mpesa_payments`
@@ -4473,6 +4733,163 @@ ALTER TABLE `subscriptions`
   ADD PRIMARY KEY (`id`);
 
 --
+<<<<<<<< HEAD:database/invoice.sql
+========
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`role_id`);
+
+--
+-- Indexes for table `rooms`
+--
+ALTER TABLE `rooms`
+  ADD PRIMARY KEY (`room_id`);
+
+--
+-- Indexes for table `rooms_booked`
+--
+ALTER TABLE `rooms_booked`
+  ADD PRIMARY KEY (`booked_room_id`);
+
+--
+-- Indexes for table `room_types`
+--
+ALTER TABLE `room_types`
+  ADD PRIMARY KEY (`room_type_id`);
+
+--
+-- Indexes for table `sms`
+--
+ALTER TABLE `sms`
+  ADD PRIMARY KEY (`sms_id`);
+
+--
+-- Indexes for table `sms_credit`
+--
+ALTER TABLE `sms_credit`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sms_in`
+--
+ALTER TABLE `sms_in`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sms_templates`
+--
+ALTER TABLE `sms_templates`
+  ADD PRIMARY KEY (`template_id`);
+
+--
+-- Indexes for table `stations`
+--
+ALTER TABLE `stations`
+  ADD PRIMARY KEY (`station_id`),
+  ADD KEY `FK_stations_org_id` (`org_id`),
+  ADD KEY `p_phone` (`primary_phone`),
+  ADD KEY `p_email` (`primary_email`),
+  ADD KEY `p_lat` (`latitude`),
+  ADD KEY `p_long` (`longitude`),
+  ADD KEY `FK_stations_cat` (`category_id`);
+
+--
+-- Indexes for table `status`
+--
+ALTER TABLE `status`
+  ADD PRIMARY KEY (`status_id`);
+
+--
+-- Indexes for table `stocks`
+--
+ALTER TABLE `stocks`
+  ADD PRIMARY KEY (`stock_id`);
+
+--
+-- Indexes for table `stock_lines`
+--
+ALTER TABLE `stock_lines`
+  ADD PRIMARY KEY (`stock_line_id`),
+  ADD UNIQUE KEY `uq_stock_line` (`stock_id`,`item_id`);
+
+--
+-- Indexes for table `stock_movement`
+--
+ALTER TABLE `stock_movement`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `subaccount_types`
+--
+ALTER TABLE `subaccount_types`
+  ADD PRIMARY KEY (`subaccount_type_id`);
+
+--
+-- Indexes for table `subscriptions`
+--
+ALTER TABLE `subscriptions`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sub_departments`
+--
+ALTER TABLE `sub_departments`
+  ADD PRIMARY KEY (`sub_department_id`),
+  ADD KEY `FK_sub_departments_org_id` (`org_id`),
+  ADD KEY `FK_sub_departments_department_id` (`department_id`);
+
+--
+-- Indexes for table `support`
+--
+ALTER TABLE `support`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sys_emailed`
+--
+ALTER TABLE `sys_emailed`
+  ADD PRIMARY KEY (`sys_emailed_id`);
+
+--
+-- Indexes for table `sys_emails`
+--
+ALTER TABLE `sys_emails`
+  ADD PRIMARY KEY (`sys_email_id`);
+
+--
+-- Indexes for table `sys_logs`
+--
+ALTER TABLE `sys_logs`
+  ADD PRIMARY KEY (`sys_log_id`);
+
+--
+-- Indexes for table `sys_modules`
+--
+ALTER TABLE `sys_modules`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tax_types`
+--
+ALTER TABLE `tax_types`
+  ADD PRIMARY KEY (`tax_type_id`),
+  ADD UNIQUE KEY `tax_type_name` (`tax_type_name`);
+
+--
+-- Indexes for table `terms`
+--
+ALTER TABLE `terms`
+  ADD PRIMARY KEY (`id`);
+
+--
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -4480,19 +4897,187 @@ ALTER TABLE `subscriptions`
 -- AUTO_INCREMENT for table `entitys`
 --
 ALTER TABLE `entitys`
+<<<<<<<< HEAD:database/invoice.sql
   MODIFY `entity_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+========
+  MODIFY `entity_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `expenses`
+--
+ALTER TABLE `expenses`
+  MODIFY `expense_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `expense_types`
+--
+ALTER TABLE `expense_types`
+  MODIFY `expense_type_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `fiscal_years`
+--
+ALTER TABLE `fiscal_years`
+  MODIFY `fiscal_year_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `incomes`
+--
+ALTER TABLE `incomes`
+  MODIFY `income_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `income_payments`
+--
+ALTER TABLE `income_payments`
+  MODIFY `income_payment_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `invoice_templates`
+--
+ALTER TABLE `invoice_templates`
+  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `items`
+--
+ALTER TABLE `items`
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `items_import`
+--
+ALTER TABLE `items_import`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `items_store`
+--
+ALTER TABLE `items_store`
+  MODIFY `item_store_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `items_three`
+--
+ALTER TABLE `items_three`
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `items_two`
+--
+ALTER TABLE `items_two`
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1063;
+
+--
+-- AUTO_INCREMENT for table `item_batches`
+--
+ALTER TABLE `item_batches`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `item_ledger`
+--
+ALTER TABLE `item_ledger`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=124;
+
+--
+-- AUTO_INCREMENT for table `item_recipe_items`
+--
+ALTER TABLE `item_recipe_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `item_requests`
+--
+ALTER TABLE `item_requests`
+  MODIFY `item_request_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `item_returned`
+--
+ALTER TABLE `item_returned`
+  MODIFY `item_return_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `item_single`
+--
+ALTER TABLE `item_single`
+  MODIFY `item_single_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `item_status`
+--
+ALTER TABLE `item_status`
+  MODIFY `item_status_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `item_wastes`
+--
+ALTER TABLE `item_wastes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `loan_types`
+--
+ALTER TABLE `loan_types`
+  MODIFY `loan_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `movement_records`
+--
+ALTER TABLE `movement_records`
+  MODIFY `movement_record_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `mpesa_callbacks`
+--
+ALTER TABLE `mpesa_callbacks`
+  MODIFY `mpesa_callback_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 --
 -- AUTO_INCREMENT for table `mpesa_payments`
 --
 ALTER TABLE `mpesa_payments`
+<<<<<<<< HEAD:database/invoice.sql
   MODIFY `mpesa_payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+========
+  MODIFY `mpesa_payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
+<<<<<<<< HEAD:database/invoice.sql
   MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=117;
+========
+  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+
+--
+-- AUTO_INCREMENT for table `order_items`
+--
+ALTER TABLE `order_items`
+  MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=184;
+
+--
+-- AUTO_INCREMENT for table `order_payments`
+--
+ALTER TABLE `order_payments`
+  MODIFY `order_payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `order_print_items`
+--
+ALTER TABLE `order_print_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+
+--
+-- AUTO_INCREMENT for table `order_purchases`
+--
+ALTER TABLE `order_purchases`
+  MODIFY `order_purchase_id` int(11) NOT NULL AUTO_INCREMENT;
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 
 --
 -- AUTO_INCREMENT for table `orgs`
@@ -4503,8 +5088,175 @@ ALTER TABLE `orgs`
 --
 -- AUTO_INCREMENT for table `subscriptions`
 --
+<<<<<<<< HEAD:database/invoice.sql
 ALTER TABLE `subscriptions`
   MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+========
+ALTER TABLE `package_types`
+  MODIFY `package_type_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `payments`
+--
+ALTER TABLE `payments`
+  MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `payment_modes`
+--
+ALTER TABLE `payment_modes`
+  MODIFY `payment_mode_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `petty_cash`
+--
+ALTER TABLE `petty_cash`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `rooms`
+--
+ALTER TABLE `rooms`
+  MODIFY `room_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+
+--
+-- AUTO_INCREMENT for table `rooms_booked`
+--
+ALTER TABLE `rooms_booked`
+  MODIFY `booked_room_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `room_types`
+--
+ALTER TABLE `room_types`
+  MODIFY `room_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `sms`
+--
+ALTER TABLE `sms`
+  MODIFY `sms_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+
+--
+-- AUTO_INCREMENT for table `sms_credit`
+--
+ALTER TABLE `sms_credit`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `sms_in`
+--
+ALTER TABLE `sms_in`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sms_templates`
+--
+ALTER TABLE `sms_templates`
+  MODIFY `template_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `stations`
+--
+ALTER TABLE `stations`
+  MODIFY `station_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `status`
+--
+ALTER TABLE `status`
+  MODIFY `status_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `stocks`
+--
+ALTER TABLE `stocks`
+  MODIFY `stock_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `stock_lines`
+--
+ALTER TABLE `stock_lines`
+  MODIFY `stock_line_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=304;
+
+--
+-- AUTO_INCREMENT for table `stock_movement`
+--
+ALTER TABLE `stock_movement`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `subaccount_types`
+--
+ALTER TABLE `subaccount_types`
+  MODIFY `subaccount_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+
+--
+-- AUTO_INCREMENT for table `subscriptions`
+--
+ALTER TABLE `subscriptions`
+  MODIFY `id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `sub_departments`
+--
+ALTER TABLE `sub_departments`
+  MODIFY `sub_department_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `support`
+--
+ALTER TABLE `support`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sys_emailed`
+--
+ALTER TABLE `sys_emailed`
+  MODIFY `sys_emailed_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `sys_emails`
+--
+ALTER TABLE `sys_emails`
+  MODIFY `sys_email_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `sys_logs`
+--
+ALTER TABLE `sys_logs`
+  MODIFY `sys_log_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=226;
+
+--
+-- AUTO_INCREMENT for table `sys_modules`
+--
+ALTER TABLE `sys_modules`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `tax_types`
+--
+ALTER TABLE `tax_types`
+  MODIFY `tax_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `terms`
+--
+ALTER TABLE `terms`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+>>>>>>>> 6f2c16559857731bac6f0e5880cb4242136e423c:database/invoice_system (2).sql
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
