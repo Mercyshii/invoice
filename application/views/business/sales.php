@@ -50,7 +50,7 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('sale_view')) : ?>
+   
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
@@ -71,7 +71,7 @@ $CI = &get_instance();
                                         <table id="data_table" class="table table-striped jambo_table example1 data">
                                             <thead>
                                                 <tr class="headings">
-                                                    <th>Invoice #</th>
+                                                    <th>Invoice No</th>
                                                     <th>Client</th>
                                                     <th>Total</th>
                                                     <th>Pending Amount</th>
@@ -96,7 +96,6 @@ $CI = &get_instance();
                     </div>
          
 
-                <?php endif; ?>
 
                 <br />
                 <br />

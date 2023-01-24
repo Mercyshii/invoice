@@ -11,9 +11,6 @@ $profile_picture = null;
 $gender = null;
 $dob = null;
 $active = null;
-$super_user = null;
-$role_id = null;
-$role_name = null;
 $org_id = null;
 $org_name = null;
 $modified = null;
@@ -33,8 +30,7 @@ $gender = $usr->gender;
 $dob = $usr->dob;
 $active = $usr->active;
 $super_user = $usr->super_user;
-$role_id = $usr->system_role;
-$role_name = $usr->role_name;
+
 $org_id = $usr->org_id;
 $org_name = $usr->org_name;
 $modified = $usr->date_modified;
@@ -107,14 +103,8 @@ $registration = $usr->time_stamp;
                                     <td class="rm_border_top pd_right"><b><b>Active</b></b></td>
                                     <td class="rm_border_top bd_left"><?php if($active == 1) echo "Yes"; else echo "No"; ?></td>
                                 </tr>
-                                <tr>
-                                    <td class="rm_border_top pd_right"><b><b>System Role</b></b></td>
-                                    <td class="rm_border_top bd_left"><?php echo $role_name; ?></td>
-                                </tr>
-                                <tr>
-                                    <td class="rm_border_top pd_right"><b><b>Super User</b></b></td>
-                                    <td class="rm_border_top bd_left"><?php if($super_user == 1) echo "Yes"; else echo "No"; ?></td>
-                                </tr>
+                              
+                             
                                 <tr>
                                     <td class="rm_border_top pd_right"><b><b>Last Modified</b></b></td>
                                     <td class="rm_border_top bd_left"><?php echo $modified; ?></td>

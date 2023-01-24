@@ -36,7 +36,7 @@ class Majorselects extends CI_Model
 
             roles.role_name, roles.permission,
 
-            orgs.org_name, orgs.address
+            orgs.*
 
             FROM entitys
         ', FALSE);
@@ -116,7 +116,7 @@ class Majorselects extends CI_Model
     public function system_roles()
     {
         $this->db->from('roles');
-        if($_SESSION['superuser'] != 1) $this->db->where("active = '1' ");
+        $this->db->where("active = '1' ");
         $result = $this->db->get();
         return $result->result();
     }
@@ -296,7 +296,13 @@ class Majorselects extends CI_Model
         $result = $this->db->get();
         return $result->result();
     }
-
+    public function this_invoice ($id) {
+        #country profile
+        $this->db->from('invoice_templates');
+        $this->db->where("id = '".$id."' ");
+        $result = $this->db->get();
+        return $result->result();
+    }
     public function all_currencies () {
         #get all currencies
         $this->db->from('currencies');
@@ -401,6 +407,7 @@ class Majorselects extends CI_Model
         $this->db->join('entitys', 'entitys.entity_id = items.supplier_id', 'left');
         #if($_SESSION['superuser'] == 1) $this->db->where("items.org_id = '".$_SESSION['orgid']."' ");
         $this->db->order_by('items.item_name ASC');
+        $this->db->where ('items.org_id',  $_SESSION['orgid']);
         $result = $this->db->get();
         return $result->result();
         #return $this->db->last_query();

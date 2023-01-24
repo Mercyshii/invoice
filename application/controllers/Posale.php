@@ -86,9 +86,7 @@ class Posale extends MY_Controller
         $this->session->set_userdata('referred_from', current_url());
         $this->data['page'] = 'Edit Sale ' . '#' . $id;
 
-        if (!isset($_SESSION['shop_id']))
-            $_SESSION['shop_id'] = $this->db->where("default_sp", 'yes')->get("orgs")->row('org_id');
-
+      
         $this->data['all_items'] = $this->Business_Model->all_items();
         $this->data['payment_modes'] = $this->db->where("is_paymentmode", 1)->get('vw_accounts')->result();
         $this->data['buyers'] = $this->Users_Model->business_users(4);

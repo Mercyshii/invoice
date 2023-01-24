@@ -6,12 +6,24 @@ class Order extends MY_Controller {
     function __construct()
     {
         parent::__construct();
+
+        $this->role = $_SESSION['userrole'];
+        $this->username = $this->session->userdata('username');
+        if(!isset($_SESSION['username']) ){
+            //session is not set. cancel back to login page
+            redirect(site_url('pages/logout'));
+        }
+        else{
         $this->load->model('Majorselects');
             $this->load->model('Business_Model');
             $this->load->model('Users_Model');
             $this->load->model('Inserts');
-        //$this->load->model('Order_model');
-    }
+        //$this->load->model('Order_model');\
+        $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+        if ($active==0 && isset($_SESSION['username'])) {
+            redirect(site_url('Activation/home'));
+        }
+    }}
 
     public function add_order()
 	{
@@ -20,7 +32,7 @@ class Order extends MY_Controller {
         $this->data['page'] = 'Invoices';
 
         if (!isset($_SESSION['shop_id']))
-            $_SESSION['shop_id'] = $this->db->where("default_sp", 'yes')->get("orgs")->row('org_id');
+            $_SESSION['shop_id'] = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('org_id');
 
         $this->data['all_items'] = $this->Business_Model->all_items();
         $this->data['payment_modes'] = $this->db->where("is_paymentmode", 1)->get('vw_accounts')->result();
@@ -30,14 +42,13 @@ class Order extends MY_Controller {
         //get the pos mode
         $pos = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('pos_mode');
 
-        if ($_SESSION['superuser'] == 1) {
-            #super admin
+        #super admin
             // $this->load->view('inc/pos_header', $this->data);
             $this->load->view('inc/admin_header', $this->data);
             if ($pos == 1) $this->load->view('business/pos_desktop', $this->data);
             else $this->load->view('business/pos_desktop', $this->data);
             $this->load->view('inc/footer');
-        } 
+        
  
       } 
       public function add_quote()
@@ -57,14 +68,14 @@ class Order extends MY_Controller {
           //get the pos mode
           $pos = $this->db->where("org_id", $_SESSION['orgid'])->get("orgs")->row('pos_mode');
   
-          if ($_SESSION['superuser'] == 1) {
+        
               #super admin
               // $this->load->view('inc/pos_header', $this->data);
               $this->load->view('inc/admin_header', $this->data);
               if ($pos == 1) $this->load->view('business/quote_new', $this->data);
               else $this->load->view('business/quote_new', $this->data);
               $this->load->view('inc/footer');
-          } 
+          
    
         } 
 

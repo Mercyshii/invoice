@@ -11,41 +11,42 @@ $CI = &get_instance();
 
 <?php
 $sales = $this->db->select("SUM(net_amount) as net_amount")
-->from('orders')->get()->row();
+->from('orders')->where('org_id',$_SESSION['orgid'])->get()->row();
 $today=Date("Y-m-d");
 
 $today_sales = $this->db->select("SUM(net_amount) as net_amount")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 
     $today_balance = $this->db->select("SUM(paying_balance) as paying_balance")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 
     $today_discount = $this->db->select("SUM(discount) as discount")
     ->from('orders')
-    ->WHERE('time_stamp',$today)->get()->row();
+    ->WHERE('time_stamp',$today)
+    ->where('org_id',$_SESSION['orgid'])->get()->row();
 //declarations
 $today = date('Y-m-d');
 if (isset($_SESSION['filterdate'])) {
     $today = $_SESSION['filterdate'];
 }
-//get the data queries
-
-$supplier_balances = $this->db->select_sum('paying_balance')
-    ->where('transaction_type_id IN (2,4)')
-    ->get('orders')->row('paying_balance');
 
 
-#fast moving products
-$qry = 'SELECT a.item_id, SUM(a.qty) AS tt_qty, COUNT(a.item_id) AS tt_count, b.item_name, b.barcode 
-	        FROM order_items AS a 
-                JOIN items AS b ON a.item_id = b.item_id 
-                GROUP BY a.item_id 
-                ORDER BY tt_qty DESC LIMIT 15';
-$prods = $this->db->query($qry)->result();
+
+// #fast moving products
+// $qry = 'SELECT a.item_id, SUM(a.qty) AS tt_qty, COUNT(a.item_id) AS tt_count, b.item_name, b.barcode 
+// 	        FROM order_items AS a
+//                 JOIN items AS b ON a.item_id = b.item_id 
+//                 -- WHERE a.store_id=
+//                 GROUP BY a.item_id 
+//                 ORDER BY tt_qty DESC LIMIT 15';
+// $prods = $this->db->query($qry)->result();
 
 #get profit
+$org_id=$_SESSION['orgid'];
 $get_profit = $this->db->query("SELECT
                     SUM(amount -(a.buying_price * a.qty)) AS profit,
                     b.date_time, b.paid_amount, b.paying_balance
@@ -53,29 +54,34 @@ $get_profit = $this->db->query("SELECT
                         order_items as a
                     JOIN 
                         orders as b ON b.order_id = a.order_id
+                        
                     WHERE
-                        a.transaction_type_id IN(1, 3) AND b.date_time = '$today' ")->row();
+                        a.transaction_type_id IN(1, 3) AND b.date_time = '$today' AND a.store_id='$org_id' ")->row();
 $profit = $get_profit->profit;
 
-$outbox = $this->db->where('sent', 0)->get('sms')->num_rows();
+
 
 $this->db->select('entity_id');
 $this->db->from('entitys');
-$this->db->where('currency_id',1);
+$this->db->where('system_role',4);
+$this->db->where('org_id',$_SESSION['orgid']);
 $customers= $this->db->count_all_results();		
 
 $this->db->select('item_id');
 $this->db->from('items');
+$this->db->where('org_id',$_SESSION['orgid']);
 $products= $this->db->count_all_results();
 
 $this->db->select('order_id');
 $this->db->from('orders');
 $this->db->where('paid_status',1);
+$this->db->where('org_id',$_SESSION['orgid']);
 $paid_invoices= $this->db->count_all_results();
 
 $this->db->select('order_id');
 $this->db->from('orders');
 $this->db->where('paid_status',0);
+$this->db->where('org_id',$_SESSION['orgid']);
 $unpaid_invoices= $this->db->count_all_results();
 
 
@@ -85,7 +91,7 @@ $get_unpaid = $this->db->query("SELECT
                     FROM
                         orders
                     WHERE
-                       paid_status = 0 ")->row();
+                       paid_status = 0 AND org_id='$org_id' ")->row();
 $un = $get_unpaid->pending;
 
 #get updaid
@@ -94,10 +100,13 @@ $get_paid = $this->db->query("SELECT
                     FROM
                         orders
                     WHERE
-                       paid_status = 1 ")->row();
+                       paid_status = 1 AND org_id='$org_id' ")->row();
 $paid = $get_paid->paid;
 
-
+$balance = $this->db->select("SUM(paying_balance) as paying_balance")
+->from('orders')
+->where('org_id',$_SESSION['orgid'])
+->get()->row();
 ?>
 
 <style>
@@ -115,13 +124,13 @@ $paid = $get_paid->paid;
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <h1 class="m-0 text-dark"><?= $page; ?></h1>
-                </div><!-- /.col -->
+                </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
                         <li class="breadcrumb-item active"><?= $page; ?></li>
                     </ol>
-                </div><!-- /.col -->
+                </div>
             </div><!-- /.row -->
         </div><!-- /.container-fluid -->
     </div>
@@ -143,16 +152,28 @@ $paid = $get_paid->paid;
                     ?>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-12 mb-2">
+                <div class="alert alert-success alert-dismissible" style="background:#007d76; border:none">
+                    <?php
+                     $next=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('expiry');
+          
+                    ?>
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+   Next Account Activation Before<strong> <?php echo $next ?></strong> click <a href="<?php echo base_url('activation/home')?>">here</a> to activate
+  </div>
+                </div>
+            </div>
            <!-- Tiles Begin -->
             <div class="row">
 
-                <?php if ($CI->permissions('users_view')) : ?>
+               
                     <div class="col-12 col-sm-6 col-md-3" >
-                        <div class="info-box" style="border:1px solid #F56617">
+                        <div class="info-box" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?php echo site_url('users/customers'); ?>" style="color: #000;">
+                                <a href="<?php echo site_url('business/sales'); ?>" style="color: #000;">
                                     <span class="info-box-text">Paid Invoices</span>
                                     <span class="info-box-number"><?= number_format($paid_invoices); ?></span>
                                 </a>
@@ -161,16 +182,13 @@ $paid = $get_paid->paid;
                         </div>
                         <!-- /.info-box -->
                     </div>
-                <?php endif; ?>
-                <!-- /.col -->
-
-                <?php if ($CI->permissions('bookings_view')) : ?>
+              
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?= site_url('sys/items') ?>" style="color: #000;">
+                                <a href="<?= site_url('business/sales') ?>" style="color: #000;">
                                     <span class="info-box-text">Unpaid Invoices</span>
                                     <span class="info-box-number"><?= number_format($unpaid_invoices) ?></span>
                                 </a>
@@ -179,19 +197,18 @@ $paid = $get_paid->paid;
                         </div>
                         <!-- /.info-box -->
                     </div>
-                <?php endif; ?>
+                
                 <!-- /.col -->
 
                 <!-- fix for small devices only -->
                 <div class="clearfix hidden-md-up"></div>
 
-                <?php if ($CI->permissions('payments_view')) : ?>
                     <div class="col-12 col-sm-6 col-md-3"> 
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
 
                             <div class="info-box-content">
-                            <a href="<?php echo site_url('business/sales'); ?>" style="color: #000;">
+                            <a href="<?php echo site_url('sys/payments_report'); ?>" style="color: #000;">
                                 <span class="info-box-text">Paid Amount</span>
                                 <span class="info-box-number"><?= number_format($paid); ?></span>
                 </a>
@@ -203,11 +220,11 @@ $paid = $get_paid->paid;
                     <!-- /.col -->
 
                     <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #F56617">
+                        <div class="info-box mb-3" style="border:1px solid #007d76">
                             <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-calendar"></i></span>
 
                             <div class="info-box-content">
-                                <a href="<?= site_url('users/index') ?>" style="color: #000;">
+                                <a href="<?= site_url('sys/payments_report') ?>" style="color: #000;">
                                     <span class="info-box-text">Unpaid Amount</span>
                                     <span class="info-box-number"><?= number_format($un); ?></span>
                                 </a>
@@ -218,7 +235,6 @@ $paid = $get_paid->paid;
                     </div>
                     <!-- /.col -->
 
-                <?php endif; ?>
 
             </div>
             <!-- /.row -->
@@ -228,7 +244,7 @@ $paid = $get_paid->paid;
             <div class="row">
                
          
-                <?php if ($CI->permissions('reports_view')) : ?>
+               
                     
                    
 
@@ -236,10 +252,10 @@ $paid = $get_paid->paid;
                         
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">QUICK LINKS</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">QUICK LINKS</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -257,8 +273,8 @@ $paid = $get_paid->paid;
             <div class="info-box mb-3 bg-primary elevation-1">
                <div class="info-box-content">
               
-                <span class="info-box-number">  <a  href="<?php echo site_url('sys/items'); ?>" style="color:black">
-                                        <i class="fa fa-cube"></i> New Product
+                <span class="info-box-number">  <a  href="<?php echo site_url('business/new_sale'); ?>" style="color:black">
+                                        <i class="fa fa-cube"></i> New Invoice
                                     </a></span>
               </div>
               <!-- /.info-box-content -->
@@ -268,8 +284,8 @@ $paid = $get_paid->paid;
               
               <div class="info-box-content">
                
-                <span class="info-box-number"> <a  href="<?php echo site_url('sys/categories'); ?>" style="color:black">
-                                        <i class="fa fa-tags"></i> New Categories
+                <span class="info-box-number"> <a  href="<?php echo site_url('order/add_quote'); ?>" style="color:black">
+                                        <i class="fa fa-calendar"></i> New Quote
                                     </a></span>
               </div>
               <!-- /.info-box-content -->
@@ -283,10 +299,10 @@ $paid = $get_paid->paid;
                         </div>
                         <div class="card direct-chat direct-chat-warning">
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">Daily  summary</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">Daily  summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -318,7 +334,7 @@ $paid = $get_paid->paid;
                                         <span>Overall Amount</span>
 
                                         <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $sales->paying_balance, 2) ?> </small>
+                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $balance->paying_balance, 2) ?> </small>
                                         </div>
                                     </li>
                                 </ul>
@@ -343,6 +359,7 @@ var data = google.visualization.arrayToDataTable([
       ->from('orders')
       ->where('MONTH(time_stamp)',Date("m"))
       ->where('YEAR(time_stamp)', date('Y'))
+      ->where('org_id',$_SESSION['orgid'])
       ->group_by('time_stamp')
      ->get()->result();
                  foreach ($t as $tsales) {
@@ -367,10 +384,10 @@ chart.draw(data, options);
     </script>
                         <div class="card " >
                             <div class="card-header">
-                                <h3 class="card-title" style="color: #F56617;font-weight:900">Monthly Net Sales Summary</h3>
+                                <h3 class="card-title" style="color: #007d76;font-weight:900">Monthly Net Sales Summary</h3>
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #F56617;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #F56617;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
                                 </div>
                             </div>
                             <!-- /.card-header -->
@@ -435,7 +452,7 @@ chart.draw(data,options);
      </div> -->
                   
                     
-                <?php endif; ?>
+      
 
             </div>
 

@@ -31,6 +31,10 @@ class Business extends MY_Controller
             $this->data['active_user'] = $this->Majorselects->get_user();
 
             date_default_timezone_set('Africa/Nairobi');
+            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
         }
     }
 
@@ -75,7 +79,7 @@ class Business extends MY_Controller
         $this->load->view('business/sales', $this->data);
         $this->load->view('inc/footer');
     }
-    public function all_sales()
+    public function all_sale()
     {
         // Datatables Variables
         $draw = intval($this->input->get("draw"));
@@ -83,15 +87,17 @@ class Business extends MY_Controller
         $length = intval($this->input->get("length"));
 
         $sales = $this->Business_Model->sales();
-        $org = $this->db->where('org_id', 1)->get('orgs')->row();
+        $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $data = array();
         foreach ($sales as $r) {
+            
             // $narrative = $r->narrative;
             $current=date("Y-m-d");
             // $active = ($r->active == 1 ? "True" : "False");
             if ($r->paid_status == 1)
                 $paid = '<label style="color:#99cc33">Paid</label>';
      
+
               elseif($r->paid_status == 0 && $r->date_due<$current) 
            {
             $paid = '<label " style="color:red">Overdue</label>';
@@ -112,11 +118,12 @@ if($r->paying_balance != 0){
             if ($r->discount != null || $r->discount != '') $discount = $r->discount;
 
             $delete = null;
-            if ($_SESSION['userid'] < 3) $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li>';
+            $delete = '<li><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li>';
             $captain = null;
             // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
 
             $data[] = array(
+                
                 '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '" style="color:dodgerblue"> ' . $r->bill_no . ' </a>',
                 '<a href="' . site_url('users/profile/' .$r->customer_supplier_id) . '"> ' . $r->customer_supplier_name . ' </a>',
             
@@ -135,7 +142,7 @@ if($r->paying_balance != 0){
                 //$active,
                 // <li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>
                 $r->date_due,
-                $paid,
+                // $paid,
                 // <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> Print invoice 1 </a></li>
                 // <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> Print invoice 2</a></li>
 
@@ -145,14 +152,11 @@ if($r->paying_balance != 0){
                     <ul class="dropdown-menu p-2">
         
                     '.$pay.'  
-                        <li ><a href="' . site_url('business/share_invoice/' . $r->order_id) . '">Share Via Email</a></li >
-                        '.$delete.'
+                         '.$delete.'
                        
                                  <div class="dropdown-divider"></div>
-                                 <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> View Template 1 </a></li>
-                                 <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '">View Template 2 </a></li>
-                              <li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '">View   Template  3</a></li>
-                 
+                                 <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> view </a></li>
+                       
                        
                 </div>
                         </ul>
@@ -264,36 +268,57 @@ if($r->paying_balance != 0){
  
     
 
-public function send_invoice(){
+   
+  public function send_invoice()
+  {    
+  $to=trim($_POST['email']);
+  $subject=trim($_POST['subject']);
+  $body=trim($_POST['body']);
+      $comp = $this->db->where('id', 1)->get('company')->row();
+      $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 
-    $config = Array(
-        'protocol' => 'smtp',
-        'smtp_host' => 'smtp.gmail.com',
-        'smtp_port' => 465, 
-        'smtp_user' => 'georgemuemah@gmail.com', 
-        'smtp_pass' => 'ererere',
-        'mailtype' => 'html',
-        'charset' => 'iso-8859-1',
-        'wordwrap' => TRUE
-      );
-      $from_email = "georgemuemah@gmail.com";
-      $to_email = "silamary904@gmail.com";
-              $message = 'sdsdsdssds';
-              $this->load->library('email', $config);
-            $this->email->set_newline("\r\n");
-            $this->email->from($from_email);
-            $this->email->to($to_email);
-            $this->email->subject('Resume from JobsBuddy for your Job posting');
-            $this->email->message($message);
-            if($this->email->send())
-           {
-            echo 'Email sent.';
-           }
-           else
-          {
-           show_error($this->email->print_debugger());
-          }
-  }   
+      // $this->load->config('email');
+      $this->load->library('email');
+
+      $config = array();
+      $config['useragent'] = 'CodeIgniter';
+      $config['protocol'] = $comp->mail_protocol;
+      $config['smtp_host'] = $comp->smtp_host;
+      $config['smtp_user'] = $comp->smtp_user;
+      $config['smtp_from_name'] = $org->org_name;
+      $config['smtp_pass'] = $comp->smtp_pass;
+      $config['smtp_port'] = $comp->smtp_port;
+      $config['smtp_crypto'] = $comp->smtp_crypto;
+      $config['smtp_timeout'] = 60;
+      $config['wordwrap'] = TRUE;
+      $config['wrapchars'] = 76;
+      $config['mailtype'] = 'html';
+      $config['charset'] = 'utf-8';
+      $config['validate'] = FALSE;
+      $config['priority'] = 3;
+      $config['crlf'] = "\r\n";
+      $config['newline'] = "\r\n";
+      $config['bcc_batch_mode'] = FALSE;
+      $config['bcc_batch_size'] = 200;
+      $this->email->initialize($config);
+
+      // $from = $this->config->item('smtp_user');
+      // $from = $org->email;
+      $from = $comp->smtp_user;
+      $fromName = $org->org_name;
+
+      $this->email->from($from, $fromName);
+      $this->email->to($to);
+      $this->email->subject($subject);
+      $this->email->message($body);
+      #Send mail
+      if ($this->email->send())
+          return true;
+      else {
+          echo show_error($this->email->print_debugger());
+          return false;
+      }
+  }
     public function quotes()
     {
         $this->data['page'] = 'Quotes';
@@ -303,6 +328,170 @@ public function send_invoice(){
         $this->load->view('inc/admin_header', $this->data);
         $this->load->view('business/quotes', $this->data);
         $this->load->view('inc/footer');
+    }
+    public function all_sales()
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->Business_Model->sales();
+$c=0;
+        $data = array();
+        foreach ($sales as $r) {
+         
+            // $narrative = $r->narrative;
+            // $active = ($r->active == 1 ? "True" : "False");
+            $current=date("Y-m-d");
+            if ($r->paid_status == 1){
+                $paid = '<label style="color:#99cc33">Paid</label>';
+            }
+            
+elseif($r->paid_status == 0 && $r->date_due<$current) 
+       {
+        $paid = '<label " style="color:red">Overdue</label>';
+             }  
+          elseif ($r->paid_status == 0 && $r->date_due>=$current){
+            $paid = '<label " style="color:#ff9966"> Unpaid</label>';
+          }
+        elseif($r->paid_status == 2){
+             $paid = $paid = '<label " style="color:#2192FF"> Partial</label>';
+          
+        }else{
+            $paid="no" ; 
+        } 
+        if($r->paying_balance != 0){
+            $pay = '<li ><a href="#" data-toggle="modal" data-target="#addPayment'.$r->order_id.'">Receive Payment</a></li >';            
+        }else{
+            $pay="";
+        }
+            $url = site_url('business/sales_receipt_only/' . $r->order_id);
+            $url2 = site_url('business/sales_receipt_captain/' . $r->order_id);
+            $action = "window.open('" . $url . "','receipt','width=350')";
+            $action2 = "window.open('" . $url2 . "','receipt','width=350')";
+            $void_sale = null;
+
+       
+           
+
+            $discount = 0;
+            if ($r->discount != null || $r->discount != '') $discount = $r->discount;
+
+        
+            $delete = '<li ><a href="' . site_url('delete/order/' . $r->order_id) . '"> Delete Invoice</a></li >';            
+
+            $captain = null;
+            // $captain = '<li><a href="#" onclick="' . $action2 . '" > Print Captain Order</a></li>';
+            $code=$this->db->where('org_id',$_SESSION['orgid'])->get('orgs')->row('invoice_template');
+        if ($code == 100){
+            $template = '<li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> View Invoice </a></li>';
+             }
+            
+        elseif($code==200) 
+       {
+        $template = '<li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> View Invoice</a></li>';
+       
+                }  
+        elseif($code==300){
+           
+            $template = '<li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>';
+        }else{
+            $template = '<li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>';
+       
+        }
+       
+            $data[] = array(
+             
+                '<a href="' . site_url('posale/sale_edit/'. $r->order_id) . '" style="color:dodgerblue"> ' . $r->bill_no . ' </a>',
+                '<a href="' . site_url('users/profile/' .$r->customer_supplier_id) . '"> ' . $r->customer_supplier_name . ' </a>',
+            
+                'KSH'.' ' .number_format((float)$r->net_amount, 2),
+                'KSH'.' ' .number_format((float)$r->paying_balance, 2),
+              
+                // $r->eating_table_name,
+                $r->date_time,
+              
+             
+                // number_format((float)$r->paid_amount, 2),
+                // number_format((float)$r->paying_balance, 2),
+                // number_format((float)$discount, 2),
+                // $paid,
+                //$narrative,
+                //$active,
+                // <li ><a href="' . site_url('business/sale_invoice/' . $r->order_id) . '"> View Invoice</a></li>
+                $r->date_due,
+                $paid,
+              
+                // <li ><a href="' . site_url('business/sale_invoice_print/' . $r->order_id) . '"> Print invoice 1 </a></li>
+                // <li ><a href="' . site_url('business/sale_invoice_print2/' . $r->order_id) . '"> Print invoice 2</a></li>
+ 
+                '<div class="dropdown">
+                    <button class="btn btn-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown">Action
+                    <span class="caret"></span></button>
+                    <ul class="dropdown-menu p-2">
+        
+                    '.$pay.'  
+                         '.$delete.'
+                       '.$template.'
+                                 <div class="dropdown-divider"></div>
+                                 <li ></li>
+                       
+                       
+                </div>
+                        </ul>                    
+        <div class="modal fade" id="addPayment'.$r->order_id.'" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+         <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button> -->
+                <h4 class="modal-title" id="myModalLabel">Add Payment</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <form action="'.site_url('business/pay_invoice').'" method="post">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12">
+                                <label for="">Pending Amount </label>
+                                <input type="hidden" name="invoice_id" class="form-control" value='.$r->order_id.' readonly />
+                                <input type="text" name="total_amount" class="form-control" value='.($r->paying_balance).' readonly />
+                            </div>
+                            <div class="col-md-12 col-sm-12">
+                                <label for="">Amount Paying <span class="text text-danger">*</span> </label>
+                                <input type="text" name="pay_amount" placeholder="Enter Amount" class="form-control" required />
+                            </div>
+                           
+                          
+                          
+                        </div>
+
+                        <div class="row">
+                       
+                            <div class="col-md-12" style="padding-top: 15px; margin-top: 15px;">
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                <button type="Submit" class="btn btn-primary float-right">Make Payment</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> '
+                
+
+                
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => count($sales),
+            "recordsFiltered" => count($sales),
+            "data" => $data
+        );
+        echo json_encode($output);
+        exit();
     }
     public function all_quotes()
     {
@@ -327,7 +516,7 @@ $c=0;
             $action2 = "window.open('" . $url2 . "','receipt','width=350')";
             $void_sale = null;
 
-            $this->permissions('void_sale');
+       
            
 
             $discount = 0;
@@ -1206,12 +1395,8 @@ $c=0;
     ## Place order start
     public function place_order()
     {
-        $resp = null;
-        $lastID = null;
-        $message = null;        
-        $print_option = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('print_option');
-        $org = $this->db->where('org_id',1)->get('orgs')->row();
-
+        $orgname=$this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('org_name');
+      
         // purchase /sale order type
         $order_type = $_POST['order_type'];
        
@@ -1219,30 +1404,10 @@ $c=0;
         // customer id
         $customer_supplier_id = 0; //walk-in customer by default
 
-        // get shift
-        $shiftid = null;
-        $shift = $this->db->where('active',1)->get('work_shifts')->row();
-        if($shift) $shiftid = $shift->id;
-
-        // get room
-        $roomid = null;
-        if(isset($_POST['room_id'])) $roomid = $_POST['room_id'];
-        // get room booking
-        $bookingid = null; // this is just the orderid with the transaction type of 'Room Bookings'
-        if(isset($_POST['booking_id'])) {
-            $bookingid = $_POST['booking_id'];
-            // get customerid
-            $customer_supplier_id = $this->db->where('order_id', $bookingid)->get('orders')->row('customer_supplier_id');
-        }
-
-        if(isset($_POST['complementary_sale'])) $complementary_sale = $_POST['complementary_sale'];
 
         date_default_timezone_set('Africa/Nairobi');
         $paidStatus = 0; #defult is: not paid
-        $transactionType = trim($this->input->post('transaction_type_id'));
         $c_id = trim($this->input->post('customer_id'));
-        $payment_mode_id = (isset($_POST['payment_mode_id'])) ? $_POST['payment_mode_id'] : null;
-        $other_reference = (isset($_POST['reference'])) ? $this->input->post('reference') : null;
         $tt_tax = $this->input->post('itemstax');
         $total_order = $this->input->post('total');
         $paid_amount = (isset($_POST['paid_amount'])) ? $_POST['paid_amount'] : 0;        
@@ -1257,19 +1422,18 @@ $c=0;
             $paidStatus = 0;
         }
 
-        $eating_table_id = null;
-        if ($transactionType == 1 || $transactionType == 3) $eating_table_id = $this->input->post('eating_table_id');
-
         #generate the code
         $day = date('d');
+        $year = date("y");
         $permitted_chars    = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $random_code        =  substr(str_shuffle($permitted_chars), 0, 10);
         #get last order id
         $data['last_order'] = $this->Majorselects->last_order();
-        $last_order = null;
-        foreach ($data['last_order'] as $lh_id) $last_order = $lh_id->order_id;
-        $code = 'J' . $day . 'T' . $last_order . $random_code;
-        $code = substr($code, 0, 10); #get the final code to a string of 10 characters
+        
+        $j=substr($orgname, 0, 3);
+        foreach ($data['last_order'] as $lh_id)
+         $last_order = $lh_id->order_id;
+        $code=strtoupper($j.'/'.$year.'/'.$day.'/'.$last_order);
         #End of code generation
 
 
@@ -1283,30 +1447,22 @@ $c=0;
         // do the loyalty points
         $points = floor($total_order / 100);
 
-        if($complementary_sale == 'complementary_sale') {
-            $transactionType = 8;
-            $paidStatus = 1;
-            $discount = $change_return = $paying_balance = 0;
-            $paid_amount = $total_order;
-        }
 
         $form_data = array(
             "bill_no"             => $code,
-            "shift_id"            => $shiftid,
             "type"             =>$this->input->post('type'), 
             "customer_id"             =>$c_id,
             "date_due"             =>$this->input->post('date_due'), 
             "customer_id"             =>$c_id,
-            "org_id"              => $this->input->post('store_id'), //defaulrt
+            "org_id"              => $_SESSION['orgid'], //defaulrt
             "entity_id"           => $_SESSION['userid'],
-            "transaction_type_id" => $transactionType,
+            "transaction_type_id" => 1,
             "customer_supplier_id" =>$customer_supplier_id,
-            "eating_table_id"     => $eating_table_id,
             "tax_charge"          => $tt_tax,
             "service_charge"      => 0,
-            "reference"           => $other_reference,
+            "reference"           => 1,
             "date_time"           => $this->input->post('invoice_date'), 
-            "payment_mode_id"     => $payment_mode_id,
+            "payment_mode_id"     =>1,
             "paid_amount"         => $paid_amount,
             "paying_balance"      => $paying_balance,
             "change_return"       => $change_return,
@@ -1323,13 +1479,6 @@ $c=0;
             $lastID = $this->db->insert_id();
             $order_id = $lastID;
 
-            if ($paying_balance > 0) {
-                if($org->table_option == 'Restricted') {
-                    // mark the table as inactive/booked to avoid rebooking before the bill is cleared
-                    $this->db->update('eating_tables', array('active' => 0), array('eating_table_id' => $eating_table_id));
-                }
-            }
-
             $arrLength = COUNT($_POST['item']);
             $order_data = array();
             $item_ledger = array();
@@ -1341,108 +1490,11 @@ $c=0;
 
                 $tt_buying_price += $_POST['amount'][$lp];
 
-                $tType = $this->db->where('transaction_type_id', $transactionType)->get('transaction_types')->row();
-
-                // item ledger
-                if($transactionType == 1 || $transactionType == 3 || $transactionType == 8) {
-                    //sale
-                    // get discount
-                    if(isset($_POST['disc'][$lp])) {
-                        $discount_percentage = $_POST['disc'][$lp];
-                        $actual_price = $_POST['rateb'][$lp];
-                        $discount = $actual_price * ($discount_percentage/100);
-                        $total_discount += $discount;
-                    }
-
-                    $item_ledger[] = array(
-                        "org_id" => $_POST['store_id'],
-                        "item_id" => $_POST['item'][$lp],
-                        "qty" => $_POST['qty'][$lp],
-                        "entity_id" => $_SESSION['userid'],
-                        "username" => $_SESSION['username'],
-                        "ledger_type" => 'out',
-                        "table_id" => $order_id,
-                        "table_name" => 'orders',
-                        "narrative" => $tType->transaction_type_name,
-                    );
-
-                    // get and reduce the batch balances
-                    $batches = $this->db->select('id, batch_balance, batch_code, expiry_date')
-                                        ->from('item_batches')
-                                        ->where('item_id', $_POST['item'][$lp])
-                                        ->where('batch_balance > 0')
-                                        ->order_by('time_stamp asc')
-                                        ->get()->result();
-
-                    $batch_balance = 0;
-                    $item_qty = $_POST['qty'][$lp];
-                    $batch_codes = $expiry_dates = null;
-                    foreach($batches as $batch) {                        
-                        $batch_balance = $batch->batch_balance;
-                        if($batch_balance == $item_qty) {
-                            // reduce to 0 and break
-                            $this->db->query("UPDATE item_batches SET batch_balance = 0 WHERE id = '$batch->id' ");
-                            $batch_codes .= $batch->batch_code . ',';
-                            $expiry_dates .= $batch->expiry_dates . ',';
-                            break;
-                        } elseif($batch_balance > $item_qty) {
-                            // reduce item_qty to 0 and break
-                            $this->db->query("UPDATE item_batches SET batch_balance = (batch_balance - $item_qty) WHERE id = '$batch->id' ");
-                            $batch_codes .= $batch->batch_code . ',';
-                            $expiry_dates .= $batch->expiry_date . ',';
-                            break;
-                        } elseif($batch_balance < $item_qty) {
-                            // reduce batch balance to 0
-                            $this->db->query("UPDATE item_batches SET batch_balance = 0 WHERE id = '$batch->id' ");
-                            $batch_codes .= $batch->batch_code . ',';
-                            $expiry_dates .= $batch->expiry_dates . ',';
-                            // reduce item_qty and continue with the new item_qty
-                            $item_qty = $item_qty - $batch_balance;
-                        }                        
-                    }
-
-                } elseif ($transactionType == 2 || $transactionType == 4) {
-                    //purchase
-                    $item_ledger[] = array(
-                        "org_id" => $_POST['store_id'],
-                        "item_id" => $_POST['item'][$lp],
-                        "qty" => $_POST['qty'][$lp],
-                        "entity_id" => $_SESSION['userid'],
-                        "username" => $_SESSION['username'],
-                        "ledger_type" => 'in',
-                        "table_id" => $order_id,
-                        "table_name" => 'orders',
-                        "narrative" => $tType->transaction_type_name
-                    );
-
-                    $batch_items[] = array(
-                        "org_id" => $_SESSION['orgid'],
-                        "store_id" => $_POST['store_id'],
-                        "item_id" => $_POST['item'][$lp],
-                        "batch_code" => $code,
-                        "batch_qty" => $_POST['qty'][$lp],
-                        "batch_balance" => $_POST['qty'][$lp],
-                        "expiry_date" => $_POST['expiry'][$lp],
-                    );
-                } elseif ($transactionType == 10) {
-                    // new quote
-                    // get discount
-                    if(isset($_POST['disc'][$lp])) {
-                        $discount_percentage = $_POST['disc'][$lp];
-                        $actual_price = $_POST['rateb'][$lp];
-                        $qty = $_POST['qty'][$lp];
-                        $discount = $qty * $actual_price * ($discount_percentage/100);
-                        $total_discount += $discount;
-                    }
-                } else {
-                    // no item ledger
-                }
-                
                 // ******************************************************* //
                 $order_data[] = array(
                     "order_id" => $order_id,
-                    "store_id" => $_POST['store_id'],
-                    "transaction_type_id" => $transactionType,
+                    "store_id" => $_SESSION['orgid'],
+                    "transaction_type_id" => 1,
                     "item_id" => $_POST['item'][$lp],
 
                     "qty" => $_POST['qty'][$lp],
@@ -1451,7 +1503,7 @@ $c=0;
                     "buying_price" => (isset($_POST['buying_price'][$lp])) ? $_POST['buying_price'][$lp] : $_POST['rate'][$lp],
                     "rate" => $_POST['rate'][$lp],
                     "amount" => $_POST['amount'][$lp],
-                    "expiry_date" => ($transactionType == 2 || $transactionType == 4) ? $_POST['expiry'][$lp] : null, // applies for only purchases
+                   
                     "entity_id" => $_SESSION['userid'],
 
                     "expiry_date" => $expiry_dates,
@@ -1461,489 +1513,148 @@ $c=0;
                     "discount_percentage" => $discount_percentage,
                 );
 
-            }
-
+            }  
             if ($this->db->insert_batch('order_items', $order_data)) {
-                // insert batch 
-                if(count($batch_items) > 0) {
-                    $this->db->insert_batch('item_batches', $batch_items);
-                }
-                // do the item ledger
-                if(count($item_ledger) > 0) {
-                    $this->db->insert_batch('item_ledger', $item_ledger);
-                }
-                // update total discount
-                $this->db->where('order_id', $order_id)->update('orders', array('discount' => $total_discount));
-                
-                $resp = 1;
-                $message = 'Transaction Completed';
-            } else {
-                // delete the transactions
-                $cond = array("order_id" => $order_id);
-                $this->db->delete('orders', $cond);
-                $this->db->delete('order_items', $cond);
-                $resp = 3;
-                $message = json_encode($this->db->error());
-            }
-
-            #Trail Start
-            $trail_data = array(
-                "order" => $form_data,
-                "order_items" => $order_data,
-            );
-            date_default_timezone_set('Africa/Nairobi');
-            $trail = array(
-                'event_name' => "add_sale_order",
-                'operator' => $_SESSION['userid'],
-                'username' => $_SESSION['username'],
-                'computer' => '{"hostname" : "' . gethostname() . '" , "os" : "' . php_uname() . '" }',
-                'source' => 'orders',
-                'source_id' => $order_id,
-                'narrative' => json_encode($trail_data),
-                'task' => json_encode($trail_data),
-                "start_time" => date('Y-m-d H:m:s')
-            );
-            $this->db->insert('sys_logs', $trail);
-            //Trail End
-
-            $thisDate = date('Y-m-d');
-
-            // accounting start  *************************************
-            $credit_vouchers = array();
-
-            $Inventory = $this->db->where('account_code', '500001')->get('accounts')->row();
-
-            if ($order_type == 'purchase') {
-                // Raise the transaction if purchase
-                $Purchase_Tax_Receivable = $this->db->where('account_code', '500003')->get('accounts')->row(); //dr
-                $Purchases    = $this->db->where('account_code', '800001')->get('accounts')->row(); //dr
-                $Purchase_payable = $this->db->where('account_code', '600001')->get('accounts')->row(); //cr
-
-                $credit_vouchers[] = array( // dr inventory
-                    "org_id"                => $_SESSION['orgid'],
-                    "account_id"            => $Inventory->account_id,
-                    "account_code"          => $Inventory->account_code,
-                    "account_type_id"       => $Inventory->account_type_id,
-                    "subaccount_type_id"    => $Inventory->subaccount_type_id,
-                    "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                    "customer_supplier_id"  => $customer_supplier_id,
-                    "shift_id"              => $shiftid,
-                    "table_id"              => $order_id,
-                    "table_name"            => 'orders',
-                    "voucher_code"          => $code,
-                    "reference"             => $other_reference,
-                    "voucher_amount"        => $tt_buying_price,
-                    "voucher_type"          => 'dr',
-                    "transaction_date"      => $thisDate,
-                    "created_by"            => $_SESSION['userid'],
-                    "approved_by"           => '',
-                    "narrative"             => 'New Purchase: ' . $code,
-                );
-                $credit_vouchers[] = array( // dr Purchases
-                    "org_id"                => $_SESSION['orgid'],
-                    "account_id"            => $Purchases->account_id,
-                    "account_code"          => $Purchases->account_code,
-                    "account_type_id"       => $Purchases->account_type_id,
-                    "subaccount_type_id"    => $Purchases->subaccount_type_id,
-                    "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                    "customer_supplier_id"  => $customer_supplier_id,
-                    "shift_id"              => $shiftid,
-                    "table_id"              => $order_id,
-                    "table_name"            => 'orders',
-                    "voucher_code"          => $code,
-                    "reference"             => $other_reference,
-                    "voucher_amount"        => $tt_buying_price,
-                    "voucher_type"          => 'dr',
-                    "transaction_date"      => $thisDate,
-                    "created_by"            => $_SESSION['userid'],
-                    "approved_by"           => '',
-                    "narrative"             => 'New Purchase: ' . $code,
-                );
-                $credit_vouchers[] = array( // cr Purchase_payable
-                    "org_id"                => $_SESSION['orgid'],
-                    "account_id"            => $Purchase_payable->account_id,
-                    "account_code"          => $Purchase_payable->account_code,
-                    "account_type_id"       => $Purchase_payable->account_type_id,
-                    "subaccount_type_id"    => $Purchase_payable->subaccount_type_id,
-                    "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                    "customer_supplier_id"  => $customer_supplier_id,
-                    "shift_id"              => $shiftid,
-                    "table_id"              => $order_id,
-                    "table_name"            => 'orders',
-                    "voucher_code"          => $code,
-                    "reference"             => $other_reference,
-                    "voucher_amount"        => $tt_buying_price,
-                    "voucher_type"          => 'cr',
-                    "transaction_date"      => $thisDate,
-                    "created_by"            => $_SESSION['userid'],
-                    "approved_by"           => '',
-                    "narrative"             => 'New Purchase: ' . $code,
-                );
-                $this->db->insert_batch('vouchers', $credit_vouchers);
-            } elseif ($order_type == 'sale') {
-                // save loyalty points iff a sale
-                $this->db->query(" UPDATE entitys SET loyalty_points = loyalty_points + $points WHERE entity_id = $customer_supplier_id ");
-
-                // Raise the transaction if sale
-                $Sales = $this->db->where('account_code', '700001')->get('accounts')->row(); //cr
-                $Sales_receivable = $this->db->where('account_code', '500002')->get('accounts')->row(); //dr
-                $Sales_tax_payable = $this->db->where('account_code', '600003')->get('accounts')->row(); //cr
-                $Sales_discount = $this->db->where('account_code', '800005')->get('accounts')->row(); //dr
-
-                $credit_vouchers[] = array( // cr inventory
-                    "org_id"                => $_SESSION['orgid'],
-                    "account_id"            => $Inventory->account_id,
-                    "account_code"          => $Inventory->account_code,
-                    "account_type_id"       => $Inventory->account_type_id,
-                    "subaccount_type_id"    => $Inventory->subaccount_type_id,
-                    "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                    "customer_supplier_id"  => $customer_supplier_id,
-                    "shift_id"              => $shiftid,
-                    "table_id"              => $order_id,
-                    "table_name"            => 'orders',
-                    "voucher_code"          => $code,
-                    "reference"             => $other_reference,
-                    "voucher_amount"        => $tt_buying_price - $discount,
-                    "voucher_type"          => 'cr',
-                    "transaction_date"      => $thisDate,
-                    "created_by"            => $_SESSION['userid'],
-                    "approved_by"           => '',
-                    "narrative"             => 'New Sale: ' . $code,
-                );
-
-                if($complementary_sale == 'complementary_sale') {
-                    $complementary = $this->db->where('account_code', '800007')->get('accounts')->row();
-                    $credit_vouchers[] = array( // dr Complementary Order (Expense)
-                        "org_id"                => $_SESSION['orgid'],
-                        "account_id"            => $complementary->account_id,
-                        "account_code"          => $complementary->account_code,
-                        "account_type_id"       => $complementary->account_type_id,
-                        "subaccount_type_id"    => $complementary->subaccount_type_id,
-                        "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                        "customer_supplier_id"  => $customer_supplier_id,
-                        "shift_id"              => $shiftid,
-                        "table_id"              => $order_id,
-                        "table_name"            => 'orders',
-                        "voucher_code"          => $code,
-                        "reference"             => $other_reference,
-                        "voucher_amount"        => $tt_buying_price - $discount,
-                        "voucher_type"          => 'dr',
-                        "transaction_date"      => $thisDate,
-                        "created_by"            => $_SESSION['userid'],
-                        "approved_by"           => '',
-                        "narrative"             => 'New Complementary Order: ' . $code,
-                    );
-                } else {
-                    // just do the normal postings if this is an ordinary sale
-                    $credit_vouchers[] = array( // cr Sales
-                        "org_id"                => $_SESSION['orgid'],
-                        "account_id"            => $Sales->account_id,
-                        "account_code"          => $Sales->account_code,
-                        "account_type_id"       => $Sales->account_type_id,
-                        "subaccount_type_id"    => $Sales->subaccount_type_id,
-                        "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                        "customer_supplier_id"  => $customer_supplier_id,
-                        "shift_id"              => $shiftid,
-                        "table_id"              => $order_id,
-                        "table_name"            => 'orders',
-                        "voucher_code"          => $code,
-                        "reference"             => $other_reference,
-                        "voucher_amount"        => $tt_buying_price - $discount,
-                        "voucher_type"          => 'cr',
-                        "transaction_date"      => $thisDate,
-                        "created_by"            => $_SESSION['userid'],
-                        "approved_by"           => '',
-                        "narrative"             => 'New Sale: ' . $code,
-                    );
-                    $credit_vouchers[] = array( // dr Sales_receivable
-                        "org_id"                => $_SESSION['orgid'],
-                        "account_id"            => $Sales_receivable->account_id,
-                        "account_code"          => $Sales_receivable->account_code,
-                        "account_type_id"       => $Sales_receivable->account_type_id,
-                        "subaccount_type_id"    => $Sales_receivable->subaccount_type_id,
-                        "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                        "customer_supplier_id"  => $customer_supplier_id,
-                        "shift_id"              => $shiftid,
-                        "table_id"              => $order_id,
-                        "table_name"            => 'orders',
-                        "voucher_code"          => $code,
-                        "reference"             => $other_reference,
-                        "voucher_amount"        => $tt_buying_price - $discount,
-                        "voucher_type"          => 'dr',
-                        "transaction_date"      => $thisDate,
-                        "created_by"            => $_SESSION['userid'],
-                        "approved_by"           => '',
-                        "narrative"             => 'New Sale: ' . $code,
-                    );
-                    if ($tt_tax > 0) {
-                        // only apply if there exist tax
-                        $credit_vouchers[] = array( // cr Sales_tax_payable
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Sales_tax_payable->account_id,
-                            "account_code"          => $Sales_tax_payable->account_code,
-                            "account_type_id"       => $Sales_tax_payable->account_type_id,
-                            "subaccount_type_id"    => $Sales_tax_payable->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "shift_id"              => $shiftid,
-                            "table_id"              => $order_id,
-                            "table_name"            => 'orders',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $tt_tax,
-                            "voucher_type"          => 'cr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Sale: ' . $code,
-                        );
-                    }
-                    if ($discount > 0) {
-                        // only apply if there exist discount
-                        $credit_vouchers[] = array( // dr Sales Discount
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Sales_discount->account_id,
-                            "account_code"          => $Sales_discount->account_code,
-                            "account_type_id"       => $Sales_discount->account_type_id,
-                            "subaccount_type_id"    => $Sales_discount->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "shift_id"              => $shiftid,
-                            "table_id"              => $order_id,
-                            "table_name"            => 'orders',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $total_discount,
-                            "voucher_type"          => 'dr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Sale: ' . $code,
-                        );
-                    }
-                }
-
-                $this->db->insert_batch('vouchers', $credit_vouchers);
-            }
-
-            // if payment is done, then record the transaction
-            if ($paid_amount > 0 && $payment_mode_id != null) {
-                $sale_vouchers = array();
-                $Paying_Account = $this->db->where('account_id', $payment_mode_id)->get('accounts')->row(); // receiving/expensing account
-
-                // post this to order_payments table
-                $order_payments = array(
-                    "entity_id"             => $_SESSION['userid'],
-                    "order_id"              => $order_id,
-                    "account_id"            => $payment_mode_id,
-                    "payment_amount"        => $paid_amount,
-                    "payment_date"          => $thisDate,
-                    "transaction_code"      => $code,
-                    "other_reference"       => $other_reference,
-                    "bank_account_number"   => '',
-                    "check_number"          => '',
-                    "check_maturity_date"   => '',
-                    "paid_by"               => $customer_supplier_id,
-                    "narrative"             => ($order_type == 'purchase') ? 'Purchase payment; cash.' : 'Sale payment; cash.'
-                );
-                if ($this->db->insert('order_payments', $order_payments)) {
-                    $payment_id = $this->db->insert_id();
-
-                    if ($order_type == 'purchase') {
-                        // now do the dr cr
-                        if ($Paying_Account) :
-                            $sale_vouchers[] = array( // cr Paying_Account
-                                "org_id"                => $_SESSION['orgid'],
-                                "account_id"            => $Paying_Account->account_id,
-                                "account_code"          => $Paying_Account->account_code,
-                                "account_type_id"       => $Paying_Account->account_type_id,
-                                "subaccount_type_id"    => $Inventory->subaccount_type_id,
-                                "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                                "customer_supplier_id"  => $customer_supplier_id,
-                                "table_id"              => $payment_id,
-                                "table_name"            => 'order_payments',
-                                "voucher_code"          => $code,
-                                "reference"             => $other_reference,
-                                "voucher_amount"        => $paid_amount,
-                                "voucher_type"          => 'cr',
-                                "transaction_date"      => $thisDate,
-                                "created_by"            => $_SESSION['userid'],
-                                "approved_by"           => '',
-                                "narrative"             => 'New Purchase Payment: ' . $code,
-                            );
-                        endif;
-                        $sale_vouchers[] = array( // cr Purchases
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Purchases->account_id,
-                            "account_code"          => $Purchases->account_code,
-                            "account_type_id"       => $Purchases->account_type_id,
-                            "subaccount_type_id"    => $Purchases->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "table_id"              => $payment_id,
-                            "table_name"            => 'order_payments',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $paid_amount,
-                            "voucher_type"          => 'cr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Purchase Payment: ' . $code,
-                        );
-                        $sale_vouchers[] = array( // dr Purchase_payable
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Purchase_payable->account_id,
-                            "account_code"          => $Purchase_payable->account_code,
-                            "account_type_id"       => $Purchase_payable->account_type_id,
-                            "subaccount_type_id"    => $Purchase_payable->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "table_id"              => $payment_id,
-                            "table_name"            => 'order_payments',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $paid_amount,
-                            "voucher_type"          => 'dr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Purchase Payment: ' . $code,
-                        );
-                    } elseif ($order_type == 'sale') {
-                        if ($Paying_Account) :
-                            $sale_vouchers[] = array( // dr Paying_Account
-                                "org_id"                => $_SESSION['orgid'],
-                                "account_id"            => $Paying_Account->account_id,
-                                "account_code"          => $Paying_Account->account_code,
-                                "account_type_id"       => $Paying_Account->account_type_id,
-                                "subaccount_type_id"    => $Inventory->subaccount_type_id,
-                                "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                                "customer_supplier_id"  => $customer_supplier_id,
-                                "shift_id"              => $shiftid,
-                                "table_id"              => $payment_id,
-                                "table_name"            => 'order_payments',
-                                "voucher_code"          => $code,
-                                "reference"             => $other_reference,
-                                "voucher_amount"        => $paid_amount,
-                                "voucher_type"          => 'dr',
-                                "transaction_date"      => $thisDate,
-                                "created_by"            => $_SESSION['userid'],
-                                "approved_by"           => '',
-                                "narrative"             => 'New Sale Payment: ' . $code,
-                            );
-                        endif;
-                        $sale_vouchers[] = array( // dr Sales
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Sales->account_id,
-                            "account_code"          => $Sales->account_code,
-                            "account_type_id"       => $Sales->account_type_id,
-                            "subaccount_type_id"    => $Sales->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "shift_id"              => $shiftid,
-                            "table_id"              => $order_id,
-                            "table_name"            => 'orders',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $tt_buying_price,
-                            "voucher_type"          => 'dr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Sale: ' . $code,
-                        );
-                        $sale_vouchers[] = array( // cr Sales_receivable
-                            "org_id"                => $_SESSION['orgid'],
-                            "account_id"            => $Sales_receivable->account_id,
-                            "account_code"          => $Sales_receivable->account_code,
-                            "account_type_id"       => $Sales_receivable->account_type_id,
-                            "subaccount_type_id"    => $Sales_receivable->subaccount_type_id,
-                            "fiscal_year_id"        => $_SESSION['fiscalyearid'],
-                            "customer_supplier_id"  => $customer_supplier_id,
-                            "shift_id"              => $shiftid,
-                            "table_id"              => $order_id,
-                            "table_name"            => 'orders',
-                            "voucher_code"          => $code,
-                            "reference"             => $other_reference,
-                            "voucher_amount"        => $tt_buying_price,
-                            "voucher_type"          => 'cr',
-                            "transaction_date"      => $thisDate,
-                            "created_by"            => $_SESSION['userid'],
-                            "approved_by"           => '',
-                            "narrative"             => 'New Sale: ' . $code,
-                        );
-                    }
-
-                    $this->db->insert_batch('vouchers', $sale_vouchers);
-                } else {
-                    // payment not received
-                }
-            }
-
-            if ($customer_supplier_id != 0 && $transactionType != 10) {
-                // send sms only if not walk-in
-                $phone = $this->db->where('entity_id', $customer_supplier_id)->get('entitys')->row('phone');
-                $sent = 0;
-                $smsmessage = null;
-                if ($order_type == 'purchase') {
-                    $smsmessage = $code . '. Purchase has been made successfully.';
-                } elseif ($order_type == 'sale') {
-                    $diff_x = $total_order - $paid_amount;
-                    $smsmessage = $code . '. Order amount ' . $total_order . ', balance ' . $diff_x;
-                } elseif ($order_type == 'quote') {
-                    $diff_x = $total_order;
-                    // get quote items
-                    $quote_items = $this->db->select('a.order_item_id, a.rate, a.qty, a.amount, b.barcode, b.item_name')
-                                            ->from('order_items as a')
-                                            ->join('items as b', 'a.item_id = b.item_id')
-                                            ->where('a.order_id', $order_id)
-                                            ->get()->result();
-                    $items_list = null;
-                    foreach($quote_items as $qi) {
-                        $items_list .= $qi->item_name . ' QTY:' . $qi->qty . 'Amount:' . $qi->amount.'. ';
-                    }
-                    $smsmessage = $code . '. Qoute Amount:' . $total_order . '. ' . $items_list;
-                }
-
-                // if($this->data['credo'] > 0) 
-                $sent = 0;
-                $sms_data = array(
-                    "org_id" => $_SESSION['orgid'],
-                    "entity_id" => $_SESSION['userid'],
-                    "template_id" => 1,
-                    "table_id" => $order_id,
-                    "table_name" => 'orders',
-                    "code" => $code,
-                    "phone" => $phone,
-                    "message" => $smsmessage,
-                    "sent" => $sent,
-                    "narrative" => $order_type,
-                );
-                $this->db->insert('sms', $sms_data);
-            }
-            // accounting end *************************************            
-
-        } else {
-            #order not created
-            $resp = 2;
-            $message = json_encode($this->db->error());
-            //$message = json_encode($this->db->last_query());
-        }
-
-        $respose = array(
-            "resp" => $resp,
-            "message" => $message,
-            "last_id" => $lastID,
-            "print_option" => $print_option,
-        );
-
-        $this->db->trans_complete(); 
-
-        echo json_encode($respose);
-    }
+           //Trail End
+           $this->db->trans_complete(); 
+           $this->session->set_flashdata('alert', '<div class="alert alert-success">Invocie Created Successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+           redirect(site_url('Business/sales'));
+            }      
+        
+    }}
     ## Place order end
  ## Place order start
+ public function place_quote()
+ {
+     $orgname=$this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('org_name');
+   
+     // purchase /sale order type
+     $order_type = $_POST['order_type'];
+    
+
+     // customer id
+     $customer_supplier_id = 0; //walk-in customer by default
+
+
+     date_default_timezone_set('Africa/Nairobi');
+     $paidStatus = 0; #defult is: not paid
+     $c_id = trim($this->input->post('customer_id'));
+     $tt_tax = $this->input->post('itemstax');
+     $total_order = $this->input->post('total');
+     $paid_amount = (isset($_POST['paid_amount'])) ? $_POST['paid_amount'] : 0;        
+     $change_return = (isset($_POST['change_return'])) ? $_POST['change_return'] : 0;
+     $paying_balance = (isset($_POST['paying_balance'])) ? $_POST['paying_balance'] : $_POST['total'];
+     $discount = (isset($_POST['discount'])) ? $_POST['discount'] : 0;
+     if ($discount == null || $discount == '') $discount = 0;
+     $total_order = $total_order - $discount;
+
+     // if($transactionType == 1) $paidStatus = 1;
+     if (($total_order - $paid_amount) <= 0) {
+         $paidStatus = 0;
+     }
+
+     #generate the code
+     $day = date('d');
+     $year = date("y");
+     $permitted_chars    = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+     $random_code        =  substr(str_shuffle($permitted_chars), 0, 10);
+     #get last order id
+     $data['last_order'] = $this->Majorselects->last_order();
+     
+     $j=substr($orgname, 0, 3);
+     foreach ($data['last_order'] as $lh_id)
+      $last_order = $lh_id->order_id;
+     $code=strtoupper($j.'/'.$year.'/'.$day.'/'.$last_order);
+     #End of code generation
+
+
+     if ($this->input->post('customer_id') != 0) {
+         //assign the ID appropriately
+         $customer_supplier_id = trim($this->input->post('customer_id'));
+     } else{
+         $customer_supplier_id = 0;  
+     }
+
+     // do the loyalty points
+     $points = floor($total_order / 100);
+
+
+     $form_data = array(
+         "bill_no"             => $code,
+         "type"             =>$this->input->post('type'), 
+         "customer_id"             =>$c_id,
+         "date_due"             =>$this->input->post('date_due'), 
+         "customer_id"             =>$c_id,
+         "org_id"              => $_SESSION['orgid'], //defaulrt
+         "entity_id"           => $_SESSION['userid'],
+         "transaction_type_id" => 1,
+         "customer_supplier_id" =>$customer_supplier_id,
+         "tax_charge"          => $tt_tax,
+         "service_charge"      => 0,
+         "reference"           => 1,
+         "date_time"           => $this->input->post('invoice_date'), 
+         "payment_mode_id"     =>1,
+         "paid_amount"         => $paid_amount,
+         "paying_balance"      => $paying_balance,
+         "change_return"       => $change_return,
+         "discount"            => $discount,
+         "net_amount"          => $total_order,
+         "paid_status"         => $paidStatus,
+         "points"              => $points,
+         "narrative"             =>$this->input->post('narrative'), 
+     );
+
+     $this->db->trans_start();
+     $tt_buying_price = 0;
+     if ($this->db->insert('orders', $form_data)) {
+         $lastID = $this->db->insert_id();
+         $order_id = $lastID;
+
+         $arrLength = COUNT($_POST['item']);
+         $order_data = array();
+         $item_ledger = array();
+         $batch_items = array();
+         $total_discount = 0;
+         $batch_codes = $expiry_dates = null;
+         for ($lp = 0; $lp < $arrLength; $lp++) {
+             $discount = $discount_percentage = 0;
+
+             $tt_buying_price += $_POST['amount'][$lp];
+
+             // ******************************************************* //
+             $order_data[] = array(
+                 "order_id" => $order_id,
+                 "store_id" => $_SESSION['orgid'],
+                 "transaction_type_id" => 1,
+                 "item_id" => $_POST['item'][$lp],
+
+                 "qty" => $_POST['qty'][$lp],
+                 "tax_id" => $_POST['tax'][$lp],
+                 "tax_rate" => (isset($_POST['taxid'][$lp])) ? $_POST['taxid'][$lp] : null,
+                 "buying_price" => (isset($_POST['buying_price'][$lp])) ? $_POST['buying_price'][$lp] : $_POST['rate'][$lp],
+                 "rate" => $_POST['rate'][$lp],
+                 "amount" => $_POST['amount'][$lp],
+                
+                 "entity_id" => $_SESSION['userid'],
+
+                 "expiry_date" => $expiry_dates,
+                 "batch_codes" => $batch_codes,
+
+                 "discount" => $discount,
+                 "discount_percentage" => $discount_percentage,
+             );
+
+         }  
+         if ($this->db->insert_batch('order_items', $order_data)) {
+        //Trail End
+        $this->db->trans_complete(); 
+        $this->session->set_flashdata('alert', '<div class="alert alert-success">Quote Created Successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+        redirect(site_url('Business/quotes'));
+         }      
+     
+ }}
+ ## Place order end
+## Place order start
  public function pay_invoice()
  {
      $resp = null;

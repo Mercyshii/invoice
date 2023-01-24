@@ -13,7 +13,7 @@ class Users extends MY_Controller {
 
         $this->role = $_SESSION['userrole'];
         $this->username = $this->session->userdata('username');
-        if( !isset($_SESSION['userrole']) || !isset($_SESSION['username']) ){
+        if(!isset($_SESSION['username']) ){
             //session is not set. cancel back to login page
             redirect(site_url('pages/logout'));
         }
@@ -31,38 +31,35 @@ class Users extends MY_Controller {
             $this->load->model('Business_Model');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
+            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
         }
     }
-
-
     /*** Start Index ***/
     public function index() {
-
         $this->data['page'] = 'Users';
-
         $this->data['system_roles'] = $this->Majorselects->system_roles();
         $this->data['orgs'] = $this->Organization->organizations();
         //$this->data['all_users'] = $this->Users_Model->all_entitys();
         $this->data['all_users'] = $this->Users_Model->sys_users();        
         $this->data['stations'] = $this->Majorselects->stations();
-
         $this->load->view('inc/admin_header', $this->data);
         $this->load->view('admin/users/users', $this->data);
         $this->load->view('inc/footer');
-
     }
     /*** End Index ***/
-
-    public function profile ($id) {
+       public function profile ($id) {
         #user profile
         $this->data['page'] = 'User Profile';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['system_roles'] = $this->Majorselects->system_roles();
+       
         $this->data['orgs'] = $this->Organization->organizations();
-        $this->data['all_users'] = $this->Users_Model->all_entitys();
+        // $this->data['all_users'] = $this->Users_Model->all_entitys();
         $this->data['this_user'] = $this->Users_Model->entity($id);
-
+// print_r($this->data['this_user']);
         $this->load->view('inc/admin_header', $this->data);
         $this->load->view('admin/users/user_profile', $this->data);
         $this->load->view('inc/footer');
@@ -254,12 +251,12 @@ class Users extends MY_Controller {
         $lname = ($str1[2]) ? $str1[2] : '';
 
         $form_data = array(
+            "entity_name"        => 'Customer',
             "company_name"        => $company_name,
             "firstname"        =>  $fname,
             "secondname"       =>  $sname,
             "lastname"         =>  $lname,
             "currency_id"      =>  $_POST['currency_id'],
-
             "email"            =>  $email,
             "id_passport"      =>  $id_passport,
             "phone"            =>  $phone,
@@ -535,7 +532,6 @@ class Users extends MY_Controller {
     // print_r($data);
 
     }
-
     public function verification_mail($url_code, $email, $password, $userid, $table) {
         #send email verification for new registration
         $subject = "Account Details and Email Verification";
@@ -626,7 +622,6 @@ class Users extends MY_Controller {
     public function update_user_picture ($id) {
         #update user profile picture
         $file = $_FILES["profile_picture"]["name"];      #get the file name
-
         $config['upload_path']   = './assets/images/profile/';
         $config['allowed_types'] = 'jpg|png';
         $config['max_size']      = 400;

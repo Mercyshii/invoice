@@ -573,7 +573,7 @@ $CI = &get_instance();
             $("#submit").attr("disabled", true);
 
             $.ajax({
-                url: '<?php echo site_url(); ?>business/place_order', //this is the submit URL
+                url: '<?php echo site_url(); ?>business/place_quote', //this is the submit URL
                 type: 'POST',
                 data: $('#place_order_form').serialize(),
                 success: function(data) {

@@ -57,8 +57,7 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('orgs_add')) : ?>
-                    <div class="col-md-12 col-sm-12">
+                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-body">
                                 <div class="row">
@@ -161,7 +160,7 @@ $CI = &get_instance();
                             </div><!-- /.card-body -->
                         </div>
                     </div>
-                <?php endif; ?>
+          
 
                 <br />
                 <br />

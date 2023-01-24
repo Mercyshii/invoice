@@ -56,25 +56,12 @@ $org = $this->db->where('org_id', 1)->get('orgs')->row();
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
-                            <?php if ($CI->permissions('item_add')) : ?>
+                           
                                 <div class="row">
                                     <form action="<?php echo site_url('submitform/add_item'); ?>" method="post" enctype="multipart/form-data">
                                         <div class="row">
 
-                                            <div class="col-md-6 col-sm-12 col-xs-12" hidden >
-                                                <label for="">Default Organization/ Store <span class="text text-danger">*</span> </label>
-                                                <select name="org_id" class="select2 form-control" required tabindex="-1">
-                                                    <option value="">Select store</option>
-                                                    <?php
-                                                    foreach ($all_stores as $store) {
-                                                        if ($store->org_id != 1) continue;
-                                                    ?>
-                                                        <option value="<?php echo $store->org_id; ?>" <?php if ($store->org_id == $_SESSION['orgid']) echo 'selected'; ?>> <?php echo $store->org_name; ?> </option>
-                                                    <?php
-                                                    }
-                                                    ?>
-                                                </select>
-                                            </div>
+                                       
 
  <div class="col-md-6 col-sm-12 col-xs-12">
                                                 <label for="">Product Name <span class="text text-danger">*</span> </label>
@@ -112,20 +99,7 @@ $org = $this->db->where('org_id', 1)->get('orgs')->row();
                                                     }
                                                 });
                                             </script>
-
-                                           
-                                            
-
-                                          
-
-                                           
-
-                                            
-
                                         </div>
-
-                                     
-
                                         <hr>
 
 
@@ -152,7 +126,7 @@ $org = $this->db->where('org_id', 1)->get('orgs')->row();
 
                                     </form>
                                 </div>
-                            <?php endif; ?>
+                           
                         </div><!-- /.card-body -->
                     </div>
 

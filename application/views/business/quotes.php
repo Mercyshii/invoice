@@ -8,8 +8,8 @@ $CI = &get_instance();
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1 class="m-0 text-dark"><a href="<?= site_url('order/add_quote') ?>" class="pull-left backbtn" title="Back" ><i class="fa fa-arrow-left" aria-hidden="true"> </i></a>
-                      New Quote</h1>
+                    <!-- <h1 class="m-0 text-dark"><a href="<?= site_url('order/add_quote') ?>" class="pull-left backbtn" title="Back" ><i class="fa fa-arrow-left" aria-hidden="true"> </i></a>
+                      New Quote</h1> -->
                   
                 </div><!-- /.col -->
                 <div class="col-sm-6">
@@ -40,17 +40,15 @@ $CI = &get_instance();
 
             <div class="row">
 
-                <?php if ($CI->permissions('sale_view')) : ?>
+
                     <div class="col-md-12 col-sm-12">
                         <div class="card card-outline card-warning">
                             <div class="card-header">
                                 <h3 class="card-title">Quotes List</h3>
                                 <div class="card-tools">
-                                    <!-- <a href="<?=site_url('business/new_sale'); ?>" class="btn btn-primary btn-xs">New Sale</a> -->
-                                   
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i> </button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
-                                </div>
+                                    <a href="<?=site_url('order/add_quote'); ?>" class="btn btn-primary btn-xs">New Quote</a>
+                                    <a href="<?php echo site_url('SysCsvs/quotes'); ?>" class="btn btn-primary btn-xs" style="border:1px solid #F56617; background:#F56617">Export Csv</a>
+       </div>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -85,7 +83,7 @@ $CI = &get_instance();
                     </div>
          
 
-                <?php endif; ?>
+             
 
                 <br />
                 <br />

@@ -13,15 +13,15 @@ class Upload extends MY_Controller {
 
         public function do_upload() {
             $config['upload_path']   = './uploads/attachments/';
-            $config['allowed_types'] = 'gif|jpg|png|pdf|docx|ppt|xls';
-            $config['max_size']      = 500;
-            $config['max_width']     = 2000;
-            $config['max_height']    = 1800;
+            $config['allowed_types'] = 'gif|jpg|png|pdf|docx|ppt|xls|PNG|JPG';
+            // $config['max_size']      = 500;
+            // $config['max_width']     = 2000;
+            // $config['max_height']    = 1800;
 
             $this->load->library('upload', $config);
             $this->upload->initialize($config);
 
-            if ( ! $this->upload->do_upload('userfile')) {
+            if ( ! $this->upload->do_upload('image')) {
                 $error = array('error' => $this->upload->display_errors());
                 $this->load->view('upload_form', $error);
             }

@@ -66,9 +66,8 @@ class Submitform extends MY_Controller
         #update user's basic information
         $active = trim($this->input->post('active'));
         if ($active == '') $active = 0;
-        $super_user = trim($this->input->post('super_user'));
-        if ($super_user == '') $super_user = 0;
-
+        $super_user =1;
+       
         $form_data = array(
             "firstname"        =>  trim($this->input->post('firstname')),
             "secondname"       =>  trim($this->input->post('secondname')),
@@ -78,16 +77,39 @@ class Submitform extends MY_Controller
             "phone"            =>  trim($this->input->post('phone')),
             "dob"              =>  trim($this->input->post('dob')),
             "gender"           =>  trim($this->input->post('gender')),
-            "active"           =>  $active,
-            "super_user"       =>  $super_user,
-            "system_role"      =>  trim($this->input->post('system_role')),
-            "org_id"           =>  trim($this->input->post('store')),
+            "active"           =>  1,
+            "super_user"       =>  1,
+            "system_role"      =>  1,
+            "org_id"           =>  $_SESSION['orgid'],
             "password"         =>  password_hash('jtl', PASSWORD_DEFAULT)
         );
         $condition = array(
             "entity_id"     => $id
         );
         if ($this->Inserts->update_data('entitys', $form_data, $condition)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success">Information Successfully Updated. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+            redirect($this->session->userdata('referred_from'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">Sorry!!! Something went wrong. Please try again later.</div>');
+            redirect($this->session->userdata('referred_from'));
+        }
+    }
+    public function company_info_update($id)
+    {
+        #update user's basic information
+     
+        $form_data = array(
+            "org_name"        =>  trim($this->input->post('org_name')),
+            "email"            =>  trim($this->input->post('email')),
+            "phone"            =>  trim($this->input->post('phone')),
+            "address"              =>  trim($this->input->post('address')),
+            "box_number"           =>  trim($this->input->post('box')),
+            "active"           =>  1,
+        );
+        $condition = array(
+            "org_id"     => $id,
+        );
+        if ($this->Inserts->update_data('orgs', $form_data, $condition)) {
             $this->session->set_flashdata('alert', '<div class="alert alert-success">Information Successfully Updated. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
             redirect($this->session->userdata('referred_from'));
         } else {
@@ -130,7 +152,40 @@ class Submitform extends MY_Controller
         }
     }
     /* User Profile Ends */
+    public function update_company_picture($id)
+    {
+        #update user profile picture
+        $file = $_FILES["logo"]["name"];      #get the file name
 
+        $config['upload_path']   = './assets/images/profile/';
+        $config['allowed_types'] = 'jpg|png';
+        // $config['max_size']      = 400;
+        // $config['max_width']     = 400;
+        // $config['max_height']    = 400;
+
+        $this->load->library('upload', $config);
+        $this->upload->initialize($config);
+
+
+        if (!$this->upload->do_upload('logo')) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">' . $this->upload->display_errors() . '</div>');
+            redirect($this->session->userdata('referred_from'));
+        } else $logo = array('upload_data' => $this->upload->data());
+
+        $form_data = array(
+            "logo" => $file
+        );
+        $condition = array(
+            "org_id"     => $id
+        );
+        if ($this->Inserts->update_data('orgs', $form_data, $condition)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success">Logo Changed Successfully.<span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+            redirect($this->session->userdata('referred_from'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">Sorry!!! Something went wrong. Please try again later.</div>');
+            redirect($this->session->userdata('referred_from'));
+        }
+    }
     /* Fiscal Year Start */
     public function add_fiscal_year()
     {
@@ -1054,7 +1109,6 @@ class Submitform extends MY_Controller
     /* Item Start */
     public function add_item()
     {
-        $opening_stock = $_POST['available_qty'];
         
         #add seller product
         $file = $_FILES["image"]["name"];      #get the file name
@@ -1085,17 +1139,12 @@ class Submitform extends MY_Controller
         $active = $this->input->post('active');
         if ($active == '') $active = 0;
 
-        #For redistribution
-        $for_sale = $this->input->post('for_sale');
-        if ($for_sale == '') $for_sale = 0;
-
-        #for purchase
-        $for_purchase = $this->input->post('for_purchase');
-        if ($for_purchase == '') $for_purchase = 0;
+    
+      
 
         $form_data = array(
             "item_name"      => trim($this->input->post('itemname')),
-            "org_id"         => $this->input->post('org_id'),
+            "org_id"         =>  $_SESSION['orgid'],
             // "supplier_id"    => $this->input->post('supplier_id'),
             // "manufacturer"   => $this->input->post('manufacturer'),
             // "purchase_date"  => $this->input->post('purchase_date'),
@@ -1119,11 +1168,11 @@ class Submitform extends MY_Controller
             "barcode"        => trim($this->input->post('barcode')),
             "serial_number"  => trim($this->input->post('serial_number')),
             // "hscode"         => trim($this->input->post('hscode')),
-            "image"          => $file,
-            "for_sale"       => trim($this->input->post('for_sale')),
-            "for_purchase"   => trim($this->input->post('for_purchase')),
-            "for_bar"        => trim($this->input->post('for_bar')),
-            "narrative"      => trim($this->input->post('narrative')),
+            // "image"          => $file,
+            // "for_sale"       => 0,
+            // "for_purchase"   => 0,
+            // "for_bar"        => trim($this->input->post('for_bar')),
+            // "narrative"      => trim($this->input->post('narrative')),
             // "availability"   => trim($this->input->post('availability')),
             // "available_qty"  => trim($this->input->post('available_qty')),
             // "reorder_level"  => trim($this->input->post('reorder_level')),
@@ -1131,12 +1180,7 @@ class Submitform extends MY_Controller
         );
 
         // get default store
-        $default_sp = null;
-        $store = $this->db->where('default_sp', 'yes')->get('orgs')->row();
-        if ($store) {
-            $default_sp = $store->default_sp;
-        }
-    
+     
         if ($this->db->insert('items', $form_data)) {
             $this->session->set_flashdata('alert', '<div class="alert alert-success">Product successfully added. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
             // redirect($this->session->userdata('referred_from'));

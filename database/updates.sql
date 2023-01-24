@@ -1,1 +1,0 @@
-ALTER TABLE `entitys` ADD `company_name` VARCHAR(200) NULL DEFAULT NULL AFTER `firstname`;

@@ -27,6 +27,10 @@ class Reports extends MY_Controller {
             $this->load->model('Accounting_Model', 'accounting');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
+            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
         }
     }
 

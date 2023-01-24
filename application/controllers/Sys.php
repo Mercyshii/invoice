@@ -34,11 +34,11 @@ class Sys extends MY_Controller
                 $this->Inserts->insert_data("sys_logs", $log_details);
                 $_SESSION['loggedin'] = 'true';
             }
-        }
-
-        if ($_SESSION['userid'] != 1) {
-            if (!$this->check()) redirect(site_url('pages/logout'));
-        }
+            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
+            if ($active==0 && isset($_SESSION['username'])) {
+                redirect(site_url('Activation/home'));
+            }
+        }  
     }
 
     function log_details()
@@ -109,35 +109,11 @@ class Sys extends MY_Controller
         }
 
 
-        if ($_SESSION['superuser'] == 1 || $this->permission_check('dashboard_view')) {
-            #super admin
+     
             $this->load->view('inc/admin_header', $this->data);
             $this->load->view('index', $this->data);
             $this->load->view('inc/footer');
-        } elseif ($_SESSION['userrole'] == 5) {
-            //receptionist
-            redirect(site_url('rooms/book_room'), 'refresh');
-        } else {
-            #other users
-            $this->data['payment_modes'] = $this->Majorselects->payment_modes();
-            $this->data['eating_tables'] = $this->Majorselects->all_eating_tables();
-            $this->data['all_items'] = $this->Majorselects->all_items();
 
-
-            if (isset($_SESSION['wapi']) && $_SESSION['superuser'] != 1) {
-                if ($_SESSION['wapi'] == 1) {
-                    #go to hotel
-                    redirect(site_url('posale/home'));
-                } elseif ($_SESSION['wapi'] == 2) {
-                    #go to bar
-                    redirect(site_url('posale/bar'));
-                }
-            } elseif ($_SESSION['userrole'] == 7) {
-                redirect(site_url('business/sales'));
-            } else {
-                redirect(site_url('posale/home'));
-            }
-        }
     }
     /*** End Index ***/
 
@@ -146,7 +122,7 @@ class Sys extends MY_Controller
     {
         #add user
         $this->data['page'] = 'Users';
-        $this->permission_check('users_view');
+      
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['system_roles'] = $this->Majorselects->system_roles();
@@ -186,17 +162,28 @@ class Sys extends MY_Controller
         $this->data['system_roles'] = $this->Majorselects->system_roles();
         $this->data['orgs'] = $this->Majorselects->all_orgs();
 
-        if ($_SESSION['superuser'] == 1) {
+        
             $this->load->view('inc/admin_header', $this->data);
             $this->load->view('admin/my_profile', $this->data);
             $this->load->view('inc/footer');
-        } else {
-            $this->load->view('inc/pos_header', $this->data);
-            $this->load->view('admin/my_profile', $this->data);
-            $this->load->view('inc/footer');
-        }
+    
     }
+    public function company_profile()
+    {
+        #my profile: active user profiles
+        $this->data['page'] = 'Company Profile';
 
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['system_roles'] = $this->Majorselects->system_roles();
+        $this->data['orgs'] = $this->Majorselects->all_orgs();
+
+        
+            $this->load->view('inc/admin_header', $this->data);
+            $this->load->view('admin/company_profile', $this->data);
+            $this->load->view('inc/footer');
+    
+    }
     /* Users End */
 
     // modules start
@@ -290,7 +277,7 @@ class Sys extends MY_Controller
     /* Eating Tables Start */
     public function eating_tables()
     {
-        $this->permission_check('general_view');
+      
         $this->data['page'] = 'Eating Tables';
         #eating tables
         $this->session->set_userdata('referred_from', current_url());
@@ -348,13 +335,53 @@ class Sys extends MY_Controller
         $this->load->view('inc/footer');
     }
     /* Units End */
+    public function invoice()
+    {
+        #countries
+        $this->data['page'] = 'Invoices';
+       
+        $this->session->set_userdata('referred_from', current_url());
 
+        //$this->data['all_countries'] = $this->Majorselects->all_countries();
+
+        $this->load->view('inc/admin_header', $this->data);
+        $this->load->view('admin/invoice', $this->data);
+        $this->load->view('inc/footer');
+    }
+    public function invoice_profile($id)
+    {
+        #country profile
+        $this->data['page'] = 'Invoice View';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['invoice'] = $this->Majorselects->this_invoice($id);
+
+        $this->load->view('inc/admin_header', $this->data);
+        $this->load->view('admin/invoice_profile', $this->data);
+        $this->load->view('inc/footer');
+    }
+    public function invoice_status($id)
+    {
+    if($id){
+   $code=$this->db->where('id',$id)->get('invoice_templates')->row('code');
+       $data = array('invoice_template' => $code );
+       $k=$this->db->where('org_id', $_SESSION['orgid']);
+      $this->db->update('orgs', $data);
+    }
+ 
+      if($k){
+        $this->session->set_flashdata('alert', '<div class="alert alert-success">Template successfully Set to Default. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
+        // redirect($this->session->userdata('referred_from'));
+        redirect(site_url('sys/invoice'));
+      }
+     
+    }
     /* Countries Start */
     public function countries()
     {
         #countries
         $this->data['page'] = 'Countries';
-        $this->permission_check('general_view');
+        
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['all_countries'] = $this->Majorselects->all_countries();
@@ -363,6 +390,7 @@ class Sys extends MY_Controller
         $this->load->view('admin/countries', $this->data);
         $this->load->view('inc/footer');
     }
+    
     public function country_profile($id)
     {
         #country profile
@@ -380,7 +408,7 @@ class Sys extends MY_Controller
     /* Fiscal Year Start */
     public function fiscal_years()
     {
-        $this->permission_check('general_view');
+    
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['page'] = 'Fiscal Years';
@@ -397,7 +425,7 @@ class Sys extends MY_Controller
     /* Currencies Start */
     public function currencies()
     {
-        $this->permission_check('general_view');
+ 
         $this->data['page'] = 'Currencies';
         #currencies
         $this->session->set_userdata('referred_from', current_url());
@@ -426,7 +454,7 @@ class Sys extends MY_Controller
     public function tax_types()
     {
         #tax_types
-        $this->permission_check('general_view');
+
         $this->data['page'] = 'Tax Types';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -488,7 +516,7 @@ class Sys extends MY_Controller
     public function categories()
     {
         #categories
-        $this->permission_check('general_view');
+      
         $this->data['page'] = 'Categories';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -500,7 +528,7 @@ class Sys extends MY_Controller
     }
     public function category_profile($id)
     {
-        $this->permission_check('general_view');
+    
         $this->data['page'] = 'Category profile';
         #category profile
         $this->session->set_userdata('referred_from', current_url());
@@ -516,7 +544,7 @@ class Sys extends MY_Controller
     /* Colors Start */
     public function colors()
     {
-        $this->permission_check('general_view');
+   
         $this->data['page'] = 'Colors';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -564,12 +592,10 @@ class Sys extends MY_Controller
     /* Items Start */
     public function add_item()
     {
-        #add_item
-        $this->permission_check('item_add');
+      
         $this->data['page'] = 'Add Item';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['all_stores'] = $this->Organization->organizations();
         $this->data['all_categories'] = $this->Majorselects->all_categories();
         $this->data['all_brands'] = $this->Majorselects->all_brands();
         $this->data['all_attributes'] = $this->Majorselects->all_attributes();
@@ -583,8 +609,7 @@ class Sys extends MY_Controller
     }
     public function items()
     {
-        #manage item
-        $this->permission_check('item_view');
+       
         $this->data['page'] = 'Items';
 
         $this->session->set_userdata('referred_from', current_url());
@@ -709,8 +734,7 @@ $c=0;
 
     public function item_profile($id)
     {
-        #manage item profile
-        $this->permission_check('item_view');
+       
         $this->data['page'] = 'Item Profile';
         $this->session->set_userdata('referred_from', current_url());
 
@@ -777,8 +801,7 @@ $c=0;
     /* Stores Start */
     public function item_stock()
     {
-        #get the stock of stores' items and update stock
-        $this->permission_check('stock_view');
+     
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['page'] = 'Item Stock';
@@ -826,7 +849,7 @@ $c=0;
     public function move_stock()
     {
         #move stock from store to store
-        $this->permission_check('stock_move');
+      
         $this->data['page'] = 'Move Stock';
         $this->session->set_userdata('referred_from', current_url());
 

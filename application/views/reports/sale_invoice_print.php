@@ -148,21 +148,22 @@
 <div class="no-print" >
         <button  class="ui-button" id="btn1" data-exclude="true"  onclick="generatePDF()" style="background: dodgerblue; color:white;"><i class="fa  fa-file-pdf-o"><span style="margin-left:5px">Download</span></i></button>
         <button class="ui-button" id="btn2" style="background: #E1341E; color:white;" onclick="window.print()"><i class="fa  fa-print"><span style="margin-left:5px">Print</span></i></button>
-        <button class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></button>
+        <a href="<?php echo base_url('Business/share_invoice/'.$order_profile->order_id )?>" class="ui-button" id="btn3" style="background:#4BE41B; color:white"><i class="fa  fa-envelope"><span style="margin-left:5px">Email</span></i></a>
 
     </div>
     <div class="container-fluid" style="margin-bottom: 20px; margin-left: 20px; margin-right: 20px; margin-top: 3px">
 
         <?php
-        $file = 'logo.PNG';
-        $org = $this->db->where('org_id', 1)->get('orgs')->row();
+     
+        $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $file = $org->logo;
         $customer_supplier = $this->db->where('entity_id', $order_profile->customer_supplier_id)->get('entitys')->row();
         ?>
 
         <div class="row" style="width: 100%; height: 145px; background-color: #fff;">
             <div style="float:left; width: 55%; color: #403591">
                 <p style="font-size: 18px; font-weight: 900">
-                    <img src="<?= base_url('assets/' . $file) ?>" style="max-height: 45px; padding-top:70px;" />
+                    <img src="<?= base_url('assets/images/profile/' . $file) ?>" style="max-height: 45px; padding-top:70px;" />
             
               
                    
@@ -173,14 +174,14 @@
             <div style="float:right; width:30%; padding-top:40px; text-align:left" class="box">
             <div class="ribbon ribbon-top-right" ><span>UNPAID</span></div>
                 <p  font-size: 10px;>
-                 <b>IOSOFT SOLUTIONS</b><br />
-                    P O BOX 20900 <br />
-                    NAIROBI, KENYA <br />
+                 <b><?php echo $org->org_name ?></b><br />
+                 <?php echo $org->box_number ?> <br />
+                 <?php echo $org->address ?>, KENYA <br />
                    
-                    PHONE +254 738 383899/ 07373883 <br />
+                    PHONE <?php echo $org->phone ?> <br />
             
-                    EMAIL: sales@iosoftsolutions.co.ke 
-                    WEBSITE: iosoftsolutions.co.ke 
+                    EMAIL: <?php echo $org->email ?>
+                    <!-- WEBSITE: iosoftsolutions.co.ke  -->
                 </p>
             </div>
         </div>
