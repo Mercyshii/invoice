@@ -86,9 +86,9 @@ class User extends MY_Controller {
             $filePath = './assets/images/profile/';
             $config['upload_path']   =$filePath;
             $config['allowed_types'] = 'jpg|png|PNG|JPG|GIF';
-            $config['max_size']      = 1024;
-            $config['max_width']     = 1000;
-            $config['max_height']    = 1000;
+            //$config['max_size']      = 1024;
+            //$config['max_width']     = 1000;
+            //$config['max_height']    = 1000;
              $config['overwrite'] = true;
             $this->load->library('upload', $config);
             $this->upload->initialize($config);

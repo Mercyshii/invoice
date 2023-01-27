@@ -82,7 +82,7 @@ $db['default'] = array(
 	// 'database' => 'jipos_spirealm',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
-	//'port'=>'3307',
+	'port'=>'3307',
 	'pconnect' => FALSE,
 	'db_debug' => (ENVIRONMENT !== 'production'),    #if active, shows the errors on the page
 	// 'db_debug' => FALSE,

@@ -454,7 +454,7 @@ elseif($r->paid_status == 0 && $r->date_due<$current)
                             <div class="col-md-12 col-sm-12">
                                 <label for="">Pending Amount </label>
                                 <input type="hidden" name="invoice_id" class="form-control" value='.$r->order_id.' readonly />
-                                <input type="text" name="total_amount" class="form-control" value='.number_format($r->paying_balance).' readonly />
+                                <input type="text" name="total_amount" class="form-control" value='.($r->paying_balance).' readonly />
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <label for="">Amount Paying <span class="text text-danger">*</span> </label>
