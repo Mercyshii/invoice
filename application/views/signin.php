@@ -46,15 +46,19 @@
 <body class="hold-transition login-page" style="background-image: url('<?php echo base_url(); ?>assets/images/wizard-v10-bg.jpg')" >
   <div class="login-box" style="min-height: 500px;">
     <div class="login-logo">
-      <a href="<?php echo base_url('#'); ?>" style="color:#007d76; font-weight: 900"><b style="color: #a70000;">JI</b>INVOICE</a>
+      <a href="<?php echo base_url('#'); ?>" style="color:#007d76; font-weight: 900"><b style="color: #a70000;">Ji</b>INVOICE</a>
      
     </div>
     <!-- /.login-logo -->
     <div class="card card-rg">
       <div class="card-body login-card-body">
         <p class="login-box-msg">Sign in to start your session </p>
-  
-
+        <?php
+          if(isset($_SESSION['alert'])) {
+            echo $_SESSION['alert'];
+            unset($_SESSION['alert']);
+          }
+        ?>
         <form action="<?php echo site_url('user/login'); ?>" enctype= multipart/form-data method="post">
           <div class="input-group mb-3">
             <input type="email" maxlength="50" name="email" id="username" class="form-control" placeholder="Email" required />
@@ -99,7 +103,7 @@
   <!-- /.login-box -->
 
   <div >
-    <p>©<?php echo date('Y'); ?>, JiPOS. All Rights Reserved.</p>
+    <p>©<?php echo date('Y'); ?>, JiInvoice. All Rights Reserved.</p>
   </div>
 
   <!-- jQuery -->
