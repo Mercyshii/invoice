@@ -141,7 +141,7 @@ class User extends MY_Controller {
                     "entity_address"   =>  trim($this->input->post('physical_address')),
                     "gender"           =>  trim($this->input->post('gender')),
                     "status_id"        =>  1,
-                    "system_role"      =>1,
+                    "system_role"      =>  1,
                     "password"         => $final_password,
                     "org_id"           => $org_id
                 );
