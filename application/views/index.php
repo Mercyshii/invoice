@@ -1,637 +1,414 @@
-<script type="text/javascript" src="https://www.google.com/jsapi"></script>
-<script>
-src="https://www.gstatic.com/charts/loader.js">
-</script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 <?php
 $CI = &get_instance();
 
+$invoices = $this->db->select("count(order_id) as invoice_count, sum(sub_total) as total_value")
+	->from('orders')
+	->where("transaction_type_id = 11 AND org_id = '$_SESSION[orgid]'")
+	->get()->row();
+$quotations = $this->db->select("count(order_id) as quotation_count, sum(sub_total) as total_value")
+	->from('orders')
+	->where("transaction_type_id = 10 AND org_id = '$_SESSION[orgid]'")
+	->get()->row();
+$unpaid_invoices = $this->db->where("transaction_type_id = 11 AND status_id IN (2,3) AND org_id = '$_SESSION[orgid]'")->get('orders')->num_rows();
+$all_products = $this->db->where("org_id", $_SESSION['orgid'])->get('items')->num_rows();
+$active_products = $this->db->where("org_id = $_SESSION[orgid] AND active = 1 ")->get('items')->num_rows();
+
+$profile_percentage = $this->CI->profile_percentage();
 ?>
+<!--**********************************
+            Content body start
+        ***********************************-->
+<div class="content-body">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-xl-12">
+				<?php
+				if (isset($_SESSION['alert'])) {
+					echo $_SESSION['alert'];
+					unset($_SESSION['alert']);
+				}
+				?>
+			</div>
+			<div class="col-xl-6">
+				<div class="row">
+					<div class="col-xl-6 col-sm-6">
+						<div class="card crm-cart bg-secondary border-0">
+							<div class="card-header border-0 pb-0">
+								<span class="text-white fs-16">KES <?= number_format($invoices->total_value) ?></span>
+								<div class="icon-box bg-white">
+									<svg id="_x31__px" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+										<path d="m17.5 13c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.033 0-5.5 2.467-5.5 5.5s2.467 5.5 5.5 5.5 5.5-2.467 5.5-5.5-2.467-5.5-5.5-5.5z" />
+										<path d="m17.5 10c-.276 0-.5-.224-.5-.5v-6c0-.276.224-.5.5-.5s.5.224.5.5v6c0 .276-.224.5-.5.5z" />
+										<path d="m20.5 7h-6c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h6c.276 0 .5.224.5.5s-.224.5-.5.5z" />
+										<path d="m19.5 17h-13c-.238 0-.443-.168-.49-.402l-2-10c-.03-.147.009-.299.103-.415.095-.116.237-.183.387-.183h4c.276 0 .5.224.5.5s-.224.5-.5.5h-3.39l1.8 9h12.18l.277-1.385c.054-.271.317-.448.588-.392.271.054.446.317.392.588l-.357 1.787c-.047.234-.252.402-.49.402z" />
+										<path d="m6.5 17c-.233 0-.442-.164-.49-.402l-2.479-12.394c-.14-.699-.759-1.206-1.471-1.206h-.001l-1.559.002c-.276 0-.5-.224-.5-.5s.223-.5.5-.5l1.558-.002h.002c1.188 0 2.219.845 2.452 2.01l2.478 12.394c.054.271-.122.534-.392.588-.033.007-.066.01-.098.01z" />
+										<path d="m21.5 19h-17c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5h2c.276 0 .5.224.5.5s-.224.5-.5.5h-2c-.276 0-.5.224-.5.5s.224.5.5.5h17c.276 0 .5.224.5.5s-.224.5-.5.5z" />
+										<path d="m8 24c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2zm0-3c-.551 0-1 .449-1 1s.449 1 1 1 1-.449 1-1-.449-1-1-1z" />
+										<path d="m17 24c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2zm0-3c-.551 0-1 .449-1 1s.449 1 1 1 1-.449 1-1-.449-1-1-1z" />
+									</svg>
+								</div>
+							</div>
+							<div class="card-body">
+								<div class="crm-cart-data">
+									<p class="text-white"><?= str_pad($invoices->invoice_count, 3, '0', STR_PAD_LEFT); ?></p>
+									<span class="d-block mb-3 text-white">INVOICES RAISED</span>
+									<a href="<?= site_url('invoice/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-6 col-sm-6">
+						<div class="card crm-cart bg-primary border-0">
+							<div class="card-header border-0 pb-0">
+								<span class="text-white fs-16">KES <?= number_format($quotations->total_value) ?></span>
+								<div class="icon-box bg-white">
+									<svg id="_x31__px" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+										<path d="m17.5 13c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.033 0-5.5 2.467-5.5 5.5s2.467 5.5 5.5 5.5 5.5-2.467 5.5-5.5-2.467-5.5-5.5-5.5z" />
+										<path d="m17.5 10c-.276 0-.5-.224-.5-.5v-6c0-.276.224-.5.5-.5s.5.224.5.5v6c0 .276-.224.5-.5.5z" />
+										<path d="m20.5 7h-6c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h6c.276 0 .5.224.5.5s-.224.5-.5.5z" />
+										<path d="m19.5 17h-13c-.238 0-.443-.168-.49-.402l-2-10c-.03-.147.009-.299.103-.415.095-.116.237-.183.387-.183h4c.276 0 .5.224.5.5s-.224.5-.5.5h-3.39l1.8 9h12.18l.277-1.385c.054-.271.317-.448.588-.392.271.054.446.317.392.588l-.357 1.787c-.047.234-.252.402-.49.402z" />
+										<path d="m6.5 17c-.233 0-.442-.164-.49-.402l-2.479-12.394c-.14-.699-.759-1.206-1.471-1.206h-.001l-1.559.002c-.276 0-.5-.224-.5-.5s.223-.5.5-.5l1.558-.002h.002c1.188 0 2.219.845 2.452 2.01l2.478 12.394c.054.271-.122.534-.392.588-.033.007-.066.01-.098.01z" />
+										<path d="m21.5 19h-17c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5h2c.276 0 .5.224.5.5s-.224.5-.5.5h-2c-.276 0-.5.224-.5.5s.224.5.5.5h17c.276 0 .5.224.5.5s-.224.5-.5.5z" />
+										<path d="m8 24c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2zm0-3c-.551 0-1 .449-1 1s.449 1 1 1 1-.449 1-1-.449-1-1-1z" />
+										<path d="m17 24c-1.103 0-2-.897-2-2s.897-2 2-2 2 .897 2 2-.897 2-2 2zm0-3c-.551 0-1 .449-1 1s.449 1 1 1 1-.449 1-1-.449-1-1-1z" />
+									</svg>
+								</div>
+							</div>
+							<div class="card-body">
+								<div class="crm-cart-data">
+									<p class="text-white"><?= str_pad($quotations->quotation_count, 3, '0', STR_PAD_LEFT) ?></p>
+									<span class="d-block mb-3 text-white">QUOTATIONS ISSUED</span>
+									<a href="<?= site_url('quotation/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-6 col-sm-6">
+						<div class="card">
+							<div class="card-body depostit-card">
+								<div class="depostit-card-media d-flex justify-content-between style-1">
+									<div>
+										<h6>Unpaid Invoices</h6>
+										<h3><?= str_pad($unpaid_invoices, 2, '0', STR_PAD_LEFT) ?></h3>
+									</div>
+									<div class="icon-box bg-secondary">
+										<span class="fa-solid fa-globe"></span>
+									</div>
+								</div>
+								<div class="progress-box mt-0">
+									<div class="d-flex justify-content-between">
+										<p class="mb-0">Unpaid Invoices</p>
+										<p class="mb-0"><?=$unpaid_invoices?>/<?=$invoices->invoice_count?></p>
+									</div>
+									<div class="progress">
+										<div class="progress-bar bg-secondary" style="width:50%; height:5px; border-radius:4px;" role="progressbar"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-6 col-sm-6">
+						<div class="card">
+							<div class="card-body depostit-card">
+								<div class="depostit-card-media d-flex justify-content-between style-1">
+									<div>
+										<h6>Number of Products</h6>
+										<h3><?= str_pad($all_products, 2, '0', STR_PAD_LEFT) ?></h3>
+									</div>
+									<div class="icon-box bg-primary">
+										<span class="fa-solid fa-sliders"></span>
+									</div>
+								</div>
+								<div class="progress-box mt-0">
+									<div class="d-flex justify-content-between">
+										<p class="mb-0">Active products</p>
+										<p class="mb-0"><?=$active_products?>/<?=$all_products?></p>
+									</div>
+									<div class="progress">
+										<div class="progress-bar bg-secondary" style="width:50%; height:5px; border-radius:4px;" role="progressbar"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-<?php
-$sales = $this->db->select("SUM(net_amount) as net_amount")
-->from('orders')->where('org_id',$_SESSION['orgid'])->get()->row();
-$today=Date("Y-m-d");
+			<div class="col-xl-3 col-sm-6">
+				<div class="card">
+					<div class="card-body">
+						<div id="redial"></div>
+						<span class="right-sign">
+							<svg width="93" height="93" viewBox="0 0 93 93" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<g filter="url(#filter0_d_3_700)">
+									<circle cx="46.5" cy="31.5" r="16.5" fill="#F8B940" />
+								</g>
+								<g clip-path="url(#clip0_3_700)">
+									<path d="M52.738 25.3524C53.0957 24.9315 53.7268 24.8804 54.1476 25.2381C54.5684 25.5957 54.6196 26.2268 54.2619 26.6476L45.7619 36.6476C45.3986 37.0751 44.7549 37.1201 44.3356 36.7474L39.8356 32.7474C39.4228 32.3805 39.3857 31.7484 39.7526 31.3356C40.1195 30.9229 40.7516 30.8857 41.1643 31.2526L44.9002 34.5733L52.738 25.3524Z" fill="#222B40" />
+								</g>
+								<defs>
+									<clipPath id="clip0_3_700">
+										<rect width="24" height="24" fill="white" transform="translate(35 19)" />
+									</clipPath>
+								</defs>
+							</svg>
+						</span>
+						<div class="redia-date text-center">
+							<h4>Profile Progress</h4>
+							<?php if($profile_percentage != 100):?>
+							<p>Ensure your profile is complete</p>
+							<?php endif;?>
+							<a href="<?=site_url('users/profile')?>" class="btn btn-secondary text-black">View Profile</a>
+						</div>
+					</div>
+				</div>
+			</div>
 
-$today_sales = $this->db->select("SUM(net_amount) as net_amount")
-    ->from('orders')
-    ->WHERE('time_stamp',$today)
-    ->where('org_id',$_SESSION['orgid'])->get()->row();
+			<div class="col-xl-3 col-sm-6">
+				<div class="card bg-success rainbow-box" style="background-image: url(<?= base_url('assets/images/rainbow.gif') ?>);background-size: cover;background-blend-mode: luminosity;">
+					<div class="card-header border-0">
+						<svg width="43" height="40" viewBox="0 0 43 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M41.605 3.94728L34.9548 0.107383C34.7065 -0.0357944 34.4007 -0.0357944 34.1525 0.107383C26.172 4.71641 16.338 4.71713 8.35679 0.108821L8.35391 0.107383C8.10569 -0.0357944 7.7999 -0.0357944 7.55168 0.107383L0.901472 3.94656C0.65325 4.08974 0.5 4.35451 0.5 4.64159V12.3207C0.5 12.6077 0.65325 12.8725 0.901472 13.0157C8.88345 17.6225 13.8004 26.1384 13.8004 35.355V35.3579C13.8004 35.6442 13.9537 35.9097 14.2019 36.0529L20.8521 39.8928C20.9766 39.9647 21.1147 40 21.2536 40C21.3924 40 21.5306 39.964 21.655 39.8928L28.3053 36.0529C28.5535 35.9097 28.7067 35.645 28.7067 35.3579C28.706 26.1413 33.623 17.6247 41.605 13.0164L41.6064 13.0157C41.8546 12.8725 42.0079 12.6077 42.0079 12.3207V4.6423C42.0057 4.35523 41.8532 4.09046 41.605 3.94728ZM40.4013 11.858L20.8514 23.1453C20.6032 23.2885 20.4499 23.5533 20.4499 23.8403V29.8891C19.8168 30.2013 19.3923 30.8712 19.439 31.6345C19.4944 32.5325 20.2139 33.2627 21.1118 33.3304C22.1788 33.4109 23.0696 32.5684 23.0696 31.5187C23.0696 30.8035 22.6559 30.1848 22.0551 29.8883C22.0551 26.4319 23.8991 23.2381 26.8922 21.5099L27.0994 21.3905L27.1001 34.8952L21.2521 38.2718L15.4042 34.8952V12.3214C15.4042 12.035 15.2509 11.7695 15.0027 11.6264L9.76338 8.60163C9.76626 8.56206 9.7677 8.52249 9.7677 8.4822C9.7677 7.45549 8.91583 6.62736 7.88049 6.66694C6.93868 6.70291 6.17171 7.46988 6.13573 8.41169C6.09616 9.44703 6.92429 10.2996 7.951 10.2996C8.32513 10.2996 8.67264 10.1867 8.96115 9.99312C11.9542 11.7213 13.7983 14.9151 13.7983 18.3715V18.6097L2.10229 11.8587V5.10637L7.95028 1.72982L27.5002 13.0171C27.7484 13.1603 28.0542 13.1603 28.3024 13.0171L33.541 9.9924C33.8324 10.1881 34.1842 10.3011 34.5619 10.2989C35.5526 10.2931 36.3664 9.47581 36.3678 8.48508C36.3693 7.47996 35.5555 6.66549 34.5511 6.66549C33.5474 6.66549 32.7344 7.47923 32.7344 8.4822C32.7344 8.52249 32.7359 8.56206 32.7387 8.60163C29.745 10.3298 26.0569 10.3298 23.0631 8.60163L22.8573 8.48292L34.5511 1.72982L40.3991 5.10637V11.858H40.4013Z" fill="white" />
+						</svg>
+					</div>
+					<div class="card-body pt-0">
+						<div class="finance">
+							<h4>Your Finances, safe and Secure</h4>
+							<p>
+								It is evident that MyInvoice ensures your business is running smoothly with easy finance visibility and management.
+							</p>
+						</div>
+						<div class="d-flex pt-3">
+							<div class="avatar-list avatar-list-stacked">
+								<img src="<?= base_url() ?>assets/images/contacts/pic555.jpg" class="avatar rounded-circle" alt="">
+								<img src="<?= base_url() ?>assets/images/contacts/pic666.jpg" class="avatar rounded-circle" alt="">
+								<img src="<?= base_url() ?>assets/images/contacts/pic777.jpg" class="avatar rounded-circle" alt="">
+							</div>
+							<div class="ratting-data">
+								<h4>2k+</h4>
+								<span>Happy Clients</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+		<div class="row">
 
-    $today_balance = $this->db->select("SUM(paying_balance) as paying_balance")
-    ->from('orders')
-    ->WHERE('time_stamp',$today)
-    ->where('org_id',$_SESSION['orgid'])->get()->row();
+			<div class="col-xl-8">
+				<div class="card">
+					<div class="card-body p-0">
+						<div class="table-responsive active-projects">
+							<div class="tbl-caption">
+								<h4 class="heading mb-0">Best Seller</h4>
+							</div>
+							<table id="projects-tbl" class="table">
+								<thead>
+									<tr>
+										<th>SELLER NAME</th>
+										<th>COMPANY</th>
+										<th>REFERENCE</th>
+										<th>REVENUE</th>
+										<th>DATE</th>
+										<th>STATUS</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$this->db->select("a.order_id, a.bill_no, a.order_date, a.status_id, a.sub_total,
+												b.contact_person_name, b.contact_person_phone, b.contact_person_email, b.company_name, b.company_phone, b.company_email, b.zip_code, b.city, b.address,
+												d.status_name");
+									$this->db->from('orders as a');
+									$this->db->join('clients as b', 'a.client_id = b.client_id');
+									$this->db->join('status as d', 'a.status_id = d.status_id');
+									$this->db->where("a.transaction_type_id = 11");
+									$this->db->where("a.org_id", $_SESSION['orgid']);
+									$this->db->order_by("a.sub_total DESC");
+									$this->db->limit("5");
+									$best_seller = $this->db->get()->result();
 
-    $today_discount = $this->db->select("SUM(discount) as discount")
-    ->from('orders')
-    ->WHERE('time_stamp',$today)
-    ->where('org_id',$_SESSION['orgid'])->get()->row();
-//declarations
-$today = date('Y-m-d');
-if (isset($_SESSION['filterdate'])) {
-    $today = $_SESSION['filterdate'];
-}
+									$badge = 'badge-primary';
+									foreach ($best_seller as $bs) {
+										if ($bs->status_id == 3) $badge = 'badge-warning';
+										if ($bs->status_id == 4 || $bs->status_id == 5) $badge = 'badge-danger';
+										if ($bs->status_id == 2) $badge = 'badge-success';
+										if ($bs->status_id == 1) $badge = 'badge-primary';
+									?>
+										<tr>
+											<td>
+												<?= $bs->contact_person_name ?>
+												<br />
+												<small><i class="fa fa-phone"></i> <?= $bs->contact_person_phone ?></small>
+											</td>
+											<td><?= $bs->company_name ?></td>
+											<td>
+												<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($bs->order_id)) ?>"><?= $bs->bill_no ?> <i class="fa fa-external-link"></i></a>
+											</td>
+											<td>KES <?= number_format($bs->sub_total, 2) ?></td>
+											<td><?= date('d M Y', strtotime($bs->order_date)) ?></td>
+											<td>
+												<span class="badge <?= $badge ?> light border-0"><?= $bs->status_name ?></span>
+											</td>
+										</tr>
+									<?php
+									}
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
 
+			<div class="col-xl-4">
+				<div class="card">
+					<div class="card-header border-0">
+						<h4 class="heading mb-0">New Products & Services</h4>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive active-projects">
+							<table id="projects-tbl4" class="table">
+								<thead>
+									<tr>
+										<th>NAME</th>
+										<th>PRICE</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$items = $this->db->select('a.item_name, a.barcode, a.time_stamp, a.selling_price')
+										->from('items as a')
+										->where('a.org_id', $_SESSION['orgid'])
+										->limit(5)
+										->order_by('a.time_stamp desc')
+										->get()->result();
+									foreach ($items as $it) {
+									?>
+										<tr>
+											<td>
+												<div class="products">
+													<img src="<?= base_url() ?>assets/images/contacts/d14.jpg" class="avatar avatar-sm" alt="<?= $it->item_name ?>">
+													<div>
+														<h6><a href="javascript:void(0)"><?= $it->item_name ?></a></h6>
+														<span><?= date('d M Y', strtotime($it->time_stamp)) ?></span>
+													</div>
+												</div>
+											</td>
+											<td>KES <?= number_format($it->selling_price, 2) ?></td>
+										</tr>
+									<?php
+									}
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
+		<div class="row">
+			<div class="col-xl-8">
+				<div class="card">
+					<div class="card-header border-0">
+						<h4 class="heading mb-0">Top Selling Products & Services</h4>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive active-projects">
+							<table id="projects-tbl2" class="table">
+								<thead>
+									<tr>
+										<th>PRODUCTS NAME</th>
+										<th>PRODUCT CODE</th>
+										<th>SOLD</th>
+										<th>REVENUE</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_name, b.barcode, b.time_stamp as registration_date, c.unit_name')
+										->from('order_items as a')
+										->join('items as b', 'a.item_id = b.item_id')
+										->join('units as c', 'b.unit_id = c.unit_id', 'left')
+										->where("a.org_id = '$_SESSION[orgid]' AND a.transaction_type_id = 11")
+										->group_by('a.item_id')
+										->limit(5)
+										->get()->result();
 
-// #fast moving products
-// $qry = 'SELECT a.item_id, SUM(a.qty) AS tt_qty, COUNT(a.item_id) AS tt_count, b.item_name, b.barcode 
-// 	        FROM order_items AS a
-//                 JOIN items AS b ON a.item_id = b.item_id 
-//                 -- WHERE a.store_id=
-//                 GROUP BY a.item_id 
-//                 ORDER BY tt_qty DESC LIMIT 15';
-// $prods = $this->db->query($qry)->result();
+									foreach ($sold_items as $it) {
+									?>
+										<tr>
+											<td>
+												<div class="products">
+													<img src="<?= base_url() ?>assets/images/contacts/d1.jpg" class="avatar avatar-sm" alt="<?= $it->item_name ?>">
+													<div>
+														<h6><a href="javascript:void(0)"><?= $it->item_name ?></a></h6>
+														<span><?= date('d M Y', strtotime($it->registration_date)) ?></span>
+													</div>
+												</div>
+											</td>
+											<td><?= $it->barcode ?></td>
+											<td><?= $it->qty ?></td>
+											<td>KES <?= number_format($it->total_amount) ?></td>
+										</tr>
+									<?php
+									}
+									?>
 
-#get profit
-$org_id=$_SESSION['orgid'];
-$get_profit = $this->db->query("SELECT
-                    SUM(amount -(a.buying_price * a.qty)) AS profit,
-                    b.date_time, b.paid_amount, b.paying_balance
-                    FROM
-                        order_items as a
-                    JOIN 
-                        orders as b ON b.order_id = a.order_id
-                        
-                    WHERE
-                        a.transaction_type_id IN(1, 3) AND b.date_time = '$today' AND a.store_id='$org_id' ")->row();
-$profit = $get_profit->profit;
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
 
+			<div class="col-xl-4 col-md-6">
+				<div class="card">
+					<div class="card-header border-0">
+						<h4 class="heading mb-0">Payment History</h4>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive payment-tbl">
+							<table class="table">
+								<thead>
+									<tr>
+										<th>PAYMENT MODE</th>
+										<th>AMOUNT</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$payments = $this->db->select('sum(a.payment_amount) as payment_amount, b.payment_mode_name')
+										->from('order_payments as a')
+										->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
+										->where('a.org_id', $_SESSION['orgid'])
+										->group_by('a.payment_mode_id')
+										->get()->result();
+									foreach ($payments as $pay) {
+									?>
+										<tr>
+											<td>
+												<h6><?= $pay->payment_mode_name ?></h6>
+											</td>
+											<td>
+												<span>KES <?= number_format($pay->payment_amount) ?></span>
+											</td>
+										</tr>
+									<?php
+									}
+									?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
-
-$this->db->select('entity_id');
-$this->db->from('entitys');
-$this->db->where('system_role',4);
-$this->db->where('org_id',$_SESSION['orgid']);
-$customers= $this->db->count_all_results();		
-
-$this->db->select('item_id');
-$this->db->from('items');
-$this->db->where('org_id',$_SESSION['orgid']);
-$products= $this->db->count_all_results();
-
-$this->db->select('order_id');
-$this->db->from('orders');
-$this->db->where('paid_status',1);
-$this->db->where('org_id',$_SESSION['orgid']);
-$paid_invoices= $this->db->count_all_results();
-
-$this->db->select('order_id');
-$this->db->from('orders');
-$this->db->where('paid_status',0);
-$this->db->where('org_id',$_SESSION['orgid']);
-$unpaid_invoices= $this->db->count_all_results();
-
-
-#get updaid
-$get_unpaid = $this->db->query("SELECT
-                    SUM(net_amount) AS pending
-                    FROM
-                        orders
-                    WHERE
-                       paid_status = 0 AND org_id='$org_id' ")->row();
-$un = $get_unpaid->pending;
-
-#get updaid
-$get_paid = $this->db->query("SELECT
-                    SUM(net_amount) AS paid
-                    FROM
-                        orders
-                    WHERE
-                       paid_status = 1 AND org_id='$org_id' ")->row();
-$paid = $get_paid->paid;
-
-$balance = $this->db->select("SUM(paying_balance) as paying_balance")
-->from('orders')
-->where('org_id',$_SESSION['orgid'])
-->get()->row();
-?>
-
-<style>
-    .btn-apk {
-        color: #fff !important;
-        font-weight: bold !important;
-        font-size: 15px !important;
-    }
-</style>
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <div class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0 text-dark"><?= $page; ?></h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
-                        <li class="breadcrumb-item active"><?= $page; ?></li>
-                    </ol>
-                </div>
-            </div><!-- /.row -->
-        </div><!-- /.container-fluid -->
-    </div>
-    <!-- /.content-header -->
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-
-            <div class="row">
-                <div class="col-md-12 mb-2">
-                    <?php
-                    if (isset($_SESSION['alert'])) {
-                        echo $_SESSION['alert'];
-                        unset($_SESSION['alert']);
-                    }
-
-                
-                    ?>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 mb-2">
-                <div class="alert alert-success alert-dismissible" style="background:#007d76; border:none">
-                    <?php
-                     $next=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('expiry');
-          
-                    ?>
-    <button type="button" class="close" data-dismiss="alert">&times;</button>
-   Next Account Activation Before<strong> <?php echo $next ?></strong> click <a href="<?php echo base_url('activation/home')?>">here</a> to activate
-  </div>
-                </div>
-            </div>
-           <!-- Tiles Begin -->
-            <div class="row">
-
-               
-                    <div class="col-12 col-sm-6 col-md-3" >
-                        <div class="info-box" style="border:1px solid #007d76">
-                            <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file"></i></span>
-
-                            <div class="info-box-content">
-                                <a href="<?php echo site_url('business/sales'); ?>" style="color: #000;">
-                                    <span class="info-box-text">Paid Invoices</span>
-                                    <span class="info-box-number"><?= number_format($paid_invoices); ?></span>
-                                </a>
-                            </div>
-                            <!-- /.info-box-content -->
-                        </div>
-                        <!-- /.info-box -->
-                    </div>
-              
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #007d76">
-                            <span class="info-box-icon bg-orange elevation-1"><i class="fa fa-calendar"></i></span>
-
-                            <div class="info-box-content">
-                                <a href="<?= site_url('business/sales') ?>" style="color: #000;">
-                                    <span class="info-box-text">Unpaid Invoices</span>
-                                    <span class="info-box-number"><?= number_format($unpaid_invoices) ?></span>
-                                </a>
-                            </div>
-                            <!-- /.info-box-content -->
-                        </div>
-                        <!-- /.info-box -->
-                    </div>
-                
-                <!-- /.col -->
-
-                <!-- fix for small devices only -->
-                <div class="clearfix hidden-md-up"></div>
-
-                    <div class="col-12 col-sm-6 col-md-3"> 
-                        <div class="info-box mb-3" style="border:1px solid #007d76">
-                            <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-money-bill-wave"></i></span>
-
-                            <div class="info-box-content">
-                            <a href="<?php echo site_url('sys/payments_report'); ?>" style="color: #000;">
-                                <span class="info-box-text">Paid Amount</span>
-                                <span class="info-box-number"><?= number_format($paid); ?></span>
-                </a>
-                            </div>
-                            <!-- /.info-box-content -->
-                        </div>
-                        <!-- /.info-box -->
-                    </div>
-                    <!-- /.col -->
-
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3" style="border:1px solid #007d76">
-                            <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-calendar"></i></span>
-
-                            <div class="info-box-content">
-                                <a href="<?= site_url('sys/payments_report') ?>" style="color: #000;">
-                                    <span class="info-box-text">Unpaid Amount</span>
-                                    <span class="info-box-number"><?= number_format($un); ?></span>
-                                </a>
-                            </div>
-                            <!-- /.info-box-content -->
-                        </div>
-                        <!-- /.info-box -->
-                    </div>
-                    <!-- /.col -->
-
-
-            </div>
-            <!-- /.row -->
-            
-
-
-            <div class="row">
-               
-         
-               
-                    
-                   
-
-                    <div class="col-md-3">
-                        
-                        <div class="card direct-chat direct-chat-warning">
-                            <div class="card-header">
-                                <h3 class="card-title" style="color: #007d76;font-weight:900">QUICK LINKS</h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
-                                </div>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                            <div class="info-box mb-3 bg-orange elevation-1">
-              <div class="info-box-content">
-             
-                <span class="info-box-number"><a href="<?php echo site_url('users/customers'); ?>" style="color:black">
-                                        <i class="fa fa-users" ></i> New Client
-                                    </a></span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-            <div class="info-box mb-3 bg-primary elevation-1">
-               <div class="info-box-content">
-              
-                <span class="info-box-number">  <a  href="<?php echo site_url('business/new_sale'); ?>" style="color:black">
-                                        <i class="fa fa-cube"></i> New Invoice
-                                    </a></span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-            <div class="info-box mb-3  bg-warning elevation-1">
-              
-              <div class="info-box-content">
-               
-                <span class="info-box-number"> <a  href="<?php echo site_url('order/add_quote'); ?>" style="color:black">
-                                        <i class="fa fa-calendar"></i> New Quote
-                                    </a></span>
-              </div>
-              <!-- /.info-box-content -->
-            </div>
-            <!-- /.info-box -->
-          
-            <!-- /.info-box -->
-                          
-                            </div><!-- /.card-body -->
-                 
-                        </div>
-                        <div class="card direct-chat direct-chat-warning">
-                            <div class="card-header">
-                                <h3 class="card-title" style="color: #007d76;font-weight:900">Daily  summary</h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
-                                </div>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <ul class="todo-list" data-widget="todo-list">
-                                    <li>
-                                        <span>Total Amount</span>
-
-                                        <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($today_sales->net_amount, 2) ?> </small>
-                                        </div>
-                                    </li>
-                                    
-                                    <li>
-                                        <span>Total Discounts</span>
-
-                                        <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($today_discount->discount, 2) ?> </small>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span>Total Balance (today)</span>
-
-                                        <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($today_balance->paying_balance, 2) ?> </small>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span>Overall Amount</span>
-
-                                        <div class="tools" style="display: block !important;">
-                                            <small class="badge badge-primary"><i class="fas fa-sort-amount-up"></i> <?= number_format($sales->net_amount - $balance->paying_balance, 2) ?> </small>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div><!-- /.card-body -->
-                        </div>
-                    </div>
-                    <div class="col-md-9" >
- 
-                    <script type="text/javascript">
-
-
-google.charts.load('current',{packages:['corechart']});
-google.charts.setOnLoadCallback(drawChart);
-
-function drawChart() {
-// Set Data
-var data = google.visualization.arrayToDataTable([
-  ['Price', 'Size'],
-  <?php
-
-  $t = $this->db->select("SUM(net_amount) AS net_amount,DAY(time_stamp) as time_stamp")
-      ->from('orders')
-      ->where('MONTH(time_stamp)',Date("m"))
-      ->where('YEAR(time_stamp)', date('Y'))
-      ->where('org_id',$_SESSION['orgid'])
-      ->group_by('time_stamp')
-     ->get()->result();
-                 foreach ($t as $tsales) {
-                    $m=Date('M');
-                    $date=$tsales->time_stamp." "."-"." "."$m";
-                     echo "['".$date."',$tsales->net_amount],";
-                 }
-                 ?>
-]);
-// Set Options
-var options = {
-  title: 'Monthly Net sales summary',
-  hAxis: {title: 'Date of Month'},
-  vAxis: {title: 'Amount in Ksh'},
-  legend: 'none'
-};
-// Draw
-var chart = new google.visualization.LineChart(document.getElementById('myChart'));
-chart.draw(data, options);
-}
-
-    </script>
-                        <div class="card " >
-                            <div class="card-header">
-                                <h3 class="card-title" style="color: #007d76;font-weight:900">Monthly Net Sales Summary</h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus" style="color: #007d76;font-weight:900"></i></button>
-                                    <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times" style="color: #007d76;font-weight:900"></i></button>
-                                </div>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body" >
-                            <div id="myChart" style="width:100%;  height:500px; padding:0 !important  "></div>
- </div>
-                            </div><!-- /.card-body -->
-                        </div>
-<!-- 
-                    <div class="col-md-6">
- 
- <script type="text/javascript">
-google.load("visualization", "1", {packages:["corechart"]});
-google.setOnLoadCallback(drawChart);
-function drawChart() {
-var data = google.visualization.arrayToDataTable([
-
-['class Name','Students'],
-
-<?php
-                 foreach ($prods as $prod) {
-                     echo "['".$prod->item_name."',".$prod->tt_qty."],";
-                 }
-                 ?>
-]);
-
-var options = {
-title: '',
-pieHole: 0.5,
-pieSliceTextStyle: {
-color: 'black',
-},
-legend:{
-position:'top',
-maxLines: 15,
-textStyle: {
-fontSize: 10,
-bold: true
-}
-} 
-
-};
-
-var chart = new google.visualization.PieChart(document.getElementById("columnchart12"));
-chart.draw(data,options);
-}
-
-</script>
-     <div class="card direct-chat direct-chat-warning">
-         <div class="card-header">
-             <h3 class="card-title">Top Moving Products/Sales Per Product</h3>
-             <div class="card-tools">
-                 <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i></button>
-                 <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
-             </div>
-         </div>
-         
-         <div class="card-body">
-         <div id="columnchart12" style="width: 100%; height: 500px;"></div>
-</div>
-         </div>
-     </div> -->
-                  
-                    
-      
-
-            </div>
-
-        </div>
-
-
-</div>
-<!--/. container-fluid -->
-</section>
-<!-- /.content -->
-
-</div>
-<!-- /.content-wrapper -->
-
-
-<!-- Modals Start -->
-
-<div id="pos" class="modal fade" role="dialog">
-    <div class="modal-dialog">
-
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button> -->
-                <h4 class="modal-title">POS Mode</h4>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <form method="post" action="<?php echo site_url('submitform/pos_mode'); ?>">
-                        <div class="col-md-12 col-xs-12">
-                            <label for="">Prefered POS Mode <span class="text text-danger">*</span> </label>
-                            <p>
-                                Desktop Mode: <input type="radio" class="flat" name="pos_mode" id="pos_mode" value="1" />
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                Tablet Mode: <input type="radio" class="flat" name="pos_mode" id="pos_mode" value="0" />
-                            </p>
-                        </div>
-                        <div class="col-md-12 col-xs-12">
-                            <br />
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Save</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="modal-footer">
-
-            </div>
-        </div>
-
-    </div>
+	</div>
 </div>
 
-
-<?php if ($_SESSION['userid'] == 1) : ?>
-    <!-- Period -->
-    <div id="period" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Period</h4>
-                </div>
-                <div class="modal-body">
-                    <form class="" role="form" action="<?php echo site_url('pages/activate_days'); ?>" method="POST">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label>Allocate period <span class="text text-danger">*</span> </label>
-                                <input type="number" class="form-control" name="period" required />
-                            </div>
-                            <div class="col-md-12">
-                                <br />
-                                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                                <input type="submit" name="submit" class="btn btn-primary" value="Submit">
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-        </div>
-    </div>
-<?php endif; ?>
-
-<!-- Modals End -->
-
-
-
-<?php
-$sales = $purchases = 0;
-$sales = $this->db->select('sum(net_amount) as net_amount')->from('orders')->where('transaction_type_id = 1 OR transaction_type_id = 3')->get()->row()->net_amount;
-$purchases = $this->db->select('sum(net_amount) as net_amount')->from('orders')->where('transaction_type_id = 2 OR transaction_type_id = 4')->get()->row()->net_amount;
-if ($sales == null || $sales == 0 || $sales == '') $sales = 0;
-if ($purchases == null || $purchases == 0 || $purchases == '') $purchases = 0;
-?>
-
-<script type="text/javascript">
-    var val = <?php echo $sales; ?>;
-    var va2 = <?php echo $purchases; ?>;
-    // var val = 50;
-    // var va2 = 20;
-
-    console.log("This val: " + va2);
-
-    var sharePiePolorDoughnutData = [{
-            value: val,
-            color: "#B370CF",
-            highlight: "#34495E",
-            label: "Sales"
-        },
-        {
-            value: va2,
-            color: "#36CAAB",
-            highlight: "#FF5535",
-            label: "Purchases"
-        }
-
-    ];
-    $(document).ready(function() {
-        window.myPie = new Chart(document.getElementById("canvas_pie").getContext("2d")).Pie(sharePiePolorDoughnutData, {
-            responsive: true,
-            tooltipFillColor: "rgba(51, 51, 51, 0.55)"
-        });
-    });
-</script>
-
-<script>
-    function get_days_money(e) {
-        $.ajax({
-            url: '<?php echo site_url('sys/index'); ?>',
-            type: 'POST',
-            cache: false,
-            data: 'filterdate=' + e.value,
-            success: function(html) {
-                location.reload();
-            }
-        });
-    }
-</script>
-
-<script>
-    function generate_profit() {
-        var fromDate = $('#from_date').val();
-        var toDate = $('#to_date').val();
-
-        if (fromDate == null || fromDate == '') {
-            swal({
-                icon: 'error',
-                title: 'Error',
-                text: 'No value found in From Date'
-            });
-            return;
-        }
-        if (toDate == null || toDate == '') {
-            swal({
-                icon: 'error',
-                title: 'Error',
-                text: 'No value found in To Date'
-            });
-            return;
-        }
-
-        $.ajax({
-            url: '<?php echo site_url('data/get_profit'); ?>',
-            type: 'POST',
-            cache: false,
-            data: {
-                fromDate: fromDate,
-                toDate: toDate
-            },
-            success: function(resp) {
-                console.log(resp);
-                var obj = JSON.parse(resp);
-                $('#display-profit').html('KES ' + obj.profit);
-            }
-        });
-
-        console.log('From: ' + fromDate);
-        console.log('To: ' + toDate);
-    }
-</script>
+<!-- Vertically centered modal -->
+<!--**********************************
+            Content body end

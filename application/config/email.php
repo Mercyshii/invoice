@@ -2,13 +2,13 @@
 
 $config['useragent'] = 'CodeIgniter';
 $config['protocol'] = 'smtp';
-$config['smtp_host'] = 'mail.jiwanitech.com';
-$config['smtp_user'] = 'noreply@jiwanitech.com';
+$config['smtp_host'] = 'mail.iosoftsolutions.co.ke';
+$config['smtp_user'] = 'noreply@iosoftsolutions.co.ke';
 $config['smtp_from_name'] = 'JiPOS';
-$config['smtp_pass'] = '00.ygB+WK_$(';
+$config['smtp_pass'] = 'V+;V5{uUYO+!';
 // $config['smtp_port'] = 587;
-$config['smtp_port'] = 26;
-$config['smtp_crypto'] = 'tls';
+$config['smtp_port'] = 465;
+$config['smtp_crypto'] = 'ssl';
 $config['smtp_timeout'] = 60;
 $config['wordwrap'] = TRUE;
 $config['wrapchars'] = 76;

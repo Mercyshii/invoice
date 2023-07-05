@@ -50,19 +50,169 @@ class Users extends MY_Controller {
         $this->load->view('inc/footer');
     }
     /*** End Index ***/
-       public function profile ($id) {
+
+    public function profile () {
         #user profile
-        $this->data['page'] = 'User Profile';
+        $this->data['page'] = 'Profile';
         $this->session->set_userdata('referred_from', current_url());
 
+        $this->data['countries'] = $this->db->get('countries')->result();
        
-        $this->data['orgs'] = $this->Organization->organizations();
-        // $this->data['all_users'] = $this->Users_Model->all_entitys();
-        $this->data['this_user'] = $this->Users_Model->entity($id);
-// print_r($this->data['this_user']);
-        $this->load->view('inc/admin_header', $this->data);
-        $this->load->view('admin/users/user_profile', $this->data);
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('users/profile', $this->data);
         $this->load->view('inc/footer');
+    }
+
+    public function update_profile () {
+        if(!isset($_POST)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button>Action prohibited.</div>');
+            redirect(site_url('users/profile'));
+        }
+
+        $form_data = array(
+            'firstname' => $_POST['first_name'],
+            'secondname' => $_POST['second_name'],
+            'lastname' => $_POST['last_name'],
+            'phone' => $_POST['phone'],
+            'gender' => $_POST['gender'],
+            'country_id' => $_POST['country'],
+            'dob' => $_POST['dob'],
+            'entity_address' => $_POST['address'],
+            'occupation' => $_POST['occupation'],
+        );
+        if($this->db->update('entitys', $form_data, array('entity_id' => $_SESSION['userid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
+            redirect(site_url('users/profile'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('users/profile'));
+        }
+    }
+
+    public function update_company_info () {
+        if(!isset($_POST)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button>Action prohibited.</div>');
+            redirect(site_url('users/profile'));
+        }
+
+        $form_data = array(
+            'org_name' => $_POST['name'],
+            'org_initial' => $_POST['initial'],
+            'phone' => $_POST['phone'],
+            'email' => $_POST['email'],
+            'country_id' => 116, //kenya            
+            'address' => $_POST['address'],
+            'box_number' => $_POST['box_number'],
+            'mpesa_details' => $_POST['mpesa_details'],
+            'kra_pin' => $_POST['kra_pin'],
+            'vat_no' => $_POST['vat_number'],
+            'invoice_disclaimer' => $_POST['invoice_disclaimer'],
+            'quote_disclaimer' => $_POST['quote_disclaimer'],
+        );
+        if($this->db->update('orgs', $form_data, array('org_id' => $_SESSION['orgid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
+            redirect(site_url('users/profile'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('users/profile'));
+        }
+    }
+
+    public function update_logo () {
+        $p_picture = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('logo');
+
+        $file = $_FILES["picture"]["name"];      #get the file name
+        $config['upload_path']   = './assets/images/company';
+        $config['allowed_types'] = 'jpg|png|jpeg';
+        $config['max_size']      = 400;
+        $config['max_width']     = 400;
+        $config['max_height']    = 400;
+
+        $this->load->library('upload', $config);
+        $this->upload->initialize($config);
+
+        if ( ! $this->upload->do_upload('picture'))  {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">'.$this->upload->display_errors().'</div>');
+            redirect(site_url('users/profile'));
+        }
+        
+        $profile_picture = array('upload_data' => $this->upload->data());
+        $upload_data     =   $this->upload->data();      #returns upload data
+        $file            =   $upload_data['file_name'];  #get the file name
+        $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
+
+        $form_data = array(
+            "logo" => $file
+        );
+        if($this->db->update('orgs', $form_data, array('org_id' => $_SESSION['orgid']))){
+            unlink('./assets/images/company/' .$p_picture);
+
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
+            redirect(site_url('users/profile'));
+        }
+        else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('users/profile'));
+        }
+    }
+
+    public function update_profile_picture () {
+        $p_picture = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row('profile_picture');
+
+        $file = $_FILES["picture"]["name"];      #get the file name
+        $config['upload_path']   = './assets/images/';
+        $config['allowed_types'] = 'jpg|png|jpeg';
+        $config['max_size']      = 400;
+        $config['max_width']     = 400;
+        $config['max_height']    = 400;
+
+        $this->load->library('upload', $config);
+        $this->upload->initialize($config);
+
+        if ( ! $this->upload->do_upload('picture'))  {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger">'.$this->upload->display_errors().'</div>');
+            redirect(site_url('users/profile'));
+        }
+        
+        $profile_picture = array('upload_data' => $this->upload->data());
+        $upload_data     =   $this->upload->data();      #returns upload data
+        $file            =   $upload_data['file_name'];  #get the file name
+        $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
+
+        $form_data = array(
+            "profile_picture" => $file
+        );
+        if($this->db->update('entitys', $form_data, array('entity_id' => $_SESSION['userid']))){
+            unlink('./assets/images/' .$p_picture);
+
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
+            redirect(site_url('users/profile'));
+        }
+        else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('users/profile'));
+        }
+    }
+
+    public function password_change () {
+        if(!isset($_POST)) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            redirect(site_url('users/profile'));
+        }
+
+        if($_POST['password'] != $_POST['cpassword']) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Password DOES NOT match.</div>');
+            redirect(site_url('users/profile'));
+        }
+
+        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        if($this->db->update('entitys', array('password' => $password), array('entity_id' => $_SESSION['userid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Password successfully changed.</div>');
+            redirect(site_url('users/profile'));//
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('users/profile'));
+        }
     }
 
     public function delete($id) {

@@ -26,26 +26,13 @@ class Majorselects extends CI_Model
 
     public function get_user()
     {
-
         #get user details in session
-        $this->db->select ('
-            entitys.entity_id, entitys.org_id, entitys.email, entitys.firstname,
-            entitys.secondname, entitys.lastname, entitys.phone, entitys.gender,
-            entitys.dob, entitys.id_passport, entitys.active, entitys.system_role,
-            entitys.super_user, entitys.profile_picture, entitys.date_modified, entitys.time_stamp,
-
-            roles.role_name, roles.permission,
-
-            orgs.*
-
-            FROM entitys
-        ', FALSE);
-        $this->db->join('roles', 'roles.role_id = entitys.system_role');
-        $this->db->join('orgs', 'orgs.org_id = entitys.org_id');
-        $this->db->where("entitys.email = '".$_SESSION['username']."' ");
-        $this->db->order_by('entitys.firstname ASC');
+        $this->db->select ('a.*, b.*');
+        $this->db->from ('entitys as a');
+        $this->db->join('orgs as b', 'a.org_id = b.org_id');
+        $this->db->where("a.entity_id = '$_SESSION[userid]' ");
         $result = $this->db->get();
-        return $result->result();
+        return $result->row();
     }
 
     public function entitys($id) {

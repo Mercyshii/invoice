@@ -1,0 +1,368 @@
+<?php
+$CI = &get_instance();
+$reference = $CI->order_reference();
+?>
+<!--**********************************
+            Content body start
+        ***********************************-->
+
+<style>
+	.close-btn {
+		margin-top: 30px;
+	}
+
+	.item-row {
+		border-top: 1px solid #F3F0EC;
+		padding: 10px;
+	}
+</style>
+
+<div class="content-body">
+	<!-- row -->
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-xl-12">
+				<?php
+				if (isset($_SESSION['alert'])) {
+					echo $_SESSION['alert'];
+					unset($_SESSION['alert']);
+				}
+				?>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-header border-0">
+						<h4 class="heading mb-0"><?= $page ?></h4>
+					</div>
+					<div class="card-body p-4">
+						<form id="quote_form" onsubmit="event.preventDefault(); submit_quote();">
+							<div class="row">
+								<div class="col-md-3 col-sm-6">
+									<label>Quote Number</label>
+									<input type="text" class="form-control" readonly value="<?= $quote_header->bill_no ?>" placeholder="e.g INV/001/0202" />
+								</div>
+								<div class="col-md-3 col-sm-6">
+									<label>Client/Company Name</label>
+									<select class="form-control single-select" name="client" required>
+										<option value="">Select client</option>
+										<?php
+										foreach ($clients as $cl) {
+										?>
+											<option value="<?= $cl->client_id ?>" <?= ($quote_header->client_id == $cl->client_id) ? 'selected' : '' ?>> <?= $cl->company_name . ' [' . $cl->contact_person_name . ']' ?> </option>
+										<?php
+										}
+										?>
+									</select>
+								</div>
+								<div class="col-md-3 col-sm-6">
+									<label>Quotation Date</label>
+									<input type="date" class="form-control" required name="quotation_date" value="<?= $quote_header->order_date ?>" />
+								</div>
+								<div class="col-md-3 col-sm-6">
+									<label>Due Date</label>
+									<input type="date" class="form-control" required name="due_date" value="<?= $quote_header->due_date ?>" />
+								</div>
+
+								<div class="col-md-3 col-sm-6">
+									<label>LPO Number <small>(if available)</small></label>
+									<input type="text" maxlength="20" class="form-control" name="lpo_number" value="<?= $quote_header->lpo_number ?>" placeholder="LPO number from customer" />
+								</div>
+
+								<div class="col-md-3 col-sm-6">
+									<label>Change Approval Status</label>
+									<select class="form-control" name="status" required>
+										<?php
+										foreach ($statuses as $stat) {
+										?>
+											<option value="<?= $stat->status_id ?>" <?= ($stat->status_id == $quote_header->status_id) ? 'selected' : '' ?>><?= $stat->status_name ?></option>
+										<?php
+										}
+										?>
+									</select>
+								</div>
+
+								<div class="col-md-6 col-sm-6">
+									<label>Convert to INVOICE ?</label>
+									<br/>
+									<small class="text-info">
+										<i class="fa fa-info-circle"></i> Converting this to invoice will push this quote into the invoice list
+									</small>
+									<div>
+										<label><input type="radio" name="convert_quote" value="yes" style="width: 19px; height: 19px;" /> Yes</label>
+										<label><input type="radio" name="convert_quote" value="no" checked style="width: 19px; height: 19px; margin-left: 25px" /> No</label>
+									</div>
+								</div>
+
+							</div>
+							<hr />
+							<div class="row">
+								<div class="col-md-12">
+									<h4>Add items below </h4>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12" id="items_list">
+									<!-- loop -->
+									<?php
+									$x = $subtotals = 0;
+									$items = $this->quote->quote_items($quote_header->order_id);
+									foreach ($items as $dt) {
+										$x++;
+										$subtotals += $dt->unit_price * $dt->qty;
+									?>
+										<div class="row item-row" id="row<?= $x ?>">
+											<div class="col-md-3 col-sm-12">
+												<label>Item</label>
+												<select class="form-control single-select" name="item[]" id="item<?= $x ?>" onchange="get_item(<?= $x ?>)" required>
+													<option value="">Select item</option>
+													<?php
+													foreach ($items as $it) {
+													?>
+														<option value="<?= $it->item_id ?>" <?= ($dt->item_id == $it->item_id) ? 'selected' : '' ?>> <?= $it->item_name ?> </option>
+													<?php
+													}
+													?>
+												</select>
+											</div>
+											<div class="col-md-2 col-sm-6">
+												<label>Tax Type</label>
+												<select class="form-control single-select" name="tax_type[]" id="tax_type<?= $x ?>" onchange="get_item(<?= $x ?>)" required>
+													<?php
+													foreach ($tax_types as $tt) {
+													?>
+														<option value="<?= $tt->tax_type_id ?>" <?= ($dt->tax_type_id == $tt->tax_type_id) ? 'selected' : '' ?>> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>
+													<?php
+													}
+													?>
+												</select>
+											</div>
+											<div class="col-md-1 col-sm-6">
+												<label>Tax Rate</label>
+												<input type="text" class="form-control tax_rate" required name="tax_rate[]" id="tax_rate<?= $x ?>" readonly value="<?= $dt->tax_amount ?>" />
+											</div>
+											<div class="col-md-1 col-sm-6">
+												<label>Qty</label>
+												<input type="number" step="0.01" class="form-control qty" required onchange="get_item(<?= $x ?>)" onkeyup="get_item(<?= $x ?>)" name="qty[]" id="qty<?= $x ?>" value="<?= $dt->qty ?>" />
+											</div>
+											<div class="col-md-2 col-sm-6">
+												<label>Unit Price</label>
+												<input class="form-control unit_price" required name="unit_price[]" id="unit_price<?= $x ?>" readonly value="<?= $dt->unit_price ?>" />
+											</div>
+											<div class="col-md-2 col-sm-6">
+												<label>Subtotal (+Tax)</label>
+												<input class="form-control sub_total" required name="sub_total[]" id="sub_total<?= $x ?>" readonly value="<?= $dt->total_amount ?>" />
+											</div>
+											<div class="col-md-1">
+												<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>
+											</div>
+										</div>
+									<?php
+									}
+									?>
+								</div>
+								<div class="col-md-12">
+									<br />
+									<button type="button" onclick="add_item()" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Item</button>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-7 col-sm-12"></div>
+								<div class="col-md-5 col-sm-12 table-responsive">
+									<table class="table table-hover table-sm">
+										<tbody>
+											<tr>
+												<td colspan="2">Subtotal</td>
+												<td>
+													KES <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
+													<input type="hidden" name="subtotal" id="isubtotal" value="<?= $subtotals ?>" />
+												</td>
+											</tr>
+											<tr>
+												<td colspan="2">Tax</td>
+												<td>
+													KES <span id="taxtotal"><?= number_format($quote_header->tax_amount, 2) ?></span>
+													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $quote_header->tax_amount ?>" />
+												</td>
+											</tr>
+											<tr>
+												<th>Discount Type</th>
+												<th>Discount</th>
+												<th>Discount Amount</th>
+											</tr>
+											<tr>
+												<td>
+													<select class="form-control" name="discount_type" id="discount_type" onchange="update_total()">
+														<option value="flat" <?= ($quote_header->discount_type == 'flat') ? 'selected' : '' ?>>Flat</option>
+														<option value="percent" <?= ($quote_header->discount_type == 'percent') ? 'selected' : '' ?>>Percent</option>
+													</select>
+												</td>
+												<td><input type="number" step="0.01" min="0" onkeyup="update_total()" onchange="update_total()" class="form-control" name="discount_val" id="disc" value="<?= $quote_header->discount_field ?>" /></td>
+												<td><input readonly class="form-control" id="totaldiscount" name="totaldiscount" value="<?= $quote_header->discount_amount ?>" /></td>
+											</tr>
+											<tr>
+												<td colspan="2">Grand Total</td>
+												<td>
+													KES <span id="grandtotal"><?= number_format($quote_header->sub_total, 2) ?></span>
+													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $quote_header->sub_total ?>" />
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="col-md-12">
+									<label>Quote Note:</label>
+									<textarea class="form-control" name="narrative" maxlength="300" placeholder="Write something here..."><?= $quote_header->narrative ?></textarea>
+								</div>
+								<div class="col-md-12">
+									<br />
+									<button type="submit" id="submit_btn" class="btn btn-primary float-end"><i class="las la-check-square"></i> Update Quote</button>
+									<a href="<?= site_url('quotation/profile/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;" ><i class="las la-eye"></i> Quote Profile</a>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<!--**********************************
+            Content body end
+        ***********************************-->
+<script>
+	var xrow = <?= $x ?>;
+
+	function add_item() {
+		xrow = xrow + 1;
+		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
+			'<div class="col-md-3 col-sm-12">' +
+			'<label>Item</label>' +
+			'<select class="form-control single-select" name="item[]" id="item' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
+			'<option value="">Select item</option>' +
+			<?php foreach ($items as $it) : ?> '<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>' +
+			<?php endforeach; ?> '</select>' +
+			'</div>' +
+			'<div class="col-md-2 col-sm-6">' +
+			'<label>Tax Type</label>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
+			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
+			<?php endforeach; ?> '</select>' +
+			'</div>' +
+			'<div class="col-md-1 col-sm-6">' +
+			'<label>Tax Rate</label>' +
+			'<input type="text" class="form-control tax_rate" required name="tax_rate[]" id="tax_rate' + xrow + '" readonly />' +
+			'</div>' +
+			'<div class="col-md-1 col-sm-6">' +
+			'<label>Qty</label>' +
+			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(' + xrow + ')" onkeyup="get_item(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
+			'</div>' +
+			'<div class="col-md-2 col-sm-6">' +
+			'<label>Unit Price</label>' +
+			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" readonly />' +
+			'</div>' +
+			'<div class="col-md-2 col-sm-6">' +
+			'<label>Subtotal (+Tax)</label>' +
+			'<input class="form-control sub_total" required name="sub_total[]" id="sub_total' + xrow + '" readonly />' +
+			'</div>' +
+			'<div class="col-md-1">' +
+			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>' +
+			'</div>' +
+			'</div>');
+
+		$(".single-select").select2();
+	}
+
+	function get_item(e) {
+		var code = $('#item' + e).val();
+		var tax_type = $('#tax_type' + e).val();
+		var qty = $('#qty' + e).val();
+
+		if (code == null || code == '') {
+			toastr["error"]("Item not selected");
+			return;
+		}
+
+		$.ajax({
+			url: '<?php echo site_url('sys/get_item'); ?>',
+			type: 'POST',
+			cache: false,
+			data: {
+				code: code,
+				tax_type: tax_type,
+				qty: qty,
+			},
+			success: function(data) {
+				//console.log("Resp: " + data);
+				var obj = JSON.parse(data);
+				if (obj.resp == '0') {
+					//no data available. reset form
+					swal(
+						'Failed',
+						obj.message,
+						'error'
+					);
+				} else {
+					//data available
+					$("#qty" + e).val(obj.qty);
+					$("#tax_rate" + e).val(obj.tax_rate);
+					$("#unit_price" + e).val(obj.unit_price);
+					$("#sub_total" + e).val(obj.sub_total);
+
+					update_total();
+				}
+			}
+		});
+	}
+</script>
+<script>
+	function submit_quote() {
+		if ($("#grandtotal").html() == '' || $("#grandtotal").html() == null) {
+			toastr["error"]("Items not properly selected");
+			return;
+		}
+
+		$('#submit_btn').html('').html('Wait while processing <i class="las la-spinner"></i>');
+		$("#submit_btn").attr("disabled", true);
+
+		$.ajax({
+			url: '<?php echo site_url(); ?>quotation/update_quote/' + '<?= $this->CI->encryptStringArray($quote_header->order_id, 2) ?>', //this is the submit URL
+			type: 'POST',
+			data: $('#quote_form').serialize(),
+			success: function(response) {
+				console.log(response);
+				var obj = JSON.parse(response);
+				if (obj.resp == '1') {
+					Swal.fire({
+						title: 'Success',
+						text: obj.message,
+						type: 'success',
+						icon: 'success',
+					});
+
+					setTimeout(function() {
+						window.location.replace("<?= site_url('quotation/list/') ?>");
+					}, 3000);
+				} else {
+					Swal.fire({
+						title: 'Error',
+						text: obj.message,
+						type: 'warning',
+						icon: 'warning',
+					});
+
+					$('#submit_btn').html('').html('<i class="las la-check-square"></i> Submit Quote');
+					$("#submit_btn").removeAttr('disabled');
+				}
+				//action_buttons
+
+			}
+		});
+	}
+</script>
+
+<script src="<?= base_url('assets/js/quote.js') ?>"></script>

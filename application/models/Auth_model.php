@@ -28,51 +28,53 @@ class Auth_model extends CI_Model
     }
 
     public function can_login($data){
-        $this->db->where("email = 'admin@admin.com'");
+        $this->db->where("email = '$data[username]'");
         $rows = $this->db->get('entitys');
         if($rows -> num_rows() > 0){
             #user exist
-             foreach ($rows->result() as $rw)
-            {
+             foreach ($rows->result() as $rw) {
                 //check account status
                 if($rw->active == 1){
                     //verify password
-                   
+                    if(password_verify($data['password'], $rw->password)){
                         //user auth successful
-                        //return array of role and username
-                        $fiscalyear = $this->db->where('active',1)->get('fiscal_years')->row();
-                        $termid = $this->db->where('active',1)->get('terms')->row('term_id');
-                        $org = $this->db->where('org_id',1)->get('orgs')->row();
-                        $userdata = array(
-                            "userrole"      =>  $rw->system_role,
-                            "username"      =>  $rw->email,
-                            "userid"        =>  $rw->entity_id,
-                            "orgid"         =>  $rw->org_id,
-                            "firstname"     =>  $rw->firstname,
-                            "secondname"    =>  $rw->secondname,
-                            "lastname"      =>  $rw->lastname,
-                            "phone"         =>  $rw->phone,
-                            "email"         =>  $rw->email,
-                            "id_passport"   =>  $rw->id_passport,
-                            "dob"           =>  $rw->dob,
-                            "profile_picture"=>  $rw->profile_picture,
-                            "superuser"     =>  $rw->super_user,
-                            'fiscalyearid'  =>  $fiscalyear->fiscal_year_id,
-                            'termid'        =>  $termid,
-                            'fiscalyearname'=>  $fiscalyear->fiscal_year_name,
-                            'organizationtype'=>  $org->organization_type,
-                        );
-                         
-                        return $userdata;
-                
+                        if($rw->status_id != 1) {
+                            return 410;
+                        } else {
+                            $org = $this->db->where('org_id',1)->get('orgs')->row();
+                            $userdata = array(
+                                'fullname'      => $rw->firstname.' '.$rw->secondname.' '.$rw->lastname,
+                                // 'inv_userid'    => $rw->entity_id, //here is the user id i dont ge
+                                'logged_in'     => TRUE,
+                                "userrole"      =>  $rw->system_role,
+                                "username"      =>  $rw->email,
+                                "userid"        =>  $rw->entity_id,
+                                "orgid"         =>  $rw->org_id,
+                                "firstname"     =>  $rw->firstname,
+                                "secondname"    =>  $rw->secondname,
+                                "lastname"      =>  $rw->lastname,
+                                "phone"         =>  $rw->phone,
+                                "email"         =>  $rw->email,
+                                "id_passport"   =>  $rw->id_passport,
+                                "dob"           =>  $rw->dob,
+                                "profile_picture"=>  $rw->profile_picture,
+                                "superuser"     =>  $rw->super_user,
+                                'organizationtype'=>  $org->organization_type,
+                            );
+                            return $userdata;
+                        }
+                    }
+                    else{
+                        #authentication failed
+                        return 400;
+                    }
                 }
                 elseif($rw->active != 1){
                     //email not verified
                     return 200;
                 }
             }
-        }
-        else{
+        } else {
             //user does not exist
             return 300;
         }
@@ -88,9 +90,6 @@ class Auth_model extends CI_Model
                 //check account status
                 if($rw->active == 1){
                     //user auth successful
-                    //return array of role and username
-                    $fiscalyear = $this->db->where('active',1)->get('fiscal_years')->row();
-                    $termid = $this->db->where('active',1)->get('terms')->row('term_id');
                     $org = $this->db->where('org_id',1)->get('orgs')->row();
                     $userdata = array(
                         "userrole"      =>  $rw->system_role,
@@ -106,9 +105,6 @@ class Auth_model extends CI_Model
                         "dob"           =>  $rw->dob,
                         "profile_picture"=>  $rw->profile_picture,
                         "superuser"     =>  $rw->super_user,
-                        'fiscalyearid'  =>  $fiscalyear->fiscal_year_id,
-                        'termid'        =>  $termid,
-                        'fiscalyearname'=>  $fiscalyear->fiscal_year_name,
                         'organizationtype'=>  $org->organization_type,
                     );
                         

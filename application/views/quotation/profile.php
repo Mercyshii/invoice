@@ -1,0 +1,146 @@
+<?php
+$CI = &get_instance();
+$reference = $CI->order_reference();
+$country = $this->db->where('country_id', $org->country_id)->get('countries')->row('name');
+?>
+<!--**********************************
+            Content body start
+        ***********************************-->
+
+<style>
+	.close-btn {
+		margin-top: 30px;
+	}
+
+	.item-row {
+		border-top: 1px solid #F3F0EC;
+		padding: 10px;
+	}
+</style>
+
+<div class="content-body">
+	<!-- row -->
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-xl-12">
+				<?php
+				if (isset($_SESSION['alert'])) {
+					echo $_SESSION['alert'];
+					unset($_SESSION['alert']);
+				}
+				?>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card mt-3">
+					<div class="card-header"> <?= $page ?> <strong><?= date('d-m-Y', strtotime($quote_header->order_date)) ?></strong> <span class="float-end">
+							<strong>Status:</strong> <?= $quote_header->status_name ?></span> </div>
+					<div class="card-body">
+						<div class="row mb-5">
+							<div class="mt-4 col-xl-3 col-lg-3 col-md-6 col-sm-12">
+								<h6>From:</h6>
+								<div> <strong><?= $org->org_name ?></strong> </div>
+								<div><?= $org->address ?>, <?= $country ?></div>
+								<div>Email: <?= $org->email ?></div>
+								<div>Phone: <?= $org->phone ?></div>
+							</div>
+							<div class="mt-4 col-xl-3 col-lg-3 col-md-6 col-sm-12">
+								<h6>To:</h6>
+								<div> <strong><?= $quote_header->company_name ?></strong> </div>
+								<div>Attn: <?= $quote_header->contact_person_name ?></div>
+								<div><?= $quote_header->address ?>, <?= $quote_header->city ?></div>
+								<div>Email: <?= $quote_header->company_email ?></div>
+								<div>Phone: <?= $quote_header->company_phone ?></div>
+							</div>
+							<div class="mt-4 col-xl-6 col-lg-6 col-md-12 col-sm-12 d-flex justify-content-lg-end justify-content-md-center justify-content-xs-start">
+								<div class="row align-items-center">
+									<div class="col-sm-12">
+										<h6>QUOTE</h6>
+										<div> Ref# <strong><?= $quote_header->bill_no ?></strong> </div>
+										<div> Due date: <strong><?= date('d-m-Y', strtotime($quote_header->due_date)) ?></strong> </div>
+									</div>
+									<div class="col-sm-9">
+										<span>Please send exact amount: <strong class="d-block">KES <?= number_format($quote_header->sub_total, 2) ?></strong>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="table-responsive">
+							<table class="table table-border">
+								<thead>
+									<tr>
+										<th class="center">#</th>
+										<th>Item</th>
+										<th class="right">Unit Cost</th>
+										<th class="center">Qty</th>
+										<th class="center">Tax</th>
+										<th class="right">Subtotal</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$x = $subtotal = 0;
+									$items = $this->quote->quote_items($quote_header->order_id);
+									foreach ($items as $dt) {
+										$subtotal += $dt->unit_price * $dt->qty; 
+									?>
+										<tr>
+											<td class="center"><?= ++$x ?>.</td>
+											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="right">KES <?= number_format($dt->unit_price, 2) ?></td>
+											<td class="center"><?= $dt->qty ?></td>
+											<td class="center"><?= $dt->tax_amount ?></td>
+											<td class="right"><?= $dt->total_amount ?></td>
+										</tr>
+									<?php
+									}
+									?>
+								</tbody>
+							</table>
+						</div>
+						<div class="row">
+							<div class="col-lg-4 col-sm-5">
+								<h6>Notes:</h6>
+								<p>
+									<?= $quote_header->narrative ?>
+								</p>
+							</div>
+							<div class="col-lg-4 col-sm-5 ms-auto">
+								<table class="table table-clear">
+									<tbody>
+										<tr>
+											<td class="left"><strong>Subtotal</strong></td>
+											<td class="right">KES <?=number_format($subtotal,2)?></td>
+										</tr>
+										<tr>
+											<td class="left"><strong>Discount (<?=($quote_header->discount_type == 'flat') ? 'flat' : $quote_header->discount_field . '%'?>)</strong></td>
+											<td class="right">KES <?=number_format($quote_header->discount_amount, 2)?></td>
+										</tr>
+										<tr>
+											<td class="left"><strong>Tax(VAT)</strong></td>
+											<td class="right">KES <?=number_format($quote_header->tax_amount, 2)?></td>
+										</tr>
+										<tr>
+											<td class="left"><strong>Total</strong></td>
+											<td class="right"><strong>KES <?=number_format($quote_header->sub_total, 2)?></strong></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="col-lg-12">
+								<button class="btn btn-info float-end" onclick="window.open('<?=site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2))?>','Quote','width=900px')" >Print Quote <i class="fa fa-print"></i></button>
+								<a href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;" >Edit Quote <i class="fa fa-edit"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<!--**********************************
+            Content body end
