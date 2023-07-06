@@ -60,9 +60,9 @@ $profile_percentage = $this->CI->profile_percentage();
   <script src="<?= base_url() ?>assets/vendor/draggable/draggable.js"></script>
   <script src="<?= base_url() ?>assets/vendor/swiper/js/swiper-bundle.min.js"></script>
   <script>
-  var redial = function () {
+    var redial = function() {
       var options = {
-        series: [<?=$profile_percentage?>],
+        series: [<?= $profile_percentage ?>],
         chart: {
           type: "radialBar",
           offsetY: 0,
@@ -104,16 +104,14 @@ $profile_percentage = $this->CI->profile_percentage();
             },
           },
         },
-        responsive: [
-          {
-            breakpoint: 1600,
-            options: {
-              chart: {
-                height: 150,
-              },
+        responsive: [{
+          breakpoint: 1600,
+          options: {
+            chart: {
+              height: 150,
             },
           },
-        ],
+        }, ],
         grid: {
           padding: {
             top: -10,
@@ -141,7 +139,7 @@ $profile_percentage = $this->CI->profile_percentage();
       var chart = new ApexCharts(document.querySelector("#redial"), options);
       chart.render();
     };
-</script>
+  </script>
 
 <?php endif; ?>
 
@@ -171,6 +169,19 @@ $profile_percentage = $this->CI->profile_percentage();
 <script src="<?= base_url() ?>assets/js/deznav-init.js"></script>
 <script src="<?= base_url() ?>assets/js/demo.js"></script>
 <script src="<?= base_url() ?>assets/js/styleSwitcher.js"></script>
+
+<?php if ($page == 'Billing') : ?>
+  <script src="<?= base_url() ?>assets/js/jquery.countdown.js"></script>
+  <script>
+    $('[data-countdown]').each(function() {
+      var $this = $(this),
+        finalDate = $(this).data('countdown');
+      $this.countdown(finalDate, function(event) {
+        $this.html(event.strftime('%D days %H:%M:%S'));
+      });
+    });
+  </script>
+<?php endif; ?>
 
 <!-- code-highlight -->
 <script src="<?= base_url() ?>assets/js/highlight.min.js"></script>

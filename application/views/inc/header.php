@@ -493,6 +493,15 @@ $CI = &get_instance();
                         </a>
                     </li>
 
+                    <li>
+                        <a href="<?= site_url('billing/dashboard') ?>" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-coins fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Billing</span>
+                        </a>
+                    </li>
+
                     <li class="menu-title">SETTINGS SECTION</li>
                     <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
                             <div class="menu-icon">

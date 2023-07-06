@@ -286,7 +286,7 @@
 							);
 							setTimeout(function() {
 								window.location.reload();
-							}, 4000);
+							}, 5000);
 						} else {
 							swal(
 								'Failed',

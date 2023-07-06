@@ -95,7 +95,7 @@ class Pages extends MY_Controller
     }
 
     public function test_email() {
-        if ($this->Mailing->send_email('onyangoreaggan@gmail.com', 'TEST', 'Hello world')) {
+        if ($this->Mailing->send_email('omondireaggan@gmail.com', 'TEST', 'Hello world')) {
             echo 'Success';
         } else {
             echo 'Failed!';
