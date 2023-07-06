@@ -6,7 +6,6 @@ $config['smtp_host'] = 'mail.iosoftsolutions.co.ke';
 $config['smtp_user'] = 'noreply@iosoftsolutions.co.ke';
 $config['smtp_from_name'] = 'INVOICE';
 $config['smtp_pass'] = 'V+;V5{uUYO+!';
-// $config['smtp_port'] = 587;
 $config['smtp_port'] = 465;
 $config['smtp_crypto'] = 'ssl';
 $config['smtp_timeout'] = 60;
