@@ -217,8 +217,6 @@ $profile_percentage = $this->CI->profile_percentage();
           success: function(output) {
             console.log(output);
             var obj = JSON.parse(output);
-            console.log("resp: " + obj.resp);
-            console.log("message: " + obj.message);
             if (obj.resp == 1) {
               swal(
                 'Registered!',
@@ -231,7 +229,7 @@ $profile_percentage = $this->CI->profile_percentage();
             } else {
               swal(
                 'Failed',
-                obj.message + ' :)',
+                obj.message,
                 'error'
               );
               $('#submit_btn').html('').html('Sign Up');

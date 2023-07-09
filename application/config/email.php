@@ -1,13 +1,14 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 
-$config['useragent'] = 'CodeIgniter';
-$config['protocol'] = 'smtp';
-$config['smtp_host'] = 'mail.iosoftsolutions.co.ke';
-$config['smtp_user'] = 'noreply@iosoftsolutions.co.ke';
-$config['smtp_from_name'] = 'INVOICE';
-$config['smtp_pass'] = 'V+;V5{uUYO+!';
-$config['smtp_port'] = 465;
-$config['smtp_crypto'] = 'ssl';
+$config['useragent'] = 'CI';
+$config['protocol'] = 'smtp'; //mail
+$config['smtp_host'] = 'mail.iosoftsolutions.co';
+$config['smtp_user'] = 'noreply@iosoftsolutions.co';
+$config['smtp_from_name'] = 'MYINVOICE';
+$config['smtp_pass'] = 'password...###';
+// $config['smtp_port'] = 465; //for ssl
+$config['smtp_port'] = 587; // 25
+$config['smtp_crypto'] = 'tls'; //ssl
 $config['smtp_timeout'] = 60;
 $config['wordwrap'] = TRUE;
 $config['wrapchars'] = 76;

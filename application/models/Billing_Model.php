@@ -128,7 +128,7 @@ class Billing_Model extends CI_Model
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
         }
 
-        return json_encode($resp);
+        return $resp;
 
     }
 

@@ -73,7 +73,7 @@ class Billing extends MY_Controller
         if (isset($_POST['plan'])) {
             $last_expiry = date("Y-m-d H:i:sa");
             $user = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row();
-            $last_subscription = $this->db->select_max('id')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where("status IN (0,1)")->get()->row();
+            $last_subscription = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where("status IN (0,1)")->order_by('id desc')->limit(1)->get()->row();
             if($last_subscription) {
                 $last_expiry = $last_subscription->expiry;
             }
@@ -91,8 +91,9 @@ class Billing extends MY_Controller
 
             $expiry_date = date_create($last_expiry);
             date_add($expiry_date, date_interval_create_from_date_string($plan . " days"));
+            $new_date = date_format($expiry_date,"Y-m-d");
 
-            $expiry_date = date("Y-m-d H:i:sa", strtotime($expiry_date));
+            $expiry_date = date("Y-m-d H:i:sa", strtotime($new_date));
 
             $form_data = array(
                 'org_id' => $_SESSION['orgid'],

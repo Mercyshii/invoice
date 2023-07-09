@@ -4,12 +4,13 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Mailing extends CI_Model
 {
     //send email model
-    public function send_email($to, $subject, $body)
+    public function send_email($to, $subject, $body, $cat = null)
     {
 
         $comp = $this->db->where('id', 1)->get('company')->row();
-        $org = $this->db->where('org_id', 1)->get('orgs')->row();
 
+        $org = $this->db->where('org_id', 1)->get('orgs')->row();
+        
         // $this->load->config('email');
         $this->load->library('email');
 

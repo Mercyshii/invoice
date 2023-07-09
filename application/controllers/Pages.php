@@ -38,7 +38,7 @@ class Pages extends MY_Controller
         if (isset($_GET['e'])) {
             // verify
             $e = $_GET['e'];
-            $confirm = $this->db->select('entity_id,firstname,phone,email,verification_code')->from('entitys')->where('verification_code', $e)->get();
+            $confirm = $this->db->select('entity_id,firstname,phone,email,activation_code')->from('entitys')->where('activation_code', $e)->get();
             if ($confirm->num_rows() > 0) {
                 $data = $confirm->row();
                 $this->db->update('entitys', array('status_id' => 1), array('entity_id' => $data->entity_id));
@@ -50,15 +50,15 @@ class Pages extends MY_Controller
                 $body  = "Well done " . $data->firstname . "! <br/><br/>
                             Your email is now verified and you can log in to complete your profile on Jiinvoice. <br/><br/>
                             <b>Regards</b> <br/><br/>
-                            <b>Invoice<sup>TM</sup></b>
+                            <b>InvoiceSasa<sup>TM</sup></b>
                             ";
 
-                if ($this->Mailing->send_email($data->email, $subject, $body)) {
+                if ($this->Mailing->send_email($data->email, $subject, $body, null)) {
                     #insert data into database
                     $email_data = array(
                         "org_id"            => 0,
                         "sys_email_id"      => 1,
-                        "table_id"          => $data->id,
+                        "table_id"          => $data->entity_id,
                         "table_name"        => 'entitys',
                         "emailed"           => true,
                         "email_recipient"   => $data->email,
@@ -72,7 +72,7 @@ class Pages extends MY_Controller
                     $email_data = array(
                         "org_id"            => 0,
                         "sys_email_id"      => 1,
-                        "table_id"          => $data->id,
+                        "table_id"          => $data->entity_id,
                         "table_name"        => 'entitys',
                         "emailed"           => false,
                         "email_recipient"   => $data->email,

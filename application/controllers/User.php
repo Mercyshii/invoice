@@ -88,8 +88,7 @@ class User extends MY_Controller
             #encrypt code
             $code = password_hash($user_code, PASSWORD_DEFAULT);
             #site url
-            $s_url = site_url('pages/email_verification/?e=');
-            $url_code = $s_url . '' . $code;
+            $url_code = site_url('pages/email_verification/?e=' . $code);
 
             $form_data = array(
                 "org_name" => trim($this->input->post('business_name')),
@@ -102,13 +101,29 @@ class User extends MY_Controller
                 "active" => 1,
             );
 
+            // find org
+            $find_org = $this->db->where("phone = '$_POST[business_phone]' OR email = '$_POST[business_email]'")->get('orgs')->num_rows();
+            if($find_org > 0) {
+                $resp = array('resp' => 0, 'message' => 'Business with similar email or phone number already exist.');
+                echo json_encode($resp);
+                exit;
+            }
+            
+            // find user
+            $find_user = $this->db->where("phone = '$_POST[phone]' OR email = '$_POST[email]'")->get('entitys')->num_rows();
+            if($find_user > 0) {
+                $resp = array('resp' => 0, 'message' => 'User with similar email or phone number already exist.');
+                echo json_encode($resp);
+                exit;
+            }
+
             $this->db->trans_start();
 
             if ($this->db->insert('orgs', $form_data)) {
                 $org_id = $this->db->insert_id();
                 $form_data2 = array(
                     "entity_name" => 'User',
-                    "activation_code" => $user_code,
+                    "activation_code" => $code,
                     "firstname" => trim($this->input->post('first_name')),
                     "secondname" => trim($this->input->post('second_name')),
                     "lastname" => trim($this->input->post('last_name')),
@@ -176,7 +191,7 @@ class User extends MY_Controller
         $body .= "<h5>Thank you</h5>";
         $body .= "<small>For support, contact us via: invoice@iosoftsolutions.co.ke | +254-74-823-8288 | Hurlingham Park, Argwings Kodhek Road, P.O. Box:22136–00100, Nairobi, Kenya. </small>";
 
-        if ($this->Mailing->send_email($email, $subject, $body)) {
+        if ($this->Mailing->send_email($email, $subject, $body, 'platform')) {
             #insert data into database
             $email_data = array(
                 "org_id" => 0,
@@ -214,9 +229,9 @@ class User extends MY_Controller
     public function email_verification_status () {
         $this->data['page'] = 'Email verification status';
 
-        $this->load->view('inc/header', $this->data);
+        // $this->load->view('inc/header', $this->data);
         $this->load->view('email_verification_status', $this->data);
-        $this->load->view('inc/footer');
+        // $this->load->view('inc/footer');
     }
 
 
