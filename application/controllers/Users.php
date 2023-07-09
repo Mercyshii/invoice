@@ -15,7 +15,7 @@ class Users extends MY_Controller {
         $this->username = $this->session->userdata('username');
         if(!isset($_SESSION['username']) ){
             //session is not set. cancel back to login page
-            redirect(site_url('pages/logout'));
+            // redirect(site_url('pages/logout'));
         }
         else{
             #echo "Success";
