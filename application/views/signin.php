@@ -94,7 +94,7 @@
 													</div>
 
 													<div class="tab-pane fade" id="nav-forget" role="tabpanel" aria-labelledby="nav-forget-tab">
-														<form class="dz-form" action="<?= site_url('user/change_password') ?>">
+														<form class="dz-form" id="forgot_password">
 															<h3 class="form-title m-t0">Forget Password ?</h3>
 															<div class="dz-separator-outer m-b5">
 																<div class="dz-separator bg-primary style-liner"></div>
@@ -106,7 +106,7 @@
 															</div>
 															<div class="form-group clearfix text-left">
 																<button class=" active btn btn-primary" id="nav-personal-tab" data-bs-toggle="tab" data-bs-target="#nav-personal" type="button" role="tab" aria-controls="nav-personal" aria-selected="true">Back</button>
-																<button class="btn btn-primary float-end" type="submit">Next</button>
+																<button class="btn btn-primary float-end" id="btn_reset" type="submit">Reset</button>
 															</div>
 														</form>
 													</div>
@@ -295,6 +295,48 @@
 							);
 							$('#submit-signup_ln').html('').html('Sign Up');
 							$('#submit-signup_ln').removeAttr('disabled');
+						}
+					}
+				});
+			});
+		});
+	</script>
+
+<script>
+		$(document).ready(function() {
+
+			$('#forgot_password').on('submit', function(event) {
+				event.preventDefault();
+
+				$('#btn_reset').html('').html('Processing <i class="fa fa-spinner"></i>');
+				$("#btn_reset").attr("disabled", true);
+
+				$.ajax({
+					url: '<?php echo site_url('user/reset_password'); ?>',
+					type: 'POST',
+					data: $('#forgot_password').serialize(),
+					success: function(output) {
+						console.log(output);
+						var obj = JSON.parse(output);
+						console.log("resp: " + obj.resp);
+						console.log("message: " + obj.message);
+						if (obj.resp == 1) {
+							swal(
+								'Password Reset!',
+								obj.message,
+								'success'
+							);
+							setTimeout(function() {
+								window.location.reload();
+							}, 7000);
+						} else {
+							swal(
+								'Failed',
+								obj.message + ' :)',
+								'error'
+							);
+							$('#btn_reset').html('').html('Reset');
+							$('#btn_reset').removeAttr('disabled');
 						}
 					}
 				});

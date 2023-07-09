@@ -177,6 +177,65 @@ class User extends MY_Controller
         // echo json_encode($resp);
     }
 
+    public function reset_password () {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+
+        if(isset($_POST['username'])) {
+            $find = $this->db->where('email', trim($_POST['username']))->get('entitys')->row();
+            if($find) {
+                $permitted_chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZJIPOSAAAAAABBBBBBDDDDDDDZZZZZZZZZYYYYYYYRRRRRRRSJJJJJJHDIUNDEUCGVSKHIUYKJGYSUGXSXYLSGYXSXJKHKYSBXSLGXJWPJINBWBXYUBXOIUHBWJJJSKSHGUGYUDWHOWHDYGDWBIUDWGWXUYGVXAYGXAXYXV';
+                $code = substr(str_shuffle($permitted_chars), 0, 10);
+                $password = password_hash($code, PASSWORD_DEFAULT);
+                if($this->db->update('entitys', array('password' => $password), array('entity_id' => $find->entity_id))) {
+                    $subject = "New password - Invoice";
+                    $body  = "Dear " . $find->firstname . ", <br/><br/>
+                                Your password has been successfully. Your new password is $code <br/><br/>
+                                <b>Regards</b> <br/><br/>
+                                <b>InvoiceSasa<sup>TM</sup></b>
+                                ";
+    
+                    if ($this->Mailing->send_email($find->email, $subject, $body, null)) {
+                        #insert data into database
+                        $email_data = array(
+                            "org_id"            => 0,
+                            "sys_email_id"      => 1,
+                            "table_id"          => $find->entity_id,
+                            "table_name"        => 'entitys',
+                            "emailed"           => true,
+                            "email_recipient"   => $find->email,
+                            "email_cc"          => null,
+                            "email_subject"     => $subject,
+                            "email_body"        => $body
+                        );
+                        $this->db->insert('sys_emailed', $email_data);
+                    } else {
+                        #insert data into database
+                        $email_data = array(
+                            "org_id"            => 0,
+                            "sys_email_id"      => 1,
+                            "table_id"          => $find->entity_id,
+                            "table_name"        => 'entitys',
+                            "emailed"           => false,
+                            "email_recipient"   => $find->email,
+                            "email_cc"          => null,
+                            "email_subject"     => $subject,
+                            "email_body"        => $body
+                        );
+                        $this->db->insert('sys_emailed', $email_data);
+                    }
+
+                    $resp = array('resp' => 1, 'message' => 'A new password has been sent to your email.');
+                } else {
+                    $resp = array('resp' => 0, 'message' => 'Failed! Try again later');//
+                }
+            } else {
+                $resp = array('resp' => 0, 'message' => 'Account with provided email does not exist');
+            }
+        }
+
+        echo json_encode($resp);
+    }
+
     public function verification_mail($url_code, $email, $password, $userid, $table)
     {
         #send email verification for new registration
