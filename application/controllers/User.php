@@ -131,6 +131,7 @@ class User extends MY_Controller
                     "start" => $d,
                     "expiry" => $expiry,
                     "status" => 1,
+                    "paid" => true,
                 );
 
                 $this->db->insert('entitys', $form_data2);

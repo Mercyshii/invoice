@@ -35,9 +35,9 @@ class Sys extends MY_Controller
                 $_SESSION['loggedin'] = 'true';
             }
             $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
-            if ($active==0 && isset($_SESSION['username'])) {
-                redirect(site_url('Activation/home'));
-            }
+            // if ($active==0 && isset($_SESSION['username'])) {
+            //     redirect(site_url('Activation/home'));
+            // }
         }  
     }
 

@@ -4,7 +4,15 @@ $CI = &get_instance();
 $user = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row();
 $subscriptions = $this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->result();
 $active_subscriptions = $this->db->where('org_id', $_SESSION['orgid'])->where('status', 1)->get('subscriptions')->row();
-$data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
+if($active_subscriptions) {
+	$data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
+	$active_subscriptions_amount = $active_subscriptions->amount;
+} else {
+	$data_countdown = date('Y-m-d H:i:s');
+	$active_subscriptions_amount = 0;
+}
+
+$subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription_fee');
 ?>
 
 <!--**********************************
@@ -34,7 +42,7 @@ $data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
 							</div>
 							<div class="card-body">
 								<div class="crm-cart-data">
-									<p class="text-white">KES <?= str_pad($active_subscriptions->amount, 3, '0', STR_PAD_LEFT) ?></p>
+									<p class="text-white">KES <?= str_pad($active_subscriptions_amount, 3, '0', STR_PAD_LEFT) ?></p>
 									<span class="d-block mb-3 text-white">PAID AMOUNT <br /> Running until <?= date('d M Y H:i:s', strtotime($data_countdown)) ?></span>
 								</div>
 							</div>
@@ -180,15 +188,15 @@ $data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
 						</div>
 						<div class="col-md-12">
 							<label>Card number </label>
-							<input type="number" maxlength="16" disabled minlength="16" class="form-control" placeholder="enter card number" name="card_number" value="<?= $user->card_number; ?>">
+							<input type="number" max="9999999999999999" min="100000000000" class="form-control" placeholder="enter card number" name="card_number" value="<?= $user->card_number; ?>">
 						</div>
 						<div class="col-md-6">
 							<label>Expiry </label>
-							<input type="text" maxlength="7" disabled minlength="6" class="form-control" placeholder="DD/YY" name="card_expiry" value="<?= $user->card_expiry; ?>">
+							<input type="text" maxlength="5" minlength="5" class="form-control" placeholder="DD/YY" name="card_expiry" value="<?= $user->card_expiry; ?>">
 						</div>
 						<div class="col-md-6">
 							<label>Card Verification Value </label>
-							<input type="number" maxlength="3" disabled minlength="3" class="form-control" placeholder="CVV" name="card_cvv" value="<?= $user->card_cvv; ?>">
+							<input type="number" max="999" min="100" class="form-control" placeholder="CVV" name="card_cvv" value="<?= $user->card_cvv; ?>">
 						</div>
 						<div class="col-md-12">
 							<hr>
@@ -218,59 +226,78 @@ $data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
 				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 			</div>
 			<div class="modal-body">
-				<form class="form" action="#" method="post">
+				<form class="form" id="pay_sasa" method="post">
 					<div class="row">
 						<div class="col-md-12">
-							<h4>Pick a plan and pay</h4>
+							<h4>Pick a plan</h4>
 						</div>
 						<div class="col-md-12">
 							<div class="card">
 								<div id="DZ_W_Todo4" class="widget-media dz-scroll my-4 px-4">
 									<ul class="timeline">
 										<li>
-											<div class="timeline-panel" style="border: 1px solid #b9deea;">
-												<div class="form-check custom-checkbox checkbox-success check-lg me-3">
-													<input type="radio" class="form-check-input" id="customCheckBox1" required="">
-													<label class="form-check-label" for="customCheckBox1"></label>
+											<label style="width:100%">
+												<div class="timeline-panel" style="border: 1px solid #b9deea;">
+													<div class="form-check custom-checkbox checkbox-success check-lg me-3">
+														<input type="radio" name="plan" value="30" class="form-check-input" id="customCheckBox1" required="">
+													</div>
+													<div class="media-body">
+														<h5 class="mb-0">30 day plan</h5>
+														<small class="">@ KES <?= number_format($subscription_fee) ?></small>
+													</div>
 												</div>
-												<div class="media-body">
-													<h5 class="mb-0">30 day plan</h5>
-													<small class="">@ KES 400 x (1)</small>
-												</div>
-											</div>
+											</label>
 										</li>
 										<li>
-											<div class="timeline-panel mt-2" style="border: 1px solid #f02727a1;">
-												<div class="form-check custom-checkbox checkbox-warning check-lg me-3">
-													<input type="radio" class="form-check-input" id="customCheckBox2" required="">
-													<label class="form-check-label" for="customCheckBox2"></label>
+											<label style="width:100%">
+												<div class="timeline-panel mt-2" style="border: 1px solid #f02727a1;">
+													<div class="form-check custom-checkbox checkbox-warning check-lg me-3">
+														<input type="radio" name="plan" value="60" class="form-check-input" id="customCheckBox2" required="">
+													</div>
+													<div class="media-body">
+														<h5 class="mb-0">60 day plan</h5>
+														<small class="">@ KES <?= number_format($subscription_fee * 2) ?></small>
+													</div>
 												</div>
-												<div class="media-body">
-													<h5 class="mb-0">60 day plan</h5>
-													<small class="">@ KES 400 x (2)</small>
-												</div>
-											</div>
+											</label>
 										</li>
 										<li>
-											<div class="timeline-panel mt-2 pb-3" style="border: 1px solid #32c5cc;">
-												<div class="form-check custom-checkbox checkbox-info check-lg me-3">
-													<input type="radio" class="form-check-input" id="customCheckBox4" required="">
-													<label class="form-check-label" for="customCheckBox4"></label>
+											<label style="width:100%">
+												<div class="timeline-panel mt-2 pb-3" style="border: 1px solid #32c5cc;">
+													<div class="form-check custom-checkbox checkbox-info check-lg me-3">
+														<input type="radio" name="plan" value="90" class="form-check-input" id="customCheckBox4" required="">
+													</div>
+													<div class="media-body">
+														<h5 class="mb-0">90 day plan</h5>
+														<small class="">@ KES <?= number_format($subscription_fee * 3) ?></small>
+													</div>
 												</div>
-												<div class="media-body">
-													<h5 class="mb-0">90 day plan</h5>
-													<small class="">@ KES 400 x (3)</small>
-												</div>
-											</div>
+											</label>
 										</li>
 									</ul>
 								</div>
 							</div>
 						</div>
 						<div class="col-md-12">
+							<h4>Payment method</h4>
+							<?php if ($user->default_payment_mode == 'MPesa') : ?>
+								Chosen payment mode: <?= $user->default_payment_mode ?>
+								<br />
+								Phone: <?= $user->payment_phone ?>
+							<?php else : ?>
+								Payment mode: <?= $user->default_payment_mode ?>
+								<br />
+								Card number: <?= $user->card_number ?>
+								<br />
+								Expiry: <?= $user->card_expiry ?>
+								<br />
+								CVV: <?= $user->card_cvv ?>
+							<?php endif; ?>
+						</div>
+						<div class="col-md-12">
 							<br />
 							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
-							<button type="submit" class="btn btn-primary float-end">Pay</button>
+							<button type="submit" id="submit_btn" class="btn btn-primary float-end">Pay</button>
 						</div>
 					</div>
 				</form>
@@ -278,3 +305,46 @@ $data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
 		</div>
 	</div>
 </div>
+
+
+<script>
+	$(document).ready(function() {
+
+		$('#pay_sasa').on('submit', function(event) {
+			event.preventDefault();
+
+			$('#submit_btn').html('').html('Processing <i class="fa fa-spinner"></i>');
+			$("#submit_btn").attr("disabled", true);
+
+			$.ajax({
+				url: '<?php echo site_url('billing/pay_sasa'); ?>',
+				type: 'POST',
+				data: $('#pay_sasa').serialize(),
+				success: function(output) {
+					console.log(output);
+					var obj = JSON.parse(output);
+					console.log("resp: " + obj.resp);
+					console.log("message: " + obj.message);
+					if (obj.resp == 1) {
+						swal(
+							'Registered!',
+							obj.message,
+							'success'
+						);
+						setTimeout(function() {
+							window.location.reload();
+						}, 5000);
+					} else {
+						swal(
+							'Failed',
+							obj.message + ' :)',
+							'error'
+						);
+						$('#submit_btn').html('').html('Sign Up');
+						$('#submit_btn').removeAttr('disabled');
+					}
+				}
+			});
+		});
+	});
+</script>

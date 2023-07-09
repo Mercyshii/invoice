@@ -9,6 +9,7 @@ class Pages extends MY_Controller
         parent::__construct();
         $this->data['system'] = 'INVOICING';
         $this->load->model('Mailing');
+        $this->load->model('Billing_Model', 'billing');
     }
 
     public function logout()
@@ -100,5 +101,13 @@ class Pages extends MY_Controller
         } else {
             echo 'Failed!';
         }
+    }
+
+    public function daraja () {
+        $phone = $_POST['phone'];
+        $amount = $_POST['amount'];
+        $reference = $_POST['reference'];
+        $subscription_id = $_POST['subscription_id'];
+        echo $this->billing->daraja($phone, $amount, $reference, $subscription_id);
     }
 }
