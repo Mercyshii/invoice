@@ -65,7 +65,8 @@ $CI = &get_instance();
 												<td><?= $dt->hscode ?></td>
 												<td><?= $dt->serial_number ?></td>
 												<td>
-													<button type="button" class="btn light btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editItem<?= $x ?>"> <i class="fa-solid fa-edit"></i> Edit</button>
+													<a href="<?=site_url('settings/item_profile/' . $this->CI->encryptStringArray($dt->item_id, 2))?>" class="btn light btn-sm btn-primary" title="View"> <i class="fa-solid fa-eye"></i></a>
+													<button type="button" class="btn light btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#editItem<?= $x ?>"> <i class="fa-solid fa-edit"></i> Edit</button>
 													<button type="button" class="btn light btn-sm btn-danger" onclick="delete_item('<?= $this->CI->encryptStringArray($dt->item_id, 2) ?>')"> <i class="fa-solid fa-trash"></i> Delete</button>
 												</td>
 											</tr>

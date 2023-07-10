@@ -191,7 +191,7 @@ class User extends MY_Controller
                     $body  = "Dear " . $find->firstname . ", <br/><br/>
                                 Your password has been successfully. Your new password is $code <br/><br/>
                                 <b>Regards</b> <br/><br/>
-                                <b>InvoiceSasa<sup>TM</sup></b>
+                                <b>Invoice Sasa<sup>TM</sup></b>
                                 ";
     
                     if ($this->Mailing->send_email($find->email, $subject, $body, null)) {
@@ -240,7 +240,7 @@ class User extends MY_Controller
     {
         #send email verification for new registration
         $subject = "Account Details and Email Verification";
-        $body = "You account has been successfully created with the JiInvoice.<br>
+        $body = "You account has been successfully created with the Invoice Sasa.<br>
                  You have received this email because you have an account created with us. If you are not aware 
                 of this, then please ignore this email. You can click or copy and paste, into your browser, the link below to activate your account.<br><br>";
         $body .= $url_code . '<br>';
@@ -248,7 +248,7 @@ class User extends MY_Controller
         $body .= "<p><b>Username: </b>" . $email . " </p> ";
         $body .= "<p><b>Password: </b>" . $password . " </p> ";
         $body .= "<h5>Thank you</h5>";
-        $body .= "<small>For support, contact us via: invoice@iosoftsolutions.co.ke | +254-74-823-8288 | Hurlingham Park, Argwings Kodhek Road, P.O. Box:22136–00100, Nairobi, Kenya. </small>";
+        $body .= "<small>For support, contact us via: invoice@iosoftsolutions.co | +254-74-823-8288 | Hurlingham Park, Argwings Kodhek Road, P.O. Box:22136–00100, Nairobi, Kenya. </small>";
 
         if ($this->Mailing->send_email($email, $subject, $body, 'platform')) {
             #insert data into database

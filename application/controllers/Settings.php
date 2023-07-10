@@ -175,6 +175,24 @@ class Settings extends MY_Controller {
         $this->load->view('settings/items', $this->data);
         $this->load->view('inc/footer');
     }
+    
+    public function item_profile ($code) {
+        #user profile
+        $this->data['page'] = 'Item profile';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $id = $this->decryptStringArray($code, 2);
+        $this->data['dt'] = $this->db->select('a.*, b.unit_name, c.cat_name')
+                                        ->from('items as a')
+                                        ->join('units as b', 'a.unit_id = b.unit_id','left')
+                                        ->join('categories as c', 'a.category_id = c.cat_id','left')
+                                        ->where('a.item_id', $id)
+                                        ->get()->row();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('settings/item_profile', $this->data);
+        $this->load->view('inc/footer');
+    }
 
     public function add_item() {
         if(isset($_POST)) {
@@ -242,6 +260,45 @@ class Settings extends MY_Controller {
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
             redirect(site_url('settings/items'));
+        }
+    }
+
+    public function update_item_image ($code) {
+        $id = $this->decryptStringArray($code, 2);
+        $dt = $this->db->where('item_id', $id)->get('items')->row();
+
+        $file = $_FILES["picture"]["name"];      #get the file name
+        $config['upload_path']   = './assets/images/product';
+        $config['allowed_types'] = 'jpg|png|jpeg';
+        $config['max_size']      = 400;
+        // $config['max_width']     = 400;
+        // $config['max_height']    = 400;
+
+        $this->load->library('upload', $config);
+        $this->upload->initialize($config);
+
+        if ( ! $this->upload->do_upload('picture'))  {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show">'.$this->upload->display_errors().'</div>');
+            redirect(site_url('settings/item_profile/' . $code));
+        }
+        
+        $picture = array('upload_data' => $this->upload->data());
+        $upload_data     =   $this->upload->data();      #returns upload data
+        $file            =   $upload_data['file_name'];  #get the file name
+        $attachmentPath  =   $upload_data['full_path'];  #get the full path of the uploaded file
+
+        $form_data = array( "image" => $file );
+        if($this->db->update('items', $form_data, array('item_id' => $id))){
+            if($dt->image != '' && $dt->image != null && $dt->image != 'default.png') {
+                unlink('./assets/images/product/' .$dt->image);
+            }
+
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Image successfully updated.</div>');
+            redirect(site_url('settings/item_profile/' . $code));
+        }
+        else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('settings/item_profile/' . $code));
         }
     }
 

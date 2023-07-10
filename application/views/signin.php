@@ -3,22 +3,22 @@
 
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="keywords" content="">
-	<meta name="author" content="">
-	<meta name="robots" content="">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Invoice:Sales Management System Admin Bootstrap 5 Template">
-	<meta property="og:title" content="Invoice:Sales Management System Admin Bootstrap 5 Template">
-	<meta property="og:description" content="Invoice:Sales Management System Admin Bootstrap 5 Template">
-	<meta property="og:image" content="https:/yashadmin.dexignzone.com/xhtml/social-image.png">
-	<meta name="format-detection" content="telephone=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="robots" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Invoice Sasa:Sales Management">
+    <meta property="og:title" content="Invoice Sasa:Sales Management">
+    <meta property="og:description" content="Invoice Sasa:Sales Management">
+    <meta property="og:image" content="<?= base_url('assets/invoice_sasa_logo.png') ?>">
+    <meta name="format-detection" content="telephone=no">
 
 	<!-- PAGE TITLE HERE -->
-	<title>MyInvoice</title>
+	<title>Invoice Sasa</title>
 
 	<!-- FAVICONS ICON -->
-	<link rel="shortcut icon" type="image/png" href="images/favicon.png">
+	<link rel="shortcut icon" type="image/png" href="<?=base_url('assets/images/favicon.png')?>">
 	<link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
 	<link href="<?= base_url() ?>assets/vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
 	<link href="<?= base_url() ?>assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
@@ -47,8 +47,8 @@
 
 									<div class="card-body">
 										<div class="logo-header">
-											<a href="<?= site_url() ?>" class="logo"><img src="<?= base_url() ?>assets/logo.png" alt="" style="max-width: 200px;" class="width-230 light-logo"></a>
-											<a href="<?= site_url() ?>" class="logo"><img src="<?= base_url() ?>assets/logo.png" alt="" style="max-width: 200px;" class="width-230 dark-logo"></a>
+											<a href="<?= site_url() ?>" class="logo"><img src="<?= base_url() ?>assets/invoice_sasa_logo.png" alt="" style="max-width: 200px;" class="width-230 light-logo"></a>
+											<a href="<?= site_url() ?>" class="logo"><img src="<?= base_url() ?>assets/invoice_sasa_logo.png" alt="" style="max-width: 200px;" class="width-230 dark-logo"></a>
 										</div>
 
 										<nav>

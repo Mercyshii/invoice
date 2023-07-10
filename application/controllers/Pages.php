@@ -46,11 +46,11 @@ class Pages extends MY_Controller
                 // $sms_body = "Hello " . $data->first_name . ". Happy to have you on Zuru Life Africa! You can now login to complete your profile. Cheers!";
                 // $this->sms->send($data->phone, $sms_body); // sends the sms automatically
 
-                $subject = "Email Verified - Invoice";
+                $subject = "Email Verified - Invoice Sasa";
                 $body  = "Well done " . $data->firstname . "! <br/><br/>
-                            Your email is now verified and you can log in to complete your profile on Jiinvoice. <br/><br/>
+                            Your email is now verified and you can log in to complete your profile on Invoice Sasa. <br/><br/>
                             <b>Regards</b> <br/><br/>
-                            <b>InvoiceSasa<sup>TM</sup></b>
+                            <b>Invoice Sasa<sup>TM</sup></b>
                             ";
 
                 if ($this->Mailing->send_email($data->email, $subject, $body, null)) {
