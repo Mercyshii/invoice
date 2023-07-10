@@ -51,3 +51,6 @@ CREATE TRIGGER `update_payment_asap` AFTER UPDATE ON `callbacks`
    
 END $$
 delimiter ;
+
+-- 10.07.2023
+ALTER TABLE `orgs` ADD `orders_autoincrement` INT NOT NULL DEFAULT '0' AFTER `narrative`; 

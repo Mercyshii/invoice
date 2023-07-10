@@ -505,7 +505,7 @@ $CI = &get_instance();
                     <li class="menu-title">SETTINGS SECTION</li>
                     <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
                             <div class="menu-icon">
-                                <span class="fa-solid fa-globe fa-rg" fill="none"></span>
+                                <span class="fa-solid fa-cogs fa-rg" fill="none"></span>
                             </div>
                             <span class="nav-text">Settings</span>
                         </a>

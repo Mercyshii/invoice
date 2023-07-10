@@ -139,7 +139,7 @@ class User extends MY_Controller
                 );
                 // print_r($form_data2);
                 $d = Date("Y-m-d h:i:sa");
-                $expiry = date('Y-m-d h:i:sa', strtotime($d . ' + 7 days'));
+                $expiry = date('Y-m-d H:i:s', strtotime($d . ' + 7 days'));
                 $plan = array(
                     "org_id" => $org_id,
                     "amount" => 0,

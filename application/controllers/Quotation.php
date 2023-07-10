@@ -24,10 +24,6 @@ class Quotation extends MY_Controller {
             $this->load->model('Quotation_Model', 'quote');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
-            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
-            if ($active==0 && isset($_SESSION['username'])) {
-                redirect(site_url('Activation/home'));
-            }
         }
     }
     
@@ -106,6 +102,12 @@ class Quotation extends MY_Controller {
 
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
 
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
         if(isset($_POST)) {
             $form_data = array(                
                 'org_id' => $_SESSION['orgid'],
@@ -166,6 +168,12 @@ class Quotation extends MY_Controller {
     }
 
     public function update_quote($code) {
+
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
 
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
 
@@ -237,6 +245,12 @@ class Quotation extends MY_Controller {
     }
 
     public function delete () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+        
         $code = $_POST['code'];
         $id = $this->decryptStringArray($code, 2);
         $resp = array('resp' => 0, 'message' => 'Action prohibited');

@@ -133,4 +133,20 @@ class MY_Controller extends CI_Controller
 
     return $profile_percentage;
   }
+
+  public function license()
+  {
+    $latest_subscriptions = $this->db->select('expiry')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where('paid = 1')->order_by('id desc')->limit(1)->get()->row();
+    if ($latest_subscriptions) {
+      if (strtotime(date('Y-m-d H:i:s')) > strtotime($latest_subscriptions->expiry)) {
+        // expired
+        return false;
+      } else {
+        // active
+        return true;
+      }
+    } else {
+      return false;
+    }
+  }
 }

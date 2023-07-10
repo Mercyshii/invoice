@@ -24,10 +24,6 @@ class Invoice extends MY_Controller {
             $this->load->model('Invoice_Model', 'invoice');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
-            $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
-            if ($active==0 && isset($_SESSION['username'])) {
-                // redirect(site_url('Activation/home'));
-            }
         }
     }
     
@@ -119,6 +115,12 @@ class Invoice extends MY_Controller {
 
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
 
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
         if(isset($_POST)) {
             $form_data = array(                
                 'org_id' => $_SESSION['orgid'],
@@ -182,6 +184,12 @@ class Invoice extends MY_Controller {
 
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
 
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
         $order_id = $this->decryptStringArray($code);
         $order = $this->db->where('order_id', $order_id)->get('orders')->row();
 
@@ -243,6 +251,12 @@ class Invoice extends MY_Controller {
     }
 
     public function delete () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
         $code = $_POST['code'];
         $id = $this->decryptStringArray($code, 2);
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
@@ -258,6 +272,10 @@ class Invoice extends MY_Controller {
 
     // PAYMENTS START
     public function add_payment ($code) {
+        if(!$this->license()) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Renew your subscription first, under Billing.</div>');
+            redirect(site_url('invoice/profile/' . $code));
+        }
         $order_id = $this->decryptStringArray($code);
         $order = $this->db->where('order_id', $order_id)->get('orders')->row();
 
@@ -295,6 +313,12 @@ class Invoice extends MY_Controller {
     }
 
     public function delete_payment () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+        
         $code = $_POST['code'];
         $id = $this->decryptStringArray($code, 2);
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
@@ -367,9 +391,16 @@ class Invoice extends MY_Controller {
     }
 
     public function edit_payment ($code) {
+
         $id = $this->decryptStringArray($code, 2);
         $payment = $this->db->where('id', $id)->get('order_payments')->row();
         $order = $this->db->where('order_id', $payment->order_id)->get('orders')->row();
+
+        if(!$this->license()) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Renew your subscription first, under Billing.</div>');
+            redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));
+        }
+
         if(isset($_POST)) {
             $form_data = array(                
                 'user_id' => $_SESSION['userid'],

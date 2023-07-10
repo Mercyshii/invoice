@@ -3,17 +3,24 @@ $CI = &get_instance();
 
 $user = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row();
 $subscriptions = $this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->result();
-$active_subscriptions = $this->db->where('org_id', $_SESSION['orgid'])->where('status', 1)->get('subscriptions')->row();
-if($active_subscriptions) {
-	$data_countdown = date('Y-m-d H:i:s', strtotime($active_subscriptions->expiry));
-	$active_subscriptions_amount = $active_subscriptions->amount;
+// $latest_subscriptions = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where('status IN (1,2) AND paid = 1')->order_by('id desc')->limit(1)->get()->row();
+$latest_subscriptions = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where('paid = 1')->order_by('id desc')->limit(1)->get()->row();
+if ($latest_subscriptions) {
+	$data_countdown = date('Y-m-d H:i:s', strtotime($latest_subscriptions->expiry));
+	$latest_subscriptions_amount = $latest_subscriptions->amount;
 } else {
 	$data_countdown = date('Y-m-d H:i:s');
-	$active_subscriptions_amount = 0;
+	$latest_subscriptions_amount = 0;
 }
 
 $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription_fee');
 ?>
+
+<style>
+	.crm-cart {
+		height: 170px !important; 
+	}
+</style>
 
 <!--**********************************
             Content body start
@@ -42,7 +49,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 							</div>
 							<div class="card-body">
 								<div class="crm-cart-data">
-									<p class="text-white">KES <?= str_pad($active_subscriptions_amount, 3, '0', STR_PAD_LEFT) ?></p>
+									<p class="text-white">KES <?= str_pad($latest_subscriptions_amount, 3, '0', STR_PAD_LEFT) ?></p>
 									<span class="d-block mb-3 text-white">PAID AMOUNT <br /> Running until <?= date('d M Y H:i:s', strtotime($data_countdown)) ?></span>
 								</div>
 							</div>
@@ -93,8 +100,8 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 												<th>No.</th>
 												<th>AMOUNT</th>
 												<th>EXPIRY DATE</th>
-												<th>STATUS</th>
 												<th>REFERENCE</th>
+												<th>STATUS</th>
 												<th>TIMESTAMP</th>
 											</tr>
 										</thead>
@@ -107,8 +114,16 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 													<td><?= ++$x ?>.</td>
 													<td><?= number_format($dt->amount, 2) ?></td>
 													<td><?= date('d-m-Y H:i:s', strtotime($dt->expiry)) ?></td>
-													<td><?= $dt->status ?></td>
 													<td><?= $dt->reference ?></td>
+													<td>
+														<?php
+														if ($dt->paid == 1) {
+															echo '<span class="badge badge-sm badge-success">Paid</span>';
+														} else {
+															echo '<span class="badge badge-sm badge-danger">Not Paid</span>';
+														}
+														?>
+													</td>
 													<td><?= $dt->time_stamp ?></td>
 												</tr>
 											<?php
@@ -305,5 +320,3 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 		</div>
 	</div>
 </div>
-
-

@@ -15,7 +15,7 @@ class Users extends MY_Controller {
         $this->username = $this->session->userdata('username');
         if(!isset($_SESSION['username']) ){
             //session is not set. cancel back to login page
-            // redirect(site_url('pages/logout'));
+            redirect(site_url('pages/logout'));
         }
         else{
             #echo "Success";
@@ -33,7 +33,7 @@ class Users extends MY_Controller {
             $this->data['active_user'] = $this->Majorselects->get_user();
             $active=$this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->row('status');
             if ($active==0 && isset($_SESSION['username'])) {
-                redirect(site_url('Activation/home'));
+                // redirect(site_url('Activation/home'));
             }
         }
     }

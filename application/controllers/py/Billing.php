@@ -381,7 +381,7 @@ class Billing extends MY_Controller
             )
         );
         $this->db->insert_batch('sys_emailed', $email_data);
-        $this->Mailing->send_email($user->email, 'Successful! - ' . $subscription_code, $email_body);
+        $this->Mailing->send_email($user->email, 'Successful! - ' . $subscription_code, $email_body, null);
         // Email END
     }
 

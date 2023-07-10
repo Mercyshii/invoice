@@ -219,20 +219,20 @@ $profile_percentage = $this->CI->profile_percentage();
             var obj = JSON.parse(output);
             if (obj.resp == 1) {
               swal(
-                'Registered!',
+                'Payment initiated!',
                 obj.message,
                 'success'
               );
               setTimeout(function() {
                 window.location.reload();
-              }, 5000);
+              }, 8000);
             } else {
               swal(
                 'Failed',
                 obj.message,
                 'error'
               );
-              $('#submit_btn').html('').html('Sign Up');
+              $('#submit_btn').html('').html('PAY NOW');
               $('#submit_btn').removeAttr('disabled');
             }
           }
