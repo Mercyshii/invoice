@@ -225,7 +225,7 @@ $profile_percentage = $this->CI->profile_percentage();
               );
               setTimeout(function() {
                 window.location.reload();
-              }, 8000);
+              }, 15000);
             } else {
               swal(
                 'Failed',

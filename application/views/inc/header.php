@@ -454,28 +454,45 @@ $CI = &get_instance();
                             <span class="nav-text">Dashboard</span>
                         </a>
                     </li>
-                    <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
+                    <li>
+                        <a href="<?= site_url('settings/products') ?>" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-coffee fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Products</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= site_url('receipts/new') ?>" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-shopping-cart fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">MAKE A SALE</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= site_url('receipts/list') ?>" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-newspaper fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Receipts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= site_url('invoice/list') ?>" class="" aria-expanded="false">
                             <div class="menu-icon">
                                 <span class="fa-solid fa-globe fa-rg" fill="none"></span>
                             </div>
                             <span class="nav-text">Invoices</span>
                         </a>
-                        <ul aria-expanded="false">
-                            <li><a href="<?= site_url('invoice/new') ?>">New Invoice</a></li>
-                            <li><a href="<?= site_url('invoice/list') ?>">Invoice List</a></li>
-                            <!-- <li><a href="<?= site_url('invoice/unpaid') ?>">Unpaid Invoices</a></li> -->
-                        </ul>
                     </li>
-                    <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
+                    <li>
+                        <a href="<?= site_url('quotation/list') ?>" class="" aria-expanded="false">
                             <div class="menu-icon">
                                 <span class="fa-solid fa-quote-right fa-rg" fill="none"></span>
                             </div>
                             <span class="nav-text">Quotations</span>
                         </a>
-                        <ul aria-expanded="false">
-                            <li><a href="<?= site_url('quotation/new') ?>">New Quotation</a></li>
-                            <li><a href="<?= site_url('quotation/list') ?>">Quotation List</a></li>
-                        </ul>
                     </li>
                     <li>
                         <a href="<?= site_url('clients/list') ?>" class="" aria-expanded="false">
@@ -491,11 +508,10 @@ $CI = &get_instance();
                             <div class="menu-icon">
                                 <span class="fa-solid fa-coins fa-rg" fill="none"></span>
                             </div>
-                            <span class="nav-text">Billing</span>
+                            <span class="nav-text">Billing & Subscriptions</span>
                         </a>
                     </li>
 
-                    <li class="menu-title">SETTINGS SECTION</li>
                     <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
                             <div class="menu-icon">
                                 <span class="fa-solid fa-cogs fa-rg" fill="none"></span>
@@ -503,9 +519,8 @@ $CI = &get_instance();
                             <span class="nav-text">Settings</span>
                         </a>
                         <ul aria-expanded="false">
-                            <li><a href="<?= site_url('settings/item_categories') ?>">Item categories</a></li>
-                            <li><a href="<?= site_url('settings/item_units') ?>">Item units</a></li>
-                            <li><a href="<?= site_url('settings/items') ?>">Items</a></li>
+                            <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
+                            <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
                             <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>
                         </ul>
                     </li>

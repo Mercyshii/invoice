@@ -1,0 +1,663 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Receipts extends MY_Controller {
+
+    public $role;
+    public $username;
+    var $data;
+
+    function __construct()
+    {
+        parent::__construct();
+
+        $this->role = $_SESSION['userrole'];
+        $this->username = $this->session->userdata('username');
+        if(!isset($_SESSION['username']) ){
+            //session is not set. cancel back to login page
+            redirect(site_url('pages/logout'));
+        }
+        else{
+            #echo "Success";
+            $this->load->model('Majorselects');
+            $this->load->model('Mailing');
+            $this->load->model('Receipt_Model', 'receipt');
+            
+            $this->data['active_user'] = $this->Majorselects->get_user();
+        }
+    }
+    
+    public function new () {
+        #user profile
+        $this->data['page'] = 'MAKE A SALE';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
+        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['payment_modes'] = $this->db->order_by('payment_mode_name asc')->where('org_id', $_SESSION['orgid'])->get('payment_modes')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('receipts/new', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function registration_form() {
+        ?>
+        <!-- REG Modal Start -->
+        <div class="modal fade" id="addClient" data-bs-backdrop="static" data-bs-keyboard="false" >
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Register client/customer/supplier</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal">
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="form" id="client_form" onsubmit="event.preventDefault(); save_client();" method="post">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Company name <i class="text-danger">*</i></label>
+                                    <input type="text" maxlength="50" minlength="3" required class="form-control" placeholder="enter company name" name="company_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Company phone or tel <i class="text-danger">*</i></label>
+                                    <input type="text" maxlength="50" minlength="3" required class="form-control" placeholder="enter phone number" name="company_phone">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Company email </label>
+                                    <input type="email" maxlength="50" minlength="3" class="form-control" placeholder="enter email address" name="company_email">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Zip Code </label>
+                                    <input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter zip code" name="zip_code">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>City </label>
+                                    <input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter city name" name="city">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Full address <i class="text-danger">*</i></label>
+                                    <input type="text" maxlength="140" minlength="10" required class="form-control" placeholder="enter full address" name="address">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Country <i class="text-danger">*</i></label>
+                                    <select class="form-control" name="country" required>
+                                        <option value="">~Select country~</option>
+                                        <?php
+                                        $countries = $this->db->select('country_id, name')->from('countries')->get()->result();
+                                        foreach ($countries as $cn) {
+                                        ?>
+                                            <option value="<?= $cn->country_id ?>"> <?= $cn->name ?> </option>
+                                        <?php
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <br />
+                                    <h4>Contact person details</h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Full name <i class="text-danger">*</i> </label>
+                                    <input type="text" maxlength="50" minlength="3" required class="form-control" name="contact_person_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Phone <i class="text-danger">*</i> </label>
+                                    <input type="text" maxlength="50" minlength="3" required class="form-control" name="contact_person_phone">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Email </label>
+                                    <input type="text" maxlength="50" minlength="3" class="form-control" name="contact_person_email">
+                                </div>
+
+                                <div class="col-md-12">
+                                    <br />
+                                    <button type="button" class="btn btn-danger light" onclick="close_modal()">Close</button>
+                                    <button type="submit" id="save_client_btn" class="btn btn-primary float-end">Save</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- RED Modal End -->
+        <script>
+            function close_modal() {
+                $('#addClient').modal('hide');
+                $('#reg_section').html('');
+            }
+            function save_client() {
+
+                $('#save_client_btn').html('').html('Wait while processing <i class="las la-spinner"></i>');
+                $("#save_client_btn").attr("disabled", true);
+
+                $.ajax({
+                    url: '<?php echo site_url(); ?>clients/add2', //this is the submit URL
+                    type: 'POST',
+                    data: $('#client_form').serialize(),
+                    success: function(response) {
+                        console.log(response);
+                        var obj = JSON.parse(response);
+                        if (obj.resp == '1') {
+                            Swal.fire({
+                                title: 'Success',
+                                text: obj.message,
+                                type: 'success',
+                                icon: 'success',
+                            });
+
+                            setTimeout(function() {
+                                $('#existing_customer').html('').html(obj.customer_list);
+                                $('#addClient').modal('hide');
+                                $('#reg_section').html('');
+                            }, 3000);
+                        } else {
+                            Swal.fire({
+                                title: 'Error',
+                                text: obj.message,
+                                type: 'warning',
+                                icon: 'warning',
+                            });
+
+                            $('#save_client_btn').html('').html('<i class="las la-check-square"></i> Save');
+                            $("#save_client_btn").removeAttr('disabled');
+                        }
+                        //action_buttons
+
+                    }
+                });
+            }
+        </script>
+        <?php
+    }
+    public function list () {
+        #user profile
+        $this->data['page'] = 'Receipts';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['orders'] = $this->receipt->receipt_header($_SESSION['orgid']);
+        $this->data['countries'] = $this->db->get('countries')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('receipts/list', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function profile ($code) {
+        #user profile
+        $this->data['page'] = 'Receipt profile';
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
+        $this->data['payment_modes'] = $this->db->where('org_id', $_SESSION['orgid'])->get('payment_modes')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('receipts/profile', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function print ($code) {
+        #user profile
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
+        $this->data['page'] = 'Receipt ' . $this->data['receipt_header']->bill_no;
+       
+        $this->load->view('receipts/print', $this->data);
+    }
+    
+    public function thermal_print ($code) {
+        #user profile
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
+        $this->data['page'] = 'Receipt ' . $this->data['receipt_header']->bill_no;
+       
+        $this->load->view('receipts/print_thermal', $this->data);
+    }
+
+    public function edit ($code) {
+        #user profile
+        $this->data['page'] = 'Edit Receipt';
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
+        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
+        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('receipts/edit', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function add() {
+
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        $redirect_link = site_url('receipts/list');
+
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $client_id = $_POST['client'];
+
+        if($client_id == '' || $client_id == null || $client_id == 'new') {
+            $resp = array('resp' => 0, 'message' => 'Select a customer to proceed.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $reference = $this->order_reference();
+
+        if(isset($_POST)) {
+            $form_data = array(                
+                'org_id' => $_SESSION['orgid'],
+                'transaction_type_id' => 1,
+                'user_id' => $_SESSION['userid'],
+                'client_id' => $client_id,
+                'status_id' => 3,
+                'bill_no' => $reference,
+                'reference' => null,
+                'order_date' => $_POST['receipt_date'],
+                'due_date' => $_POST['receipt_date'],
+                'lpo_number' => $_POST['lpo_number'],
+
+                'sub_total' => $_POST['subtotal'],
+                'tax_amount' => $_POST['taxtotal'],
+                'discount_amount' => $_POST['totaldiscount'],
+                'discount_type' => $_POST['discount_type'],
+                'discount_field' => $_POST['discount_val'],
+                'narrative' => $_POST['narrative'],
+            );
+            if(isset($_POST['item'])) {
+                if($this->db->insert('orders', $form_data)){
+                    $insert_id = $this->db->insert_id();
+                    $code = $this->encryptStringArray($insert_id);
+
+                    // handle order items
+                    $order_items = array();
+                    for($x = 0; $x < count($_POST['item']); $x++) {
+                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $order_items[] = array(
+                            'transaction_type_id' => 11,
+                            'org_id' => $_SESSION['orgid'],
+                            'order_id' => $insert_id,
+                            'item_id' => $_POST['item'][$x],
+                            'qty' => $_POST['qty'][$x],
+                            'tax_type_id' => $_POST['tax_type'][$x],
+                            'tax_amount' => $_POST['tax_rate'][$x],
+                            'buying_price' => $buying_price,
+                            'unit_price' => $_POST['unit_price'][$x],
+                            'total_amount' => $_POST['sub_total'][$x],
+                        );
+                    }
+                    $this->db->insert_batch('order_items', $order_items);
+
+                    // handle payments
+                    $payments = array();
+                    $total_paid = 0;
+                    for($x = 0; $x < count($_POST['paid_amount']); $x++) {
+                        if((int)$_POST['paid_amount'][$x] > 0) {
+                            $payments[] = array(
+                                'org_id' => $_SESSION['orgid'],
+                                'reference' => $_POST['reference'][$x],
+                                'order_id' => $insert_id,
+                                'payment_mode_id' => $_POST['payment_name'][$x],
+                                'user_id' => $_SESSION['userid'],
+                                'payment_date' => $_POST['receipt_date'],
+                                'due_date' => $_POST['receipt_date'],
+                                'payment_amount' => $_POST['paid_amount'][$x],
+                                'narrative' => 'Direct sale',
+                            );
+                            $total_paid += $_POST['paid_amount'][$x];
+                        }
+                    }
+                    $this->db->insert_batch('order_payments', $payments);
+                    // check to see the status of payment
+                    $redirect_link = site_url('receipts/list');
+                    $balance = $_POST['subtotal'] - $total_paid;
+                    if($balance > 0) {
+                        // some pending bill. Redirect this to invoices
+                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $insert_id));
+                        $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $insert_id));
+                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($insert_id));
+                    } else {
+                        // bill cleared. Change status
+                        $this->db->update('orders', array('status_id' => 1), array('order_id' => $insert_id));
+                        $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($insert_id));
+                    }
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> receipt successfully created.</div>');
+                    $resp = array('resp' => 1, 'message' => 'Receipt created', 'code' => $code, 'whereto' => $redirect_link);
+                } else {
+                    $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+                }
+            } else {
+                $resp = array('resp' => 0, 'message' => 'No items added to cart.');
+            }
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Action prohibited.');
+        }
+
+        echo json_encode($resp);
+    }
+
+    public function update_receipt($code) {
+
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $client_id = $_POST['client'];
+
+        if($client_id == '' || $client_id == null || $client_id == 'new') {
+            $resp = array('resp' => 0, 'message' => 'Select a customer to proceed.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $order_id = $this->decryptStringArray($code);
+        $order = $this->db->where('order_id', $order_id)->get('orders')->row();
+
+        if(isset($_POST)) {
+            $form_data = array(                
+                'user_id' => $_SESSION['userid'],
+                'client_id' => $client_id,
+                'status_id' => $_POST['status'],
+                'lpo_number' => $_POST['lpo_number'],
+                'reference' => null,
+                'order_date' => $_POST['receipt_date'],
+                'due_date' => $_POST['due_date'],
+
+                'sub_total' => $_POST['subtotal'],
+                'tax_amount' => $_POST['taxtotal'],
+                'discount_amount' => $_POST['totaldiscount'],
+                'discount_type' => $_POST['discount_type'],
+                'discount_field' => $_POST['discount_val'],
+                'narrative' => $_POST['narrative'],
+            );
+            if(isset($_POST['item'])) {
+                if($this->db->update('orders', $form_data, array('order_id' => $order_id))){
+
+                    $this->db->delete('order_items', array('order_id' => $order_id));
+
+                    $order_items = array();
+                    for($x = 0; $x < count($_POST['item']); $x++) {
+                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $order_items[] = array(
+                            'transaction_type_id' => $order->transaction_type_id,
+                            'org_id' => $_SESSION['orgid'],
+                            'order_id' => $order_id,
+                            'item_id' => $_POST['item'][$x],
+                            'qty' => $_POST['qty'][$x],
+                            'tax_type_id' => $_POST['tax_type'][$x],
+                            'tax_amount' => $_POST['tax_rate'][$x],
+                            'buying_price' => $buying_price,
+                            'unit_price' => $_POST['unit_price'][$x],
+                            'total_amount' => $_POST['sub_total'][$x],
+                        );
+                    }
+
+                    $this->db->insert_batch('order_items', $order_items);
+
+                    $redirect_link = site_url('receipts/list');
+                    $total_paid = $this->db->select_sum('order_payments')->where('order_id', $order_id)->get('order_payments')->row('order_payments');
+                    $balance = $_POST['subtotal'] - $total_paid;
+                    if($balance > 0) {
+                        // some pending bill. Redirect this to invoices
+                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $order_id));
+                        $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
+                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
+                    } else {
+                        // bill cleared. Change status
+                        $this->db->update('orders', array('status_id' => 1), array('order_id' => $order_id));
+                        $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
+                    }
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> receipt successfully updated.</div>');
+                    $resp = array('resp' => 1, 'message' => 'Receipt updated', 'code' => $code, 'whereto' => $redirect_link);
+                } else {
+                    $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+                }
+            } else {
+                $resp = array('resp' => 0, 'message' => 'No items added to cart.');
+            }
+        } else {
+            // $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            $resp = array('resp' => 0, 'message' => 'Action prohibited.');
+        }
+
+        echo json_encode($resp);
+    }
+    public function delete () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if($this->db->delete('orders', array('order_id' => $id))) {
+            $this->db->delete('order_items', array('order_id' => $id));
+            $resp = array('resp' => 1, 'message' => 'Receipt deleted');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+
+        echo json_encode($resp);
+    }
+
+    // PAYMENTS START
+    public function add_payment ($code) {
+        if(!$this->license()) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Renew your subscription first, under Billing.</div>');
+            redirect(site_url('receipts/profile/' . $code));
+        }
+        $order_id = $this->decryptStringArray($code);
+        $order = $this->db->where('order_id', $order_id)->get('orders')->row();
+
+        if(isset($_POST)) {
+            $form_data = array(                
+                'user_id' => $_SESSION['userid'],
+                'org_id' => $_SESSION['orgid'],
+                'order_id' => $order_id,
+                'payment_mode_id' => $_POST['payment_mode'],
+                'payment_amount' => $_POST['amount_paying'],
+                'reference' => $_POST['reference'],
+                'payment_date' => $_POST['payment_date'],
+                'due_date' => $_POST['due_date'],
+                'paid_by' => $_POST['paid_by'],
+                'narrative' => $_POST['narrative'],
+            );
+            if($this->db->insert('order_payments', $form_data)){
+
+                $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
+                if($total_payment == $order->sub_total) {
+                    // mark order as completed
+                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order_id));
+                    $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
+                }
+
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Receipt payment received.</div>');
+                redirect(site_url('receipts/profile/' . $code));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('receipts/profile/' . $code));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited!</div>');
+            redirect(site_url('receipts/profile/' . $code));
+        }
+    }
+
+    public function delete_payment () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+        
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+        if($this->db->delete('order_payments', array('id' => $id, 'org_id' => $_SESSION['orgid']))) {
+            
+            $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
+            $order_total = $this->db->select_sum('sub_total')->where('order_id', $payment->order_id)->get('orders')->row('sub_total');
+            if($total_payment == $order_total) {
+                // mark order as completed
+                $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $payment->order_id));
+                $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $payment->order_id));
+            } else {
+                // mark order as approved but not complete
+                $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $payment->order_id));
+                $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $payment->order_id));
+            }
+
+            $this->db->update('orders', array('status_id' => 3), array('order_id' => $payment->order_id));
+            $resp = array('resp' => 1, 'message' => 'Payment deleted');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+
+        echo json_encode($resp);
+    }
+
+    public function get_payment () {
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $payment_modes = $this->db->where('org_id', $_SESSION['orgid'])->get('payment_modes')->result();
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+
+        ?>
+            <form class="form" action="<?= site_url('receipts/edit_payment/' . $code) ?>" method="post">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Payment mode <i class="text-danger">*</i></label>
+                        <select class="form-control" name="payment_mode" required>
+                            <option value="">~Select payment mode~</option>
+                            <?php
+                            foreach ($payment_modes as $pm) {
+                            ?>
+                                <option value="<?= $pm->payment_mode_id ?>" <?=($pm->payment_mode_id == $payment->payment_mode_id) ? 'selected' : ''?> > <?= $pm->payment_mode_name ?> </option>
+                            <?php
+                            }
+                            ?>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Amount paying <i class="text-danger">*</i></label>
+                        <input type="number" step="0.01" min="0" required class="form-control" value="<?= $payment->payment_amount?>" placeholder="enter paid amount" name="amount_paying">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
+                        <input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Payment date </label>
+                        <input type="date" class="form-control" placeholder="enter date" name="payment_date" required value="<?=$payment->payment_date?>">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Due date <small><i>(especially cheques)</i></small></label>
+                        <input type="date" class="form-control" placeholder="enter date" name="due_date" value="<?=$payment->due_date?>">
+                    </div>
+                    <div class="col-md-6">
+                        <label>Paid by <i class="text-danger">*</i></label>
+                        <input type="text" maxlength="20" minlength="2" class="form-control" placeholder="enter name of payer" name="paid_by" value="<?=$payment->paid_by?>">
+                    </div>
+                    <div class="col-md-12">
+                        <label>Narrative </label>
+                        <textarea class="form-control" name="narrative" placeholder="Write some description here..."><?=$payment->narrative?></textarea>
+                    </div>
+
+                    <div class="col-md-12">
+                        <br />
+                        <button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary float-end">Save</button>
+                    </div>
+                </div>
+            </form>
+        <?php
+    }
+
+    public function edit_payment ($code) {
+
+        $id = $this->decryptStringArray($code, 2);
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+        $order = $this->db->where('order_id', $payment->order_id)->get('orders')->row();
+
+        if(!$this->license()) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Renew your subscription first, under Billing.</div>');
+            redirect(site_url('receipt/profile/' . $this->encryptStringArray($payment->order_id)));
+        }
+
+        if(isset($_POST)) {
+            $form_data = array(                
+                'user_id' => $_SESSION['userid'],
+                'payment_mode_id' => $_POST['payment_mode'],
+                'payment_amount' => $_POST['amount_paying'],
+                'reference' => $_POST['reference'],
+                'payment_date' => $_POST['payment_date'],
+                'due_date' => $_POST['due_date'],
+                'paid_by' => $_POST['paid_by'],
+                'narrative' => $_POST['narrative'],
+            );
+            if($this->db->update('order_payments', $form_data, array('id' => $id))){
+
+                $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
+                if($total_payment == $order->sub_total) {
+                    // mark order as completed
+                    $this->db->update('orders', array('status_id' => 1), array('order_id' => $payment->order_id));
+                } elseif($total_payment > $order->sub_total) {
+                    // revert and tell notify that payments is in excess
+                    $form_data = array(                
+                        'payment_mode_id' => $payment->payment_mode,
+                        'payment_amount' => $payment->payment_amount,
+                        'reference' => $payment->reference,
+                        'payment_date' => $payment->payment_date,
+                        'due_date' => $payment->due_date,
+                        'paid_by' => $payment->paid_by,
+                        'narrative' => $payment->narrative,
+                    );
+                    $this->db->update('order_payments', $form_data, array('id' => $id));
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Transaction undone because the balance is exceeded.</div>');
+                    redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
+                }
+
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Receipt payment updated.</div>');
+                redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited!</div>');
+            redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
+        }
+        
+    }
+    // PAYMENTS END
+
+}

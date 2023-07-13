@@ -81,6 +81,49 @@ class Clients extends MY_Controller {
         }
     }
 
+    public function add2() {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        if(isset($_POST)) {
+            $form_data = array(
+                'org_id' => $_SESSION['orgid'],
+                'contact_person_name' => $_POST['contact_person_name'],
+                'contact_person_phone' => $_POST['contact_person_phone'],
+                'contact_person_email' => $_POST['contact_person_email'],
+                'company_name' => $_POST['company_name'],
+                'company_phone' => $_POST['company_phone'],
+                'company_email' => $_POST['company_email'],
+                'zip_code' => $_POST['zip_code'],
+                'city' => $_POST['city'],
+                'address' => $_POST['address'],
+                'country_id' => $_POST['country']
+            );
+            if($this->db->insert('clients', $form_data)){
+                $insertID = $this->db->insert_id();
+                $customers = $this->db->select('client_id, company_name, contact_person_name')->from('clients')->where('org_id', $_SESSION['orgid'])->get()->result();
+                $customer_list = '<label>Client/Company Name <i class="text-danger">*</i></label><select class="form-control single-select" name="client">';
+                foreach($customers as $cl) {
+                    $selected = null;
+                    ($cl->client_id == $insertID) ? $selected = 'selected' : '';
+                    $customer_list .= '<option value="'.$cl->client_id.'" '.$selected.' > '.$cl->company_name .' ['. $cl->contact_person_name .'] </option>';
+                }
+                $customer_list .= '</select>';
+
+                $resp = array('resp' => 1, 'message' => 'Customer registered', 'customer_list' => $customer_list);
+            } else {
+                $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+            }
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Action prohibited.');
+        }
+
+        echo json_encode($resp);
+    }
+
     public function update($id) {
         if(!$this->license()) {
             // $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');

@@ -21,9 +21,10 @@ $CI = &get_instance();
 		<div class="row">
 			<div class="col-md-12">
 				<div class="card">
-					<div class="card-header border-0">
+					<div class="card-header border-0" style="display: block ruby !important;">
 						<h4 class="heading mb-0"><?= $page ?> / services</h4>
-						<button type="button" data-bs-toggle="modal" data-bs-target="#addItem" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</button>
+						<a href="<?=site_url('settings/products_bin')?>" class="btn btn-secondary btn-sm float-end"><i class="fa-solid fa-trash me-2"></i> Trash Bin</a>
+						<button type="button" data-bs-toggle="modal" data-bs-target="#addItem" class="btn btn-primary btn-sm float-end" style="margin-right: 10px;"><i class="fa-solid fa-plus me-2"></i> Add new</button>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
@@ -48,7 +49,7 @@ $CI = &get_instance();
 										$x = 0;
 										$active = null;
 										foreach ($items as $dt) {
-											if($dt->active == 1) {
+											if ($dt->active == 1) {
 												$active = ' <i class="text-success las la-check-circle"></i>';
 											} else {
 												$active = ' <i class="text-danger las la-times-circle"></i>';
@@ -65,17 +66,17 @@ $CI = &get_instance();
 												<td><?= $dt->hscode ?></td>
 												<td><?= $dt->serial_number ?></td>
 												<td>
-													<a href="<?=site_url('settings/item_profile/' . $this->CI->encryptStringArray($dt->item_id, 2))?>" class="btn light btn-sm btn-primary" title="View"> <i class="fa-solid fa-eye"></i></a>
+													<a href="<?= site_url('settings/product_profile/' . $this->CI->encryptStringArray($dt->item_id, 2)) ?>" class="btn light btn-sm btn-primary" title="View"> <i class="fa-solid fa-eye"></i></a>
 													<button type="button" class="btn light btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#editItem<?= $x ?>"> <i class="fa-solid fa-edit"></i> Edit</button>
 													<button type="button" class="btn light btn-sm btn-danger" onclick="delete_item('<?= $this->CI->encryptStringArray($dt->item_id, 2) ?>')"> <i class="fa-solid fa-trash"></i> Delete</button>
 												</td>
 											</tr>
 
 											<div class="modal fade" id="editItem<?= $x ?>">
-												<div class="modal-dialog" role="document">
+												<div class="modal-dialog modal-lg" role="document">
 													<div class="modal-content">
 														<div class="modal-header">
-															<h5 class="modal-title">Edit item/service</h5>
+															<h5 class="modal-title">Edit product/service</h5>
 															<button type="button" class="btn-close" data-bs-dismiss="modal">
 															</button>
 														</div>
@@ -83,12 +84,34 @@ $CI = &get_instance();
 															<form class="form" action="<?= site_url('settings/update_item/' . $this->CI->encryptStringArray($dt->item_id, 2)) ?>" method="post">
 																<div class="row">
 																	<div class="col-md-6">
-																		<label>Item name <i class="text-danger">*</i></label>
+																		<label>Product name <i class="text-danger">*</i></label>
 																		<input type="text" maxlength="50" minlength="3" value="<?= $dt->item_name ?>" required class="form-control" placeholder="Item name" name="item_name">
 																	</div>
 																	<div class="col-md-6">
-																		<label>Item unit <i class="text-danger">*</i></label>
-																		<select class="form-control select2" name="unit" required>
+																		<label>Selling price <i class="text-danger">*</i> </label>
+																		<input type="number" step="0.01" value="<?= $dt->selling_price ?>" required class="form-control" name="selling_price">
+																	</div>
+																	<div class="col-md-6">
+																		<label>Tax option <i class="text-danger">*</i> </label>
+																		<select class="form-control select2" name="tax_type" required>
+																			<option value="">~Select type~</option>
+																			<?php
+																			foreach ($tax_types as $tt) {
+																			?>
+																				<option value="<?= $tt->tax_type_id ?>" <?=($tt->tax_type_id == $dt->tax_type_id) ? 'selected' : ''?> > <?= $tt->tax_type_name . '(' . $tt->tax_rate . ')' ?> </option>
+																			<?php
+																			}
+																			?>
+																		</select>
+																	</div>
+
+																	<div class="col-md-6">
+																		<label>Buying price <small><i>'approximate'</i></small></label>
+																		<input type="number" step="0.01" value="<?= $dt->buying_price ?>" class="form-control" name="buying_price">
+																	</div>
+																	<div class="col-md-6">
+																		<label>Product unit</label>
+																		<select class="form-control select2" name="unit">
 																			<option value="">~Select unit~</option>
 																			<?php
 																			foreach ($units as $unit) {
@@ -100,8 +123,8 @@ $CI = &get_instance();
 																		</select>
 																	</div>
 																	<div class="col-md-6">
-																		<label>Item category <i class="text-danger">*</i></label>
-																		<select class="form-control select2" name="category" required>
+																		<label>Item category</label>
+																		<select class="form-control select2" name="category">
 																			<option value="">~Select category~</option>
 																			<?php
 																			foreach ($categories as $cat) {
@@ -111,18 +134,6 @@ $CI = &get_instance();
 																			}
 																			?>
 																		</select>
-																	</div>
-																	<div class="col-md-6">
-																		<label>Buying price <i class="text-danger">*</i> <small><i>'approximate'</i></small></label>
-																		<input type="number" step="0.01" value="<?= $dt->buying_price ?>" required class="form-control" name="buying_price">
-																	</div>
-																	<div class="col-md-6">
-																		<label>Selling price <i class="text-danger">*</i> </label>
-																		<input type="number" step="0.01" value="<?= $dt->selling_price ?>" required class="form-control" name="selling_price">
-																	</div>
-																	<div class="col-md-6">
-																		<label>Item code <i class="text-danger">*</i> </label>
-																		<input type="text" maxlength="40" minlength="2" value="<?= $dt->barcode ?>" required class="form-control" placeholder="e.g. barcode" name="barcode">
 																	</div>
 																	<div class="col-md-6">
 																		<label>HSCODE </label>
@@ -139,9 +150,9 @@ $CI = &get_instance();
 																	<div class="col-md-12">
 																		<label>Active ?</label>
 																		<br />
-																		<label><input type="radio" name="active" value="1" <?= ($dt->active == 1) ? 'checked' :'' ?> /> YES </label>
+																		<label><input type="radio" name="active" value="1" <?= ($dt->active == 1) ? 'checked' : '' ?> /> YES </label>
 																		<br />
-																		<label><input type="radio" name="active" value="0" <?= ($dt->active == 0) ? 'checked' :'' ?> /> NO </label>
+																		<label><input type="radio" name="active" value="0" <?= ($dt->active == 0) ? 'checked' : '' ?> /> NO </label>
 																	</div>
 																	<div class="col-md-12">
 																		<br />
@@ -174,23 +185,49 @@ $CI = &get_instance();
         ***********************************-->
 
 <div class="modal fade" id="addItem">
-	<div class="modal-dialog" role="document">
+	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">Register item/service</h5>
+				<h5 class="modal-title">Register product</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal">
 				</button>
 			</div>
 			<div class="modal-body">
 				<form class="form" action="<?= site_url('settings/add_item') ?>" method="post">
 					<div class="row">
+						<div class="col-12">
+							<p class="text-info">
+								All fields marked with <i class="text-danger" style="font-size: larger;">*</i> are mandatory.
+							</p>
+						</div>
 						<div class="col-md-6">
-							<label>Item name <i class="text-danger">*</i></label>
+							<label>Product name <i class="text-danger">*</i></label>
 							<input type="text" maxlength="50" minlength="3" required class="form-control" placeholder="Item name" name="item_name">
 						</div>
 						<div class="col-md-6">
-							<label>Item unit <i class="text-danger">*</i></label>
-							<select class="form-control select2" name="unit" required>
+							<label>Selling price <i class="text-danger">*</i> </label>
+							<input type="number" step="0.01" required class="form-control" name="selling_price">
+						</div>
+						<div class="col-md-6">
+							<label>Tax option <i class="text-danger">*</i> </label>
+							<select class="form-control select2" name="tax_type" required>
+								<option value="">~Select type~</option>
+								<?php
+								foreach ($tax_types as $tt) {
+								?>
+									<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . $tt->tax_rate . ')' ?> </option>
+								<?php
+								}
+								?>
+							</select>
+						</div>
+						<div class="col-md-6">
+							<label>Buying price<small><i>'approximate'</i></small></label>
+							<input type="number" step="0.01" class="form-control" name="buying_price">
+						</div>
+						<div class="col-md-6">
+							<label>Product unit </label>
+							<select class="form-control select2" name="unit">
 								<option value="">~Select unit~</option>
 								<?php
 								foreach ($units as $unit) {
@@ -202,8 +239,8 @@ $CI = &get_instance();
 							</select>
 						</div>
 						<div class="col-md-6">
-							<label>Item category <i class="text-danger">*</i></label>
-							<select class="form-control select2" name="category" required>
+							<label>Product category</label>
+							<select class="form-control select2" name="category">
 								<option value="">~Select category~</option>
 								<?php
 								foreach ($categories as $cat) {
@@ -213,18 +250,6 @@ $CI = &get_instance();
 								}
 								?>
 							</select>
-						</div>
-						<div class="col-md-6">
-							<label>Buying price <i class="text-danger">*</i> <small><i>'approximate'</i></small></label>
-							<input type="number" step="0.01" required class="form-control" name="buying_price">
-						</div>
-						<div class="col-md-6">
-							<label>Selling price <i class="text-danger">*</i> </label>
-							<input type="number" step="0.01" required class="form-control" name="selling_price">
-						</div>
-						<div class="col-md-6">
-							<label>Item code <i class="text-danger">*</i> </label>
-							<input type="text" maxlength="40" minlength="2" required class="form-control" placeholder="e.g. barcode" name="barcode">
 						</div>
 						<div class="col-md-6">
 							<label>HSCODE </label>
@@ -237,13 +262,6 @@ $CI = &get_instance();
 						<div class="col-md-12">
 							<label>Other description </label>
 							<textarea class="form-control" name="narrative" maxlength="150" minlength="5" placeholder="Write more details about this item here..."></textarea>
-						</div>
-						<div class="col-md-12">
-							<label>Active ?</label>
-							<br />
-							<label><input type="radio" name="active" value="1" checked /> YES </label>
-							<br />
-							<label><input type="radio" name="active" value="0" /> NO </label>
 						</div>
 						<div class="col-md-12">
 							<br />
@@ -261,13 +279,13 @@ $CI = &get_instance();
 	function delete_item(ex) {
 		Swal.fire({
 			title: 'Are you sure?',
-			text: 'You will not be able to recover this information!',
+			text: 'You will move this product/service to the trash bin! Do you want to proceed?',
 			type: 'warning',
 			icon: 'warning',
 			showCancelButton: true,
 			confirmButtonColor: '#3085d6',
 			cancelButtonColor: '#d33',
-			confirmButtonText: 'Yes, delete it!',
+			confirmButtonText: 'Yes, trash it!',
 			cancelButtonText: 'No, cancel plx!',
 			confirmButtonClass: 'confirm-class',
 			cancelButtonClass: 'cancel-class',
@@ -283,7 +301,7 @@ $CI = &get_instance();
 						var obj = JSON.parse(resp);
 						if (obj.resp == "1") {
 							swal(
-								'Deleted!',
+								'Trashed!',
 								obj.message,
 								'success'
 							);

@@ -27,10 +27,10 @@ class Majorselects extends CI_Model
     public function get_user()
     {
         #get user details in session
-        $this->db->select ('a.*, b.*');
+        $this->db->select ('a.*, b.org_name');
         $this->db->from ('entitys as a');
         $this->db->join('orgs as b', 'a.org_id = b.org_id');
-        $this->db->where("a.entity_id = '$_SESSION[userid]' ");
+        $this->db->where("a.entity_id",$_SESSION['userid']);
         $result = $this->db->get();
         return $result->row();
     }

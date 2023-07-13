@@ -10,8 +10,6 @@ $quotations = $this->db->select("count(order_id) as quotation_count, sum(sub_tot
 	->where("transaction_type_id = 10 AND org_id = '$_SESSION[orgid]'")
 	->get()->row();
 $unpaid_invoices = $this->db->where("transaction_type_id = 11 AND status_id IN (2,3) AND org_id = '$_SESSION[orgid]'")->get('orders')->num_rows();
-$all_products = $this->db->where("org_id", $_SESSION['orgid'])->get('items')->num_rows();
-$active_products = $this->db->where("org_id = $_SESSION[orgid] AND active = 1 ")->get('items')->num_rows();
 
 $profile_percentage = $this->CI->profile_percentage();
 ?>
@@ -51,7 +49,7 @@ $profile_percentage = $this->CI->profile_percentage();
 							<div class="card-body">
 								<div class="crm-cart-data">
 									<p class="text-white"><?= str_pad($invoices->invoice_count, 3, '0', STR_PAD_LEFT); ?></p>
-									<span class="d-block mb-3 text-white">INVOICES RAISED</span>
+									<span class="d-block mb-3 text-white">ALL INVOICES VALUE</span>
 									<a href="<?= site_url('invoice/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
 								</div>
 							</div>
@@ -77,7 +75,7 @@ $profile_percentage = $this->CI->profile_percentage();
 							<div class="card-body">
 								<div class="crm-cart-data">
 									<p class="text-white"><?= str_pad($quotations->quotation_count, 3, '0', STR_PAD_LEFT) ?></p>
-									<span class="d-block mb-3 text-white">QUOTATIONS ISSUED</span>
+									<span class="d-block mb-3 text-white">ALL QUOTATIONS VALUE</span>
 									<a href="<?= site_url('quotation/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
 								</div>
 							</div>
@@ -98,7 +96,7 @@ $profile_percentage = $this->CI->profile_percentage();
 								<div class="progress-box mt-0">
 									<div class="d-flex justify-content-between">
 										<p class="mb-0">Unpaid Invoices</p>
-										<p class="mb-0"><?=$unpaid_invoices?>/<?=$invoices->invoice_count?></p>
+										<p class="mb-0"><?= $unpaid_invoices ?>/<?= $invoices->invoice_count ?></p>
 									</div>
 									<div class="progress">
 										<div class="progress-bar bg-secondary" style="width:50%; height:5px; border-radius:4px;" role="progressbar"></div>
@@ -108,26 +106,15 @@ $profile_percentage = $this->CI->profile_percentage();
 						</div>
 					</div>
 					<div class="col-xl-6 col-sm-6">
-						<div class="card">
-							<div class="card-body depostit-card">
-								<div class="depostit-card-media d-flex justify-content-between style-1">
-									<div>
-										<h6>Number of Products</h6>
-										<h3><?= str_pad($all_products, 2, '0', STR_PAD_LEFT) ?></h3>
-									</div>
-									<div class="icon-box bg-primary">
-										<span class="fa-solid fa-sliders"></span>
-									</div>
-								</div>
-								<div class="progress-box mt-0">
-									<div class="d-flex justify-content-between">
-										<p class="mb-0">Active products</p>
-										<p class="mb-0"><?=$active_products?>/<?=$all_products?></p>
-									</div>
-									<div class="progress">
-										<div class="progress-bar bg-secondary" style="width:50%; height:5px; border-radius:4px;" role="progressbar"></div>
-									</div>
-								</div>
+						<div class="row">
+							<div class="col-12 col-xs-6 col-sm-12">
+								<a href="<?=site_url('receipts/new')?>" class="btn btn-outline-primary btn-block m-1"><i class="fa-solid fa-shopping-cart me-2"></i> MAKE A SALE </a>
+							</div>
+							<div class="col-6 col-xs-6 col-sm-6">
+								<a href="<?=site_url('receipts/list')?>" class="btn btn-outline-info btn-block m-1"><i class="fa-solid fa-newspaper me-2"></i> RECEIPTS </a>
+							</div>
+							<div class="col-6 col-xs-6 col-sm-6">
+								<a href="<?=site_url('invoice/list')?>" class="btn btn-outline-secondary btn-block m-1"><i class="fa-solid fa-globe me-2"></i> INVOICES </a>
 							</div>
 						</div>
 					</div>
@@ -155,10 +142,10 @@ $profile_percentage = $this->CI->profile_percentage();
 						</span>
 						<div class="redia-date text-center">
 							<h4>Profile Progress</h4>
-							<?php if($profile_percentage != 100):?>
-							<p>Ensure your profile is complete</p>
-							<?php endif;?>
-							<a href="<?=site_url('users/profile')?>" class="btn btn-secondary text-black">View Profile</a>
+							<?php if ($profile_percentage != 100) : ?>
+								<p>Ensure your profile is complete</p>
+							<?php endif; ?>
+							<a href="<?= site_url('users/profile') ?>" class="btn btn-secondary text-black">View Profile</a>
 						</div>
 					</div>
 				</div>
@@ -167,13 +154,13 @@ $profile_percentage = $this->CI->profile_percentage();
 			<div class="col-xl-3 col-sm-6">
 				<div class="card bg-success rainbow-box" style="background-image: url(<?= base_url('assets/images/rainbow.gif') ?>);background-size: cover;background-blend-mode: luminosity;">
 					<div class="card-header border-0">
-						<img width="50" height="49" viewBox="0 0 43 40" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>"  />
+						<img width="50" height="49" viewBox="0 0 43 40" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>" />
 					</div>
 					<div class="card-body pt-0">
 						<div class="finance">
-							<h4>Your Finances, safe and Secure</h4>
+							<h4>Your Data is safe and Secure</h4>
 							<p>
-								It is evident that MyInvoice ensures your business is running smoothly with easy finance visibility and management.
+								<strong>Invoice Sasa</strong> has put all the measures in place to guarantee you absolute data privacy and storage.
 							</p>
 						</div>
 						<div class="d-flex pt-3">
@@ -190,7 +177,7 @@ $profile_percentage = $this->CI->profile_percentage();
 					</div>
 				</div>
 			</div>
-			
+
 		</div>
 		<div class="row">
 
@@ -241,7 +228,7 @@ $profile_percentage = $this->CI->profile_percentage();
 											</td>
 											<td><?= $bs->company_name ?></td>
 											<td>
-												<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($bs->order_id)) ?>"><?= $bs->bill_no ?> <i class="fa fa-external-link"></i></a>
+												<b><a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($bs->order_id)) ?>"><?= $bs->bill_no ?> <i class="fa fa-external-link"></i></a></b>
 											</td>
 											<td>KES <?= number_format($bs->sub_total, 2) ?></td>
 											<td><?= date('d M Y', strtotime($bs->order_date)) ?></td>
@@ -255,6 +242,7 @@ $profile_percentage = $this->CI->profile_percentage();
 								</tbody>
 							</table>
 						</div>
+						<a href="<?= site_url('invoice/list') ?>" class="btn btn-dark btn-sm float-end" style="margin-right: 10px;">View More</a>
 					</div>
 				</div>
 			</div>
@@ -262,7 +250,7 @@ $profile_percentage = $this->CI->profile_percentage();
 			<div class="col-xl-4">
 				<div class="card">
 					<div class="card-header border-0">
-						<h4 class="heading mb-0">New Items or Products</h4>
+						<h4 class="heading mb-0">New Products</h4>
 					</div>
 					<div class="card-body p-0">
 						<div class="table-responsive active-projects">
@@ -310,22 +298,22 @@ $profile_percentage = $this->CI->profile_percentage();
 			<div class="col-xl-8">
 				<div class="card">
 					<div class="card-header border-0">
-						<h4 class="heading mb-0">Top Selling Items or Products</h4>
+						<h4 class="heading mb-0">Top Selling Products</h4>
 					</div>
 					<div class="card-body p-0">
 						<div class="table-responsive active-projects">
 							<table id="projects-tbl2" class="table">
 								<thead>
 									<tr>
-										<th>ITEM NAME</th>
-										<th>ITEM CODE</th>
+										<th>PRODUCT NAME</th>
+										<th>PRODUCT CODE</th>
 										<th>SOLD</th>
 										<th>REVENUE</th>
 									</tr>
 								</thead>
 								<tbody>
 									<?php
-									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_name, b.barcode, b.time_stamp as registration_date, c.unit_name')
+									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_name, b.image, b.barcode, b.time_stamp as registration_date, c.unit_name')
 										->from('order_items as a')
 										->join('items as b', 'a.item_id = b.item_id')
 										->join('units as c', 'b.unit_id = c.unit_id', 'left')

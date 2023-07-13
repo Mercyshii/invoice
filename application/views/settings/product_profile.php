@@ -29,7 +29,7 @@ $qty_sold = $this->db->select_sum('qty')->where("transaction_type_id = 11 AND it
 
 								<form role="form" method="post" action="<?= site_url('settings/update_item_image/' . $this->CI->encryptStringArray($dt->item_id)) ?>" enctype="multipart/form-data">
 									<br />
-									<label>Change item/product image <small class="text-info">Recommended size 545px by 621px</small></label>
+									<label>Change product image <small class="text-info">Recommended size 545px by 621px</small></label>
 									<br />
 									<input type="file" name="picture" required="" accept="image/*">
 									<br />
@@ -45,6 +45,7 @@ $qty_sold = $this->db->select_sum('qty')->where("transaction_type_id = 11 AND it
 										<div class="d-table mb-2">
 											<p class="price float-start d-block">KES <?= number_format($dt->selling_price, 2) ?></p>
 										</div>
+										<p><b>Tax option: </b><span class="item"><?= $dt->tax_type_name . ' (' . $dt->tax_rate . '%)'; ?></span> </p>
 										<p><b>Unit: </b><span class="item"><?= $dt->unit_name ?></span> </p>
 										<p><b>Category: </b><span class="item"><?= $dt->cat_name ?></span> </p>
 										<p><b>Barcode: </b><span class="item"><?= $dt->barcode ?></span> </p>

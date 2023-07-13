@@ -52,7 +52,7 @@ $CI = &get_instance();
 											<tr>
 												<td><?= ++$x . '.' ?></td>
 												<td>
-													<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><?= $dt->bill_no ?> </a>
+													<b><a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><?= $dt->bill_no ?> </a></b>
 												</td>
 												<td>
 													<i class="fa fa-home"></i> <?= $dt->company_name ?>

@@ -28,9 +28,9 @@ class Settings extends MY_Controller {
     }
     
     // CATEGORIES START
-    public function item_categories () {
+    public function product_categories () {
         #user profile
-        $this->data['page'] = 'Item Categories';
+        $this->data['page'] = 'Product Categories';
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['categories'] = $this->db->where('org_id', $_SESSION['orgid'])->get('categories')->result();
@@ -93,9 +93,9 @@ class Settings extends MY_Controller {
     // CATEGORIES END
 
     // UNITS START
-    public function item_units () {
+    public function product_units () {
         #user profile
-        $this->data['page'] = 'Item Units';
+        $this->data['page'] = 'Product Units';
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['units'] = $this->db->where('org_id', $_SESSION['orgid'])->get('units')->result();
@@ -156,75 +156,94 @@ class Settings extends MY_Controller {
     }
     // UNITS END
 
-    // ITEMS START
-    public function items () {
+    // PRODUCTS START
+    public function products () {
         #user profile
-        $this->data['page'] = 'Items';
+        $this->data['page'] = 'Products';
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['units'] = $this->db->where('org_id', $_SESSION['orgid'])->get('units')->result();
+        $this->data['tax_types'] = $this->db->get('tax_types')->result();
         $this->data['categories'] = $this->db->where('org_id', $_SESSION['orgid'])->get('categories')->result();
         $this->data['items'] = $this->db->select('a.*, b.unit_name, c.cat_name')
                                         ->from('items as a')
                                         ->join('units as b', 'a.unit_id = b.unit_id','left')
                                         ->join('categories as c', 'a.category_id = c.cat_id','left')
                                         ->where('a.org_id', $_SESSION['orgid'])
+                                        ->where('a.active', 1)
                                         ->get()->result();
        
         $this->load->view('inc/header', $this->data);
-        $this->load->view('settings/items', $this->data);
+        $this->load->view('settings/products', $this->data);
         $this->load->view('inc/footer');
     }
     
-    public function item_profile ($code) {
+    public function products_bin () {
         #user profile
-        $this->data['page'] = 'Item profile';
+        $this->data['page'] = 'Products Bin';
         $this->session->set_userdata('referred_from', current_url());
 
-        $id = $this->decryptStringArray($code, 2);
-        $this->data['dt'] = $this->db->select('a.*, b.unit_name, c.cat_name')
+        $this->data['units'] = $this->db->where('org_id', $_SESSION['orgid'])->get('units')->result();
+        $this->data['tax_types'] = $this->db->get('tax_types')->result();
+        $this->data['categories'] = $this->db->where('org_id', $_SESSION['orgid'])->get('categories')->result();
+        $this->data['items'] = $this->db->select('a.*, b.unit_name, c.cat_name')
                                         ->from('items as a')
                                         ->join('units as b', 'a.unit_id = b.unit_id','left')
                                         ->join('categories as c', 'a.category_id = c.cat_id','left')
+                                        ->where('a.org_id', $_SESSION['orgid'])
+                                        ->where('a.active', 0)
+                                        ->get()->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('settings/products_bin', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function product_profile ($code) {
+        #user profile
+        $this->data['page'] = 'Product profile';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $id = $this->decryptStringArray($code, 2);
+        $this->data['dt'] = $this->db->select('a.*, b.unit_name, c.cat_name, d.tax_type_name, d.tax_rate')
+                                        ->from('items as a')
+                                        ->join('units as b', 'a.unit_id = b.unit_id','left')
+                                        ->join('categories as c', 'a.category_id = c.cat_id','left')
+                                        ->join('tax_types as d', 'a.tax_type_id = d.tax_type_id','left')
                                         ->where('a.item_id', $id)
                                         ->get()->row();
        
         $this->load->view('inc/header', $this->data);
-        $this->load->view('settings/item_profile', $this->data);
+        $this->load->view('settings/product_profile', $this->data);
         $this->load->view('inc/footer');
     }
 
     public function add_item() {
         if(isset($_POST)) {
-            // find if barcode exist
-            $find = $this->db->where("org_id = '$_SESSION[orgid]' AND barcode = '$_POST[barcode]'")->get('items')->num_rows();
-            if($find > 0) {
-                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Rejected! Item with similar barcode exist.</div>');
-                redirect(site_url('settings/items'));
-            }
             $form_data = array(
                 'org_id' => $_SESSION['orgid'],
                 'item_name' => $_POST['item_name'],
+                'tax_type_id' => $_POST['tax_type'],
                 'unit_id' => $_POST['unit'],
                 'category_id' => $_POST['category'],
                 'buying_price' => $_POST['buying_price'],
                 'selling_price' => $_POST['selling_price'],
-                'barcode' => $_POST['barcode'],
+                'barcode' => date("YmdHis"),
                 'hscode' => $_POST['hscode'],
                 'serial_number' => $_POST['serial_number'],
                 'narrative' => $_POST['narrative'],
-                'active' => $_POST['active'],
+                'active' => 1,
             );
             if($this->db->insert('items', $form_data)){
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Item added successfully.</div>');
-                redirect(site_url('settings/items'));
+                redirect(site_url('settings/products'));
             } else {
                 $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-                redirect(site_url('settings/items'));
+                redirect(site_url('settings/products'));
             }
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
-            redirect(site_url('settings/items'));
+            redirect(site_url('settings/products'));
         }
     }
 
@@ -234,32 +253,30 @@ class Settings extends MY_Controller {
             $find = $this->db->where("org_id = '$_SESSION[orgid]' AND barcode = '$_POST[barcode]' AND item_id <> $id ")->get('items')->num_rows();
             if($find > 0) {
                 $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Rejected! Item with similar barcode exist.</div>');
-                redirect(site_url('settings/items'));
+                redirect(site_url('settings/products'));
             }
 
             $form_data = array(
-                'org_id' => $_SESSION['orgid'],
+                'tax_type_id' => $_POST['tax_type'],
                 'item_name' => $_POST['item_name'],
                 'unit_id' => $_POST['unit'],
                 'category_id' => $_POST['category'],
                 'buying_price' => $_POST['buying_price'],
                 'selling_price' => $_POST['selling_price'],
-                'barcode' => $_POST['barcode'],
                 'hscode' => $_POST['hscode'],
                 'serial_number' => $_POST['serial_number'],
                 'narrative' => $_POST['narrative'],
-                'active' => $_POST['active'],
             );
             if($this->db->update('items', $form_data, array('item_id' => $id))){
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Item updated successfully.</div>');
-                redirect(site_url('settings/items'));
+                redirect(site_url('settings/products'));
             } else {
                 $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-                redirect(site_url('settings/items'));
+                redirect(site_url('settings/products'));
             }
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
-            redirect(site_url('settings/items'));
+            redirect(site_url('settings/products'));
         }
     }
 
@@ -306,8 +323,31 @@ class Settings extends MY_Controller {
         $code = $_POST['code'];
         $id = $this->decryptStringArray($code, 2);
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if($this->db->update('items', array('active' => 0), array('item_id' => $id, 'org_id' => $_SESSION['orgid']))) {
+            $resp = array('resp' => 1, 'message' => 'Product trashed');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+        echo json_encode($resp);
+    }
+
+    public function restore_item () {
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if($this->db->update('items', array('active' => 1), array('item_id' => $id, 'org_id' => $_SESSION['orgid']))) {
+            $resp = array('resp' => 1, 'message' => 'Product restored');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+        echo json_encode($resp);
+    }
+    public function delete_item_permanently () {
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
         if($this->db->delete('items', array('item_id' => $id, 'org_id' => $_SESSION['orgid']))) {
-            $resp = array('resp' => 1, 'message' => 'Item deleted');
+            $resp = array('resp' => 1, 'message' => 'Product permanently deleted');
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
         }

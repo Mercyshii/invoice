@@ -57,7 +57,7 @@
 												<div class="tab-content w-100" id="nav-tabContent">
 													<div class="tab-pane fade show active" id="nav-personal" role="tabpanel" aria-labelledby="nav-personal-tab">
 														<form action="<?= site_url('user/login') ?>" class=" dz-form pb-3" method="post">
-															<h3 class="form-title m-t0">Personal Information</h3>
+															<h3 class="form-title m-t0">Login to Invoice Sasa</h3>
 															<div class="dz-separator-outer m-b5">
 																<div class="dz-separator bg-primary style-liner"></div>
 															</div>
@@ -113,8 +113,8 @@
 
 													<form method="post" role="form" id="signup">
 														<div class="tab-pane fade" id="nav-sign" role="tabpanel" aria-labelledby="nav-sign-tab">
-															<h3 class="form-title">Sign Up</h3>
-															<p>Enter your personal details below: </p>
+															<h3 class="form-title">Create a new account</h3>
+															<p>Enter correct personal details below: </p>
 															<div class="row">
 																<div class="col-6 mt-3">
 																	<label>First name <i class="text-danger">*</i></label>
@@ -167,11 +167,11 @@
 														</div>
 
 														<div class="tab-pane fade" id="nav-company" role="tabpanel" aria-labelledby="nav-company-tab">
-															<h3 class="form-title">Business Details</h3>
+															<h3 class="form-title">Your Business Details</h3>
 															<div class="dz-separator-outer m-b5">
 																<div class="dz-separator bg-primary style-liner"></div>
 															</div>
-															<p>Enter business details below: </p>
+															<p>Enter correct business details below: </p>
 															<div class="row">
 																<div class="col-12 mt-3">
 																	<label>Business Name <i class="text-danger">*</i></label>

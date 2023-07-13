@@ -33,7 +33,7 @@ class Quotation extends MY_Controller {
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
-        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->get('items')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -89,7 +89,7 @@ class Quotation extends MY_Controller {
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['quote_header'] = $this->quote->this_quote($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
-        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->get('items')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
        

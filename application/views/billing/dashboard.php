@@ -3,6 +3,7 @@ $CI = &get_instance();
 
 $user = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row();
 $subscriptions = $this->db->where('org_id', $_SESSION['orgid'])->get('subscriptions')->result();
+$successful_subscriptions = $this->db->select("SUM(amount) as total_amount, COUNT(id) as total_number")->from('subscriptions')->where('org_id', $_SESSION['orgid'])->group_by('org_id')->get()->row();
 // $latest_subscriptions = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where('status IN (1,2) AND paid = 1')->order_by('id desc')->limit(1)->get()->row();
 $latest_subscriptions = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where('paid = 1')->order_by('id desc')->limit(1)->get()->row();
 if ($latest_subscriptions) {
@@ -18,7 +19,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 
 <style>
 	.crm-cart {
-		height: 170px !important; 
+		height: 170px !important;
 	}
 </style>
 
@@ -42,14 +43,14 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 					<div class="col-xl-4 col-sm-6">
 						<div class="card crm-cart bg-secondary border-0">
 							<div class="card-header border-0 pb-0">
-								<span class="text-white fs-16">Open Subscription</span>
+								<span class="text-white fs-16">Up to <?=str_pad($successful_subscriptions->total_number, 2, '0', STR_PAD_LEFT)?> successfull subscriptions</span>
 								<div class="icon-box bg-white">
-									<i class="las la-calendar-check"></i>
+								<i class="las la-money-bill-alt"></i>
 								</div>
 							</div>
 							<div class="card-body">
 								<div class="crm-cart-data">
-									<p class="text-white">KES <?= str_pad($latest_subscriptions_amount, 3, '0', STR_PAD_LEFT) ?></p>
+									<p class="text-white">KES <?= str_pad($successful_subscriptions->total_amount, 3, '0', STR_PAD_LEFT) ?></p>
 									<span class="d-block mb-3 text-white">PAID AMOUNT <br /> Running until <?= date('d M Y H:i:s', strtotime($data_countdown)) ?></span>
 								</div>
 							</div>
@@ -58,7 +59,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 					<div class="col-xl-4 col-sm-6">
 						<div class="card crm-cart bg-primary border-0">
 							<div class="card-header border-0 pb-0">
-								<span class="text-white fs-16">Make payment</span>
+								<span class="text-white fs-16">Choose a subscription plan</span>
 								<div class="icon-box bg-white">
 									<i class="las la-coins"></i>
 								</div>
@@ -74,13 +75,14 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 					<div class="col-xl-4 col-sm-6">
 						<div class="card crm-cart bg-dark border-0">
 							<div class="card-header border-0 pb-0">
-								<span class="text-white fs-16">Countdown <i class="las la-angle-double-down"></i><i class="las la-angle-double-down"></i></span>
+								<span class="text-white fs-16">Your subscription countdown </span>
 								<div class="icon-box bg-white">
 									<i class="las la-history"></i>
 								</div>
 							</div>
 							<div class="card-body">
 								<div class="crm-cart-data">
+								<span class="d-block mb-3 text-white">Your subscription end in </span>
 									<h3 class="d-block mb-3 text-white" data-countdown="<?= $data_countdown ?>"></h3>
 								</div>
 							</div>
@@ -142,7 +144,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 			<div class="col-xl-3 col-sm-6">
 				<div class="card">
 					<div class="card-body">
-						<h4>Payment method</h4>
+						<h4>Add Preferred Payment method</h4>
 						<p>You will be using the added payment method to pay & renew your subscriptions.</p>
 						<ul class="list-group list-group-flush">
 							<li class="list-group-item d-flex px-0 justify-content-between">
@@ -296,23 +298,38 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 						<div class="col-md-12">
 							<h4>Payment method</h4>
 							<?php if ($user->default_payment_mode == 'MPesa') : ?>
-								Chosen payment mode: <?= $user->default_payment_mode ?>
-								<br />
-								Phone: <?= $user->payment_phone ?>
+								<?php
+								$is_payment_mode_set = true;
+								if ($user->payment_phone != '' && $user->payment_phone != null) {
+									echo 'Chosen payment mode: ' . $user->default_payment_mode . '<br/>';
+									echo 'Phone: ' . $user->payment_phone;
+								} else {
+									echo '<span class="text-danger">Phone number not set!</span>';
+									$is_payment_mode_set = false;
+								}
+								?>
 							<?php else : ?>
-								Payment mode: <?= $user->default_payment_mode ?>
-								<br />
-								Card number: <?= $user->card_number ?>
-								<br />
-								Expiry: <?= $user->card_expiry ?>
-								<br />
-								CVV: <?= $user->card_cvv ?>
+								<?php
+								if ($user->payment_phone != '' && $user->payment_phone != null) {
+									echo 'Chosen payment mode: ' . $user->default_payment_mode . '<br/>';
+									echo 'Card number: ' . $user->card_number . '<br/>';
+									echo 'Expiry: ' . $user->card_expiry . '<br/>';
+									echo 'CVV: ' . $user->card_cvv;
+								} else {
+									echo '<span class="text-danger">Card details not set!</span>';
+									$is_payment_mode_set = false;
+								}
+								?>
 							<?php endif; ?>
 						</div>
 						<div class="col-md-12">
 							<br />
 							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
-							<button type="submit" id="submit_btn" class="btn btn-primary float-end">Pay</button>
+							<?php if ($is_payment_mode_set) : ?>
+								<button type="submit" id="submit_btn" class="btn btn-primary float-end">Pay</button>
+							<?php else : ?>
+								<b><a href="#" class="float-end text-danger" data-bs-toggle="modal" data-bs-target="#addPaymentmode" >SET PAYMENT METHOD FIRST <i class="fa fa-external-link"></i></a></b>
+							<?php endif; ?>
 						</div>
 					</div>
 				</form>

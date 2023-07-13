@@ -1,6 +1,15 @@
 <?php
 $CI = &get_instance();
 $reference = $CI->order_reference();
+
+$payments = $this->db->select('a.*, b.payment_mode_name')
+	->from('order_payments as a')
+	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id', 'left')
+	->where('a.order_id', $invoice_header->order_id)
+	->get()->result();
+$total_payments = $paying_balance = 0;
+$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $invoice_header->order_id)->get('order_payments')->row('payment_amount');
+$paying_balance = $invoice_header->sub_total - $total_payments;
 ?>
 <!--**********************************
             Content body start
@@ -197,6 +206,37 @@ $reference = $CI->order_reference();
 													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $invoice_header->sub_total ?>" />
 												</td>
 											</tr>
+
+											<?php
+											$xy = 0;
+											foreach ($payments as $pay) {
+												$total_payments += $pay->payment_amount;
+												$xy++;
+												if ($xy == 1) {
+													echo '<tr><th colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
+												}
+											?>
+												<tr>
+													<td class="left">
+														<strong><?= $pay->payment_mode_name ?> - <?= $pay->reference ?></strong>
+														<br />
+														<small>
+															<i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i>
+															<a href="#" class="rgp" onclick="get_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title=" Edit ?"><i class="fa fa-edit"></i></a>
+															<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
+														</small>
+													</td>
+													<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+												</tr>
+											<?php
+											}
+											?>
+
+											<tr>
+												<td class="left"><strong>Balance</strong></td>
+												<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+											</tr>
+
 										</tbody>
 									</table>
 								</div>
@@ -207,7 +247,7 @@ $reference = $CI->order_reference();
 								<div class="col-md-12">
 									<br />
 									<button type="submit" id="submit_btn" class="btn btn-primary float-end"><i class="las la-check-square"></i> Update Invoice</button>
-									<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;" ><i class="las la-eye"></i> Invoice Profile</a>
+									<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;"><i class="las la-eye"></i> Invoice Profile</a>
 								</div>
 							</div>
 						</form>
@@ -219,9 +259,95 @@ $reference = $CI->order_reference();
 	</div>
 </div>
 
+<div class="modal fade" id="editPayment">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Edit payment</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+				</button>
+			</div>
+			<div class="modal-body" id="payment_form">
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="reg_section"></div>
+
 <!--**********************************
             Content body end
         ***********************************-->
+
+<script>
+	function get_payment(ex) {
+		$.ajax({
+			url: '<?php echo site_url('invoice/get_payment'); ?>',
+			type: 'POST',
+			data: {
+				code: ex,
+			},
+			success: function(resp) {
+				$('#payment_form').html('').html(resp);
+				$('#editPayment').modal('toggle');
+			}
+		});
+
+	}
+
+	function delete_payment(ex) {
+		Swal.fire({
+			title: 'Are you sure?',
+			text: 'You will not be able to recover this information!',
+			type: 'warning',
+			icon: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#3085d6',
+			cancelButtonColor: '#d33',
+			confirmButtonText: 'Yes, delete it!',
+			cancelButtonText: 'No, cancel plx!',
+			confirmButtonClass: 'confirm-class',
+			cancelButtonClass: 'cancel-class',
+		}).then((result) => {
+			if (result.value == true) {
+				$.ajax({
+					url: '<?php echo site_url('invoice/delete_payment'); ?>',
+					type: 'POST',
+					data: {
+						code: ex,
+					},
+					success: function(resp) {
+						var obj = JSON.parse(resp);
+						if (obj.resp == "1") {
+							swal(
+								'Deleted!',
+								obj.message,
+								'success'
+							);
+							setTimeout(function() {
+								location.reload();
+							}, 3000);
+						} else {
+							swal(
+								'Failed',
+								obj.message + ' :)',
+								'error'
+							);
+						}
+					}
+				});
+
+			} else {
+				swal(
+					'Cancelled',
+					'You are safe :)',
+					'error'
+				);
+			}
+		});
+
+	}
+</script>
 <script>
 	var xrow = <?= $x ?>;
 
@@ -333,7 +459,7 @@ $reference = $CI->order_reference();
 					});
 
 					setTimeout(function() {
-						window.location.replace("<?= site_url('invoice/list/') ?>");
+						window.location.replace(obj.whereto);
 					}, 3000);
 				} else {
 					Swal.fire({

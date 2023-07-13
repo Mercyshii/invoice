@@ -69,6 +69,17 @@ class Billing extends MY_Controller
         if (isset($_POST['plan'])) {
             $last_expiry = date("Y-m-d H:i:s");
             $user = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row();
+            if($user->default_payment_mode == 'MPesa' && ($user->payment_phone == '' || $user->payment_phone == null)) {
+                $resp = array('resp' => 0, 'message' => 'Payment Mode Not Set');
+                echo json_encode($resp);
+                exit();
+            }
+            if($user->default_payment_mode == 'Card' && ($user->card_number == '' || $user->card_expiry == '' || $user->card_cvv == '')) {
+                $resp = array('resp' => 0, 'message' => 'Card Payment Details Not Set Correctly');
+                echo json_encode($resp);
+                exit();
+            }
+
             $last_subscription = $this->db->select('*')->from('subscriptions')->where('org_id', $_SESSION['orgid'])->where("status IN (0,1)")->order_by('id desc')->limit(1)->get()->row();
             if ($last_subscription) {
                 $last_expiry = $last_subscription->expiry;

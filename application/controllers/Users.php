@@ -57,7 +57,7 @@ class Users extends MY_Controller {
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['countries'] = $this->db->get('countries')->result();
-       
+        
         $this->load->view('inc/header', $this->data);
         $this->load->view('users/profile', $this->data);
         $this->load->view('inc/footer');
@@ -69,6 +69,9 @@ class Users extends MY_Controller {
             redirect(site_url('users/profile'));
         }
 
+        $dob = $_POST['dob'];
+        if($_POST['dob'] == '') $dob = null;
+
         $form_data = array(
             'firstname' => $_POST['first_name'],
             'secondname' => $_POST['second_name'],
@@ -76,11 +79,12 @@ class Users extends MY_Controller {
             'phone' => $_POST['phone'],
             'gender' => $_POST['gender'],
             'country_id' => $_POST['country'],
-            'dob' => $_POST['dob'],
+            'dob' => $dob,
             'entity_address' => $_POST['address'],
             'occupation' => $_POST['occupation'],
         );
         if($this->db->update('entitys', $form_data, array('entity_id' => $_SESSION['userid']))) {
+
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
             redirect(site_url('users/profile'));
         } else {

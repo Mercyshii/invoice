@@ -59,7 +59,7 @@
 		                                    <a class="nav-link" data-bs-toggle="tab" href="#picture"><i class="la la-user me-2"></i> Picture</a>
 		                                </li>
 		                                <li class="nav-item">
-		                                    <a class="nav-link" data-bs-toggle="tab" href="#password"><i class="la la-lock me-2"></i> Password</a>
+		                                    <a class="nav-link" data-bs-toggle="tab" href="#password"><i class="la la-lock me-2"></i> Reset Password</a>
 		                                </li>
 		                            </ul>
 		                            <div class="tab-content">
@@ -91,7 +91,7 @@
 		                                                <div class="col-sm-6 m-b30">
 		                                                    <label class="form-label">Gender</label>
 		                                                    <select class="default-select form-control" id="validationCustom05" name="gender">
-		                                                        <option data-display="Select">Please select</option>
+		                                                        <option value="" data-display="Select">Please select</option>
 		                                                        <option value="Male">Male</option>
 		                                                        <option value="Female">Female</option>
 		                                                        <option value="Other">Other</option>

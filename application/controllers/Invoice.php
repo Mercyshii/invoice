@@ -33,7 +33,7 @@ class Invoice extends MY_Controller {
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
-        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->get('items')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -102,7 +102,7 @@ class Invoice extends MY_Controller {
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['invoice_header'] = $this->invoice->this_invoice($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
-        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->get('items')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
        
@@ -234,8 +234,23 @@ class Invoice extends MY_Controller {
 
                     $this->db->insert_batch('order_items', $order_items);
 
+                    $redirect_link = site_url('receipts/list');
+                    $total_paid = $this->db->select_sum('order_payments')->where('order_id', $order_id)->get('order_payments')->row('order_payments');
+                    $balance = $_POST['subtotal'] - $total_paid;
+                    if($balance > 0) {
+                        // some pending bill. Redirect this to invoices
+                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $order_id));
+                        $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
+                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
+                    } else {
+                        // bill cleared. Change status
+                        $this->db->update('orders', array('status_id' => 1), array('order_id' => $order_id));
+                        $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
+                    }
+
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully updated.</div>');
-                    $resp = array('resp' => 1, 'message' => 'Invoice updated', 'code' => $code);
+                    $resp = array('resp' => 1, 'message' => 'Receipt updated', 'code' => $code, 'whereto' => $redirect_link);
+
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
                 }
@@ -297,7 +312,8 @@ class Invoice extends MY_Controller {
                 $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
                 if($total_payment == $order->sub_total) {
                     // mark order as completed
-                    $this->db->update('orders', array('status_id' => 1), array('order_id' => $order_id));
+                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order_id));
+                    $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
                 }
 
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received.</div>');
@@ -324,7 +340,7 @@ class Invoice extends MY_Controller {
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
         $payment = $this->db->where('id', $id)->get('order_payments')->row();
         if($this->db->delete('order_payments', array('id' => $id, 'org_id' => $_SESSION['orgid']))) {
-            $this->db->update('orders', array('status_id' => 3), array('order_id' => $payment->order_id));
+            $this->db->update('orders', array('status_id' => 2), array('order_id' => $payment->order_id));
             $resp = array('resp' => 1, 'message' => 'Payment deleted');
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');

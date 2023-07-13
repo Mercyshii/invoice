@@ -54,8 +54,7 @@ function update_total() {
 		$("#taxtotal").html('').html(sumTax.toFixed(2));
 		$("#subtotal").html('').html((sumTotals - sumTax).toFixed(2));
 		$("#grandtotal").html('').html((sumTotals - totaldiscount).toFixed(2));
-
-		// 
+		
 		$("#itaxtotal").val(sumTax.toFixed(2));
 		$("#isubtotal").val((sumTotals - sumTax).toFixed(2));
 		$("#igrandtotal").val((sumTotals - totaldiscount).toFixed(2));
