@@ -173,7 +173,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('invoice/thermal_print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
 								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('invoice/print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=900px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit Invoice <i class="fa fa-edit"></i></a>
-								<?php if ($invoice_header->sub_total > $total_payments) : ?>
+								<?php if ($paying_balance > 0) : ?>
 									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark float-end" style="margin-right: 10px;">Receive Payment <i class="las la-hand-holding-usd"></i></a>
 									<?php endif; ?>
 							</div>
@@ -190,7 +190,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
     Content body end 
 ***********************-->
 
-<?php if ($invoice_header->sub_total > $total_payments) : ?>
+<?php if ($paying_balance > 0) : ?>
 	<div class="modal fade" id="receivePayment">
 		<div class="modal-dialog modal-lg" role="document">
 			<div class="modal-content">
@@ -217,7 +217,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 							</div>
 							<div class="col-md-6">
 								<label>Amount paying <i class="text-danger">*</i></label>
-								<input type="number" step="0.01" min="0" max="<?= $invoice_header->sub_total - $total_payments ?>" required class="form-control" value="<?= $invoice_header->sub_total - $total_payments ?>" placeholder="enter paid amount" name="amount_paying">
+								<input type="number" step="0.01" min="1" max="<?= $paying_balance ?>" required class="form-control" value="<?= $paying_balance ?>" placeholder="enter paid amount" name="amount_paying">
 							</div>
 							<div class="col-md-6">
 								<label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>

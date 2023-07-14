@@ -34,7 +34,7 @@ class Receipts extends MY_Controller {
 
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['payment_modes'] = $this->db->order_by('payment_mode_name asc')->where('org_id', $_SESSION['orgid'])->get('payment_modes')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -234,7 +234,7 @@ class Receipts extends MY_Controller {
         $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -334,15 +334,17 @@ class Receipts extends MY_Controller {
                         // some pending bill. Redirect this to invoices
                         $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $insert_id));
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $insert_id));
-                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($insert_id));
+                        $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($insert_id));
+                        $this->session->set_flashdata('alert', '<div class="alert alert-info alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Success! This transaction has, however, been moved to <a href="'.site_url('invoice/list').'">INVOICES</a> because it has unsettled balance of '.number_format($balance, 2).'</div>');
+                        $resp = array('resp' => 1, 'message' => 'Invoice created', 'code' => $code, 'whereto' => $redirect_link);
                     } else {
                         // bill cleared. Change status
                         $this->db->update('orders', array('status_id' => 1), array('order_id' => $insert_id));
-                        $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($insert_id));
+                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($insert_id));
+                        $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Receipt successfully created.</div>');
+                        $resp = array('resp' => 1, 'message' => 'Receipt created', 'code' => $code, 'whereto' => $redirect_link);
                     }
-
-                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> receipt successfully created.</div>');
-                    $resp = array('resp' => 1, 'message' => 'Receipt created', 'code' => $code, 'whereto' => $redirect_link);
+                    
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
                 }
@@ -419,7 +421,7 @@ class Receipts extends MY_Controller {
                     $this->db->insert_batch('order_items', $order_items);
 
                     $redirect_link = site_url('receipts/list');
-                    $total_paid = $this->db->select_sum('order_payments')->where('order_id', $order_id)->get('order_payments')->row('order_payments');
+                    $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
                     $balance = $_POST['subtotal'] - $total_paid;
                     if($balance > 0) {
                         // some pending bill. Redirect this to invoices

@@ -23,7 +23,7 @@ $CI = &get_instance();
 				<div class="card">
 					<div class="card-header border-0">
 						<h4 class="heading mb-0"><?= $page ?></h4>
-						<a href="<?=site_url('invoice/new')?>" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</a>
+						<a href="<?=site_url('receipts/new')?>" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> MAKE A SALE</a>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">

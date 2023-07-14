@@ -527,6 +527,7 @@ $CI = &get_instance();
                             <span class="nav-text">Settings</span>
                         </a>
                         <ul aria-expanded="false">
+                            <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
                             <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
                             <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
                             <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>

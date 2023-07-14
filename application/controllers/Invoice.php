@@ -34,7 +34,7 @@ class Invoice extends MY_Controller {
 
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('invoice/new', $this->data);
@@ -103,7 +103,7 @@ class Invoice extends MY_Controller {
         $this->data['invoice_header'] = $this->invoice->this_invoice($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -235,7 +235,7 @@ class Invoice extends MY_Controller {
                     $this->db->insert_batch('order_items', $order_items);
 
                     $redirect_link = site_url('receipts/list');
-                    $total_paid = $this->db->select_sum('order_payments')->where('order_id', $order_id)->get('order_payments')->row('order_payments');
+                    $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
                     $balance = $_POST['subtotal'] - $total_paid;
                     if($balance > 0) {
                         // some pending bill. Redirect this to invoices

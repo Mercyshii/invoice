@@ -123,7 +123,6 @@ class Settings extends MY_Controller {
             redirect(site_url('settings/item_units'));
         }
     }
-
     public function update_unit($id) {
         $id = $this->decryptStringArray($id, 2);
         if(isset($_POST)) {
@@ -142,7 +141,6 @@ class Settings extends MY_Controller {
             redirect(site_url('settings/item_units'));
         }
     }
-
     public function delete_unit () {
         $code = $_POST['code'];
         $id = $this->decryptStringArray($code, 2);
@@ -156,6 +154,70 @@ class Settings extends MY_Controller {
     }
     // UNITS END
 
+    // TAX TYPES ADD
+    public function tax_types () {
+        #user profile
+        $this->data['page'] = 'Tax Types';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['ttypes'] = $this->db->where('org_id', $_SESSION['orgid'])->get('tax_types')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('settings/tax_types', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function add_tax_type() {
+        if(isset($_POST)) {
+            $form_data = array(
+                'org_id' => $_SESSION['orgid'],
+                'tax_type_name' => $_POST['ttype_name'],
+                'tax_rate' => $_POST['rate']
+            );
+            if($this->db->insert('tax_types', $form_data)){
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Tax type added successfully.</div>');
+                redirect(site_url('settings/tax_types'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/tax_types'));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            redirect(site_url('settings/tax_types'));
+        }
+    }
+    public function update_tax_type($id) {
+        $id = $this->decryptStringArray($id, 2);
+        if(isset($_POST)) {
+            $form_data = array(
+                'tax_type_name' => $_POST['ttype_name'],
+                'tax_rate' => $_POST['rate']
+            );
+            if($this->db->update('tax_types', $form_data, array('tax_type_id' => $id))){
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Tax type updated successfully.</div>');
+                redirect(site_url('settings/tax_types'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/tax_types'));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            redirect(site_url('settings/tax_types'));
+        }
+    }
+    public function delete_tax_type () {
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if($this->db->delete('tax_types', array('tax_type_id' => $id, 'org_id' => $_SESSION['orgid']))) {
+            $resp = array('resp' => 1, 'message' => 'Tax type deleted');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+        echo json_encode($resp);
+    }
+    // TAX TYPES END
+
     // PRODUCTS START
     public function products () {
         #user profile
@@ -163,7 +225,7 @@ class Settings extends MY_Controller {
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['units'] = $this->db->where('org_id', $_SESSION['orgid'])->get('units')->result();
-        $this->data['tax_types'] = $this->db->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->get('tax_types')->result();
         $this->data['categories'] = $this->db->where('org_id', $_SESSION['orgid'])->get('categories')->result();
         $this->data['items'] = $this->db->select('a.*, b.unit_name, c.cat_name')
                                         ->from('items as a')

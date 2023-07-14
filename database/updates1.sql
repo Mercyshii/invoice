@@ -63,5 +63,7 @@ UPDATE `transaction_types` SET `transaction_type_name` = 'RECEIPT', `narrative` 
 UPDATE `transaction_types` SET `transaction_type_name` = 'Purchase Orders', `narrative` = 'Cash Purchase' WHERE `transaction_types`.`transaction_type_id` = 2; 
 ALTER TABLE `orgs` ADD `purchase_disclaimer` VARCHAR(700) NULL DEFAULT NULL AFTER `quote_disclaimer`; 
 
+--- 
+ALTER TABLE `tax_types` ADD `org_id` INT NOT NULL AFTER `tax_type_id`; 
 
 
