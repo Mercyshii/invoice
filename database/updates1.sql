@@ -58,3 +58,10 @@ ALTER TABLE `items` CHANGE `unit_id` `unit_id` INT NULL DEFAULT NULL;
 
 -- 13.07.2023
 UPDATE `transaction_types` SET `transaction_type_name` = 'RECEIPT', `narrative` = 'Cash Sale' WHERE `transaction_types`.`transaction_type_id` = 1; 
+
+-- 14.07.2023
+UPDATE `transaction_types` SET `transaction_type_name` = 'Purchase Orders', `narrative` = 'Cash Purchase' WHERE `transaction_types`.`transaction_type_id` = 2; 
+ALTER TABLE `orgs` ADD `purchase_disclaimer` VARCHAR(700) NULL DEFAULT NULL AFTER `quote_disclaimer`; 
+
+
+

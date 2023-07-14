@@ -495,6 +495,14 @@ $CI = &get_instance();
                         </a>
                     </li>
                     <li>
+                        <a href="<?= site_url('purchase/list') ?>" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-external-link fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Purchase Order</span>
+                        </a>
+                    </li>
+                    <li>
                         <a href="<?= site_url('clients/list') ?>" class="" aria-expanded="false">
                             <div class="menu-icon">
                                 <span class="fa-solid fa-users fa-rg" fill="none"></span>

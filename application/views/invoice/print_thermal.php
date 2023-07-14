@@ -223,7 +223,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 				<div class="row mt-2">
 					<div class="col-12">
 						<center>
-							<div style="font-size: 9px !important;">Powered by InvoicingSys </div>
+							<div style="font-size: 9px !important;">Powered by Invoice Sasa </div>
 						</center>
 					</div>
 				</div>

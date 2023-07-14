@@ -182,6 +182,11 @@
 		                                                    <textarea type="text" maxlength="500" class="form-control" name="quote_disclaimer" placeholder="Leave blank of not applicable"><?= $company->quote_disclaimer ?></textarea>
 		                                                </div>
 
+														<div class="col-sm-12 m-b30">
+		                                                    <label class="form-label">Purchase Order Discalimer <small><i>(Appears at the P.O's footer) Max. 700 characters</i></small></label>
+		                                                    <textarea type="text" maxlength="500" class="form-control" name="purchase_disclaimer" placeholder="e.g. Payment Terms. Leave blank of not applicable"><?= $company->purchase_disclaimer ?></textarea>
+		                                                </div>
+
 		                                            </div>
 		                                            <div class="row">
 		                                                <div class="col-sm-12 m-b30">
