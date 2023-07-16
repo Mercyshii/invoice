@@ -134,21 +134,21 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="subtotal"></span>
 													<input type="hidden" name="subtotal" id="isubtotal" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" />
 												</td>
 											</tr>

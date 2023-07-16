@@ -46,14 +46,14 @@ $total_payments = 0;
 		}
 
 		body {
-				font-family: poppins, sans-serif, sans-serif !important;
-				font-size: 0.875rem !important;
-				font-weight: 400 !important;
-				line-height: 1.5 !important;
-				color: #888888 !important;
-				-webkit-text-size-adjust: 100% !important;
-				-webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
-			}
+			font-family: poppins, sans-serif, sans-serif !important;
+			font-size: 0.875rem !important;
+			font-weight: 400 !important;
+			line-height: 1.5 !important;
+			color: #888888 !important;
+			-webkit-text-size-adjust: 100% !important;
+			-webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+		}
 	</style>
 </head>
 
@@ -93,7 +93,7 @@ $total_payments = 0;
 									<div> Quote date: <strong><?= date('d-m-Y', strtotime($quote_header->order_date)) ?></strong> </div>
 									<div> Due date: <strong><?= date('d-m-Y', strtotime($quote_header->due_date)) ?></strong> </div>
 									<div>
-										<span>Please send exact amount: <strong class="d-block">KES <?= number_format($quote_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -119,7 +119,7 @@ $total_payments = 0;
 											<tr>
 												<td class="center"><?= ++$x ?>.</td>
 												<td class="left strong"><?= $dt->item_name ?></td>
-												<td class="right">KES <?= number_format($dt->unit_price, 2) ?></td>
+												<td class="right"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 												<td class="center"><?= $dt->qty ?></td>
 												<td class="center"><?= $dt->tax_amount ?></td>
 												<td class="right"><?= $dt->total_amount ?></td>
@@ -142,19 +142,19 @@ $total_payments = 0;
 										<tbody>
 											<tr>
 												<td class="left"><strong>Subtotal</strong></td>
-												<td class="right">KES <?= number_format($subtotal, 2) ?></td>
+												<td class="right"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
 											</tr>
 											<tr>
 												<td class="left"><strong>Discount (<?= ($quote_header->discount_type == 'flat') ? 'flat' : $quote_header->discount_field . '%' ?>)</strong></td>
-												<td class="right">KES <?= number_format($quote_header->discount_amount, 2) ?></td>
+												<td class="right"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->discount_amount, 2) ?></td>
 											</tr>
 											<tr>
-												<td class="left"><strong>Tax(VAT)</strong></td>
-												<td class="right">KES <?= number_format($quote_header->tax_amount, 2) ?></td>
+												<td class="left"><strong>Tax</strong></td>
+												<td class="right"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->tax_amount, 2) ?></td>
 											</tr>
 											<tr>
 												<td class="left"><strong>TOTAL</strong></td>
-												<td class="right"><strong>KES <?= number_format($quote_header->sub_total, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong></td>
 											</tr>
 
 											<?php
@@ -167,7 +167,7 @@ $total_payments = 0;
 														<br />
 														<small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
 													</td>
-													<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+													<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 												</tr>
 											<?php
 											}

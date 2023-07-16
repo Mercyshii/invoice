@@ -1,5 +1,3 @@
-
-
 function delete_row(e) {
 	$(e).closest('.item-row').fadeOut(300, function() {
 		$(e).remove();

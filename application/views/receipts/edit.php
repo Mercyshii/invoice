@@ -90,6 +90,20 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									</select>
 								</div>
 
+								<div class="col-md-3 col-sm-6">
+									<label>Change the currency <i class="text-danger">*</i></label>
+									<select class="form-control" name="currency" required >
+										<?php
+											$currencies = $this->db->get('currencies')->result();
+											foreach($currencies as $cu) {
+												?>
+												<option value="<?=$cu->currency_id?>"   <?=($cu->currency_id == $receipt_header->currency_id) ? 'selected' : ''?>   > <?=$cu->narrative.' - '.$cu->currency_code?> </option>
+												<?php
+											}
+										?>
+									</select>
+								</div>
+
 							</div>
 							<hr />
 							<div class="row">
@@ -170,14 +184,14 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
+													<?= $CI->order_currency($receipt_header->order_id) ?> <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
 													<input type="hidden" name="subtotal" id="isubtotal" value="<?= $subtotals ?>" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"><?= number_format($receipt_header->tax_amount, 2) ?></span>
+													<?= $CI->order_currency($receipt_header->order_id) ?> <span id="taxtotal"><?= number_format($receipt_header->tax_amount, 2) ?></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $receipt_header->tax_amount ?>" />
 												</td>
 											</tr>
@@ -199,7 +213,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"><?= number_format($receipt_header->sub_total, 2) ?></span>
+													<?= $CI->order_currency($receipt_header->order_id) ?> <span id="grandtotal"><?= number_format($receipt_header->sub_total, 2) ?></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $receipt_header->sub_total ?>" />
 												</td>
 											</tr>
@@ -223,7 +237,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 															<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
 														</small>
 													</td>
-													<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+													<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 												</tr>
 											<?php
 											}
@@ -231,7 +245,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 
 											<tr>
 												<td class="left"><strong>Balance</strong></td>
-												<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 											</tr>
 
 										</tbody>

@@ -202,6 +202,7 @@ class Purchase extends MY_Controller {
                 'reference' => null,
                 'order_date' => $_POST['purchase_date'],
                 'due_date' => $_POST['purchase_date'],
+                'currency_id' => $_POST['currency'],
 
                 'sub_total' => $_POST['subtotal'],
                 'tax_amount' => $_POST['taxtotal'],

@@ -42,12 +42,13 @@ $reference = $CI->order_reference();
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
 									<label>Invoice Number</label>
-									<input type="text" class="form-control" maxlength="20" minlength="3" required name="invoice_number" value="<?=$reference?>" placeholder="e.g INV/001/0202" />
+									<input type="text" class="form-control" maxlength="20" minlength="3" required name="invoice_number" value="<?= $reference ?>" placeholder="e.g INV/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Client/Company Name</label>
-									<select class="form-control single-select" name="client" required>
+									<select class="form-control single-select" name="client" id="client" onchange="customer_option(this)" required>
 										<option value="">Select client</option>
+										<option value="new">REGISTER NEW CLIENT</option>
 										<?php
 										foreach ($clients as $cl) {
 										?>
@@ -138,14 +139,14 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="subtotal"></span>
 													<input type="hidden" name="subtotal" id="isubtotal" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" />
 												</td>
 											</tr>
@@ -167,7 +168,7 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" />
 												</td>
 											</tr>
@@ -195,9 +196,25 @@ $reference = $CI->order_reference();
 <!--**********************************
             Content body end
         ***********************************-->
+<div id="reg_section"></div>
 
 <script>
 	var xrow = 1;
+
+	function customer_option(e) {
+		if (e.value == 'new') {
+			$.ajax({
+				url: '<?php echo site_url('receipts/registration_form'); ?>',
+				cache: false,
+				success: function(resp) {
+					$('#reg_section').html('').html(resp);
+					$('#addClient').modal('toggle');
+				}
+			});
+		} else {
+			$('#reg_section').html('');
+		}
+	}
 
 	function add_item() {
 		xrow = xrow + 1;

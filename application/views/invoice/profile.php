@@ -71,7 +71,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
 									</div>
 									<div class="col-sm-9">
-										<span>Please send exact amount: <strong class="d-block">KES <?= number_format($invoice_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -98,7 +98,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
 											<td class="left strong"><?= $dt->item_name ?></td>
-											<td class="right">KES <?= number_format($dt->unit_price, 2) ?></td>
+											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
 											<td class="right"><?= $dt->total_amount ?></td>
@@ -121,19 +121,19 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<tbody>
 										<tr>
 											<td class="left"><strong>Subtotal</strong></td>
-											<td class="right">KES <?= number_format($subtotal, 2) ?></td>
+											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($subtotal, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>Discount (<?= ($invoice_header->discount_type == 'flat') ? 'flat' : $invoice_header->discount_field . '%' ?>)</strong></td>
-											<td class="right">KES <?= number_format($invoice_header->discount_amount, 2) ?></td>
+											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->discount_amount, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>Tax(VAT)</strong></td>
-											<td class="right">KES <?= number_format($invoice_header->tax_amount, 2) ?></td>
+											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->tax_amount, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong>KES <?= number_format($invoice_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong></td>
 										</tr>
 
 										<?php
@@ -155,7 +155,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 														<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
 													</small>
 												</td>
-												<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 											</tr>
 										<?php
 										}
@@ -163,7 +163,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 
 										<tr>
 											<td class="left"><strong>Balance</strong></td>
-											<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($paying_balance, 2) ?></strong></td>
 										</tr>
 
 									</tbody>

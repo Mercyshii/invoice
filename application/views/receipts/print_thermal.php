@@ -143,19 +143,19 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 						<tbody>
 							<tr>
 								<td class="left"><strong>Subtotal</strong></td>
-								<td class="right">KES <?= number_format($subtotal, 2) ?></td>
+								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
 							</tr>
 							<tr>
 								<td class="left"><strong>Discount (<?= ($receipt_header->discount_type == 'flat') ? 'flat' : $receipt_header->discount_field . '%' ?>)</strong></td>
-								<td class="right">KES <?= number_format($receipt_header->discount_amount, 2) ?></td>
+								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->discount_amount, 2) ?></td>
 							</tr>
 							<tr>
-								<td class="left"><strong>Tax(VAT)</strong></td>
-								<td class="right">KES <?= number_format($receipt_header->tax_amount, 2) ?></td>
+								<td class="left"><strong>Tax</strong></td>
+								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->tax_amount, 2) ?></td>
 							</tr>
 							<tr>
 								<td class="left"><strong>TOTAL</strong></td>
-								<td class="right"><strong>KES <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
 							</tr>
 
 							<?php
@@ -173,7 +173,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 										<br />
 										<small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
 									</td>
-									<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+									<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 								</tr>
 							<?php
 							}
@@ -181,7 +181,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 
 							<tr>
 								<td class="left"><strong>Balance</strong></td>
-								<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 							</tr>
 						</tbody>
 					</table>

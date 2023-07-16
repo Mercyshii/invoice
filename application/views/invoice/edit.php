@@ -173,14 +173,14 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
 													<input type="hidden" name="subtotal" id="isubtotal" value="<?= $subtotals ?>" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"><?= number_format($invoice_header->tax_amount, 2) ?></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"><?= number_format($invoice_header->tax_amount, 2) ?></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $invoice_header->tax_amount ?>" />
 												</td>
 											</tr>
@@ -202,7 +202,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"><?= number_format($invoice_header->sub_total, 2) ?></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"><?= number_format($invoice_header->sub_total, 2) ?></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $invoice_header->sub_total ?>" />
 												</td>
 											</tr>
@@ -226,7 +226,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 															<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
 														</small>
 													</td>
-													<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+													<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 												</tr>
 											<?php
 											}
@@ -234,7 +234,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 
 											<tr>
 												<td class="left"><strong>Balance</strong></td>
-												<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($paying_balance, 2) ?></strong></td>
 											</tr>
 
 										</tbody>

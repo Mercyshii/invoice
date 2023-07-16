@@ -41,13 +41,14 @@ $reference = $CI->order_reference();
 						<form id="quote_form" onsubmit="event.preventDefault(); submit_quote();">
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
-									<label>Quote Number</label>
-									<input type="text" class="form-control" maxlength="20" minlength="3" required name="invoice_number" value="<?=$reference?>" placeholder="e.g INV/001/0202" />
+									<label>Quote Number <i class="text-danger">*</i></label>
+									<input type="text" class="form-control" maxlength="20" minlength="3" required name="invoice_number" value="<?= $reference ?>" placeholder="e.g INV/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Client/Company Name</label>
-									<select class="form-control single-select" name="client" required>
+									<label>Client/Company Name <i class="text-danger">*</i></label>
+									<select class="form-control single-select" name="client" id="client" onchange="customer_option(this)" required>
 										<option value="">Select client</option>
+										<option value="new">REGISTER NEW CLIENT</option>
 										<?php
 										foreach ($clients as $cl) {
 										?>
@@ -58,12 +59,12 @@ $reference = $CI->order_reference();
 									</select>
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Quotation Date</label>
-									<input type="date" class="form-control" required name="quotation_date" />
+									<label>Quotation Date <i class="text-danger">*</i></label>
+									<input type="date" class="form-control" required name="quotation_date" value="<?= date('Y-m-d') ?>" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Due Date</label>
-									<input type="date" class="form-control" required name="due_date" />
+									<label>Due Date <i class="text-danger">*</i></label>
+									<input type="date" class="form-control" required name="due_date" value="<?= date('Y-m-d') ?>" />
 								</div>
 							</div>
 							<hr />
@@ -134,14 +135,14 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="subtotal"></span>
 													<input type="hidden" name="subtotal" id="isubtotal" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" />
 												</td>
 											</tr>
@@ -163,7 +164,7 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" />
 												</td>
 											</tr>
@@ -192,8 +193,25 @@ $reference = $CI->order_reference();
             Content body end
         ***********************************-->
 
+<div id="reg_section"></div>
+
 <script>
 	var xrow = 1;
+
+	function customer_option(e) {
+		if (e.value == 'new') {
+			$.ajax({
+				url: '<?php echo site_url('receipts/registration_form'); ?>',
+				cache: false,
+				success: function(resp) {
+					$('#reg_section').html('').html(resp);
+					$('#addClient').modal('toggle');
+				}
+			});
+		} else {
+			$('#reg_section').html('');
+		}
+	}
 
 	function add_item() {
 		xrow = xrow + 1;

@@ -82,6 +82,19 @@ $profile_percentage = $this->CI->profile_percentage();
 						</div>
 					</div>
 					<div class="col-xl-6 col-sm-6">
+						<div class="row">
+							<div class="col-12 col-xs-6 col-sm-12">
+								<a href="<?=site_url('receipts/new')?>" class="btn btn-outline-primary btn-block m-1"><i class="fa-solid fa-shopping-cart me-2"></i> MAKE A SALE </a>
+							</div>
+							<div class="col-6 col-xs-6 col-sm-6">
+								<a href="<?=site_url('receipts/list')?>" class="btn btn-outline-info btn-block m-1"><i class="fa-solid fa-newspaper me-2"></i> RECEIPTS </a>
+							</div>
+							<div class="col-6 col-xs-6 col-sm-6">
+								<a href="<?=site_url('invoice/list')?>" class="btn btn-outline-secondary btn-block m-1"><i class="fa-solid fa-globe me-2"></i> INVOICES </a>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-6 col-sm-6">
 						<div class="card">
 							<div class="card-body depostit-card">
 								<div class="depostit-card-media d-flex justify-content-between style-1">
@@ -105,19 +118,7 @@ $profile_percentage = $this->CI->profile_percentage();
 							</div>
 						</div>
 					</div>
-					<div class="col-xl-6 col-sm-6">
-						<div class="row">
-							<div class="col-12 col-xs-6 col-sm-12">
-								<a href="<?=site_url('receipts/new')?>" class="btn btn-outline-primary btn-block m-1"><i class="fa-solid fa-shopping-cart me-2"></i> MAKE A SALE </a>
-							</div>
-							<div class="col-6 col-xs-6 col-sm-6">
-								<a href="<?=site_url('receipts/list')?>" class="btn btn-outline-info btn-block m-1"><i class="fa-solid fa-newspaper me-2"></i> RECEIPTS </a>
-							</div>
-							<div class="col-6 col-xs-6 col-sm-6">
-								<a href="<?=site_url('invoice/list')?>" class="btn btn-outline-secondary btn-block m-1"><i class="fa-solid fa-globe me-2"></i> INVOICES </a>
-							</div>
-						</div>
-					</div>
+					
 				</div>
 			</div>
 

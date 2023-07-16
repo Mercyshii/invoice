@@ -41,11 +41,11 @@ $reference = $CI->order_reference();
 						<form id="quote_form" onsubmit="event.preventDefault(); submit_quote();">
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
-									<label>Quote Number</label>
+									<label>Quote Number <i class="text-danger">*</i></label>
 									<input type="text" class="form-control" readonly value="<?= $quote_header->bill_no ?>" placeholder="e.g INV/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Client/Company Name</label>
+									<label>Client/Company Name <i class="text-danger">*</i></label>
 									<select class="form-control single-select" name="client" required>
 										<option value="">Select client</option>
 										<?php
@@ -58,11 +58,11 @@ $reference = $CI->order_reference();
 									</select>
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Quotation Date</label>
+									<label>Quotation Date <i class="text-danger">*</i></label>
 									<input type="date" class="form-control" required name="quotation_date" value="<?= $quote_header->order_date ?>" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Due Date</label>
+									<label>Due Date <i class="text-danger">*</i></label>
 									<input type="date" class="form-control" required name="due_date" value="<?= $quote_header->due_date ?>" />
 								</div>
 
@@ -72,7 +72,7 @@ $reference = $CI->order_reference();
 								</div>
 
 								<div class="col-md-3 col-sm-6">
-									<label>Change Approval Status</label>
+									<label>Change Approval Status <i class="text-danger">*</i></label>
 									<select class="form-control" name="status" required>
 										<?php
 										foreach ($statuses as $stat) {
@@ -84,9 +84,23 @@ $reference = $CI->order_reference();
 									</select>
 								</div>
 
-								<div class="col-md-6 col-sm-6">
-									<label>Convert to INVOICE ?</label>
-									<br/>
+								<div class="col-md-3 col-sm-6">
+									<label>Change the currency <i class="text-danger">*</i></label>
+									<select class="form-control" name="currency" required >
+										<?php
+											$currencies = $this->db->get('currencies')->result();
+											foreach($currencies as $cu) {
+												?>
+												<option value="<?=$cu->currency_id?>"   <?=($cu->currency_id == $quote_header->currency_id) ? 'selected' : ''?>   > <?=$cu->narrative.' - '.$cu->currency_code?> </option>
+												<?php
+											}
+										?>
+									</select>
+								</div>
+
+								<div class="col-md-3 col-sm-6">
+									<label>Convert Quotation to INVOICE ?</label>
+									<br />
 									<small class="text-info">
 										<i class="fa fa-info-circle"></i> Converting this to invoice will push this quote into the invoice list
 									</small>
@@ -176,14 +190,14 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
+													<?= $CI->order_currency($quote_header->order_id) ?> <span id="subtotal"><?= number_format($subtotals, 2) ?></span>
 													<input type="hidden" name="subtotal" id="isubtotal" value="<?= $subtotals ?>" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"><?= number_format($quote_header->tax_amount, 2) ?></span>
+													<?= $CI->order_currency($quote_header->order_id) ?> <span id="taxtotal"><?= number_format($quote_header->tax_amount, 2) ?></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $quote_header->tax_amount ?>" />
 												</td>
 											</tr>
@@ -205,7 +219,7 @@ $reference = $CI->order_reference();
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"><?= number_format($quote_header->sub_total, 2) ?></span>
+													<?= $CI->order_currency($quote_header->order_id) ?> <span id="grandtotal"><?= number_format($quote_header->sub_total, 2) ?></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $quote_header->sub_total ?>" />
 												</td>
 											</tr>
@@ -219,7 +233,7 @@ $reference = $CI->order_reference();
 								<div class="col-md-12">
 									<br />
 									<button type="submit" id="submit_btn" class="btn btn-primary float-end"><i class="las la-check-square"></i> Update Quote</button>
-									<a href="<?= site_url('quotation/profile/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;" ><i class="las la-eye"></i> Quote Profile</a>
+									<a href="<?= site_url('quotation/profile/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;"><i class="las la-eye"></i> Quote Profile</a>
 								</div>
 							</div>
 						</form>

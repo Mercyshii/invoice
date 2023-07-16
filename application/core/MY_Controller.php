@@ -149,4 +149,23 @@ class MY_Controller extends CI_Controller
       return false;
     }
   }
+
+  public function default_currency()
+  {
+    $currency = $this->db->select('a.currency_id, b.currency_code, b.narrative')
+      ->from('orgs as a')
+      ->join('currencies as b', 'a.currency_id = b.currency_id')
+      ->where('a.org_id', $_SESSION['orgid'])->get()->row();
+    return $currency;
+  }
+
+  public function order_currency($order_id)
+  {
+    $currency = $this->db->select('a.currency_id, b.currency_code')
+      ->from('orders as a')
+      ->join('currencies as b', 'a.currency_id = b.currency_id')
+      ->where('a.order_id', $order_id)->get()->row('currency_code');
+    return $currency;
+  }
+
 }

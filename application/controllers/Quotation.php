@@ -40,6 +40,7 @@ class Quotation extends MY_Controller {
         $this->load->view('quotation/new', $this->data);
         $this->load->view('inc/footer');
     }
+
     public function list () {
         #user profile
         $this->data['page'] = 'Quotations';
@@ -196,6 +197,7 @@ class Quotation extends MY_Controller {
                 'reference' => null,
                 'order_date' => $_POST['quotation_date'],
                 'due_date' => $_POST['due_date'],
+                'currency_id' => $_POST['currency'],
 
                 'sub_total' => $_POST['subtotal'],
                 'tax_amount' => $_POST['taxtotal'],

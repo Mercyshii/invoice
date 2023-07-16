@@ -5,7 +5,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 
 $payments = $this->db->select('a.*, b.payment_mode_name')
 	->from('order_payments as a')
-	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id','left')
+	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id', 'left')
 	->where('a.order_id', $receipt_header->order_id)
 	->get()->result();
 $total_payments = $paying_balance = 0;
@@ -71,7 +71,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 										<div> Due date: <strong><?= date('d-m-Y', strtotime($receipt_header->due_date)) ?></strong> </div>
 									</div>
 									<div class="col-sm-9">
-										<span>Please send exact amount: <strong class="d-block">KES <?= number_format($receipt_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -98,7 +98,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
 											<td class="left strong"><?= $dt->item_name ?></td>
-											<td class="right">KES <?= number_format($dt->unit_price, 2) ?></td>
+											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
 											<td class="right"><?= $dt->total_amount ?></td>
@@ -121,19 +121,19 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									<tbody>
 										<tr>
 											<td class="left"><strong>Subtotal</strong></td>
-											<td class="right">KES <?= number_format($subtotal, 2) ?></td>
+											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>Discount (<?= ($receipt_header->discount_type == 'flat') ? 'flat' : $receipt_header->discount_field . '%' ?>)</strong></td>
-											<td class="right">KES <?= number_format($receipt_header->discount_amount, 2) ?></td>
+											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->discount_amount, 2) ?></td>
 										</tr>
 										<tr>
-											<td class="left"><strong>Tax(VAT)</strong></td>
-											<td class="right">KES <?= number_format($receipt_header->tax_amount, 2) ?></td>
+											<td class="left"><strong>Tax</strong></td>
+											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->tax_amount, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong>KES <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
 										</tr>
 
 										<?php
@@ -155,7 +155,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 														<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
 													</small>
 												</td>
-												<td class="right"><strong>KES <?= number_format($pay->payment_amount, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 											</tr>
 										<?php
 										}
@@ -163,7 +163,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 
 										<tr>
 											<td class="left"><strong>Balance</strong></td>
-											<td class="right"><strong>KES <?= number_format($paying_balance, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 										</tr>
 
 									</tbody>

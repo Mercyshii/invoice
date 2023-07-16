@@ -16,7 +16,7 @@ $CI = &get_instance();
 	}
 
 	.rgfont {
-		font-size: 18px !important;
+		font-size: 15px !important;
 	}
 </style>
 
@@ -134,14 +134,14 @@ $CI = &get_instance();
 											<tr>
 												<td colspan="2">Subtotal</td>
 												<td>
-													KES <span id="subtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="subtotal"></span>
 													<input type="hidden" name="subtotal" id="isubtotal" />
 												</td>
 											</tr>
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													KES <span id="taxtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"></span>
 													<input type="hidden" name="taxtotal" id="itaxtotal" />
 												</td>
 											</tr>
@@ -163,7 +163,7 @@ $CI = &get_instance();
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													KES <span id="grandtotal"></span>
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"></span>
 													<input type="hidden" name="grandtotal" id="igrandtotal" />
 												</td>
 											</tr>
@@ -176,7 +176,7 @@ $CI = &get_instance();
 								</div>
 								<div class="col-md-12">
 									<br />
-									<button type="button" onclick="payment_window()" class="btn btn-dark float-end" style="margin-right: 10px;"><i class="las la-thumbs-up"></i> PROCEED </button>
+									<button type="button" onclick="payment_window()" class="btn btn-dark float-end" style="margin-right: 10px;"><i class="las la-money-bill"></i> PAY </button>
 								</div>
 							</div>
 
@@ -204,9 +204,9 @@ $CI = &get_instance();
 															</tr>
 														</thead>
 														<?php
-														$x = 0;
+														$pays = 0;
 														foreach ($payment_modes as $pms) {
-															$x++;
+															$pays++;
 														?>
 															<tr class="pb-2">
 																<th class="rgfont"><?= $pms->payment_mode_name ?>:</th>
@@ -232,9 +232,14 @@ $CI = &get_instance();
 												<div class="col-md-12">
 													<br />
 													<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
-													<button type="submit" class="btn btn-primary float-end" id="submit_btn">
-														Submit Sale <i class="las la-check-circle"></i>
-													</button>
+													<?php if ($pays > 0) { ?>
+														<button type="submit" class="btn btn-primary float-end" id="submit_btn">
+															Submit Sale <i class="las la-check-circle"></i>
+														</button>
+													<?php } else { ?>
+														<span class="text-danger"><i class="las la-exclamation-triangle"></i> No payment mode configured</span> <br />
+														<a class="text-warning" href="<?= site_url('settings/payment_modes') ?>">Click here to first configure your payment modes</a>
+													<?php } ?>
 												</div>
 											</div>
 										</div>

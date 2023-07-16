@@ -66,4 +66,14 @@ ALTER TABLE `orgs` ADD `purchase_disclaimer` VARCHAR(700) NULL DEFAULT NULL AFTE
 --- 
 ALTER TABLE `tax_types` ADD `org_id` INT NOT NULL AFTER `tax_type_id`; 
 
-
+ALTER TABLE `orgs` CHANGE `simple_receipt` `show_tax_information` TINYINT(1) NOT NULL DEFAULT '1'; 
+ALTER TABLE `orders` ADD `enable_tax_information` BOOLEAN NOT NULL DEFAULT TRUE AFTER `narrative`; 
+ALTER TABLE `currencies` ADD PRIMARY KEY(`currency_id`); 
+ALTER TABLE `currencies` CHANGE `currency_id` `currency_id` INT NOT NULL AUTO_INCREMENT; 
+UPDATE `currencies` SET `currency_id` = '2' WHERE `currencies`.`currency_id` = 3; 
+UPDATE `currencies` SET `currency_id` = '3' WHERE `currencies`.`currency_id` = 4; 
+UPDATE `currencies` SET `currency_code` = 'GBP', `narrative` = 'United Kingdom Pound' WHERE `currencies`.`currency_id` = 2; 
+UPDATE `currencies` SET `currency_code` = 'USD', `narrative` = 'United Stated Dollar' WHERE `currencies`.`currency_id` = 3; 
+ALTER TABLE `orgs` ADD `website_url` VARCHAR(200) NULL DEFAULT NULL AFTER `show_logo`; 
+ALTER TABLE `orders` ADD `currency_id` INT NOT NULL DEFAULT '1' AFTER `status_id`; 
+UPDATE `status` SET `status_name` = 'Paid' WHERE `status`.`status_id` = 1; 

@@ -92,9 +92,9 @@ $CI = &get_instance();
 																		<input type="number" step="0.01" value="<?= $dt->selling_price ?>" required class="form-control" name="selling_price">
 																	</div>
 																	<div class="col-md-6">
-																		<label>Tax option <i class="text-danger">*</i> </label>
+																		<label>Tax Type <i class="text-danger">*</i> </label>
 																		<select class="form-control select2" name="tax_type" required>
-																			<option value="">~Select type~</option>
+																			<option value="">~Select tax type~</option>
 																			<?php
 																			foreach ($tax_types as $tt) {
 																			?>
@@ -147,7 +147,7 @@ $CI = &get_instance();
 																		<label>Other description </label>
 																		<textarea class="form-control" name="narrative" value="<?= $dt->narrative ?>" maxlength="150" minlength="5" placeholder="Write more details about this item here..."></textarea>
 																	</div>
-																	<div class="col-md-12">
+																	<div class="col-md-12" hidden >
 																		<label>Active ?</label>
 																		<br />
 																		<label><input type="radio" name="active" value="1" <?= ($dt->active == 1) ? 'checked' : '' ?> /> YES </label>
@@ -196,9 +196,9 @@ $CI = &get_instance();
 				<form class="form" action="<?= site_url('settings/add_item') ?>" method="post">
 					<div class="row">
 						<div class="col-12">
-							<p class="text-info">
+							<h4 class="text-info">
 								All fields marked with <i class="text-danger" style="font-size: larger;">*</i> are mandatory.
-							</p>
+									</h4>
 						</div>
 						<div class="col-md-6">
 							<label>Product name <i class="text-danger">*</i></label>
@@ -209,9 +209,9 @@ $CI = &get_instance();
 							<input type="number" step="0.01" required class="form-control" name="selling_price">
 						</div>
 						<div class="col-md-6">
-							<label>Tax option <i class="text-danger">*</i> </label>
+							<label>Tax Type <i class="text-danger">*</i> </label>
 							<select class="form-control select2" name="tax_type" required>
-								<option value="">~Select type~</option>
+								<option value="">~Select tax type~</option>
 								<?php
 								foreach ($tax_types as $tt) {
 								?>
