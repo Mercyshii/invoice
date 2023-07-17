@@ -77,3 +77,6 @@ UPDATE `currencies` SET `currency_code` = 'USD', `narrative` = 'United Stated Do
 ALTER TABLE `orgs` ADD `website_url` VARCHAR(200) NULL DEFAULT NULL AFTER `show_logo`; 
 ALTER TABLE `orders` ADD `currency_id` INT NOT NULL DEFAULT '1' AFTER `status_id`; 
 UPDATE `status` SET `status_name` = 'Paid' WHERE `status`.`status_id` = 1; 
+
+--17.07.2023
+ALTER TABLE `orgs` ADD `defaults_ready` BOOLEAN NOT NULL DEFAULT FALSE AFTER `orders_autoincrement`; 

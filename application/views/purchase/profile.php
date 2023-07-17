@@ -199,7 +199,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 					<form class="form" action="<?= site_url('purchase/add_payment/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" method="post">
 						<div class="row">
 							<div class="col-md-6">
-								<label>Payment mode <i class="text-danger">*</i></label>
+								<label>Payment mode <i class="text-danger">*</i> <a href="<?=site_url('settings/payment_modes')?>" class="badge badge-sm badge-dark">Add New <i class="fa fa-plus"></i></a></label>
 								<select class="form-control" name="payment_mode" required>
 									<option value="">~Select payment mode~</option>
 									<?php
@@ -216,12 +216,12 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								<input type="number" step="0.01" min="0" max="<?= $purchase_header->sub_total - $total_payments ?>" required class="form-control" value="<?= $purchase_header->sub_total - $total_payments ?>" placeholder="enter paid amount" name="amount_paying">
 							</div>
 							<div class="col-md-6">
-								<label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
-								<input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference">
+								<label>Reference <small>(payment reference code)</small></label>
+								<input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference">
 							</div>
 							<div class="col-md-6">
-								<label>Payment date </label>
-								<input type="date" class="form-control" placeholder="enter date" name="payment_date" required>
+								<label>Payment date  <i class="text-danger">*</i></label>
+								<input type="date" class="form-control" placeholder="enter date" name="payment_date" value="<?=date('Y-m-d')?>" required>
 							</div>
 							<div class="col-md-6">
 								<label>Due date <small><i>(especially cheques)</i></small></label>

@@ -374,11 +374,11 @@ class Purchase extends MY_Controller {
                         <input type="number" step="0.01" min="0" required class="form-control" value="<?= $payment->payment_amount?>" placeholder="enter paid amount" name="amount_paying">
                     </div>
                     <div class="col-md-6">
-                        <label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
-                        <input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
+                        <label>Reference <small>(payment reference code)</small></label>
+                        <input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Payment date </label>
+                        <label>Payment date  <i class="text-danger">*</i></label>
                         <input type="date" class="form-control" placeholder="enter date" name="payment_date" required value="<?=$payment->payment_date?>">
                     </div>
                     <div class="col-md-6">
@@ -386,7 +386,7 @@ class Purchase extends MY_Controller {
                         <input type="date" class="form-control" placeholder="enter date" name="due_date" value="<?=$payment->due_date?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Paid by <i class="text-danger">*</i></label>
+                        <label>Paid by </label>
                         <input type="text" maxlength="20" minlength="2" class="form-control" placeholder="enter name of payer" name="paid_by" value="<?=$payment->paid_by?>">
                     </div>
                     <div class="col-md-12">

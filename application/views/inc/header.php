@@ -533,6 +533,15 @@ $CI = &get_instance();
                             <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>
                         </ul>
                     </li>
+
+                    <li>
+                        <a href="<?= site_url('sys/logout') ?>" class="text-warning" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-sign-out fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">LOGOUT </span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>

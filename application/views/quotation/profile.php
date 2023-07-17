@@ -35,8 +35,10 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 		<div class="row">
 			<div class="col-md-12">
 				<div class="card mt-3">
-					<div class="card-header"> <?= $page ?> <strong><?= date('d-m-Y', strtotime($quote_header->order_date)) ?></strong> <span class="float-end">
-							<strong>Status:</strong> <?= $quote_header->status_name ?></span> </div>
+					<div class="card-header"> <?= $page ?>
+						<strong><?= date('d-m-Y H:i:s', strtotime($quote_header->time_stamp)) ?></strong>
+						<span class="float-end"> <strong>Status:</strong> <?= $quote_header->status_name ?></span>
+					</div>
 					<div class="card-body">
 						<div class="row mb-5">
 							<div class="mt-4 col-xl-3 col-lg-3 col-md-6 col-sm-12">

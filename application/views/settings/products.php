@@ -23,8 +23,9 @@ $CI = &get_instance();
 				<div class="card">
 					<div class="card-header border-0" style="display: block ruby !important;">
 						<h4 class="heading mb-0"><?= $page ?> / services</h4>
-						<a href="<?=site_url('settings/products_bin')?>" class="btn btn-secondary btn-sm float-end"><i class="fa-solid fa-trash me-2"></i> Trash Bin</a>
+						<a href="<?= site_url('settings/products_bin') ?>" class="btn btn-secondary btn-sm float-end"><i class="fa-solid fa-trash me-2"></i> Trash Bin</a>
 						<button type="button" data-bs-toggle="modal" data-bs-target="#addItem" class="btn btn-primary btn-sm float-end" style="margin-right: 10px;"><i class="fa-solid fa-plus me-2"></i> Add new</button>
+						<button type="button" data-bs-toggle="modal" data-bs-target="#importItems" class="btn btn-primary btn-sm float-end" style="margin-right: 10px;"><i class="fa-solid fa-plus me-2"></i> Import products</button>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
@@ -91,19 +92,6 @@ $CI = &get_instance();
 																		<label>Selling price <i class="text-danger">*</i> </label>
 																		<input type="number" step="0.01" value="<?= $dt->selling_price ?>" required class="form-control" name="selling_price">
 																	</div>
-																	<div class="col-md-6">
-																		<label>Tax Type <i class="text-danger">*</i> </label>
-																		<select class="form-control select2" name="tax_type" required>
-																			<option value="">~Select tax type~</option>
-																			<?php
-																			foreach ($tax_types as $tt) {
-																			?>
-																				<option value="<?= $tt->tax_type_id ?>" <?=($tt->tax_type_id == $dt->tax_type_id) ? 'selected' : ''?> > <?= $tt->tax_type_name . '(' . $tt->tax_rate . ')' ?> </option>
-																			<?php
-																			}
-																			?>
-																		</select>
-																	</div>
 
 																	<div class="col-md-6">
 																		<label>Buying price <small><i>'approximate'</i></small></label>
@@ -147,7 +135,7 @@ $CI = &get_instance();
 																		<label>Other description </label>
 																		<textarea class="form-control" name="narrative" value="<?= $dt->narrative ?>" maxlength="150" minlength="5" placeholder="Write more details about this item here..."></textarea>
 																	</div>
-																	<div class="col-md-12" hidden >
+																	<div class="col-md-12" hidden>
 																		<label>Active ?</label>
 																		<br />
 																		<label><input type="radio" name="active" value="1" <?= ($dt->active == 1) ? 'checked' : '' ?> /> YES </label>
@@ -198,7 +186,7 @@ $CI = &get_instance();
 						<div class="col-12">
 							<h4 class="text-info">
 								All fields marked with <i class="text-danger" style="font-size: larger;">*</i> are mandatory.
-									</h4>
+							</h4>
 						</div>
 						<div class="col-md-6">
 							<label>Product name <i class="text-danger">*</i></label>
@@ -207,19 +195,6 @@ $CI = &get_instance();
 						<div class="col-md-6">
 							<label>Selling price <i class="text-danger">*</i> </label>
 							<input type="number" step="0.01" required class="form-control" name="selling_price">
-						</div>
-						<div class="col-md-6">
-							<label>Tax Type <i class="text-danger">*</i> </label>
-							<select class="form-control select2" name="tax_type" required>
-								<option value="">~Select tax type~</option>
-								<?php
-								foreach ($tax_types as $tt) {
-								?>
-									<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . $tt->tax_rate . ')' ?> </option>
-								<?php
-								}
-								?>
-							</select>
 						</div>
 						<div class="col-md-6">
 							<label>Buying price<small><i>'approximate'</i></small></label>
@@ -267,6 +242,43 @@ $CI = &get_instance();
 							<br />
 							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
 							<button type="submit" class="btn btn-primary float-end">Save</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="importItems">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Import products</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="card">
+					<div class="card-body">
+						Before uploading a file, ensure you have downloaded the <code>.csv template</code> below and populated it with the right data. Do NOT <b>rearrange</b> the order of columns or <b>delete</b> any column from the template.
+						<br />
+						Columns with <b>*</b> MUST be filled for the importation to be successful.
+						<br />
+						<a href="<?php echo site_url('settings/import_template'); ?>" class="btn btn-xs btn-success">Download .csv template <i class="fa-solid fa-download"></i></a>
+					</div>
+				</div>
+				<form role="form" method="post" id="import_items" action="<?= site_url('settings/import_items') ?>" enctype="multipart/form-data">
+					<div class="row">
+						<div class="col-md-12">
+							<label>Attach the excel/csv file</label>
+							<input type="file" name="items_upload" accept=".xlsx, .xls, .csv" class="form-control" required />
+						</div>
+
+						<div class="col-md-12">
+							<br />
+							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary float-end">Import</button>
 						</div>
 					</div>
 				</form>

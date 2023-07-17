@@ -43,15 +43,14 @@ $qty_sold = $this->db->select_sum('qty')->where("transaction_type_id = 11 AND it
 									<div class="new-arrival-content pr">
 										<h4><?= $dt->item_name ?></h4>
 										<div class="d-table mb-2">
-											<p class="price float-start d-block">KES <?= number_format($dt->selling_price, 2) ?></p>
+											<p class="price float-start d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->selling_price, 2) ?></p>
 										</div>
-										<p><b>Tax option: </b><span class="item"><?= $dt->tax_type_name . ' (' . $dt->tax_rate . '%)'; ?></span> </p>
 										<p><b>Unit: </b><span class="item"><?= $dt->unit_name ?></span> </p>
 										<p><b>Category: </b><span class="item"><?= $dt->cat_name ?></span> </p>
 										<p><b>Barcode: </b><span class="item"><?= $dt->barcode ?></span> </p>
 										<p><b>HSCODE: </b><span class="item"><?= $dt->hscode ?></span> </p>
 										<p><b>S/No: </b><span class="item"><?= $dt->serial_number ?></span> </p>
-										<p><b>B.P: </b><span class="item">KES <?= number_format($dt->buying_price, 2) ?></span></p>
+										<p><b>B.P: </b><span class="item"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->buying_price, 2) ?></span></p>
 										<p><b>Quantity sold over time: </b><span class="item"> <?= (int)$qty_sold ?></span></p>
 										<p class="text-content">
 											<?= $dt->narrative ?>
@@ -120,7 +119,6 @@ $qty_sold = $this->db->select_sum('qty')->where("transaction_type_id = 11 AND it
             Content body end
         ***********************************-->
 
-<div class="modal fade" id="addItem">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
 			<div class="modal-header">

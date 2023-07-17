@@ -44,8 +44,11 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 		<div class="row">
 			<div class="col-md-12">
 				<div class="card mt-3">
-					<div class="card-header"> <?= $page ?> <strong><?= date('d-m-Y', strtotime($receipt_header->order_date)) ?></strong> <span class="float-end">
-							<strong>Status:</strong> <?= $receipt_header->status_name ?></span> </div>
+					<div class="card-header">
+						<?= $page ?> 
+						<strong><?= date('d-m-Y H:i:s', strtotime($receipt_header->time_stamp)) ?></strong>
+						<span class="float-end"><strong>Status:</strong> <?= $receipt_header->status_name ?></span>
+					</div>
 					<div class="card-body">
 						<div class="row mb-5">
 							<div class="mt-4 col-xl-3 col-lg-3 col-md-6 col-sm-12">
@@ -203,7 +206,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 					<form class="form" action="<?= site_url('receipts/add_payment/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>" method="post">
 						<div class="row">
 							<div class="col-md-6">
-								<label>Payment mode <i class="text-danger">*</i></label>
+								<label>Payment mode <i class="text-danger">*</i> <a href="<?=site_url('settings/payment_modes')?>" class="badge badge-sm badge-dark">Add New <i class="fa fa-plus"></i></a></label>
 								<select class="form-control" name="payment_mode" required>
 									<option value="">~Select payment mode~</option>
 									<?php
@@ -216,23 +219,23 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 								</select>
 							</div>
 							<div class="col-md-6">
-								<label>Amount paying <i class="text-danger">*</i></label>
+								<label>Amount receiving <i class="text-danger">*</i></label>
 								<input type="number" step="0.01" min="0" max="<?= $paying_balance ?>" required class="form-control" value="<?= $paying_balance ?>" placeholder="enter paid amount" name="amount_paying">
 							</div>
 							<div class="col-md-6">
-								<label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
-								<input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference">
+								<label>Reference <small>(payment reference code)</small></label>
+								<input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference">
 							</div>
 							<div class="col-md-6">
-								<label>Payment date </label>
-								<input type="date" class="form-control" placeholder="enter date" name="payment_date" required>
+								<label>Payment date <i class="text-danger">*</i></label>
+								<input type="date" class="form-control" placeholder="enter date" name="payment_date" required value="<?=date('Y-m-d')?>">
 							</div>
 							<div class="col-md-6">
 								<label>Due date <small><i>(especially cheques)</i></small></label>
 								<input type="date" class="form-control" placeholder="enter date" name="due_date">
 							</div>
 							<div class="col-md-6">
-								<label>Paid by <i class="text-danger">*</i></label>
+								<label>Paid by </label>
 								<input type="text" maxlength="20" minlength="2" class="form-control" placeholder="enter name of payer" name="paid_by">
 							</div>
 							<div class="col-md-12">
@@ -300,7 +303,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 		}).then((result) => {
 			if (result.value == true) {
 				$.ajax({
-					url: '<?php echo site_url('invoice/delete_payment'); ?>',
+					url: '<?php echo site_url('receipts/delete_payment'); ?>',
 					type: 'POST',
 					data: {
 						code: ex,
@@ -314,7 +317,8 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 								'success'
 							);
 							setTimeout(function() {
-								location.reload();
+								// location.reload();
+								window.location.replace(obj.whereto);
 							}, 3000);
 						} else {
 							swal(

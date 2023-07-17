@@ -262,7 +262,28 @@ class Quotation extends MY_Controller {
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
         }
+        echo json_encode($resp);
+    }
 
+    public function convert_to_invoice () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+        
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        $order = $this->db->where('order_id', $id)->get('orders')->row();
+
+        if($this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $id))) {
+            $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $id));
+
+            $resp = array('resp' => 1, 'message' => 'Quote converted to Invoice');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
         echo json_encode($resp);
     }
 

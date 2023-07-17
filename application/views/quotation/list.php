@@ -83,6 +83,7 @@ $CI = &get_instance();
 															<div class="py-2">
 																<a class="dropdown-item" href="<?= site_url('quotation/profile/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><i class="fa-solid fa-eye"></i> View</a>
 																<a class="dropdown-item" href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><i class="fa-solid fa-edit"></i> Edit</a>
+																<a class="dropdown-item" href="#!" onclick="convert_to_invoice('<?= $this->CI->encryptStringArray($dt->order_id, 2) ?>')"><i class="fa-solid fa-check-circle"></i> Convert to Invoice</a>
 																<a class="dropdown-item text-danger" href="#!" onclick="delete_quote('<?= $this->CI->encryptStringArray($dt->order_id, 2) ?>')"><i class="fa-solid fa-trash"></i> Delete</a>
 															</div>
 														</div>
@@ -110,6 +111,58 @@ $CI = &get_instance();
 
 
 <script>
+	function convert_to_invoice(ex) {
+		Swal.fire({
+			title: 'Are you sure you want to convert this quote to invoice?',
+			text: 'This quote will be moved to invoices!',
+			type: 'warning',
+			icon: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#3085d6',
+			cancelButtonColor: '#d33',
+			confirmButtonText: 'Yes, go ahead!',
+			cancelButtonText: 'No, cancel plx!',
+			confirmButtonClass: 'confirm-class',
+			cancelButtonClass: 'cancel-class',
+		}).then((result) => {
+			if (result.value == true) {
+				$.ajax({
+					url: '<?php echo site_url('quotation/convert_to_invoice'); ?>',
+					type: 'POST',
+					data: {
+						code: ex,
+					},
+					success: function(resp) {
+						var obj = JSON.parse(resp);
+						if (obj.resp == "1") {
+							swal(
+								'Converted!',
+								obj.message,
+								'success'
+							);
+							setTimeout(function() {
+								location.reload();
+							}, 3000);
+						} else {
+							swal(
+								'Failed',
+								obj.message + ' :)',
+								'error'
+							);
+						}
+					}
+				});
+
+			} else {
+				swal(
+					'Cancelled',
+					'You are safe :)',
+					'error'
+				);
+			}
+		});
+
+	}
 	function delete_quote(ex) {
 		Swal.fire({
 			title: 'Are you sure you want to delete this quote?',
@@ -160,6 +213,5 @@ $CI = &get_instance();
 				);
 			}
 		});
-
 	}
 </script>

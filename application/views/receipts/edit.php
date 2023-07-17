@@ -336,7 +336,8 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 								'success'
 							);
 							setTimeout(function() {
-								location.reload();
+								// location.reload();
+								window.location.replace(obj.whereto);
 							}, 3000);
 						} else {
 							swal(

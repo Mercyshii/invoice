@@ -12,6 +12,8 @@ $quotations = $this->db->select("count(order_id) as quotation_count, sum(sub_tot
 $unpaid_invoices = $this->db->where("transaction_type_id = 11 AND status_id IN (2,3) AND org_id = '$_SESSION[orgid]'")->get('orders')->num_rows();
 
 $profile_percentage = $this->CI->profile_percentage();
+
+$defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('defaults_ready');
 ?>
 <!--**********************************
             Content body start
@@ -26,6 +28,44 @@ $profile_percentage = $this->CI->profile_percentage();
 					unset($_SESSION['alert']);
 				}
 				?>
+
+				<?php if ($defaults_ready != 1) : ?>
+					<div class="alert alert-info alert-dismissible alert-alt solid fade show">
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close">
+							<span class="fa-solid fa-xmark"></span>
+						</button>
+						<strong>Info!</strong>
+						Click <a href="#" data-bs-toggle="modal" data-bs-target="#setDefaults" class="badge badge-sm light badge-info ms-1">here</a> to get started with our default configuration. You can set the remaining configurations on the Go!
+					</div>
+					<div class="modal fade" id="setDefaults">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<h5 class="modal-title">Getting Started</h5>
+									<button type="button" class="btn-close" data-bs-dismiss="modal">
+									</button>
+								</div>
+								<div class="modal-body">
+									<form class="form" action="<?= site_url('settings/set_defaults') ?>" method="post">
+										<div class="row">
+											<div class="col-12">
+												<p>
+													You can now quickly get started with <strong>Invoice SaSa</strong> by having us create you default settings like; <span class="text-primary">product units, tax types and payment modes</span>. Click <strong>Set Now</strong> button to complete this process.
+												</p>
+											</div>
+											<div class="col-md-12">
+												<br />
+												<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+												<button type="submit" class="btn btn-primary float-end">Set Now <i class="las la-check-circle"></i></button>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				<?php endif; ?>
+
 			</div>
 			<div class="col-xl-6">
 				<div class="row">
@@ -84,13 +124,13 @@ $profile_percentage = $this->CI->profile_percentage();
 					<div class="col-xl-6 col-sm-6">
 						<div class="row">
 							<div class="col-12 col-xs-6 col-sm-12">
-								<a href="<?=site_url('receipts/new')?>" class="btn btn-outline-primary btn-block m-1"><i class="fa-solid fa-shopping-cart me-2"></i> MAKE A SALE </a>
+								<a href="<?= site_url('receipts/new') ?>" class="btn btn-outline-primary btn-block m-1"><i class="fa-solid fa-shopping-cart me-2"></i> MAKE A SALE </a>
 							</div>
 							<div class="col-6 col-xs-6 col-sm-6">
-								<a href="<?=site_url('receipts/list')?>" class="btn btn-outline-info btn-block m-1"><i class="fa-solid fa-newspaper me-2"></i> RECEIPTS </a>
+								<a href="<?= site_url('receipts/list') ?>" class="btn btn-outline-info btn-block m-1"><i class="fa-solid fa-newspaper me-2"></i> RECEIPTS </a>
 							</div>
 							<div class="col-6 col-xs-6 col-sm-6">
-								<a href="<?=site_url('invoice/list')?>" class="btn btn-outline-secondary btn-block m-1"><i class="fa-solid fa-globe me-2"></i> INVOICES </a>
+								<a href="<?= site_url('invoice/list') ?>" class="btn btn-outline-secondary btn-block m-1"><i class="fa-solid fa-globe me-2"></i> INVOICES </a>
 							</div>
 						</div>
 					</div>
@@ -118,7 +158,7 @@ $profile_percentage = $this->CI->profile_percentage();
 							</div>
 						</div>
 					</div>
-					
+
 				</div>
 			</div>
 

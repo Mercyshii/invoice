@@ -69,7 +69,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 					<div class="card" style="border: none">
 						<div class="card-header" style="padding: 10px !important; border-bottom: 2px solid #cec9c9;">
 							<img src="<?= base_url('assets/images/company/' . $org->logo) ?>" style="max-height: 35px;" />
-							<strong><?= date('d-m-Y', strtotime($invoice_header->order_date)) ?></strong>
+							<strong><?= date('d-m-Y H:i:s', strtotime($invoice_header->time_stamp)) ?></strong>
 							<span class="float-end"><strong>Status:</strong> <?= $invoice_header->status_name ?></span>
 						</div>
 						<div class="card-body">

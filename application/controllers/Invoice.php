@@ -314,10 +314,13 @@ class Invoice extends MY_Controller {
                     // mark order as completed
                     $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order_id));
                     $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
-                }
 
-                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received.</div>');
-                redirect(site_url('invoice/profile/' . $code));
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received and balance cleared.This Invoice has however been moved to Receipts with the Reference No <strong>'.$order->bill_no.'</strong>  </div>');
+                    redirect(site_url('receipts/profile/' . $code));
+                } else {
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received.</div>');
+                    redirect(site_url('invoice/profile/' . $code));
+                }
             } else {
                 $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
                 redirect(site_url('invoice/profile/' . $code));
@@ -372,15 +375,15 @@ class Invoice extends MY_Controller {
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label>Amount paying <i class="text-danger">*</i></label>
+                        <label>Amount receiving <i class="text-danger">*</i></label>
                         <input type="number" step="0.01" min="0" required class="form-control" value="<?= $payment->payment_amount?>" placeholder="enter paid amount" name="amount_paying">
                     </div>
                     <div class="col-md-6">
-                        <label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
-                        <input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
+                        <label>Reference <small>(payment reference code)</small></label>
+                        <input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Payment date </label>
+                        <label>Payment date  <i class="text-danger">*</i></label>
                         <input type="date" class="form-control" placeholder="enter date" name="payment_date" required value="<?=$payment->payment_date?>">
                     </div>
                     <div class="col-md-6">
@@ -388,7 +391,7 @@ class Invoice extends MY_Controller {
                         <input type="date" class="form-control" placeholder="enter date" name="due_date" value="<?=$payment->due_date?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Paid by <i class="text-danger">*</i></label>
+                        <label>Paid by </label>
                         <input type="text" maxlength="20" minlength="2" class="form-control" placeholder="enter name of payer" name="paid_by" value="<?=$payment->paid_by?>">
                     </div>
                     <div class="col-md-12">
@@ -433,7 +436,11 @@ class Invoice extends MY_Controller {
                 $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
                 if($total_payment == $order->sub_total) {
                     // mark order as completed
-                    $this->db->update('orders', array('status_id' => 1), array('order_id' => $payment->order_id));
+                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order->order_id));
+                    $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order->order_id));
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received and balance cleared.This Invoice has however been moved to Receipts with the Reference No <strong>'.$order->bill_no.'</strong>  </div>');
+                    redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
                 } elseif($total_payment > $order->sub_total) {
                     // revert and tell notify that payments is in excess
                     $form_data = array(                
@@ -450,9 +457,6 @@ class Invoice extends MY_Controller {
                     $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Transaction undone because the balance is exceeded.</div>');
                     redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));
                 }
-
-                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment updated.</div>');
-                redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));
             } else {
                 $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
                 redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));

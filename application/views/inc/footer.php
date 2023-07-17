@@ -8,7 +8,7 @@ $profile_percentage = $this->CI->profile_percentage();
         ***********************************-->
 <div class="footer out-footer">
   <div class="copyright">
-    <p>Copyright © Developed by <a href="https://iosoftsolutions.co.ke/" target="_blank">iOSoft</a> <?= date('Y') ?></p>
+    <p>Copyright © Developed by <a href="https://iosoftsolutions.co/" target="_blank">iOSoft</a> <?= date('Y') ?></p>
   </div>
 </div>
 <!--**********************************

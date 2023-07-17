@@ -532,20 +532,21 @@ class Receipts extends MY_Controller {
         $payment = $this->db->where('id', $id)->get('order_payments')->row();
         if($this->db->delete('order_payments', array('id' => $id, 'org_id' => $_SESSION['orgid']))) {
             
+            $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id));
             $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
             $order_total = $this->db->select_sum('sub_total')->where('order_id', $payment->order_id)->get('orders')->row('sub_total');
             if($total_payment == $order_total) {
                 // mark order as completed
                 $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $payment->order_id));
                 $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $payment->order_id));
+                $resp = array('resp' => 1, 'message' => 'Payment deleted', 'whereto' => $redirect_link);
             } else {
                 // mark order as approved but not complete
                 $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $payment->order_id));
                 $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $payment->order_id));
+                $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id));
+                $resp = array('resp' => 1, 'message' => 'Payment deleted. This Receipt has been transfered to the Invoices.', 'whereto' => $redirect_link);
             }
-
-            $this->db->update('orders', array('status_id' => 3), array('order_id' => $payment->order_id));
-            $resp = array('resp' => 1, 'message' => 'Payment deleted');
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
         }
@@ -576,15 +577,15 @@ class Receipts extends MY_Controller {
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label>Amount paying <i class="text-danger">*</i></label>
+                        <label>Amount receiving <i class="text-danger">*</i></label>
                         <input type="number" step="0.01" min="0" required class="form-control" value="<?= $payment->payment_amount?>" placeholder="enter paid amount" name="amount_paying">
                     </div>
                     <div class="col-md-6">
-                        <label>Reference <small>(payment reference code)</small><i class="text-danger">*</i></label>
-                        <input type="text" maxlength="30" minlength="2" required class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
+                        <label>Reference <small>(payment reference code)</small></label>
+                        <input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference" value="<?=$payment->reference?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Payment date </label>
+                        <label>Payment date  <i class="text-danger">*</i></label>
                         <input type="date" class="form-control" placeholder="enter date" name="payment_date" required value="<?=$payment->payment_date?>">
                     </div>
                     <div class="col-md-6">
@@ -592,7 +593,7 @@ class Receipts extends MY_Controller {
                         <input type="date" class="form-control" placeholder="enter date" name="due_date" value="<?=$payment->due_date?>">
                     </div>
                     <div class="col-md-6">
-                        <label>Paid by <i class="text-danger">*</i></label>
+                        <label>Paid by</label>
                         <input type="text" maxlength="20" minlength="2" class="form-control" placeholder="enter name of payer" name="paid_by" value="<?=$payment->paid_by?>">
                     </div>
                     <div class="col-md-12">
