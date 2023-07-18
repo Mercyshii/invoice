@@ -84,3 +84,43 @@ ALTER TABLE `orgs` ADD `defaults_ready` BOOLEAN NOT NULL DEFAULT FALSE AFTER `or
 -- 18.07.2023
 ALTER TABLE `items` CHANGE `available_qty` `available_qty` DOUBLE NULL DEFAULT '0'; 
 UPDATE `countries` SET active = 1 WHERE country_id IN (116,235,222,185,38);
+
+ALTER TABLE `items` ADD `qty_predefined` BOOLEAN NOT NULL DEFAULT TRUE AFTER `reorder_level`; 
+
+DROP TRIGGER IF EXISTS `update_items_qty`;
+delimiter $$
+CREATE TRIGGER `update_items_qty` AFTER INSERT ON `order_items`
+FOR EACH ROW BEGIN
+    
+    DECLARE qty_predefined integer;
+    DECLARE avg_buying_price double;
+    DECLARE recipe_code varchar(30) DEFAULT 'NA';
+
+    SELECT items.qty_predefined INTO qty_predefined FROM items WHERE items.item_id = NEW.item_id;    
+
+    IF qty_predefined = 1 THEN
+
+        IF NEW.transaction_type_id IN (1,11) THEN
+        
+        UPDATE items SET available_qty = (available_qty - NEW.qty) WHERE item_id = NEW.item_id;
+        
+        ELSEIF NEW.transaction_type_id IN (2) THEN
+            
+        SELECT AVG(buying_price) INTO avg_buying_price FROM order_items WHERE transaction_type_id IN (2) AND item_id = NEW.item_id;
+           
+        UPDATE items SET available_qty = (available_qty + NEW.qty), buying_price = avg_buying_price WHERE item_id = NEW.item_id;
+                
+        END IF;
+    END IF;
+   
+  END $$
+delimiter ;
+------------------
+DROP TRIGGER IF EXISTS `update_items_qty`;
+delimiter $$
+CREATE TRIGGER `restore_items_count` AFTER DELETE ON `order_items`
+    FOR EACH ROW BEGIN
+        UPDATE items SET available_qty = available_qty + OLD.qty WHERE item_id = OLD.item_id;
+    END $$
+delimiter ;
+

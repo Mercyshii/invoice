@@ -45,6 +45,8 @@ $qty_sold = $this->db->select_sum('qty')->where("transaction_type_id = 11 AND it
 										<div class="d-table mb-2">
 											<p class="price float-start d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->selling_price, 2) ?></p>
 										</div>
+										<p><b>Quantifiable: </b><span class="item"><?= ($dt->qty_predefined == 1) ? "TRUE" : 'FALSE' ?></span> </p>
+										<p><b>Available QTY: </b><span class="item"><?= ($dt->qty_predefined == 1) ? $dt->available_qty : 'N/A' ?></span> </p>
 										<p><b>Unit: </b><span class="item"><?= $dt->unit_name ?></span> </p>
 										<p><b>Category: </b><span class="item"><?= $dt->cat_name ?></span> </p>
 										<p><b>Barcode: </b><span class="item"><?= $dt->barcode ?></span> </p>

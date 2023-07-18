@@ -295,6 +295,9 @@ class Settings extends MY_Controller {
                 'selling_price' => $_POST['selling_price'],
                 'barcode' => date("YmdHis"),
                 'hscode' => $_POST['hscode'],
+                'available_qty' => $_POST['available_qty'],
+                'reorder_level' => $_POST['reorder_level'],
+                'qty_predefined' => $_POST['qty_predefined'],
                 'serial_number' => $_POST['serial_number'],
                 'narrative' => $_POST['narrative'],
                 'active' => 1,
@@ -418,6 +421,9 @@ class Settings extends MY_Controller {
                 'selling_price' => $_POST['selling_price'],
                 'hscode' => $_POST['hscode'],
                 'serial_number' => $_POST['serial_number'],
+                'available_qty' => $_POST['available_qty'],
+                'reorder_level' => $_POST['reorder_level'],
+                'qty_predefined' => $_POST['qty_predefined'],
                 'narrative' => $_POST['narrative'],
             );
             if($this->db->update('items', $form_data, array('item_id' => $id))){

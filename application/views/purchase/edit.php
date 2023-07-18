@@ -51,11 +51,11 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 						<form id="purchase_form" onsubmit="event.preventDefault(); submit_invoice();">
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
-									<label>P.O Number</label>
+									<label>P.O Number <i class="text-danger">*</i></label>
 									<input type="text" class="form-control" readonly value="<?= $purchase_header->bill_no ?>" placeholder="e.g PO/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Supplier/Company Name</label>
+									<label>Supplier/Company Name <i class="text-danger">*</i></label>
 									<select class="form-control single-select" name="client" required>
 										<option value="">Select client</option>
 										<?php
@@ -68,7 +68,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 									</select>
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>P.O Date</label>
+									<label>P.O Date <i class="text-danger">*</i></label>
 									<input type="date" class="form-control" required name="purchase_date" value="<?= $purchase_header->order_date ?>" />
 								</div>
 
@@ -78,7 +78,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								</div>
 
 								<div class="col-md-3 col-sm-6">
-									<label>Change Approval Status</label>
+									<label>Change Approval Status <i class="text-danger">*</i></label>
 									<select class="form-control" name="status" required>
 										<?php
 										foreach ($statuses as $stat) {

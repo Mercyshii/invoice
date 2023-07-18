@@ -42,11 +42,11 @@ $reference = $CI->order_reference();
 						<form id="purchase_form" onsubmit="event.preventDefault(); submit_purchase();">
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
-									<label>P.O Number</label>
+									<label>P.O Number <i class="text-danger">*</i></label>
 									<input type="text" class="form-control" maxlength="20" minlength="3" required name="purchase_number" value="<?= $reference ?>" placeholder="e.g PO/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Supplier/Company Name</label>
+									<label>Supplier/Company Name <i class="text-danger">*</i></label>
 									<select class="form-control single-select" name="client" required>
 										<option value="">Select client</option>
 										<?php
@@ -59,7 +59,7 @@ $reference = $CI->order_reference();
 									</select>
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>P.O Date</label>
+									<label>P.O Date <i class="text-danger">*</i></label>
 									<input type="date" class="form-control" required name="purchase_date" />
 								</div>
 								<div class="col-md-3 col-sm-6">

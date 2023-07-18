@@ -35,13 +35,12 @@ $CI = &get_instance();
 									<thead>
 										<tr>
 											<th>No.</th>
-											<th>Item/Service name</th>
-											<th>Category</th>
+											<th>Product/Service name</th>
 											<th>Unit</th>
 											<th>Buying price</th>
 											<th>Selling price</th>
 											<th>Barcode</th>
-											<th>HSCODE</th>
+											<th>Qty</th>
 											<th>Serial no.</th>
 											<th>Action</th>
 										</tr>
@@ -60,12 +59,25 @@ $CI = &get_instance();
 											<tr>
 												<td><?= ++$x ?></td>
 												<td><?= $dt->item_name . $active ?></td>
-												<td><?= $dt->cat_name ?></td>
 												<td><?= $dt->unit_name ?></td>
 												<td><?= $dt->buying_price ?></td>
 												<td><?= $dt->selling_price ?></td>
 												<td><?= $dt->barcode ?></td>
-												<td><?= $dt->hscode ?></td>
+												<td>
+													<?php 
+													if($dt->qty_predefined) {
+														$meme = '';
+														if($dt->available_qty >= $dt->reorder_level) {
+															$meme = '<i class="text-success las la-sort-amount-up"></i>';
+														} else {
+															$meme = '<i class="text-danger las la-sort-amount-down-alt"></i>';
+														}
+														echo $dt->available_qty . ' ' . $meme;
+													} else {
+														echo 'N/A';
+													}
+													?>
+												</td>
 												<td><?= $dt->serial_number ?></td>
 												<td>
 													<a href="<?= site_url('settings/product_profile/' . $this->CI->encryptStringArray($dt->item_id, 2)) ?>" class="btn light btn-sm btn-primary" title="View"> <i class="fa-solid fa-eye"></i></a>
@@ -124,16 +136,31 @@ $CI = &get_instance();
 																			?>
 																		</select>
 																	</div>
+																	<div class="col-md-3">
+																		<label>Available Quantity </label>
+																		<input type="number" step="0.01" min="0" class="form-control" value="<?= $dt->available_qty ?>" placeholder="e.g. 10" name="available_qty">
+																	</div>
+																	<div class="col-md-3">
+																		<label>Reorder Level </label>
+																		<input type="number" step="0.01" min="0" class="form-control" value="<?= $dt->reorder_level ?>" placeholder="e.g. 5" name="reorder_level">
+																	</div>
 																	<div class="col-md-6">
 																		<label>HSCODE </label>
 																		<input type="text" maxlength="40" minlength="2" value="<?= $dt->hscode ?>" class="form-control" placeholder="e.g. 0910" name="hscode">
 																	</div>
 																	<div class="col-md-6">
 																		<label>Item serial number </label>
-																		<input type="text" maxlength="40" minlength="2" value="<?= $dt->serial_number ?>" class="form-control" placeholder="e.g. 12221111111" name="serial_number">
+																		<input type="text" maxlength="40" minlength="2" value="<?= $dt->serial_number ?>" class="form-control" placeholder="e.g. y23782uqye7" name="serial_number">
 																	</div>
 																	<div class="col-md-12">
-																		<label>Other description </label>
+																		<label>Is the product/service countable? <i class="text-danger">*</i> </label>
+																		<br />
+																		<label><input type="radio" name="qty_predefined" value="1" required <?=($dt->qty_predefined == 1) ? 'checked' : ''?> /> Yes <small><i>(If YES, quantities will be increased & reduced upon sales & purchases respectively)</i></small></label>
+																		<br />
+																		<label><input type="radio" name="qty_predefined" value="0" required <?=($dt->qty_predefined == 0) ? 'checked' : ''?> /> No <small><i>(If NO, quantities will be ignored)</i></small></label>
+																	</div>
+																	<div class="col-md-12">
+																		<label>Product description </label>
 																		<textarea class="form-control" name="narrative" value="<?= $dt->narrative ?>" maxlength="150" minlength="5" placeholder="Write more details about this item here..."></textarea>
 																	</div>
 																	<div class="col-md-12" hidden>
@@ -227,16 +254,31 @@ $CI = &get_instance();
 								?>
 							</select>
 						</div>
+						<div class="col-md-3">
+							<label>Available Quantity </label>
+							<input type="number" step="0.01" min="0" class="form-control" placeholder="e.g. 10" name="available_qty">
+						</div>
+						<div class="col-md-3">
+							<label>Reorder Level </label>
+							<input type="number" step="0.01" min="0" class="form-control" placeholder="e.g. 5" name="reorder_level">
+						</div>
 						<div class="col-md-6">
 							<label>HSCODE </label>
 							<input type="text" maxlength="40" minlength="2" class="form-control" placeholder="e.g. 0910" name="hscode">
 						</div>
 						<div class="col-md-6">
 							<label>Item serial number </label>
-							<input type="text" maxlength="40" minlength="2" class="form-control" placeholder="e.g. 12221111111" name="serial_number">
+							<input type="text" maxlength="40" minlength="2" class="form-control" placeholder="e.g. y23782uqye7" name="serial_number">
 						</div>
 						<div class="col-md-12">
-							<label>Other description </label>
+							<label>Is the product/service countable? <i class="text-danger">*</i> </label>
+							<br />
+							<label><input type="radio" name="qty_predefined" checked value="1" required /> Yes <small><i>(If YES, quantities will be increased & reduced upon sales & purchases respectively)</i></small></label>
+							<br />
+							<label><input type="radio" name="qty_predefined" value="0" required /> No <small><i>(If NO, quantities will be ignored)</i></small></label>
+						</div>
+						<div class="col-md-12">
+							<label>Product description </label>
 							<textarea class="form-control" name="narrative" maxlength="150" minlength="5" placeholder="Write more details about this item here..."></textarea>
 						</div>
 						<div class="col-md-12">

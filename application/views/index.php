@@ -307,7 +307,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 								</thead>
 								<tbody>
 									<?php
-									$items = $this->db->select('a.item_name, a.image, a.barcode, a.time_stamp, a.selling_price')
+									$items = $this->db->select('a.item_id, a.item_name, a.image, a.barcode, a.time_stamp, a.selling_price')
 										->from('items as a')
 										->where('a.org_id', $_SESSION['orgid'])
 										->limit(5)
@@ -320,7 +320,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 												<div class="products">
 													<img src="<?= base_url('assets/images/product/' . $it->image) ?>" class="avatar avatar-sm" alt="<?= $it->item_name ?>">
 													<div>
-														<h6><a href="javascript:void(0)"><?= $it->item_name ?></a></h6>
+														<h6><a href="<?= site_url('settings/product_profile/' . $this->CI->encryptStringArray($it->item_id, 2)) ?>"><?= $it->item_name ?></a></h6>
 														<span><?= date('d M Y', strtotime($it->time_stamp)) ?></span>
 													</div>
 												</div>
@@ -357,7 +357,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 								</thead>
 								<tbody>
 									<?php
-									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_name, b.image, b.barcode, b.time_stamp as registration_date, c.unit_name')
+									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_id, b.item_name, b.image, b.barcode, b.time_stamp as registration_date, c.unit_name')
 										->from('order_items as a')
 										->join('items as b', 'a.item_id = b.item_id')
 										->join('units as c', 'b.unit_id = c.unit_id', 'left')
@@ -373,7 +373,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 												<div class="products">
 													<img src="<?= base_url('assets/images/product/' . $it->image) ?>" class="avatar avatar-sm" alt="<?= $it->item_name ?>">
 													<div>
-														<h6><a href="javascript:void(0)"><?= $it->item_name ?></a></h6>
+														<h6><a href="<?= site_url('settings/product_profile/' . $this->CI->encryptStringArray($it->item_id, 2)) ?>"><?= $it->item_name ?></a></h6>
 														<span><?= date('d M Y', strtotime($it->registration_date)) ?></span>
 													</div>
 												</div>
