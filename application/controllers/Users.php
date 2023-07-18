@@ -56,7 +56,7 @@ class Users extends MY_Controller {
         $this->data['page'] = 'Profile';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['countries'] = $this->db->get('countries')->result();
+        $this->data['countries'] = $this->db->where('active', 1)->get('countries')->result();
         
         $this->load->view('inc/header', $this->data);
         $this->load->view('users/profile', $this->data);

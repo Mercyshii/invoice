@@ -47,6 +47,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 								<div><?= $org->address ?>, <?= $country ?></div>
 								<div>Email: <?= $org->email ?></div>
 								<div>Phone: <?= $org->phone ?></div>
+								<div>Tax ID: <?= $org->vat_no ?></div>
 							</div>
 							<div class="mt-4 col-xl-3 col-lg-3 col-md-6 col-sm-12">
 								<h6>To:</h6>

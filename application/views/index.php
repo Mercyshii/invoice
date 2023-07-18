@@ -50,7 +50,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 										<div class="row">
 											<div class="col-12">
 												<p>
-													You can now quickly get started with <strong>Invoice SaSa</strong> by having us create you default settings like; <span class="text-primary">product units, tax types and payment modes</span>. Click <strong>Set Now</strong> button to complete this process.
+													Game up your experience on <strong>Invoice SaSa</strong> by starting with default settings i.e. Click <b>"Set Now"</b> to get started. Remember, you can change these settings anytime.
 												</p>
 											</div>
 											<div class="col-md-12">
@@ -204,7 +204,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 								<strong>Invoice Sasa</strong> has put all the measures in place to guarantee you absolute data privacy and storage.
 							</p>
 						</div>
-						<div class="d-flex pt-3">
+						<div class="d-flex pt-2">
 							<div class="avatar-list avatar-list-stacked">
 								<img src="<?= base_url() ?>assets/images/contacts/pic555.jpg" class="avatar rounded-circle" alt="">
 								<img src="<?= base_url() ?>assets/images/contacts/pic666.jpg" class="avatar rounded-circle" alt="">
@@ -214,6 +214,9 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 								<h4>2k+</h4>
 								<span>Happy Clients</span>
 							</div>
+						</div>
+						<div class="d-flex pt-2">
+						<a href="#" class="badge badge-sm badge-secondary">How it Works <i class="fa-solid fa-external-link"></i></a>
 						</div>
 					</div>
 				</div>

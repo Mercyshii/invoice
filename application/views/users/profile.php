@@ -195,26 +195,26 @@
 															<label class="form-label">Tax ID or V.A.T No.</label>
 															<input type="text" maxlength="20" class="form-control" name="vat_number" value="<?= $company->vat_no ?>">
 														</div>
-														<div class="col-sm-3 m-b30">
+														<div class="col-sm-6 m-b30">
 															<label class="form-label">Website URL.</label>
-															<input type="url" maxlength="200" class="form-control" name="website_url" value="<?= $company->website_url ?>">
+															<input type="text" maxlength="200" class="form-control" name="website_url" value="<?= $company->website_url ?>">
 														</div>
 														<div class="col-sm-6 m-b30">
 															<label class="form-label">M-Pesa payment details</label>
 															<textarea type="text" maxlength="100" class="form-control" name="mpesa_details" placeholder="Paybill: 123465, Account: 1562277"><?= $company->mpesa_details ?></textarea>
 														</div>
 														<div class="col-sm-12 m-b30">
-															<label class="form-label">Invoice Discalimer <small><i>(Appears at the invoice's footer) Max. 500 characters</i></small></label>
+															<label class="form-label">Invoice Disclaimer <small><i>(Appears at the invoice's footer) Max. 500 characters</i></small></label>
 															<textarea type="text" maxlength="500" class="form-control" name="invoice_disclaimer" placeholder="Leave blank of not applicable"><?= $company->invoice_disclaimer ?></textarea>
 														</div>
 
 														<div class="col-sm-12 m-b30">
-															<label class="form-label">Quotation Discalimer <small><i>(Appears at the quotation's footer) Max. 500 characters</i></small></label>
+															<label class="form-label">Quotation Disclaimer <small><i>(Appears at the quotation's footer) Max. 500 characters</i></small></label>
 															<textarea type="text" maxlength="500" class="form-control" name="quote_disclaimer" placeholder="Leave blank of not applicable"><?= $company->quote_disclaimer ?></textarea>
 														</div>
 
 														<div class="col-sm-12 m-b30">
-															<label class="form-label">Purchase Order Discalimer <small><i>(Appears at the P.O's footer) Max. 700 characters</i></small></label>
+															<label class="form-label">Purchase Order Disclaimer <small><i>(Appears at the P.O's footer) Max. 700 characters</i></small></label>
 															<textarea type="text" maxlength="500" class="form-control" name="purchase_disclaimer" placeholder="e.g. Payment Terms. Leave blank of not applicable"><?= $company->purchase_disclaimer ?></textarea>
 														</div>
 

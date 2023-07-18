@@ -25,6 +25,9 @@ class Settings extends MY_Controller {
             
             $this->data['active_user'] = $this->Majorselects->get_user();
         }
+
+        $this->load->library('csvimport'); //old method to import
+        $this->load->library('excel'); //new method to import
     }
     
     // CATEGORIES START
@@ -311,21 +314,6 @@ class Settings extends MY_Controller {
 
     function import_items () {
 
-        #generate the code
-        $day = date('d');
-        $permitted_chars    = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        $random_code        =  substr(str_shuffle($permitted_chars), 0, 10);
-        #get last order id
-        $last_item = null;
-        $last_item = $this->db->select("item_id")->from("items")->order_by("item_id","DESC")->limit(1)->get()->row("item_id");
-    
-        $code = 'J' . $day. 'I' . $last_item . $random_code;
-
-        $code = substr($code, 0, 10); #get the final code to a string of 10 characters
-        #End of code generation
-
-        $specify = 'item_import';
-
         $file = $_FILES["items_upload"]["tmp_name"];
         if(isset($file) || $file != null || $file != '') {
             #do the upload
@@ -338,8 +326,7 @@ class Settings extends MY_Controller {
             if ( ! $this->upload->do_upload('items_upload'))  {
                 echo $this->upload->display_errors();
                 $this->session->set_flashdata('alert', '<div class="alert alert-danger">'.$this->upload->display_errors().' <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                redirect(site_url('sys/items'));
-                // sys/failed_imports
+                redirect(site_url('settings/products'));
             }
             else {
                 $upload_data = $this->upload->data();              #returns upload data
@@ -349,6 +336,7 @@ class Settings extends MY_Controller {
                 #get the data from uploaded file
                 $object = PHPExcel_IOFactory::load($full_path);
                 $cy = 0;
+                $upload_data = array();
                 
                 foreach($object->getWorksheetIterator() as $worksheet) {
                     $highestRow = $worksheet->getHighestRow();
@@ -356,83 +344,47 @@ class Settings extends MY_Controller {
                     $cy = $highestRow - 1;
              
                     for($row = 2; $row <= $highestRow; $row++) {
-                        #get tax type
-                        $tax_type_id = 2; #default
-                        $taxType = $worksheet->getCellByColumnAndRow(3, $row)->getValue();
-                        if($taxType == 'VAT' || $taxType == 'V.A.T') $tax_type_id = 1;
-                        else if($taxType == 'Excempted' || $taxType == 'Excempt' || $taxType == 'Exempted' || $taxType == 'Exempt') $tax_type_id = 2;
-                
-                        $data[] = array(
-                            'specify' => $specify,
-                            'reference' => $code,
+                        $unit_name = trim($worksheet->getCellByColumnAndRow(1, $row)->getValue());
+                        $unit = $this->db->where("unit_name = '$unit_name' AND org_id = '$_SESSION[orgid]'")->get('units')->row('unit_id');
+                        $unit_id = null;
+                        if($unit) {
+                            $unit_id = $unit;
+                        } else {
+                            $unit_data = array(
+                                "org_id" => $_SESSION['orgid'],
+                                "unit_name" => $unit_name,
+                            );
+                            $this->db->insert('units', $unit_data);
+                            $unit_id = $this->db->insert_id();
+                        }
+                        $upload_data[] = array(
+                            'org_id' => $_SESSION['orgid'],
+                            'barcode' => date('Ymdhis') . '_' . $row,
                             'item_name' => trim($worksheet->getCellByColumnAndRow(0, $row)->getValue()),
-                            'category' => trim($worksheet->getCellByColumnAndRow(1, $row)->getValue()),
-                            'brand_id' => trim($worksheet->getCellByColumnAndRow(2, $row)->getValue()),
-                            'unit' => trim($worksheet->getCellByColumnAndRow(3, $row)->getValue()),
-                            'color' => trim($worksheet->getCellByColumnAndRow(4, $row)->getValue()),
-                            'tax_type_id' => $tax_type_id,
-                            'buying_price' => trim($worksheet->getCellByColumnAndRow(6, $row)->getValue()),
-                            'marked_price' => trim($worksheet->getCellByColumnAndRow(7, $row)->getValue()),
-                            'selling_price' => trim($worksheet->getCellByColumnAndRow(7, $row)->getValue()),
-                            'barcode' => trim($worksheet->getCellByColumnAndRow(8, $row)->getValue()),
-                            'opening_stock' => trim($worksheet->getCellByColumnAndRow(9, $row)->getValue()),
-                            'reorder_level' => trim($worksheet->getCellByColumnAndRow(10, $row)->getValue()),
-                            'narrative' => trim($worksheet->getCellByColumnAndRow(11, $row)->getValue())
+                            'unit_id' => $unit_id,
+                            'selling_price' => trim($worksheet->getCellByColumnAndRow(2, $row)->getValue()),
+                            'buying_price' => trim($worksheet->getCellByColumnAndRow(3, $row)->getValue()),
+                            'serial_number' => trim($worksheet->getCellByColumnAndRow(4, $row)->getValue()),
+                            'available_qty' => trim($worksheet->getCellByColumnAndRow(5, $row)->getValue()),
+                            'reorder_level' => trim($worksheet->getCellByColumnAndRow(6, $row)->getValue()),
+                            'narrative' => trim($worksheet->getCellByColumnAndRow(7, $row)->getValue())
                         );             
              
                     }
                 }
 
-                //var_dump($data); exit();
-                
-                if($this->db->insert_batch('items_two',$data)) {
-                    
-                    // get the items from items_two table and insert in the items table
-                    $items = $this->db->select("a.*")
-                                    ->from('items as a')
-                                    //->join('items_two as b', "a.imei_one = b.imei_one")
-                                    ->where("a.reference", $code)                                    
-                                    ->get()->result();
-                    $itemscount = count($items);
-                    if($itemscount > 0) {
-                        //items available
-                        if($cy > $itemscount) {
-                            //delete imported items from items_two table.
-                            $this->db->query( "DELETE FROM items_two WHERE reference = '$code'" );
-                            //show the user that some files have been rejected
-                            $this->session->set_flashdata('alert', '<div class="alert alert-success">Items successfully and partially uploaded. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                            $_SESSION['reference_code'] = $code;
-                            echo "failed_partially";
-                            
-                            $this->session->set_flashdata('alert', '<div class="alert alert-success"> Items partially imported. Clean the items below and click import. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                            redirect(site_url('sys/failed_imports'));
-                        } else {
-                            //import success
-                            //delete imported items from items_two table.
-                            $this->db->query( "DELETE FROM items_two WHERE reference = '$code'" );
-                            echo "success";
-
-                            $this->session->set_flashdata('alert', '<div class="alert alert-success"> Items imported successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                            redirect(site_url('sys/failed_imports'));
-                        }
+                if(count($upload_data) > 0) {
+                    if($this->db->insert_batch('items',$upload_data)) {
                         
+                        $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Success! Products imported successfully.</div>');
+                        redirect(site_url('settings/products'));
                     } else {
-                        //delete imported items from items_two table.
-                        $this->db->query( "DELETE FROM items_two WHERE reference = '$code'" );
-                        //display error as items weren't registered in the items table
-                        $this->session->set_flashdata('alert', '<div class="alert alert-success">Items successfully and partially uploaded. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                        $_SESSION['reference_code'] = $code;
-                        echo "failed_partially";
-
-                        $this->session->set_flashdata('alert', '<div class="alert alert-success"> Items partially imported. Clean the items below and click import. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                        redirect(site_url('sys/failed_imports'));
+                        $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed. Try again later.</div>');
+                        redirect(site_url('settings/products'));
                     }
-
-
                 } else {
-                    // echo "failed";
-                    $this->session->set_flashdata('alert', '<div class="alert alert-danger"> Failed! Try again later. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
-                    redirect(site_url('sys/items'));
+                    $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> File not readable.</div>');
+                    redirect(site_url('settings/products'));
                 }
             }
             
@@ -446,7 +398,7 @@ class Settings extends MY_Controller {
         header('Content-type: text/csv');
         header('Content-disposition: attachment;filename=Product_Import_Template_Invoice_Sasa.csv');
         
-        echo "Product/Service Name*, Product Unit*, Selling Price*, Buying Price, Serial Number, Description".PHP_EOL;
+        echo "Product/Service Name*, Product Unit*, Selling Price*, Buying Price, Serial Number, QTY Available, Reorder Level, Description".PHP_EOL;
     }
     public function update_item($id) {
         $id = $this->decryptStringArray($id, 2);
@@ -497,7 +449,7 @@ class Settings extends MY_Controller {
 
         if ( ! $this->upload->do_upload('picture'))  {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show">'.$this->upload->display_errors().'</div>');
-            redirect(site_url('settings/item_profile/' . $code));
+            redirect(site_url('settings/product_profile/' . $code));
         }
         
         $picture = array('upload_data' => $this->upload->data());
@@ -512,11 +464,11 @@ class Settings extends MY_Controller {
             }
 
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Image successfully updated.</div>');
-            redirect(site_url('settings/item_profile/' . $code));
+            redirect(site_url('settings/product_profile/' . $code));
         }
         else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('settings/item_profile/' . $code));
+            redirect(site_url('settings/product_profile/' . $code));
         }
     }
 

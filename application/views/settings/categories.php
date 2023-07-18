@@ -22,6 +22,7 @@ $CI = &get_instance();
 			<div class="col-md-8">
 				<div class="card">
 					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?></h4>
 						<button type="button" data-bs-toggle="modal" data-bs-target="#addCategory" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</button>
 					</div>

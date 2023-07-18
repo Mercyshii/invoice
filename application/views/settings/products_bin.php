@@ -22,8 +22,9 @@ $CI = &get_instance();
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0" style="display: block ruby !important;">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?> / services trash bin</h4>
-						<a href="<?=site_url('settings/products')?>" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-arrow-circle-left me-2"></i> Product List</a>
+						<a href="<?= site_url('settings/products') ?>" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-arrow-circle-left me-2"></i> Product List</a>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">

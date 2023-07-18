@@ -35,6 +35,7 @@ $reference = $CI->order_reference();
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?></h4>
 					</div>
 					<div class="card-body p-4">
@@ -42,7 +43,7 @@ $reference = $CI->order_reference();
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
 									<label>P.O Number</label>
-									<input type="text" class="form-control" maxlength="20" minlength="3" required name="purchase_number" value="<?=$reference?>" placeholder="e.g PO/001/0202" />
+									<input type="text" class="form-control" maxlength="20" minlength="3" required name="purchase_number" value="<?= $reference ?>" placeholder="e.g PO/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Supplier/Company Name</label>

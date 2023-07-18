@@ -80,3 +80,7 @@ UPDATE `status` SET `status_name` = 'Paid' WHERE `status`.`status_id` = 1;
 
 --17.07.2023
 ALTER TABLE `orgs` ADD `defaults_ready` BOOLEAN NOT NULL DEFAULT FALSE AFTER `orders_autoincrement`; 
+
+-- 18.07.2023
+ALTER TABLE `items` CHANGE `available_qty` `available_qty` DOUBLE NULL DEFAULT '0'; 
+UPDATE `countries` SET active = 1 WHERE country_id IN (116,235,222,185,38);

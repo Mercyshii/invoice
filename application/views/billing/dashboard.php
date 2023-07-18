@@ -195,8 +195,8 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 							<h4>MPesa payment option</h4>
 						</div>
 						<div class="col-md-12">
-							<label>Phone number </label>
-							<input type="text" maxlength="14" minlength="10" class="form-control" placeholder="enter phone number" name="phone_number" value="<?= $user->payment_phone; ?>">
+							<label>Phone number <small><i>(DO NOT USE +254 or 254)</i></small></label>
+							<input type="text" maxlength="10" minlength="9" class="form-control" placeholder="enter phone number" name="phone_number" value="<?= $user->payment_phone; ?>">
 						</div>
 						<div class="col-md-12">
 							<br />
@@ -205,7 +205,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 						</div>
 						<div class="col-md-12">
 							<label>Card number </label>
-							<input type="number" max="9999999999999999" min="100000000000" class="form-control" placeholder="enter card number" name="card_number" value="<?= $user->card_number; ?>">
+							<input type="number" maxlength="16" minlength="16" class="form-control" placeholder="enter card number" name="card_number" value="<?= $user->card_number; ?>">
 						</div>
 						<div class="col-md-6">
 							<label>Expiry </label>
@@ -213,7 +213,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 						</div>
 						<div class="col-md-6">
 							<label>Card Verification Value </label>
-							<input type="number" max="999" min="100" class="form-control" placeholder="CVV" name="card_cvv" value="<?= $user->card_cvv; ?>">
+							<input type="number" max="999" class="form-control" placeholder="CVV" name="card_cvv" value="<?= $user->card_cvv; ?>">
 						</div>
 						<div class="col-md-12">
 							<hr>
@@ -328,7 +328,7 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 							<?php if ($is_payment_mode_set) : ?>
 								<button type="submit" id="submit_btn" class="btn btn-primary float-end">Pay</button>
 							<?php else : ?>
-								<b><a href="#" class="float-end text-danger" data-bs-toggle="modal" data-bs-target="#addPaymentmode" >SET PAYMENT METHOD FIRST <i class="fa fa-external-link"></i></a></b>
+								<b><a href="#" class="float-end text-danger" data-bs-toggle="modal" data-bs-target="#addPaymentmode" >Set your subscription-payment method first <i class="fa fa-external-link"></i></a></b>
 							<?php endif; ?>
 						</div>
 					</div>

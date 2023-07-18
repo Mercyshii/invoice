@@ -44,6 +44,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?></h4>
 					</div>
 					<div class="card-body p-4">

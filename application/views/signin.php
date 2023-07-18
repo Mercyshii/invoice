@@ -142,7 +142,7 @@
 																	<select class="form-control single-select" name="country">
 																		<option value="">Select country</option>
 																		<?php
-																		$countries = $this->db->get('countries')->result();
+																		$countries = $this->db->where('active', 1)->get('countries')->result();
 																		foreach ($countries as $cn) {
 																			echo '<option value="' . $cn->country_id . '"> ' . $cn->name . ' </option>';
 																		}

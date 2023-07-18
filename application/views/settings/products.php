@@ -22,6 +22,7 @@ $CI = &get_instance();
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0" style="display: block ruby !important;">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?> / services</h4>
 						<a href="<?= site_url('settings/products_bin') ?>" class="btn btn-secondary btn-sm float-end"><i class="fa-solid fa-trash me-2"></i> Trash Bin</a>
 						<button type="button" data-bs-toggle="modal" data-bs-target="#addItem" class="btn btn-primary btn-sm float-end" style="margin-right: 10px;"><i class="fa-solid fa-plus me-2"></i> Add new</button>
@@ -271,8 +272,8 @@ $CI = &get_instance();
 				<form role="form" method="post" id="import_items" action="<?= site_url('settings/import_items') ?>" enctype="multipart/form-data">
 					<div class="row">
 						<div class="col-md-12">
-							<label>Attach the excel/csv file</label>
-							<input type="file" name="items_upload" accept=".xlsx, .xls, .csv" class="form-control" required />
+							<label>Attach the excel/.csv file</label>
+							<input type="file" name="items_upload" accept=".xlsx, .xls, .csv, text/csv" class="form-control" required />
 						</div>
 
 						<div class="col-md-12">

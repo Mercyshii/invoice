@@ -22,8 +22,9 @@ $CI = &get_instance();
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?></h4>
-						<a href="<?=site_url('invoice/new')?>" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</a>
+						<a href="<?= site_url('invoice/new') ?>" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</a>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
@@ -66,7 +67,7 @@ $CI = &get_instance();
 												</td>
 												<td><?= date('d-m-Y', strtotime($dt->order_date)) ?></td>
 												<td><?= date('d-m-Y', strtotime($dt->due_date)) ?></td>
-												<td><?= $dt->status_name?></td>
+												<td><?= $dt->status_name ?></td>
 												<td><?= number_format($dt->tax_amount, 2) ?></td>
 												<td><?= number_format($dt->discount_amount, 2) ?></td>
 												<td><?= number_format($dt->sub_total, 2) ?></td>

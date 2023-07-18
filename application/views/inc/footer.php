@@ -240,6 +240,13 @@ $profile_percentage = $this->CI->profile_percentage();
       });
     });
   </script>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
 <?php endif; ?>
 
 </body>
