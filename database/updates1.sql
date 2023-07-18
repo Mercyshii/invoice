@@ -116,11 +116,28 @@ FOR EACH ROW BEGIN
   END $$
 delimiter ;
 ------------------
-DROP TRIGGER IF EXISTS `update_items_qty`;
+DROP TRIGGER IF EXISTS `restore_items_count`;
 delimiter $$
 CREATE TRIGGER `restore_items_count` AFTER DELETE ON `order_items`
     FOR EACH ROW BEGIN
-        UPDATE items SET available_qty = available_qty + OLD.qty WHERE item_id = OLD.item_id;
+        
+        DECLARE qty_predefined integer;
+
+        SELECT items.qty_predefined INTO qty_predefined FROM items WHERE items.item_id = OLD.item_id;    
+
+        IF qty_predefined = 1 THEN
+
+            IF OLD.transaction_type_id IN (1,11) THEN
+            
+            UPDATE items SET available_qty = (available_qty + OLD.qty) WHERE item_id = OLD.item_id;
+            
+            ELSEIF OLD.transaction_type_id IN (2) THEN
+                            
+            UPDATE items SET available_qty = (available_qty - OLD.qty), buying_price = avg_buying_price WHERE item_id = OLD.item_id;
+                    
+            END IF;
+        END IF;
+
     END $$
 delimiter ;
 
