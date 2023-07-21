@@ -160,3 +160,8 @@ CREATE TRIGGER `add_order_balance_trigger` AFTER DELETE ON `order_payments`
     END $$
 delimiter ;
 
+-- 21.07.2023
+ALTER TABLE `support` ADD PRIMARY KEY(`id`); 
+ALTER TABLE `support` CHANGE `id` `id` INT NOT NULL AUTO_INCREMENT; 
+UPDATE `orgs` SET `org_name` = 'Invoice SASA', `email` = 'info@invoicesasa.com', `phone` = '0748238288' WHERE `orgs`.`org_id` = 1; 
+

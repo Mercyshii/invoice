@@ -108,4 +108,70 @@ class Sys extends MY_Controller
         echo json_encode($resp);
     }
 
+    public function contact_us () {
+        if(isset($_POST)) {
+            if(!isset($_POST['subject'])) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+                redirect(site_url('sys/index'));
+            }
+            if(!isset($_POST['description'])) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+                redirect(site_url('sys/index'));
+            }
+
+            $user_email = $_SESSION['username'];
+            $permitted_chars    = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            $random_code        =  substr(str_shuffle($permitted_chars), 0, 10) . '_' . $_SESSION['userid']; 
+            $body_footer = '<br/><br/>
+                Username: '.$_SESSION['username'].' <br/>
+                Phone: '.$_SESSION['phone'].'
+            ';
+            $form_data = array(
+                'reference' => $random_code,
+                'entity_id' => $_SESSION['userid'],
+                'subject' => trim($_POST['subject']),
+                'narrative' => trim($_POST['description']),
+            );
+            if($this->db->insert('support', $form_data)) {
+                //do email
+                $insert_id = $this->db->insert_id();
+                if ($this->Mailing->send_email('onyangoreaggan@gmail.com', trim($_POST['subject']), trim($_POST['description']) . $body_footer, null)) {
+                    #insert data into database
+                    $email_data = array(
+                        "org_id"            => 0,
+                        "sys_email_id"      => 1,
+                        "table_id"          => $_SESSION['userid'],
+                        "table_name"        => 'entitys',
+                        "emailed"           => true,
+                        "email_recipient"   => $user_email,
+                        "email_cc"          => null,
+                        "email_subject"     => trim($_POST['subject']),
+                        "email_body"        => trim($_POST['description'])
+                    );
+                    $this->db->insert('sys_emailed', $email_data);
+                } else {
+                    #insert data into database
+                    $email_data = array(
+                        "org_id"            => 0,
+                        "sys_email_id"      => 1,
+                        "table_id"          => $_SESSION['userid'],
+                        "table_name"        => 'entitys',
+                        "emailed"           => false,
+                        "email_recipient"   => $user_email,
+                        "email_cc"          => null,
+                        "email_subject"     => trim($_POST['subject']),
+                        "email_body"        => trim($_POST['description'])
+                    );
+                    $this->db->insert('sys_emailed', $email_data);
+                }
+
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Message received. Our team will get back to you shortly.</div>');
+                redirect($_SESSION['referred_from']);
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect($_SESSION['referred_from']);
+            }
+        }
+    }
+
 }

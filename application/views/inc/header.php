@@ -181,6 +181,37 @@ $CI = &get_instance();
                                 </li>
                                 <li class="nav-item dropdown notification_dropdown">
                                     <a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown">
+                                        <span width="25" height="24" viewBox="0 0 25 24" fill="none" class="fa-solid fa-headphones"></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <div id="DZ_W_Notification1" class="widget-media dz-scroll p-2" style="height:300px;">
+                                            <div class="row">
+                                            <div class="col-12">
+                                                <h3>Contact us now!</h3>
+                                            </div>
+                                                <form role="form" action="<?=site_url('sys/contact_us')?>" method="post">
+                                                    <div class="col-12">
+                                                        <label>Subject <i class="text-danger">*</i></label>
+                                                        <input type="text" maxlength="200" required class="form-control" name="subject" />
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label>Description <i class="text-danger">*</i></label>
+                                                        <textarea class="form-control" rows="4" required name="description" maxlength="700" placeholder="Write something here..."> </textarea>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <br/>
+                                                        <button class="btn btn-primary btn-block">Send <i class="las la-paper-plane"></i></button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <a class="all-notification" href="tel:+254748238288"> Phone: +254 748 238 288 <i class="ti-arrow-end"></i></a>
+                                        <a class="all-notification" href="mailto:info@invoicesasa.com"> Email: info@invoicesasa.com <i class="ti-arrow-end"></i></a>
+                                    </div>
+                                </li>
+
+                                <li class="nav-item dropdown notification_dropdown">
+                                    <a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown">
                                         <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 12H19C19.8284 12 20.5 12.6716 20.5 13.5C20.5 14.3284 19.8284 15 19 15H6C5.17157 15 4.5 14.3284 4.5 13.5C4.5 12.6716 5.17157 12 6 12H7.5L8.05827 6.97553C8.30975 4.71226 10.2228 3 12.5 3C14.7772 3 16.6903 4.71226 16.9417 6.97553L17.5 12Z" fill="#222B40" />
                                             <path opacity="0.3" d="M14.5 18C14.5 16.8954 13.6046 16 12.5 16C11.3954 16 10.5 16.8954 10.5 18C10.5 19.1046 11.3954 20 12.5 20C13.6046 20 14.5 19.1046 14.5 18Z" fill="#222B40" />
