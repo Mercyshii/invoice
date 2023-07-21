@@ -133,11 +133,30 @@ CREATE TRIGGER `restore_items_count` AFTER DELETE ON `order_items`
             
             ELSEIF OLD.transaction_type_id IN (2) THEN
                             
-            UPDATE items SET available_qty = (available_qty - OLD.qty), buying_price = avg_buying_price WHERE item_id = OLD.item_id;
+            UPDATE items SET available_qty = (available_qty - OLD.qty) WHERE item_id = OLD.item_id;
                     
             END IF;
         END IF;
 
+    END $$
+delimiter ;
+
+-- 19.07.2023
+ALTER TABLE `orders` ADD `order_balance` DOUBLE NOT NULL DEFAULT '0' AFTER `sub_total`; 
+
+DROP TRIGGER IF EXISTS `reduce_order_balance_trigger`;
+delimiter $$
+CREATE TRIGGER `reduce_order_balance_trigger` AFTER INSERT ON `order_payments`
+    FOR EACH ROW BEGIN        
+        UPDATE orders SET order_balance = (order_balance - NEW.payment_amount) WHERE order_id = NEW.order_id;
+    END $$
+delimiter ;
+
+DROP TRIGGER IF EXISTS `add_order_balance_trigger`;
+delimiter $$
+CREATE TRIGGER `add_order_balance_trigger` AFTER DELETE ON `order_payments`
+    FOR EACH ROW BEGIN        
+        UPDATE orders SET order_balance = (order_balance + OLD.payment_amount) WHERE order_id = OLD.order_id;
     END $$
 delimiter ;
 

@@ -43,17 +43,75 @@ class Invoice extends MY_Controller {
     public function list () {
         #user profile
         $this->data['page'] = 'Invoices';
+        $this->data['table'] = true;
         $this->session->set_userdata('referred_from', current_url());
-
-        $this->data['orders'] = $this->invoice->invoice_header($_SESSION['orgid']);
-
-        $this->data['countries'] = $this->db->get('countries')->result();
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('invoice/list', $this->data);
         $this->load->view('inc/footer');
     }
     
+    public function all_invoices()
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->invoice->get_invoice_datatables();
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                '<a href="'.site_url('invoice/profile/' . $this->encryptStringArray($r->order_id, 2)).'">'.$r->bill_no.'</a>',
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2),
+
+                '<div class="dropdown"><button class="btn btn-primary tp-btn-light sharp" type="button" data-bs-toggle="dropdown"><span class="fs--1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                    <circle fill="#000000" cx="5" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="12" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="19" cy="12" r="2"></circle>
+                                </g>
+                            </svg></span></button>
+                    <div class="dropdown-menu dropdown-menu-end border py-0">
+                        <div class="py-2">
+                            <a class="dropdown-item" href="'.site_url('invoice/profile/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-eye"></i> View</a>
+                            <a class="dropdown-item" href="'.site_url('invoice/edit/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-edit"></i> Edit</a>
+                            <a class="dropdown-item text-danger" href="#!" onclick=delete_invoice("'.$this->encryptStringArray($r->order_id, 2).'")><i class="fa-solid fa-trash"></i> Delete</a>
+                        </div>
+                    </div>
+                </div>'
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->invoice->invoice_count(),
+            "recordsFiltered" => $this->invoice->count_invoice_filtered(),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+
     public function profile ($code) {
         #user profile
         $this->data['page'] = 'Invoice profile';
@@ -134,6 +192,7 @@ class Invoice extends MY_Controller {
                 'due_date' => $_POST['due_date'],
                 'lpo_number' => $_POST['lpo_number'],
 
+                'order_balance' => $_POST['subtotal'],
                 'sub_total' => $_POST['subtotal'],
                 'tax_amount' => $_POST['taxtotal'],
                 'discount_amount' => $_POST['totaldiscount'],
@@ -239,12 +298,12 @@ class Invoice extends MY_Controller {
                     $balance = $_POST['subtotal'] - $total_paid;
                     if($balance > 0) {
                         // some pending bill. Redirect this to invoices
-                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $order_id));
+                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11, 'order_balance' => $balance), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
                         $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
                     } else {
                         // bill cleared. Change status
-                        $this->db->update('orders', array('status_id' => 1), array('order_id' => $order_id));
+                        $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
                         $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
                     }
 
@@ -436,7 +495,7 @@ class Invoice extends MY_Controller {
                 $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
                 if($total_payment == $order->sub_total) {
                     // mark order as completed
-                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order->order_id));
+                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1, 'order_balance' => 0), array('order_id' => $order->order_id));
                     $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order->order_id));
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice payment received and balance cleared.This Invoice has however been moved to Receipts with the Reference No <strong>'.$order->bill_no.'</strong>  </div>');
@@ -456,6 +515,12 @@ class Invoice extends MY_Controller {
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Transaction undone because the balance is exceeded.</div>');
                     redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));
+                } elseif ($total_payment < $order->sub_total) {
+                    $balance = $order->sub_total - $total_payment;
+                    $this->db->update('orders', array('order_balance' => $balance), array('order_id' => $order->order_id));
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Payment updated. <strong>'.$order->bill_no.'</strong>  </div>');
+                    redirect(site_url('receipts/profile/' . $this->encryptStringArray($payment->order_id)));
                 }
             } else {
                 $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');

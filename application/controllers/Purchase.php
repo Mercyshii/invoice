@@ -44,14 +44,71 @@ class Purchase extends MY_Controller {
         #user profile
         $this->data['page'] = 'Purchase Orders';
         $this->session->set_userdata('referred_from', current_url());
-
-        $this->data['orders'] = $this->po->purchase_header($_SESSION['orgid']);
-
-        $this->data['countries'] = $this->db->get('countries')->result();
+        $this->data['table'] = true;
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('purchase/list', $this->data);
         $this->load->view('inc/footer');
+    }
+
+    public function all_pos()
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->po->get_purchase_datatables();
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                '<a href="'.site_url('purchase/profile/' . $this->encryptStringArray($r->order_id, 2)).'">'.$r->bill_no.'</a>',
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->sub_total, 2),
+
+                '<div class="dropdown"><button class="btn btn-primary tp-btn-light sharp" type="button" data-bs-toggle="dropdown"><span class="fs--1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                    <circle fill="#000000" cx="5" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="12" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="19" cy="12" r="2"></circle>
+                                </g>
+                            </svg></span></button>
+                    <div class="dropdown-menu dropdown-menu-end border py-0">
+                        <div class="py-2">
+                            <a class="dropdown-item" href="'.site_url('purchase/profile/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-eye"></i> View</a>
+                            <a class="dropdown-item" href="'.site_url('purchase/edit/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-edit"></i> Edit</a>
+                            <a class="dropdown-item text-danger" href="#!" onclick=delete_purchase("'.$this->encryptStringArray($r->order_id, 2).'")><i class="fa-solid fa-trash"></i> Delete</a>
+                        </div>
+                    </div>
+                </div>'
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->po->purchase_count(),
+            "recordsFiltered" => $this->po->count_purchase_filtered(),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
     }
     
     public function profile ($code) {
@@ -136,6 +193,7 @@ class Purchase extends MY_Controller {
 
                 'sub_total' => $_POST['subtotal'],
                 'tax_amount' => $_POST['taxtotal'],
+                'order_balance' => $_POST['subtotal'],
                 // 'discount_amount' => $_POST['totaldiscount'],
                 // 'discount_type' => $_POST['discount_type'],
                 // 'discount_field' => $_POST['discount_val'],
@@ -236,15 +294,15 @@ class Purchase extends MY_Controller {
                     $this->db->insert_batch('order_items', $order_items);
 
                     $redirect_link = site_url('purchase/list');
-                    $total_paid = $this->db->select_sum('order_payments')->where('order_id', $order_id)->get('order_payments')->row('order_payments');
+                    $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
                     $balance = $_POST['subtotal'] - $total_paid;
                     if($balance > 0) {
                         // some pending bill. Redirect this to purchases
-                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 2), array('order_id' => $order_id));
+                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 2, 'order_balance' => $balance), array('order_id' => $order_id));
                         $redirect_link = site_url('purchase/profile/' . $this->encryptStringArray($order_id));
                     } else {
                         // bill cleared. Change status
-                        $this->db->update('orders', array('status_id' => 1), array('order_id' => $order_id));
+                        $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
                         $redirect_link = site_url('purchase/profile/' . $this->encryptStringArray($order_id));
                     }
 
@@ -447,6 +505,9 @@ class Purchase extends MY_Controller {
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Transaction undone because the balance is exceeded.</div>');
                     redirect(site_url('purchase/profile/' . $this->encryptStringArray($payment->order_id)));
+                } elseif ($total_payment < $order->sub_total) {
+                    $balance = $order->sub_total - $total_payment;
+                    $this->db->update('orders', array('order_balance' => $balance), array('order_id' => $order->order_id));
                 }
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Purchase payment updated.</div>');
                 redirect(site_url('purchase/profile/' . $this->encryptStringArray($payment->order_id)));

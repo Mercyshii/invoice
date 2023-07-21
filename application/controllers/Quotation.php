@@ -44,15 +44,75 @@ class Quotation extends MY_Controller {
     public function list () {
         #user profile
         $this->data['page'] = 'Quotations';
+        $this->data['table'] = true;
         $this->session->set_userdata('referred_from', current_url());
-
-        $this->data['orders'] = $this->quote->quote_header($_SESSION['orgid']);
-
-        $this->data['countries'] = $this->db->get('countries')->result();
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('quotation/list', $this->data);
         $this->load->view('inc/footer');
+    }
+
+    public function all_quotes()
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        // $sales = $this->Business_Model->sales();
+        $sales = $this->quote->get_quotes_datatables();
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                '<a href="'.site_url('quotation/profile/' . $this->encryptStringArray($r->order_id, 2)).'">'.$r->bill_no.'</a>',
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2),
+
+                '<div class="dropdown"><button class="btn btn-primary tp-btn-light sharp" type="button" data-bs-toggle="dropdown"><span class="fs--1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                    <circle fill="#000000" cx="5" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="12" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="19" cy="12" r="2"></circle>
+                                </g>
+                            </svg></span></button>
+                    <div class="dropdown-menu dropdown-menu-end border py-0">
+                        <div class="py-2">
+                            <a class="dropdown-item" href="'.site_url('quotation/profile/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-eye"></i> View</a>
+                            <a class="dropdown-item" href="'.site_url('quotation/edit/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-edit"></i> Edit</a>
+                            <a class="dropdown-item" href="#!" onclick=convert_to_invoice("'.$this->encryptStringArray($r->order_id, 2).'")><i class="fa-solid fa-check-circle"></i> Convert to Invoice</a>
+                            <a class="dropdown-item text-danger" href="#!" onclick=delete_quote("'.$this->encryptStringArray($r->order_id, 2).'")><i class="fa-solid fa-trash"></i> Delete</a>
+                        </div>
+                    </div>
+                </div>'
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->quote->quotes_count(),
+            "recordsFiltered" => $this->quote->count_quotes_filtered(),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
     }
     
     public function profile ($code) {

@@ -143,13 +143,39 @@ $profile_percentage = $this->CI->profile_percentage();
 
 <?php endif; ?>
 
-<!-- tagify -->
-<script src="<?= base_url() ?>assets/vendor/tagify/dist/tagify.js"></script>
-<script src="<?= base_url() ?>assets/vendor/datatables/js/jquery.dataTables.min.js"></script>
-<script src="<?= base_url() ?>assets/vendor/datatables/js/dataTables.buttons.min.js"></script>
-<script src="<?= base_url() ?>assets/vendor/datatables/js/buttons.html5.min.js"></script>
-<script src="<?= base_url() ?>assets/vendor/datatables/js/jszip.min.js"></script>
-<script src="<?= base_url() ?>assets/js/plugins-init/datatables.init.js"></script>
+<?php if (isset($table)) : ?>
+  <?php if ($table) : ?>
+    <!-- DataTables -->
+    <script src="<?= base_url() ?>assets/vendor/tagify/dist/tagify.js"></script>
+    <script src="<?= base_url() ?>assets/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="<?= base_url() ?>assets/vendor/datatables/js/dataTables.buttons.min.js"></script>
+    <script src="<?= base_url() ?>assets/vendor/datatables/js/buttons.html5.min.js"></script>
+    <script src="<?= base_url() ?>assets/vendor/datatables/js/jszip.min.js"></script>
+    <script src="<?= base_url() ?>assets/js/plugins-init/datatables.init.js"></script>
+
+    <script src="<?php echo base_url(); ?>assets/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+  <?php endif; ?>
+<?php endif; ?>
+
+<!-- For Datatables -->
+<script>
+  $(function() {
+    $("#example1").DataTable({
+      "responsive": true,
+      "autoWidth": false,
+    });
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+</script>
+
 <!-- Apex Chart -->
 
 <?php if ($page == 'Dashboard') : ?>

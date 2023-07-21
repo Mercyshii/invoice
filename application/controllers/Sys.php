@@ -72,8 +72,7 @@ class Sys extends MY_Controller
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['page'] = 'Dashboard';
-
-        // $this->data['items'] = $this->Majorselects->get_count('items');
+        $this->data['table'] = true;
     
         $this->load->view('inc/header', $this->data);
         $this->load->view('index', $this->data);

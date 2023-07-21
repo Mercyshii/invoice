@@ -116,8 +116,8 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 									<!-- loop -->
 									<?php
 									$x = $subtotals = 0;
-									$items = $this->po->purchase_items($purchase_header->order_id);
-									foreach ($items as $dt) {
+									$purchase_items = $this->po->purchase_items($purchase_header->order_id);
+									foreach ($purchase_items as $dt) {
 										$x++;
 										$subtotals += $dt->unit_price * $dt->qty;
 									?>

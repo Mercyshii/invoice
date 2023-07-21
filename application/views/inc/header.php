@@ -34,14 +34,24 @@ $CI = &get_instance();
     <link href="<?= base_url() ?>assets/vendor/swiper/css/swiper-bundle.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.css">
 
-    <link href="<?= base_url() ?>assets//vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
-    <link href="<?= base_url() ?>assets/vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
+    <?php if (isset($table)) : ?>
+        <?php if ($table) : ?>
+            <!-- DataTables -->
+            <link href="<?= base_url() ?>assets//vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
+            <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
+            <link href="<?= base_url() ?>assets/vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
+
+            <link rel="stylesheet" href="<?php echo base_url(); ?>assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+            <link rel="stylesheet" href="<?php echo base_url(); ?>assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+        <?php endif; ?>
+    <?php endif; ?>
 
     <link href="<?= base_url() ?>assets/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
     <!-- tagify-css -->
     <link href="<?= base_url() ?>assets/vendor/tagify/dist/tagify.css" rel="stylesheet">
     <link href="<?= base_url() ?>assets/css/style.css" rel="stylesheet">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
 
     <style>
         .fa-rg {
@@ -82,6 +92,10 @@ $CI = &get_instance();
             padding: 0px 5px;
             border-radius: 4px;
         }
+
+        .card-header {
+            display: block ruby !important;
+        }
     </style>
 
 </head>
@@ -115,8 +129,8 @@ $CI = &get_instance();
         ***********************************-->
         <div class="nav-header">
             <a href="<?= site_url('sys/index') ?>" class="brand-logo">
-                <img class="logo-abbr" width="32" height="30" viewBox="0 0 32 30" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>"  />
-                <img class="brand-title" width="111" height="24" viewBox="0 0 111 24" fill="none" src="<?= base_url('assets/invoice_sasa_logo_light.png') ?>"  />
+                <img class="logo-abbr" width="32" height="30" viewBox="0 0 32 30" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>" />
+                <img class="brand-title" width="111" height="24" viewBox="0 0 111 24" fill="none" src="<?= base_url('assets/invoice_sasa_logo_light.png') ?>" />
             </a>
             <div class="nav-control">
                 <div class="hamburger">
@@ -468,6 +482,21 @@ $CI = &get_instance();
                             <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
                             <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
                             <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-list fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Reports</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="<?= site_url('reports/activity_summary') ?>">Activity summary</a></li>
+                            <li><a href="<?= site_url('reports/sales_summary') ?>">Sales summary</a></li>
+                            <li><a href="<?= site_url('reports/stock_balances') ?>">Stock balances</a></li>
+                            <li><a href="<?= site_url('reports/purchase_summary') ?>">Purchase summary</a></li>
+                            <li><a href="<?= site_url('reports/supplier_balances') ?>">Supplier balances</a></li>
                         </ul>
                     </li>
 

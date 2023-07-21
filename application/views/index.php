@@ -5,11 +5,20 @@ $invoices = $this->db->select("count(order_id) as invoice_count, sum(sub_total) 
 	->from('orders')
 	->where("transaction_type_id = 11 AND org_id = '$_SESSION[orgid]'")
 	->get()->row();
-$quotations = $this->db->select("count(order_id) as quotation_count, sum(sub_total) as total_value")
+$receipts = $this->db->select("count(order_id) as receipt_count, sum(sub_total) as total_value")
 	->from('orders')
-	->where("transaction_type_id = 10 AND org_id = '$_SESSION[orgid]'")
+	->where("transaction_type_id = 1 AND org_id = '$_SESSION[orgid]'")
 	->get()->row();
-$unpaid_invoices = $this->db->where("transaction_type_id = 11 AND status_id IN (2,3) AND org_id = '$_SESSION[orgid]'")->get('orders')->num_rows();
+$pos = $this->db->select("count(order_id) as po_count, sum(order_balance) as order_balance")
+	->from('orders')
+	->where("transaction_type_id IN (2,9) AND org_id = '$_SESSION[orgid]'")
+	->get()->row();
+$total_pos = $this->db->select('count(order_id) as total_pos')
+	->from('orders')
+	->where("transaction_type_id IN (2,9) AND org_id = '$_SESSION[orgid]'")
+	->get()->row('total_pos');
+if($total_pos != 0) $percentage_ratio = floor(($pos->po_count/$total_pos) * 100);
+else $percentage_ratio = 0;
 
 $profile_percentage = $this->CI->profile_percentage();
 
@@ -72,7 +81,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 					<div class="col-xl-6 col-sm-6">
 						<div class="card crm-cart bg-secondary border-0">
 							<div class="card-header border-0 pb-0">
-								<span class="text-white fs-16">KES <?= number_format($invoices->total_value) ?></span>
+								<span class="text-white fs-16"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoices->total_value) ?></span>
 								<div class="icon-box bg-white">
 									<svg id="_x31__px" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 										<path d="m17.5 13c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.033 0-5.5 2.467-5.5 5.5s2.467 5.5 5.5 5.5 5.5-2.467 5.5-5.5-2.467-5.5-5.5-5.5z" />
@@ -98,7 +107,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 					<div class="col-xl-6 col-sm-6">
 						<div class="card crm-cart bg-primary border-0">
 							<div class="card-header border-0 pb-0">
-								<span class="text-white fs-16">KES <?= number_format($quotations->total_value) ?></span>
+								<span class="text-white fs-16"><?= $CI->default_currency()->currency_code ?> <?= number_format($receipts->total_value) ?></span>
 								<div class="icon-box bg-white">
 									<svg id="_x31__px" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 										<path d="m17.5 13c-3.584 0-6.5-2.916-6.5-6.5s2.916-6.5 6.5-6.5 6.5 2.916 6.5 6.5-2.916 6.5-6.5 6.5zm0-12c-3.033 0-5.5 2.467-5.5 5.5s2.467 5.5 5.5 5.5 5.5-2.467 5.5-5.5-2.467-5.5-5.5-5.5z" />
@@ -114,9 +123,9 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 							</div>
 							<div class="card-body">
 								<div class="crm-cart-data">
-									<p class="text-white"><?= str_pad($quotations->quotation_count, 3, '0', STR_PAD_LEFT) ?></p>
-									<span class="d-block mb-3 text-white">ALL QUOTATIONS VALUE</span>
-									<a href="<?= site_url('quotation/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
+									<p class="text-white"><?= str_pad($receipts->receipt_count, 3, '0', STR_PAD_LEFT) ?></p>
+									<span class="d-block mb-3 text-white">ALL RECEIPTS VALUE</span>
+									<a href="<?= site_url('receipts/list') ?>"><span class="badge bg-white text-black border-0">View list</span></a>
 								</div>
 							</div>
 						</div>
@@ -139,8 +148,8 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 							<div class="card-body depostit-card">
 								<div class="depostit-card-media d-flex justify-content-between style-1">
 									<div>
-										<h6>Unpaid Invoices</h6>
-										<h3><?= str_pad($unpaid_invoices, 2, '0', STR_PAD_LEFT) ?></h3>
+										<h6>Supplier Balances</h6>
+										<h3><?= str_pad($pos->order_balance, 2, '0', STR_PAD_LEFT) ?></h3>
 									</div>
 									<div class="icon-box bg-secondary">
 										<span class="fa-solid fa-globe"></span>
@@ -148,11 +157,11 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 								</div>
 								<div class="progress-box mt-0">
 									<div class="d-flex justify-content-between">
-										<p class="mb-0">Unpaid Invoices</p>
-										<p class="mb-0"><?= $unpaid_invoices ?>/<?= $invoices->invoice_count ?></p>
+										<p class="mb-0">Payment ratio</p>
+										<p class="mb-0"><?= $pos->po_count ?>/<?= $total_pos ?></p>
 									</div>
 									<div class="progress">
-										<div class="progress-bar bg-secondary" style="width:50%; height:5px; border-radius:4px;" role="progressbar"></div>
+										<div class="progress-bar bg-secondary" style="width:<?=$percentage_ratio?>%; height:5px; border-radius:4px;" role="progressbar"></div>
 									</div>
 								</div>
 							</div>
@@ -195,7 +204,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 			<div class="col-xl-3 col-sm-6">
 				<div class="card bg-success rainbow-box" style="background-image: url(<?= base_url('assets/images/rainbow.gif') ?>);background-size: cover;background-blend-mode: luminosity;">
 					<div class="card-header border-0">
-						<img width="50" height="49" viewBox="0 0 43 40" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>" />
+						<!-- <img width="50" height="49" viewBox="0 0 43 40" fill="none" src="<?= base_url('assets/images/favicon_light.png') ?>" /> -->
 					</div>
 					<div class="card-body pt-0">
 						<div class="finance">
@@ -206,17 +215,17 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 						</div>
 						<div class="d-flex pt-2">
 							<div class="avatar-list avatar-list-stacked">
-								<img src="<?= base_url() ?>assets/images/contacts/pic555.jpg" class="avatar rounded-circle" alt="">
-								<img src="<?= base_url() ?>assets/images/contacts/pic666.jpg" class="avatar rounded-circle" alt="">
-								<img src="<?= base_url() ?>assets/images/contacts/pic777.jpg" class="avatar rounded-circle" alt="">
+								<img src="<?= base_url() ?>assets/images/contacts/eunice.jpeg" class="avatar rounded-circle" alt="">
+								<img src="<?= base_url() ?>assets/images/contacts/mina.jpeg" class="avatar rounded-circle" alt="">
+								<img src="<?= base_url() ?>assets/images/contacts/mary.jpeg" class="avatar rounded-circle" alt="">
 							</div>
 							<div class="ratting-data">
 								<h4>2k+</h4>
 								<span>Happy Clients</span>
 							</div>
 						</div>
-						<div class="d-flex pt-2">
-						<a href="#" class="badge badge-sm badge-secondary">How it Works <i class="fa-solid fa-external-link"></i></a>
+						<div class="d-flex pt-3">
+							<a href="#" class="badge badge-secondary">How it Works <i class="fa-solid fa-external-link"></i></a>
 						</div>
 					</div>
 				</div>
@@ -274,7 +283,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 											<td>
 												<b><a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($bs->order_id)) ?>"><?= $bs->bill_no ?> <i class="fa fa-external-link"></i></a></b>
 											</td>
-											<td>KES <?= number_format($bs->sub_total, 2) ?></td>
+											<td><?= $CI->default_currency()->currency_code ?> <?= number_format($bs->sub_total, 2) ?></td>
 											<td><?= date('d M Y', strtotime($bs->order_date)) ?></td>
 											<td>
 												<span class="badge <?= $badge ?> light border-0"><?= $bs->status_name ?></span>
@@ -325,7 +334,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 													</div>
 												</div>
 											</td>
-											<td>KES <?= number_format($it->selling_price, 2) ?></td>
+											<td><?= $CI->default_currency()->currency_code ?> <?= number_format($it->selling_price, 2) ?></td>
 										</tr>
 									<?php
 									}
@@ -380,7 +389,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 											</td>
 											<td><?= $it->barcode ?></td>
 											<td><?= $it->qty ?></td>
-											<td>KES <?= number_format($it->total_amount) ?></td>
+											<td><?= $CI->default_currency()->currency_code ?> <?= number_format($it->total_amount) ?></td>
 										</tr>
 									<?php
 									}
@@ -422,7 +431,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 												<h6><?= $pay->payment_mode_name ?></h6>
 											</td>
 											<td>
-												<span>KES <?= number_format($pay->payment_amount) ?></span>
+												<span><?= $CI->default_currency()->currency_code ?> <?= number_format($pay->payment_amount) ?></span>
 											</td>
 										</tr>
 									<?php

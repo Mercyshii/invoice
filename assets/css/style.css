@@ -27026,7 +27026,7 @@ button {
 .dropdown-menu {
   font-size: inherit;
   border: 0;
-  z-index: 4;
+  z-index: 8;
   overflow: hidden;
   border-radius: 0.625rem;
   box-shadow: 0 0 3.125rem 0 rgba(82, 63, 105, 0.15);

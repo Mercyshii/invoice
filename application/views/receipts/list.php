@@ -24,19 +24,19 @@ $CI = &get_instance();
 					<div class="card-header border-0">
 						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
 						<h4 class="heading mb-0"><?= $page ?></h4>
-						<a href="<?= site_url('receipts/new') ?>" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> MAKE A SALE</a>
+						<a href="<?= site_url('receipts/new') ?>" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-plus me-2"></i> MAKE A SALE</a>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
 							<div class="col-xl-12 table-responsive">
-								<table id="example" class="display table table-striped table-sm">
+								<table id="data_table" class="display table table-striped table-sm">
 									<thead>
 										<tr>
 											<th>No.</th>
 											<th>Ref#</th>
 											<th>Client</th>
 											<th>Contact</th>
-											<th>Receipt date</th>
+											<th>Quote date</th>
 											<th>Due date</th>
 											<th>Status</th>
 											<th>Tax</th>
@@ -46,54 +46,6 @@ $CI = &get_instance();
 										</tr>
 									</thead>
 									<tbody>
-										<?php
-										$x = 0;
-										foreach ($orders as $dt) {
-										?>
-											<tr>
-												<td><?= ++$x . '.' ?></td>
-												<td>
-													<b><a href="<?= site_url('receipts/profile/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><?= $dt->bill_no ?> </a></b>
-												</td>
-												<td>
-													<i class="fa fa-home"></i> <?= $dt->company_name ?>
-													<br />
-													<i class="fa fa-user"></i> <?= $dt->contact_person_name ?>
-												</td>
-												<td>
-													<i class="fa fa-phone"></i> <?= $dt->contact_person_email ?>
-													<br />
-													<i class="fa fa-envelope"></i> <?= $dt->contact_person_email ?>
-												</td>
-												<td><?= date('d-m-Y', strtotime($dt->order_date)) ?></td>
-												<td><?= date('d-m-Y', strtotime($dt->due_date)) ?></td>
-												<td><?= $dt->status_name ?></td>
-												<td><?= number_format($dt->tax_amount, 2) ?></td>
-												<td><?= number_format($dt->discount_amount, 2) ?></td>
-												<td><?= number_format($dt->sub_total, 2) ?></td>
-												<td class="text-end">
-													<div class="dropdown"><button class="btn btn-primary tp-btn-light sharp" type="button" data-bs-toggle="dropdown"><span class="fs--1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-																	<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-																		<rect x="0" y="0" width="24" height="24"></rect>
-																		<circle fill="#000000" cx="5" cy="12" r="2"></circle>
-																		<circle fill="#000000" cx="12" cy="12" r="2"></circle>
-																		<circle fill="#000000" cx="19" cy="12" r="2"></circle>
-																	</g>
-																</svg></span></button>
-														<div class="dropdown-menu dropdown-menu-end border py-0">
-															<div class="py-2">
-																<a class="dropdown-item" href="<?= site_url('receipts/profile/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><i class="fa-solid fa-eye"></i> View</a>
-																<a class="dropdown-item" href="<?= site_url('receipts/edit/' . $this->CI->encryptStringArray($dt->order_id, 2)) ?>"><i class="fa-solid fa-edit"></i> Edit</a>
-																<a class="dropdown-item text-danger" href="#!" onclick="delete_receipt('<?= $this->CI->encryptStringArray($dt->order_id, 2) ?>')"><i class="fa-solid fa-trash"></i> Delete</a>
-															</div>
-														</div>
-													</div>
-												</td>
-											</tr>
-
-										<?php
-										}
-										?>
 									</tbody>
 								</table>
 							</div>
@@ -163,4 +115,20 @@ $CI = &get_instance();
 		});
 
 	}
+</script>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#data_table').DataTable({
+			"pageLength": 20, //specify the number of rows to be displayed
+			"processing": true, //Feature control the processing indicator.
+			"serverSide": true, //Feature control DataTables' server-side processing mode.
+			"responsive": true,
+			// "order": [4, 'desc'],
+			"ajax": {
+				url: "<?php echo site_url("receipts/all_receipts") ?>",
+				type: 'GET'
+			},
+		});
+	});
 </script>
