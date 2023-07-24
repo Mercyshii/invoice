@@ -504,21 +504,6 @@ $CI = &get_instance();
 
                     <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
                             <div class="menu-icon">
-                                <span class="fa-solid fa-cogs fa-rg" fill="none"></span>
-                            </div>
-                            <span class="nav-text">Settings</span>
-                        </a>
-                        <ul aria-expanded="false">
-                            <li><a href="<?= site_url('settings/invoice_templates') ?>">Invoice templates</a></li>
-                            <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
-                            <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
-                            <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
-                            <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>
-                        </ul>
-                    </li>
-
-                    <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
-                            <div class="menu-icon">
                                 <span class="fa-solid fa-list fa-rg" fill="none"></span>
                             </div>
                             <span class="nav-text">Reports</span>
@@ -529,6 +514,21 @@ $CI = &get_instance();
                             <li><a href="<?= site_url('reports/stock_balances') ?>">Stock balances</a></li>
                             <li><a href="<?= site_url('reports/purchase_summary') ?>">Purchase summary</a></li>
                             <li><a href="<?= site_url('reports/supplier_balances') ?>">Supplier balances</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
+                            <div class="menu-icon">
+                                <span class="fa-solid fa-cogs fa-rg" fill="none"></span>
+                            </div>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="<?= site_url('settings/invoice_templates') ?>">Invoice templates</a></li>
+                            <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
+                            <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
+                            <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
+                            <li><a href="<?= site_url('settings/payment_modes') ?>">Payment modes</a></li>
                         </ul>
                     </li>
 
