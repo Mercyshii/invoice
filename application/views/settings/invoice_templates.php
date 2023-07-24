@@ -99,7 +99,7 @@ $default_template_id = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs
 	function set_template(ex) {
 		Swal.fire({
 			title: 'Are you sure?',
-			text: 'This will be set as your default demplate.',
+			text: 'This will be set as your default template.',
 			type: 'warning',
 			icon: 'warning',
 			showCancelButton: true,
