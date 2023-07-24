@@ -133,9 +133,24 @@ class Purchase extends MY_Controller {
 
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['purchase_header'] = $this->po->this_purchase($order_id);
-        $this->data['page'] = 'Purchase Order ' . $this->data['purchase_header']->bill_no;
-       
-        $this->load->view('purchase/print', $this->data);
+        $this->data['items'] = $this->po->purchase_items($order_id);
+        $this->data['page'] = 'Purchase Order ';
+            
+        $this->data['order'] = $this->data['purchase_header'];
+        if($this->data['org']->default_invoice_template == 1)
+            $this->load->view('purchase/print', $this->data);
+        elseif($this->data['org']->default_invoice_template == 2)
+            $this->load->view('reports/template_one', $this->data);
+        elseif($this->data['org']->default_invoice_template == 3)
+            $this->load->view('reports/template_two', $this->data);
+        elseif($this->data['org']->default_invoice_template == 4)
+            $this->load->view('reports/template_three', $this->data);
+        elseif($this->data['org']->default_invoice_template == 5)
+            $this->load->view('reports/template_four', $this->data);
+        elseif($this->data['org']->default_invoice_template == 6)
+            $this->load->view('reports/template_five', $this->data);
+        else
+            $this->load->view('purchase/print', $this->data);
     }
     
     public function thermal_print ($code) {

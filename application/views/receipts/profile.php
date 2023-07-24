@@ -175,7 +175,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 							</div>
 							<div class="col-lg-12">
 								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('receipts/thermal_print/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Receipt','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
-								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('receipts/print/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Invoice','width=900px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
+								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('receipts/print/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Invoice','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('receipts/edit/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
 								<?php if ($paying_balance > 0) : ?>
 									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark float-end" style="margin-right: 10px;">Receive Payment <i class="las la-hand-holding-usd"></i></a>

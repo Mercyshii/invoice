@@ -165,3 +165,55 @@ ALTER TABLE `support` ADD PRIMARY KEY(`id`);
 ALTER TABLE `support` CHANGE `id` `id` INT NOT NULL AUTO_INCREMENT; 
 UPDATE `orgs` SET `org_name` = 'Invoice SASA', `email` = 'info@invoicesasa.com', `phone` = '0748238288' WHERE `orgs`.`org_id` = 1; 
 
+-- 23.07.2023
+CREATE TABLE `invoice_templates`(
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `template_name` VARCHAR(100) NOT NULL,
+    `template_image` VARCHAR(100) NULL DEFAULT NULL,
+    `time_stamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(`id`)
+) ENGINE = InnoDB;
+
+INSERT INTO `invoice_templates`(
+    `id`,
+    `template_name`,
+    `template_image`,
+    `time_stamp`)
+VALUES(
+    NULL,
+    'Default Template',
+    'default_template.png',
+    CURRENT_TIMESTAMP
+),(
+    NULL,
+    'Template One',
+    'template_one.png',
+    CURRENT_TIMESTAMP
+),(
+    NULL,
+    'Template Two',
+    'template_two.png',
+    CURRENT_TIMESTAMP
+),(
+    NULL,
+    'Template Three',
+    'template_three.png',
+    CURRENT_TIMESTAMP
+),(
+    NULL,
+    'Template Four',
+    'template_four.png',
+    CURRENT_TIMESTAMP
+),(
+    NULL,
+    'Template Five',
+    'template_five.png',
+    CURRENT_TIMESTAMP
+);
+
+ALTER TABLE
+    `orgs` ADD `default_invoice_template` INT NOT NULL DEFAULT 1 AFTER `item_image`;
+
+
+
+

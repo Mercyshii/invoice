@@ -136,9 +136,24 @@ class Quotation extends MY_Controller {
 
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['quote_header'] = $this->quote->this_quote($order_id);
-        $this->data['page'] = 'Quote ' . $this->data['quote_header']->bill_no;
+        $this->data['items'] = $this->quote->quote_items($order_id);
+        $this->data['page'] = 'QUOTE';
        
-        $this->load->view('quotation/print', $this->data);
+        $this->data['order'] = $this->data['quote_header'];
+        if($this->data['org']->default_invoice_template == 1)
+            $this->load->view('quotation/print', $this->data);
+        elseif($this->data['org']->default_invoice_template == 2)
+            $this->load->view('reports/template_one', $this->data);
+        elseif($this->data['org']->default_invoice_template == 3)
+            $this->load->view('reports/template_two', $this->data);
+        elseif($this->data['org']->default_invoice_template == 4)
+            $this->load->view('reports/template_three', $this->data);
+        elseif($this->data['org']->default_invoice_template == 5)
+            $this->load->view('reports/template_four', $this->data);
+        elseif($this->data['org']->default_invoice_template == 6)
+            $this->load->view('reports/template_five', $this->data);
+        else
+            $this->load->view('quotation/print', $this->data);
     }
 
     public function edit ($code) {

@@ -30,6 +30,34 @@ class Settings extends MY_Controller {
         $this->load->library('excel'); //new method to import
     }
     
+    // INVOICE TEMPLATES START
+    public function invoice_templates () {
+        #user profile
+        $this->data['page'] = 'Invoice Templates';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['categories'] = $this->db->where('org_id', $_SESSION['orgid'])->get('categories')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('settings/invoice_templates', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function set_template() {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited!');
+        if(isset($_POST['code'])) {
+            if($this->db->update('orgs', array('default_invoice_template' => $_POST['code']), array('org_id' => $_SESSION['orgid']))) {
+                $resp = array('resp' => 1, 'message' => 'Default template set.');
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Default template successfully set.</div>');
+            } else {
+                $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+            }
+        }
+
+        echo json_encode($resp);
+    }
+    // INVOICE TEMPLATES END
+
     // CATEGORIES START
     public function product_categories () {
         #user profile

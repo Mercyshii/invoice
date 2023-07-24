@@ -186,10 +186,10 @@ $CI = &get_instance();
                                     <div class="dropdown-menu dropdown-menu-end">
                                         <div id="DZ_W_Notification1" class="widget-media dz-scroll p-2" style="height:300px;">
                                             <div class="row">
-                                            <div class="col-12">
-                                                <h3>Contact us now!</h3>
-                                            </div>
-                                                <form role="form" action="<?=site_url('sys/contact_us')?>" method="post">
+                                                <div class="col-12">
+                                                    <h3>Contact us now!</h3>
+                                                </div>
+                                                <form role="form" action="<?= site_url('sys/contact_us') ?>" method="post">
                                                     <div class="col-12">
                                                         <label>Subject <i class="text-danger">*</i></label>
                                                         <input type="text" maxlength="200" required class="form-control" name="subject" />
@@ -199,7 +199,7 @@ $CI = &get_instance();
                                                         <textarea class="form-control" rows="4" required name="description" maxlength="700" placeholder="Write something here..."> </textarea>
                                                     </div>
                                                     <div class="col-12">
-                                                        <br/>
+                                                        <br />
                                                         <button class="btn btn-primary btn-block">Send <i class="las la-paper-plane"></i></button>
                                                     </div>
                                                 </form>
@@ -210,7 +210,7 @@ $CI = &get_instance();
                                     </div>
                                 </li>
 
-                                <li class="nav-item dropdown notification_dropdown" hidden >
+                                <li class="nav-item dropdown notification_dropdown" hidden>
                                     <a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown">
                                         <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 12H19C19.8284 12 20.5 12.6716 20.5 13.5C20.5 14.3284 19.8284 15 19 15H6C5.17157 15 4.5 14.3284 4.5 13.5C4.5 12.6716 5.17157 12 6 12H7.5L8.05827 6.97553C8.30975 4.71226 10.2228 3 12.5 3C14.7772 3 16.6903 4.71226 16.9417 6.97553L17.5 12Z" fill="#222B40" />
@@ -509,6 +509,7 @@ $CI = &get_instance();
                             <span class="nav-text">Settings</span>
                         </a>
                         <ul aria-expanded="false">
+                            <li><a href="<?= site_url('settings/invoice_templates') ?>">Invoice templates</a></li>
                             <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
                             <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
                             <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
