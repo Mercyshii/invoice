@@ -16,7 +16,7 @@ $CI = &get_instance();
 	}
 
 	.rgfont {
-		font-size: 15px !important;
+		font-size: 13px !important;
 	}
 </style>
 
@@ -185,12 +185,15 @@ $CI = &get_instance();
 								<div class="modal-dialog" role="document">
 									<div class="modal-content">
 										<div class="modal-header">
-											<h4 class="modal-title rgfont">Invoice Payment Options</h4>
+											<h4 class="modal-title rgfont">Receipt Payment Options</h4>
 											<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 										</div>
 										<div class="modal-body">
 											<div class="row">
 												<div class="col-12">
+													<p class="text-info">
+														<i class="las la-info-circle"></i> Specify your sale payment receipt mode(s) and amount(s) below
+													</p>
 													<p class="text-danger float-end" style="font-size: 18px;">
 														<b>BILL: <span id="bill_label">0.00</span></b>
 													</p>
@@ -223,6 +226,11 @@ $CI = &get_instance();
 														}
 														?>
 													</table>
+													<?php if ($pays == 0) : ?>
+														<p style="text-align: center;">
+															<span class="text-danger"><i class="las la-exclamation-triangle"></i> No payment option set</span>
+														</p>
+													<?php endif; ?>
 												</div>
 												<div class="col-md-12 m-2">
 													<p class="text-danger float-end" style="font-size: 18px;">
