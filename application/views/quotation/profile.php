@@ -133,7 +133,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 								</table>
 							</div>
 							<div class="col-lg-12">
-								<button class="btn btn-info float-end" onclick="window.open('<?= site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>','Quote','width=900px')">Print Quote <i class="fa fa-print"></i></button>
+								<button class="btn btn-info float-end" onclick="window.open('<?= site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>','Quote','width=1200px')">Print Quote <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit Quote <i class="fa fa-edit"></i></a>
 							</div>
 						</div>

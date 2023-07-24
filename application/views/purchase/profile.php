@@ -168,7 +168,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 							</div>
 							<div class="col-lg-12">
 								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('purchase/thermal_print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
-								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('purchase/print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Invoice','width=900px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
+								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('purchase/print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('purchase/edit/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
 								<?php if ($purchase_header->sub_total > $total_payments) : ?>
 									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark float-end" style="margin-right: 10px;">Make Payment <i class="las la-hand-holding-usd"></i></a>
