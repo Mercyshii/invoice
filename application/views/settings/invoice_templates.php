@@ -34,12 +34,13 @@ $default_template_id = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs
 
 			<?php
 			$invoice_templates = $this->db->get('invoice_templates')->result();
+			$x = 0;
 			foreach ($invoice_templates as $dt) {
 			?>
 				<div class="col-xl-4 col-sm-6">
 					<div class="card box-hover <?= ($dt->id == $default_template_id) ? 'bg-success-light' : ''; ?>">
 						<div class="card-header py-3" id="template_name_<?= $dt->id ?>">
-							<h5 class="mb-0"># <?= $dt->id ?>. <?= $dt->template_name ?></h5>
+							<h5 class="mb-0"># <?= $x++ ?>. <?= $dt->template_name ?></h5>
 						</div>
 						<div class="card-body">
 							<p class="my-3" id="template_image_<?= $dt->id ?>">

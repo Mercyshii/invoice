@@ -34,8 +34,6 @@ $paying_balance = $order->sub_total - $total_payments;
             <div class="tm_invoice_left">
               <div class="tm_logo">
                 <img src="<?= base_url('assets/images/company/' . $org->logo) ?>" alt="Logo" style="max-width: 200px !important;">
-                <br />
-                <strong><?= $org->org_name ?></strong>
               </div>
             </div>
             <div class="tm_invoice_right">
