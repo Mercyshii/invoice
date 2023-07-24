@@ -177,7 +177,7 @@ $CI = &get_instance();
 								</div>
 								<div class="col-md-12">
 									<br />
-									<button type="button" onclick="payment_window()" class="btn btn-dark float-end" style="margin-right: 10px;"><i class="las la-money-bill"></i> Proceed </button>
+									<button type="button" onclick="payment_window()" class="btn btn-primary float-end" style="margin-right: 10px;"><i class="las la-money-bill"></i> Proceed </button>
 								</div>
 							</div>
 
