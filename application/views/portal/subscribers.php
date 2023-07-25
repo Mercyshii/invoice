@@ -1,7 +1,7 @@
 <?php
 $CI = &get_instance();
 
-$revenue = $this->db->select_sum('amount')->from('subscriptions')->where('paid', 1)->get()->row();
+$revenue = $this->db->select_sum('amount')->from('subscriptions')->where('paid', 1)->get()->row('amount');
 $orgs_count = $this->db->get('orgs')->num_rows();
 $users_count = $this->db->get('entitys')->num_rows();
 $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows();
