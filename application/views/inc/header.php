@@ -532,6 +532,20 @@ $CI = &get_instance();
                         </ul>
                     </li>
 
+                    <?php if ($_SESSION['orgid'] <= 2) : ?>
+                        <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
+                                <div class="menu-icon">
+                                    <span class="fa-solid fa-cog fa-rg" fill="none"></span>
+                                </div>
+                                <span class="nav-text"><u>ADMINISTRATION</u></span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <!-- <li><a href="<?= site_url('settings/invoice_templates') ?>">Roles</a></li> -->
+                                <li><a href="<?= site_url('portal/admin/subscribers') ?>">Subscribers</a></li>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
+
                     <li>
                         <a href="<?= site_url('sys/logout') ?>" class="text-warning" aria-expanded="false">
                             <div class="menu-icon">

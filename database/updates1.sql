@@ -214,6 +214,9 @@ VALUES(
 ALTER TABLE
     `orgs` ADD `default_invoice_template` INT NOT NULL DEFAULT 1 AFTER `item_image`;
 
-
-
+-- 25.07.2023
+ALTER TABLE `roles` ADD PRIMARY KEY(`role_id`); 
+ALTER TABLE `roles` CHANGE `role_id` `role_id` INT NOT NULL AUTO_INCREMENT; 
+ALTER TABLE `roles` ADD `org_id` INT NOT NULL DEFAULT '1' AFTER `role_id`; 
+DELETE FROM `roles` WHERE role_id > 1;
 
