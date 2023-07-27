@@ -12,6 +12,12 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $order->order_id)->get('order_payments')->row('payment_amount');
 $paying_balance = $order->sub_total - $total_payments;
+
+$logo = base_url('assets/images/company/' . $org->logo);
+if (isset($page_type)) {
+  if ($page_type == 'email') $logo = 'assets/images/company/' . $org->logo;
+}
+
 ?>
 
 <head>
@@ -39,7 +45,7 @@ $paying_balance = $order->sub_total - $total_payments;
         <div class="tm_invoice_in">
           <div class="tm_invoice_head tm_align_center tm_mb20">
             <div class="tm_invoice_left">
-              <div class="tm_logo"><img src="<?= base_url('assets/images/company/' . $org->logo) ?>" style="max-width: 200px !important;" alt="Logo"></div>
+              <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo"></div>
             </div>
             <div class="tm_invoice_right tm_text_right">
               <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= $order->transaction_type_name ?></div>
@@ -199,6 +205,9 @@ $paying_balance = $order->sub_total - $total_payments;
           <?php
           }
           ?>
+          <div class="tm_text_center">
+            <small><i>System generated at <?= date("d.m.Y H:i:s") ?></i></small>
+          </div>
           <!-- .tm_note -->
         </div>
       </div>

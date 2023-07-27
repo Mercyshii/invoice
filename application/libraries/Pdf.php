@@ -14,10 +14,13 @@ class Pdf
         $dompdf->set_paper($paper, $orientation);
         $dompdf->render();
         ob_end_clean();
-        if($download)
+        if($download) {
             $dompdf->stream($filename.'.pdf', array('Attachment' => 1));
-        else
-            $dompdf->stream($filename.'.pdf', array('Attachment' => 0));
+        } else {
+            // $dompdf->stream($filename.'.pdf', array('Attachment' => 0));
+            $output = $dompdf->output();
+            file_put_contents('assets/emails/'.$filename.'.pdf', $output); // this will save the file in the background
+        }
     }
 }
 
@@ -40,3 +43,4 @@ class Pdf
 //             $dompdf->stream($filename.'.pdf', array('Attachment' => 0));
 //     }
 // }
+

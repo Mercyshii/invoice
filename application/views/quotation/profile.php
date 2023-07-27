@@ -133,8 +133,9 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 								</table>
 							</div>
 							<div class="col-lg-12">
-								<button class="btn btn-info float-end" onclick="window.open('<?= site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>','Quote','width=1200px')">Print Quote <i class="fa fa-print"></i></button>
-								<a href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit Quote <i class="fa fa-edit"></i></a>
+								<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
+								<button class="btn btn-info btn-sm float-end" onclick="window.open('<?= site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>','Quote','width=1200px')">Print Quote <i class="fa fa-print"></i></button>
+								<a href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Quote <i class="fa fa-edit"></i></a>
 							</div>
 						</div>
 					</div>
@@ -146,4 +147,62 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 </div>
 
 <!--**********************************
-            Content body end
+            Content body end **************** -->
+
+<div class="modal fade" id="email">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Compose email</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+				</button>
+			</div>
+			<div class="modal-body">
+				<form class="form" action="<?= site_url('quotation/send_email/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" method="post">
+					<div class="row">
+						<div class="col-md-12">
+							<p class="text-info"><i class="las la-info-circle"></i> Compose your email below then click send. The quote will be automatically attached and sent with this email.</p>
+						</div>
+						<div class="col-md-6">
+							<label>From <i class="text-danger">*</i></label>
+							<input type="text" class="form-control" required placeholder="e.g <?= $org->email ?>" value="<?= $org->email ?>" name="from">
+						</div>
+						<div class="col-md-6">
+							<label>To <i class="text-danger">*</i></label>
+							<input type="text" class="form-control" required placeholder="e.g <?= $quote_header->company_email ?>" value="<?= $quote_header->company_email ?>" name="to">
+						</div>
+						<div class="col-md-12">
+							<label>Subject <i class="text-danger">*</i> <small><i>Update the email subject appropriately</i></small></label>
+							<input type="text" maxlength="150" required class="form-control" placeholder="Enter the email subject" name="subject" value="Quote <?= $quote_header->bill_no ?> due on <?= date('d.m.Y', strtotime($quote_header->due_date)) ?>">
+						</div>
+						<div class="col-md-12 pt-3">
+							<label>Email body <i class="text-danger">*</i> <small><i>Edit the email template below appropriately before sending the email.</i></small></label>
+							<textarea class="form-control" id="ckeditor" name="body" placeholder="Write something here...">
+								Hi <?= $quote_header->contact_person_name ?>,<br/>
+								I hope you're well. Please see attached quote number <b><?= $quote_header->bill_no ?></b> for products/services requested, due on <?= date('d M Y', strtotime($quote_header->due_date)) ?>. 
+								Don't hesitate to reach out if you have any questions.<br/>
+
+								Kind regards,<br/>
+								<?= $_SESSION['firstname'] ?>
+							</textarea>
+						</div>
+
+						<div class="col-md-12">
+							<br />
+							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+							<button type="submit" id="send" class="btn btn-primary float-end">Send <i class="fa-solid fa-send"></i></button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<script>
+	$("#send").click(function() {
+		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+		$("#send").attr("disabled", true);
+	});
+</script>

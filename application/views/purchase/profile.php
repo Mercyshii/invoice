@@ -167,11 +167,12 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								</table>
 							</div>
 							<div class="col-lg-12">
-								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('purchase/thermal_print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
-								<button class="btn btn-dark float-end" onclick="window.open('<?= site_url('purchase/print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
-								<a href="<?= site_url('purchase/edit/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" class="btn btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
+								<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
+								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('purchase/thermal_print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
+								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('purchase/print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
+								<a href="<?= site_url('purchase/edit/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
 								<?php if ($purchase_header->sub_total > $total_payments) : ?>
-									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark float-end" style="margin-right: 10px;">Make Payment <i class="las la-hand-holding-usd"></i></a>
+									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark btn-sm float-end" style="margin-right: 10px;">Make Payment <i class="las la-hand-holding-usd"></i></a>
 									<?php endif; ?>
 							</div>
 						</div>
@@ -200,7 +201,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 					<form class="form" action="<?= site_url('purchase/add_payment/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" method="post">
 						<div class="row">
 							<div class="col-md-6">
-								<label>Payment mode <i class="text-danger">*</i> <a href="<?=site_url('settings/payment_modes')?>" class="badge badge-sm badge-dark">Add New <i class="fa fa-plus"></i></a></label>
+								<label>Payment mode <i class="text-danger">*</i> <a href="<?= site_url('settings/payment_modes') ?>" class="badge badge-sm badge-dark">Add New <i class="fa fa-plus"></i></a></label>
 								<select class="form-control" name="payment_mode" required>
 									<option value="">~Select payment mode~</option>
 									<?php
@@ -221,8 +222,8 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								<input type="text" maxlength="30" minlength="2" class="form-control" placeholder="enter N/A if not available" name="reference">
 							</div>
 							<div class="col-md-6">
-								<label>Payment date  <i class="text-danger">*</i></label>
-								<input type="date" class="form-control" placeholder="enter date" name="payment_date" value="<?=date('Y-m-d')?>" required>
+								<label>Payment date <i class="text-danger">*</i></label>
+								<input type="date" class="form-control" placeholder="enter date" name="payment_date" value="<?= date('Y-m-d') ?>" required>
 							</div>
 							<div class="col-md-6">
 								<label>Due date <small><i>(especially cheques)</i></small></label>
@@ -264,8 +265,62 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 	</div>
 </div>
 
+<div class="modal fade" id="email">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Compose email</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+				</button>
+			</div>
+			<div class="modal-body">
+				<form class="form" action="<?= site_url('purchase/send_email/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" method="post">
+					<div class="row">
+						<div class="col-md-12">
+							<p class="text-info"><i class="las la-info-circle"></i> Compose your email below then click send. The PO will be automatically attached and sent with this email.</p>
+						</div>
+						<div class="col-md-6">
+							<label>From <i class="text-danger">*</i></label>
+							<input type="text" class="form-control" required placeholder="e.g <?= $org->email ?>" value="<?= $org->email ?>" name="from">
+						</div>
+						<div class="col-md-6">
+							<label>To <i class="text-danger">*</i></label>
+							<input type="text" class="form-control" required placeholder="e.g <?= $purchase_header->company_email ?>" value="<?= $purchase_header->company_email ?>" name="to">
+						</div>
+						<div class="col-md-12">
+							<label>Subject <i class="text-danger">*</i> <small><i>Update the email subject appropriately</i></small></label>
+							<input type="text" maxlength="150" required class="form-control" placeholder="Enter the email subject" name="subject" value="PO <?= $purchase_header->bill_no ?> due on <?= date('d.m.Y', strtotime($purchase_header->due_date)) ?>">
+						</div>
+						<div class="col-md-12 pt-3">
+							<label>Email body <i class="text-danger">*</i> <small><i>Edit the email template below appropriately before sending the email.</i></small></label>
+							<textarea class="form-control" id="ckeditor" name="body" placeholder="Write something here...">
+								Hi <?= $purchase_header->contact_person_name ?>,<br/>
+								I hope you're well. Please see attached PO number <b><?= $purchase_header->bill_no ?></b> for products/services requested, due on <?= date('d M Y', strtotime($purchase_header->due_date)) ?>. 
+								Don't hesitate to reach out if you have any questions.<br/>
+
+								Kind regards,<br/>
+								<?= $_SESSION['firstname'] ?>
+							</textarea>
+						</div>
+
+						<div class="col-md-12">
+							<br />
+							<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+							<button type="submit" id="send" class="btn btn-primary float-end">Send <i class="fa-solid fa-send"></i></button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
 
 <script>
+	$("#send").click(function() {
+		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+		$("#send").attr("disabled", true);
+	});
 	function get_payment(ex) {
 		$.ajax({
 			url: '<?php echo site_url('purchase/get_payment'); ?>',

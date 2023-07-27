@@ -25,6 +25,7 @@ class Quotation extends MY_Controller {
             
             $this->data['active_user'] = $this->Majorselects->get_user();
         }
+        $this->load->library('pdf');
     }
     
     public function new () {
@@ -155,6 +156,59 @@ class Quotation extends MY_Controller {
         else
             $this->load->view('quotation/print', $this->data);
     }
+
+     public function send_email ($code) {
+
+        $id = $this->decryptStringArray($code, 2);
+        $order_id = $id;
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+
+        $order = $this->quote->this_quote($order_id);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['quote_header'] = $this->data['order'] = $order;
+        $this->data['items'] = $this->quote->quote_items($order_id);
+        $this->data['page'] = 'QUOTE';
+        $this->data['page_type'] = 'email';
+
+        if(isset($_POST)) {
+            $subject = $_POST['subject'];
+            $body = $_POST['body'];
+            $to = $_POST['to'];
+            $from = $_POST['from'];
+
+            if($this->data['org']->default_invoice_template == 1)
+                $html = $this->load->view('quotation/print', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 2)
+                $html = $this->load->view('reports/template_one', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 3)
+                $html = $this->load->view('reports/template_two', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 4)
+                $html = $this->load->view('reports/template_three', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 5)
+                $html = $this->load->view('reports/template_four', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 6)
+                $html = $this->load->view('reports/template_five', $this->data, true);
+            else
+                $html = $this->load->view('quotation/print', $this->data, true);
+
+            $this->pdf->createPDF($html, $order->bill_no, false);
+    
+            $attachment = 'assets/emails/' . $order->bill_no . '.pdf';
+            if($this->Mailing->send_email2($to, $from, $subject, $body, $attachment)) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Email sent successfully!</div>');
+                redirect(site_url('quotation/profile/' . $code));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later!</div>');
+                redirect(site_url('quotation/profile/' . $code));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited!</div>');
+            redirect(site_url('quotation/profile/' . $code));
+        }
+
+    }
+
 
     public function edit ($code) {
         #user profile

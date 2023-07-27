@@ -12,6 +12,12 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $order->order_id)->get('order_payments')->row('payment_amount');
 $paying_balance = $order->sub_total - $total_payments;
+
+$logo = base_url('assets/images/company/' . $org->logo);
+if (isset($page_type)) {
+  if ($page_type == 'email') $logo = 'assets/images/company/' . $org->logo;
+}
+
 ?>
 
 <head>
@@ -33,7 +39,7 @@ $paying_balance = $order->sub_total - $total_payments;
           <div class="tm_invoice_head tm_mb20 tm_m0_md">
             <div class="tm_invoice_left">
               <div class="tm_logo">
-                <img src="<?= base_url('assets/images/company/' . $org->logo) ?>" alt="Logo" style="max-width: 200px !important;">
+                <img src="<?= $logo ?>" alt="Logo" style="max-width: 200px !important;">
               </div>
             </div>
             <div class="tm_invoice_right">
@@ -230,7 +236,12 @@ $paying_balance = $order->sub_total - $total_payments;
               ?>
             </div>
             <div class="tm_bottom_invoice_right tm_mobile_hide">
-              <div class="tm_logo"><img src="<?= base_url() ?>assets/invoice_templates/img/invoice_sasa_logo.png" style="max-width: 200px !important;" alt="Logo"></div>
+              <div class="tm_logo">
+                <img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo">
+              </div>
+              <div style="padding-top: 10px !important;">
+                <small><i>System generated at <?= date("d.m.Y H:i:s") ?></i></small>
+              </div>
             </div>
           </div>
         </div>

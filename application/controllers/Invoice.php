@@ -25,6 +25,8 @@ class Invoice extends MY_Controller {
             
             $this->data['active_user'] = $this->Majorselects->get_user();
         }
+
+        $this->load->library('pdf');
     }
     
     public function new () {
@@ -255,9 +257,7 @@ class Invoice extends MY_Controller {
     }
 
     public function update_invoice($code) {
-
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
-
         if(!$this->license()) {
             $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
             echo json_encode($resp);
@@ -338,7 +338,6 @@ class Invoice extends MY_Controller {
 
         echo json_encode($resp);
     }
-
     public function delete () {
         if(!$this->license()) {
             $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
@@ -404,7 +403,6 @@ class Invoice extends MY_Controller {
             redirect(site_url('invoice/profile/' . $code));
         }
     }
-
     public function delete_payment () {
         if(!$this->license()) {
             $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
@@ -544,9 +542,60 @@ class Invoice extends MY_Controller {
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited!</div>');
             redirect(site_url('invoice/profile/' . $this->encryptStringArray($payment->order_id)));
-        }
-        
+        }        
     }
     // PAYMENTS END
+
+    public function send_email ($code) {
+
+        $id = $this->decryptStringArray($code, 2);
+        $order_id = $id;
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+
+        $order = $this->invoice->this_invoice($order_id);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['invoice_header'] = $this->data['order'] = $order;
+        $this->data['items'] = $this->invoice->invoice_items($order_id);
+        $this->data['page'] = 'INVOICE';
+        $this->data['page_type'] = 'email';
+
+        if(isset($_POST)) {
+            $subject = $_POST['subject'];
+            $body = $_POST['body'];
+            $to = $_POST['to'];
+            $from = $_POST['from'];
+
+            if($this->data['org']->default_invoice_template == 1)
+                $html = $this->load->view('invoice/print', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 2)
+                $html = $this->load->view('reports/template_one', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 3)
+                $html = $this->load->view('reports/template_two', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 4)
+                $html = $this->load->view('reports/template_three', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 5)
+                $html = $this->load->view('reports/template_four', $this->data, true);
+            elseif($this->data['org']->default_invoice_template == 6)
+                $html = $this->load->view('reports/template_five', $this->data, true);
+            else
+                $html = $this->load->view('invoice/print', $this->data, true);
+
+            $this->pdf->createPDF($html, $order->bill_no, false);
+    
+            $attachment = 'assets/emails/' . $order->bill_no . '.pdf';
+            if($this->Mailing->send_email2($to, $from, $subject, $body, $attachment)) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Email sent successfully!</div>');
+                redirect(site_url('invoice/profile/' . $code));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later!</div>');
+                redirect(site_url('invoice/profile/' . $code));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited!</div>');
+            redirect(site_url('invoice/profile/' . $code));
+        }
+
+    }
 
 }
