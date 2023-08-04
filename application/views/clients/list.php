@@ -23,7 +23,7 @@ $CI = &get_instance();
 				<div class="card">
 					<div class="card-header border-0">
 						<h4 class="heading mb-0"><?= $page ?></h4>
-						<button type="button" data-bs-toggle="modal" data-bs-target="#addClient" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i> Add new</button>
+						<button type="button" data-bs-toggle="modal" data-bs-target="#addClient" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-plus me-2"></i> Add new</button>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
@@ -105,8 +105,8 @@ $CI = &get_instance();
 																		<input type="email" maxlength="50" minlength="3" class="form-control" placeholder="enter email address" name="company_email" value="<?= $dt->company_email ?>">
 																	</div>
 																	<div class="col-md-3">
-																		<label>Zip Code <i class="text-danger">*</i></label>
-																		<input type="text" maxlength="10" minlength="3" required class="form-control" placeholder="enter zip code" name="zip_code" value="<?= $dt->zip_code ?>">
+																		<label>Zip Code </label>
+																		<input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter zip code" name="zip_code" value="<?= $dt->zip_code ?>">
 																	</div>
 																	<div class="col-md-3">
 																		<label>City </label>
@@ -200,8 +200,8 @@ $CI = &get_instance();
 							<input type="email" maxlength="50" minlength="3" class="form-control" placeholder="enter email address" name="company_email">
 						</div>
 						<div class="col-md-3">
-							<label>Zip Code <i class="text-danger">*</i></label>
-							<input type="text" maxlength="10" minlength="3" required class="form-control" placeholder="enter zip code" name="zip_code">
+							<label>Zip Code </label>
+							<input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter zip code" name="zip_code">
 						</div>
 						<div class="col-md-3">
 							<label>City </label>

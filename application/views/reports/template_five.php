@@ -29,6 +29,28 @@ if (isset($page_type)) {
   <!-- Site Title -->
   <title> <?= $page ?> </title>
   <link rel="stylesheet" href="<?= base_url() ?>assets/invoice_templates/css/style.css">
+
+  <style>
+    @media print {
+      .tm_gray_bg {
+        color: <?= $org->text_color ?> !important;
+        box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+        border: none !important;
+      }
+    }
+
+    .tm_gray_bg {
+      color: <?= $org->text_color ?> !important;
+      box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+      border: none !important;
+    }
+
+    hr, .tm_round_border {
+      border: 1px solid <?= $org->invoice_template_color ?> !important;
+    }
+    
+  </style>
+
 </head>
 
 <body>
@@ -53,7 +75,7 @@ if (isset($page_type)) {
                 <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
                 <p class="tm_m0">
                   <?= $order->company_name ?><br>
-                  Attn: <?= $order->contact_person_name ?> <br />
+                  <b>Attn:</b> <?= $order->contact_person_name ?> <br />
                   <?= $order->address ?>, <?= $order->city ?> <br>
                   <?= $order->company_email ?> <br>
                   <?= $order->company_phone ?>
@@ -138,7 +160,7 @@ if (isset($page_type)) {
                         $total_payments += $pay->payment_amount;
                         $xy++;
                         if ($xy == 1) {
-                          echo '<tr><th  class="tm_border_top_0 tm_f18 tm_gray_bg tm_radius_6_0_0_6" colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
+                          echo '<tr><th  class="tm_border_top_0 tm_f18 tm_radius_6_0_0_6" colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
                         }
                       ?>
                         <tr>
@@ -172,6 +194,15 @@ if (isset($page_type)) {
                 <hr class="tm_mb15">
                 <p class="tm_mb2"><b class="tm_primary_color">Terms & Conditions</b></p>
                 <p class="tm_m0"><?= $org->purchase_disclaimer ?> </p>
+              </div>
+            <?php
+            }
+            if ($order->transaction_type_id == 1) {
+              // receipt
+            ?>
+              <div class="tm_text_center">
+                <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
+                <p class="tm_m0"><?= $org->receipt_disclaimer ?> </p>
               </div>
             <?php
             }

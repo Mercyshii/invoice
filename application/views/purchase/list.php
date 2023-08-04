@@ -36,7 +36,7 @@ $CI = &get_instance();
 											<th>Ref#</th>
 											<th>Supplier</th>
 											<th>Contact</th>
-											<th>Quote date</th>
+											<th>PO date</th>
 											<th>Due date</th>
 											<th>Status</th>
 											<th>Tax</th>

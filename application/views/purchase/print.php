@@ -67,13 +67,13 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			<div class="container-fluid" style="padding: 10px 25px 10px 10px !important">
 				<div class="row">
 					<div class="card" style="border: none">
-						<div class="card-header" style="padding: 10px !important; border-bottom: 2px solid #cec9c9;">
+						<div class="card-header" style="padding: 10px !important; border-bottom: 3px solid <?=$org->invoice_template_color?>;">
 							<img src="<?= base_url('assets/images/company/' . $org->logo) ?>" style="max-height: 35px;" />
 							<strong><?= date('d-m-Y', strtotime($purchase_header->order_date)) ?></strong>
 							<span class="float-end"><strong>Status:</strong> <?= $purchase_header->status_name ?></span>
 						</div>
 						<div class="card-body">
-							<div class="row mb-4" style="border-bottom: 1px solid #cec9c98a">
+							<div class="row mb-4" style="border-bottom: 1px solid <?=$org->invoice_template_color?>">
 								<div class="mt-1 col-xl-4 col-lg-4 col-md-4 col-sm-12">
 									<h6>From:</h6>
 									<div> <strong><?= $org->org_name ?></strong> </div>
@@ -190,7 +190,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								<div class="col-md-12">
 									<p style="font-size: xx-small; font-weight:200"><?= $org->purchase_disclaimer ?></p>
 								</div>
-								<div class="col-md-12 mt-1" style="border-top: 2px solid #cec9c9;">
+								<div class="col-md-12 mt-1" style="border-top: 3px solid <?=$org->invoice_template_color?>;">
 									<p style="font-size: small; text-align:center">Thank you for your business!</p>
 								</div>
 							</div>

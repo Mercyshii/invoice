@@ -29,6 +29,28 @@ if (isset($page_type)) {
   <!-- Site Title -->
   <title> <?= $page ?> </title>
   <link rel="stylesheet" href="<?= base_url() ?>assets/invoice_templates/css/style.css">
+
+  <style>
+    @media print {
+      .tm_gray_bg {
+        box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+        color: <?= $org->text_color ?> !important;
+      }
+
+      .tm_primary_color {
+        color: <?= $org->text_color ?> !important;
+      }
+    }
+
+    .tm_gray_bg {
+      background-color: <?= $org->invoice_template_color ?> !important;
+      color: <?= $org->text_color ?> !important;
+    }
+    .tm_primary_color {
+        color: <?= $org->text_color ?> !important;
+      }
+  </style>
+
 </head>
 
 <body>
@@ -64,7 +86,7 @@ if (isset($page_type)) {
               <p class="tm_mb2"><b>Bill To:</b></p>
               <p>
                 <b class="tm_f16 tm_primary_color"><?= $order->company_name ?></b> <br>
-                Attn: <?= $order->contact_person_name ?> <br>
+                <b>Attn:</b> <?= $order->contact_person_name ?> <br>
                 <?= $order->address ?>, <?= $order->city ?><br>
                 <?= $order->company_email ?> <br>
                 <?= $order->company_phone ?>
@@ -72,7 +94,7 @@ if (isset($page_type)) {
             </div>
             <div class="tm_invoice_info_right">
               <div class="tm_ternary_color tm_f50 tm_text_uppercase tm_text_center tm_invoice_title tm_mb15 tm_mobile_hide"><?= $order->transaction_type_name ?></div>
-              <div class="tm_grid_row tm_col_3 tm_invoice_info_in tm_gray_bg tm_round_border">
+              <div class="tm_grid_row tm_col_3 tm_invoice_info_in tm_gray_bg tm_round_border" style="border: none !important;">
                 <div>
                   <span>Bill Date:</span> <br>
                   <b class="tm_primary_color"><?= date('d M Y', strtotime($order->order_date)) ?></b>
@@ -142,8 +164,8 @@ if (isset($page_type)) {
                       <td class="tm_width_3 tm_text_right tm_border_none tm_pt0 tm_primary_color">-<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->tax_amount, 2) ?></td>
                     </tr>
                     <tr>
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_white_color tm_accent_bg tm_radius_6_0_0_6">TOTAL </td>
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right tm_white_color tm_accent_bg tm_radius_0_6_6_0"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
+                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_white_color tm_accent_bg tm_radius_6_0_0_6">TOTAL </td>
+                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right tm_white_color tm_accent_bg tm_radius_0_6_6_0"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
                     </tr>
 
                     <?php
@@ -186,6 +208,15 @@ if (isset($page_type)) {
             <div class="tm_text_center">
               <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions</b></p>
               <p class="tm_m0"><?= $org->purchase_disclaimer ?> </p>
+            </div>
+          <?php
+          }
+          if ($order->transaction_type_id == 1) {
+            // receipt
+          ?>
+            <div class="tm_text_center">
+              <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
+              <p class="tm_m0"><?= $org->receipt_disclaimer ?> </p>
             </div>
           <?php
           }

@@ -56,6 +56,19 @@ class Settings extends MY_Controller {
 
         echo json_encode($resp);
     }
+
+    public function set_template_color() {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited!');
+        if(isset($_POST['code'])) {
+            if($this->db->update('orgs', array('invoice_template_color' => $_POST['code'], 'text_color' => $_POST['code2']), array('org_id' => $_SESSION['orgid']))) {
+                $resp = array('resp' => 1, 'message' => 'Default template COLORS set.');
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Default template COLORS successfully set.</div>');
+            } else {
+                $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+            }
+        }
+        echo json_encode($resp);
+    }
     // INVOICE TEMPLATES END
 
     // CATEGORIES START

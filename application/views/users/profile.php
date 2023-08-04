@@ -204,6 +204,11 @@
 															<textarea type="text" maxlength="100" class="form-control" name="mpesa_details" placeholder="Paybill: 123465, Account: 1562277"><?= $company->mpesa_details ?></textarea>
 														</div>
 														<div class="col-sm-12 m-b30">
+															<label class="form-label">Receipt Disclaimer <small><i>(Appears at the receipt's footer) Max. 500 characters</i></small></label>
+															<textarea type="text" maxlength="500" class="form-control" name="receipt_disclaimer" placeholder="Leave blank of not applicable"><?= $company->receipt_disclaimer ?></textarea>
+														</div>
+
+														<div class="col-sm-12 m-b30">
 															<label class="form-label">Invoice Disclaimer <small><i>(Appears at the invoice's footer) Max. 500 characters</i></small></label>
 															<textarea type="text" maxlength="500" class="form-control" name="invoice_disclaimer" placeholder="Leave blank of not applicable"><?= $company->invoice_disclaimer ?></textarea>
 														</div>

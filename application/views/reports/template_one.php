@@ -31,9 +31,15 @@ if (isset($page_type)) {
   <link rel="stylesheet" href="<?= base_url() ?>assets/invoice_templates/css/style.css">
   <style>
     @media print {
-      .no-print {
-        display: none !important;
+      .tm_gray_bg {
+        box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+        color: <?=$org->text_color?> !important;
       }
+    }
+
+    .tm_gray_bg {
+      background-color: <?= $org->invoice_template_color ?> !important;
+      color: <?=$org->text_color?> !important;
     }
   </style>
 </head>
@@ -54,7 +60,7 @@ if (isset($page_type)) {
           <div class="tm_invoice_info tm_mb20">
             <div class="tm_invoice_seperator tm_gray_bg"></div>
             <div class="tm_invoice_info_list">
-              <p class="tm_invoice_number tm_m0">Invoice No: <b class="tm_primary_color">#<?= $order->bill_no ?></b></p>
+              <p class="tm_invoice_number tm_m0">Bill No: <b class="tm_primary_color">#<?= $order->bill_no ?></b></p>
               <p class="tm_invoice_date tm_m0">Date: <b class="tm_primary_color"><?= date('d-m-Y', strtotime($order->order_date)) ?></b></p>
               <p class="tm_invoice_date tm_m0">Due: <b class="tm_primary_color"><?= date('d-m-Y', strtotime($order->due_date)) ?></b></p>
             </div>
@@ -63,21 +69,21 @@ if (isset($page_type)) {
             <div class="tm_invoice_left">
               <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
               <p>
-                <b class="tm_f16 tm_primary_color"><?= $org->org_name ?></b> <br>
-                <?= $org->address ?>, <?= $country ?> <br>
-                <?= $org->email ?><br>
-                <?= $org->phone ?> <br>
-                <b>Tax ID:</b> <?= $org->vat_no ?>
+                <b><?= $order->company_name ?></b><br>
+                <b>Attn:</b> <?= $order->contact_person_name ?> <br>
+                <?= $order->address ?>, <?= $order->city ?><br>
+                <?= $order->company_email ?><br>
+                <?= $order->company_phone ?> <br>
               </p>
             </div>
             <div class="tm_invoice_right tm_text_right">
               <p class="tm_mb2"><b class="tm_primary_color">Pay To:</b></p>
               <p>
-                <b><?= $order->company_name ?></b><br>
-                Attn: <?= $order->contact_person_name ?> <br>
-                <?= $order->address ?>, <?= $order->city ?><br>
-                <?= $order->company_email ?><br>
-                <?= $order->company_phone ?> <br>
+                <b class="tm_f16 tm_primary_color"><?= $org->org_name ?></b> <br>
+                <?= $org->address ?>, <?= $country ?> <br>
+                <?= $org->email ?><br>
+                <?= $org->phone ?> <br>
+                <b>Tax ID:</b> <?= $org->vat_no ?>
               </p>
             </div>
           </div>
@@ -126,20 +132,20 @@ if (isset($page_type)) {
                 <table>
                   <tbody>
                     <tr class="tm_gray_bg tm_border_top tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_primary_color tm_border_none tm_bold">Subtoal</td>
-                      <td class="tm_width_3 tm_primary_color tm_text_right tm_border_none tm_bold"><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal, 2) ?></td>
+                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_bold">Subtoal</td>
+                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_text_right tm_border_none tm_bold"><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal, 2) ?></td>
                     </tr>
                     <tr class="tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_primary_color tm_border_none tm_pt0">Discount (<?= ($order->discount_type == 'flat') ? 'flat' : $order->discount_field . '%' ?>)</td>
-                      <td class="tm_width_3 tm_text_right tm_border_none tm_pt0 tm_danger_color">-<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->discount_amount, 2) ?></td>
+                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_pt0">Discount (<?= ($order->discount_type == 'flat') ? 'flat' : $order->discount_field . '%' ?>)</td>
+                      <td class="tm_width_3 tm_gray_bg tm_text_right tm_border_none tm_pt0 tm_danger_color">-<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->discount_amount, 2) ?></td>
                     </tr>
                     <tr class="tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_primary_color tm_border_none tm_pt0">Tax</td>
-                      <td class="tm_width_3 tm_primary_color tm_text_right tm_border_none tm_pt0">+<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->tax_amount, 2) ?></td>
+                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_pt0">Tax</td>
+                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_text_right tm_border_none tm_pt0">+<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->tax_amount, 2) ?></td>
                     </tr>
                     <tr class="tm_border_top tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color">Grand Total </td>
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
+                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_primary_color">Grand Total </td>
+                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
                     </tr>
 
                     <?php
@@ -148,24 +154,24 @@ if (isset($page_type)) {
                       $total_payments += $pay->payment_amount;
                       $xy++;
                       if ($xy == 1) {
-                        echo '<tr class="tm_border_top tm_gray_bg tm_border_left tm_border_right">
+                        echo '<tr class="tm_border_top tm_border_left tm_border_right">
                                 <th class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color" colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th>
                               </tr>';
                       }
                     ?>
                       <tr class="tm_border_top tm_border_left tm_border_right">
-                        <td class="tm_width_3 tm_border_top_0 tm_f16 tm_primary_color">
+                        <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_f16 tm_primary_color">
                           <?= $pay->payment_mode_name ?> - <?= $pay->reference ?>
                           <br />
                           <small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
                         </td>
-                        <td class="tm_width_3 tm_border_top_0 tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></td>
+                        <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></td>
                       </tr>
                     <?php
                     }
                     ?>
 
-                    <tr class="tm_border_top tm_gray_bg tm_border_left tm_border_right">
+                    <tr class="tm_border_top tm_border_left tm_border_right">
                       <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color">Balance </td>
                       <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($paying_balance, 2) ?></td>
                     </tr>
@@ -183,6 +189,15 @@ if (isset($page_type)) {
             <div class="tm_text_center">
               <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
               <p class="tm_m0"><?= $org->purchase_disclaimer ?> </p>
+            </div>
+          <?php
+          }
+          if ($order->transaction_type_id == 1) {
+            // receipt
+          ?>
+            <div class="tm_text_center">
+              <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
+              <p class="tm_m0"><?= $org->receipt_disclaimer ?> </p>
             </div>
           <?php
           }

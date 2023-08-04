@@ -17,7 +17,6 @@ $logo = base_url('assets/images/company/' . $org->logo);
 if (isset($page_type)) {
   if ($page_type == 'email') $logo = 'assets/images/company/' . $org->logo;
 }
-
 ?>
 
 <head>
@@ -29,6 +28,38 @@ if (isset($page_type)) {
   <!-- Site Title -->
   <title><?= $page ?></title>
   <link rel="stylesheet" href="<?= base_url() ?>assets/invoice_templates/css/style.css">
+
+  <style>
+    @media print {
+      .tm_accent_bg_10 {
+        color: <?= $org->text_color ?> !important;
+        box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+        border: none !important;
+      }
+
+      .tm_body_lineheight {
+        color: <?= $org->text_color ?> !important;
+      }
+
+      .tm_accent_border {
+        border-color: <?= $org->invoice_template_color ?> !important;
+      }
+    }
+
+    .tm_accent_bg_10 {
+      color: <?= $org->text_color ?> !important;
+      box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+      border: none !important;
+    }
+
+    .tm_body_lineheight {
+      color: <?= $org->text_color ?> !important;
+    }
+
+    .tm_accent_border, .tm_bottom_invoice {
+      border-color: <?= $org->invoice_template_color ?> !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -98,7 +129,7 @@ if (isset($page_type)) {
                     <tr>
                       <td class="tm_width_6 tm_border_top_0">
                         <b class="tm_primary_color tm_medium">Name: </b><?= $order->company_name ?> <br />
-                        <b class="tm_primary_color tm_medium">Att: </b><?= $order->contact_person_name ?>
+                        <b class="tm_primary_color tm_medium"><b>Attn:</b> </b><?= $order->contact_person_name ?>
                       </td>
                       <td class="tm_width_6 tm_border_top_0 tm_border_left tm_accent_border_20">
                         <b class="tm_primary_color tm_medium">Phone: </b><?= $order->company_phone ?>
@@ -217,6 +248,15 @@ if (isset($page_type)) {
               ?>
                 <p class="tm_primary_color tm_f12 tm_m0 tm_bold">Terms & Conditions:</b></p>
                 <p class="tm_m0 tm_f12"><?= $org->purchase_disclaimer ?> </p>
+              <?php
+              }
+              if ($order->transaction_type_id == 1) {
+                // receipt
+              ?>
+                <div class="tm_text_center">
+                  <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
+                  <p class="tm_m0"><?= $org->receipt_disclaimer ?> </p>
+                </div>
               <?php
               }
               if ($order->transaction_type_id == 10) {

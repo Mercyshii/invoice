@@ -220,3 +220,8 @@ ALTER TABLE `roles` CHANGE `role_id` `role_id` INT NOT NULL AUTO_INCREMENT;
 ALTER TABLE `roles` ADD `org_id` INT NOT NULL DEFAULT '1' AFTER `role_id`; 
 DELETE FROM `roles` WHERE role_id > 1;
 
+-- 04.08.2023
+ALTER TABLE `orgs` ADD `receipt_disclaimer` VARCHAR(500) NULL DEFAULT NULL AFTER `defaults_ready`; 
+ALTER TABLE `orgs` ADD `invoice_template_color` VARCHAR(100) NOT NULL DEFAULT '#f5f6fa' AFTER `default_invoice_template`; 
+ALTER TABLE `orgs` ADD `text_color` VARCHAR(30) NULL DEFAULT '#666' AFTER `invoice_template_color`; 
+

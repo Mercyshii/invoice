@@ -112,6 +112,7 @@ class Users extends MY_Controller {
             'kra_pin' => $_POST['kra_pin'],
             'vat_no' => $_POST['vat_number'],
             'website_url' => $_POST['website_url'],
+            'receipt_disclaimer' => $_POST['receipt_disclaimer'],
             'invoice_disclaimer' => $_POST['invoice_disclaimer'],
             'quote_disclaimer' => $_POST['quote_disclaimer'],
             'purchase_disclaimer' => $_POST['purchase_disclaimer'],

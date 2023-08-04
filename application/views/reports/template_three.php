@@ -29,6 +29,28 @@ if (isset($page_type)) {
   <!-- Site Title -->
   <title><?= $page ?></title>
   <link rel="stylesheet" href="<?= base_url() ?>assets/invoice_templates/css/style.css">
+
+  <style>
+    @media print {
+      .tm_accent_bg_10 {
+        box-shadow: inset 0 0 0 5000px <?= $org->invoice_template_color ?> !important;
+        color: <?= $org->text_color ?> !important;
+      }
+
+      .tm_invoice_number, .tm_invoice_date  {
+        color: <?= $org->text_color ?> !important;
+      }
+    }
+
+    .tm_accent_bg_10{
+      background-color: <?= $org->invoice_template_color ?> !important;
+      color: <?= $org->text_color ?> !important;
+    }
+
+    .tm_invoice_number, .tm_invoice_date, .txtp  {
+        color: <?= $org->text_color ?> !important;
+      }
+  </style>
 </head>
 
 <body>
@@ -59,9 +81,9 @@ if (isset($page_type)) {
               <img src="<?= base_url() ?>assets/invoice_templates/img/arrow_bg.svg" alt="">
             </div>
             <div class="tm_invoice_info_list">
-              <p class="tm_invoice_number tm_m0">Invoice No: <b class="tm_primary_color">#<?= $order->bill_no ?></b></p>
-              <p class="tm_invoice_date tm_m0">Bill Date: <b class="tm_primary_color"><?= date('d.m.Y', strtotime($order->order_date)) ?></b></p>
-              <p class="tm_invoice_date tm_m0">Due Date: <b class="tm_primary_color"><?= date('d.m.Y', strtotime($order->due_date)) ?></b></p>
+              <p class="tm_invoice_number tm_m0">Bill No: <b class="tm_primary_color txtp">#<?= $order->bill_no ?></b></p>
+              <p class="tm_invoice_date tm_m0">Bill Date: <b class="tm_primary_colo txtpr"><?= date('d.m.Y', strtotime($order->order_date)) ?></b></p>
+              <p class="tm_invoice_date tm_m0">Due Date: <b class="tm_primary_color txtp"><?= date('d.m.Y', strtotime($order->due_date)) ?></b></p>
               <div class="tm_invoice_info_list_bg tm_accent_bg_10"></div>
             </div>
           </div>
@@ -70,7 +92,7 @@ if (isset($page_type)) {
               <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
               <p>
                 <?= $order->company_name ?><br>
-                Attn: <?= $order->contact_person_name ?><br>
+                <b>Attn:</b> <?= $order->contact_person_name ?><br>
                 <?= $order->address ?>, <?= $order->city ?><br>
                 <?= $order->company_email ?><br>
                 <?= $order->company_phone ?>
@@ -183,6 +205,15 @@ if (isset($page_type)) {
             <div class="tm_padd_15_20">
               <p class="tm_mb2"><b class="tm_primary_color">Terms & Conditions:</b></p>
               <p class="tm_m0"><?= $org->purchase_disclaimer ?> </p>
+            </div>
+          <?php
+          }
+          if ($order->transaction_type_id == 1) {
+            // receipt
+          ?>
+            <div class="tm_text_center">
+              <p class="tm_mb5"><b class="tm_primary_color">Terms & Conditions:</b></p>
+              <p class="tm_m0"><?= $org->receipt_disclaimer ?> </p>
             </div>
           <?php
           }

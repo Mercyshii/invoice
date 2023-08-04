@@ -188,6 +188,19 @@ $profile_percentage = $this->CI->profile_percentage();
 <script src="<?= base_url() ?>assets/vendor/bootstrap-datetimepicker/js/moment.js"></script>
 <script src="<?= base_url() ?>assets/vendor/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
 
+<?php if ($page == 'Invoice Templates') : ?>
+  <!-- asColorPicker -->
+  <script src="<?= base_url() ?>assets/vendor/jquery-asColor/jquery-asColor.min.js"></script>
+  <script src="<?= base_url() ?>assets/vendor/jquery-asGradient/jquery-asGradient.min.js"></script>
+  <script src="<?= base_url() ?>assets/vendor/jquery-asColorPicker/js/jquery-asColorPicker.min.js"></script>
+  <!-- Material color picker -->
+  <script src="<?= base_url() ?>assets/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+  <!-- Clockpicker init -->
+  <script src="<?= base_url() ?>assets/js/plugins-init/clock-picker-init.js"></script>
+  <!-- asColorPicker init -->
+  <script src="<?= base_url() ?>assets/js/plugins-init/jquery-asColorPicker.init.js"></script>
+<?php endif; ?>
+
 <script src="<?= base_url() ?>assets/vendor/sweetalert2/dist/sweetalert2.min.js"></script>
 <script src="<?= base_url() ?>assets/js/plugins-init/sweetalert.init.js"></script>
 

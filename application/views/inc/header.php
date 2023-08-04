@@ -37,13 +37,22 @@ $CI = &get_instance();
     <?php if (isset($table)) : ?>
         <?php if ($table) : ?>
             <!-- DataTables -->
-            <link href="<?= base_url() ?>assets//vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
+            <link href="<?= base_url() ?>assets/vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
             <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
             <link href="<?= base_url() ?>assets/vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
 
             <link rel="stylesheet" href="<?php echo base_url(); ?>assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
             <link rel="stylesheet" href="<?php echo base_url(); ?>assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
         <?php endif; ?>
+    <?php endif; ?>
+
+    <?php if ($page == 'Invoice Templates') : ?>
+        <!-- Clockpicker -->
+        <link href="<?php echo base_url(); ?>assets/vendor/clockpicker/css/bootstrap-clockpicker.min.css" rel="stylesheet">
+        <!-- asColorpicker -->
+        <link href="<?php echo base_url(); ?>assets/vendor/jquery-asColorPicker/css/asColorPicker.min.css" rel="stylesheet">
+        <!-- Material color picker -->
+        <link href="<?php echo base_url(); ?>assets/vendor/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css" rel="stylesheet">
     <?php endif; ?>
 
     <link href="<?= base_url() ?>assets/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
