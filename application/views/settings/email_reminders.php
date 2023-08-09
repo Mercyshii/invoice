@@ -41,6 +41,9 @@ $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 				<?php if ($org->invoice_reminders == 0 && count($reminders) > 0) : ?>
 					<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Good job! We noticed you have created <strong>Email Reminder Template(s)</strong>. You now need to <code>activate</code> sending of email reminders by clicking <span class="badge badge-sm badge-info">Enable Email Reminders <i class="fa fa-external-link"></i></span> button above, for <strong>Invoice Sasa</strong> to send reminders to your clients using the <code>Enabled</code> templates <i class="fa fa-warning"></i><i class="fa fa-warning"></i></div>
 				<?php endif; ?>
+				<?php if ($org->invoice_reminders == 1 && count($reminders) == 0) : ?>
+					<div class="alert alert-info alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> <strong>Email reminders enabled!</strong> You now need to <code>add reminder(s)</code> by clicking <span class="badge badge-sm badge-outline-primary">Add Reminder <i class="fa fa-external-link"></i></span> button above. <strong>Invoice Sasa</strong> will use the added reminders to send email notifications to your clients using the <code>Enabled</code> reminder templates <i class="las la-check-circle"></i></div>
+				<?php endif; ?>
 			</div>
 		</div>
 
