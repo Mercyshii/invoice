@@ -62,6 +62,8 @@ $CI = &get_instance();
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
 
+    <script src="<?= base_url() ?>assets/vendor/ckeditor/ckeditor.js"></script>
+
     <style>
         .fa-rg {
             height: 100%;
@@ -534,6 +536,7 @@ $CI = &get_instance();
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="<?= site_url('settings/invoice_templates') ?>">Invoice templates</a></li>
+                            <li><a href="<?= site_url('settings/email_reminders') ?>">Email reminders</a></li>
                             <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
                             <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
                             <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>

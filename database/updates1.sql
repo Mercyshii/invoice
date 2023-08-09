@@ -225,3 +225,34 @@ ALTER TABLE `orgs` ADD `receipt_disclaimer` VARCHAR(500) NULL DEFAULT NULL AFTER
 ALTER TABLE `orgs` ADD `invoice_template_color` VARCHAR(100) NOT NULL DEFAULT '#f5f6fa' AFTER `default_invoice_template`; 
 ALTER TABLE `orgs` ADD `text_color` VARCHAR(30) NULL DEFAULT '#666' AFTER `invoice_template_color`; 
 
+-- 06.08.2023
+CREATE TABLE `email_reminder_templates`(
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `org_id` INT NOT NULL,
+    `reference` VARCHAR(200) NULL DEFAULT NULL,
+    `active` BOOLEAN NOT NULL DEFAULT TRUE,
+    `number_of_days` ENUM('3','7','14','21','30','45','60','90') NOT NULL,
+    `before_after` ENUM('Before', 'After') NOT NULL,
+    `subject` VARCHAR(200) NOT NULL,
+    `email_body` VARCHAR(1000) NOT NULL,
+    `time_stamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(`id`)
+) ENGINE = InnoDB;
+
+ALTER TABLE `orgs` ADD `invoice_reminders` BOOLEAN NOT NULL DEFAULT FALSE AFTER `defaults_ready`; 
+ALTER TABLE `sys_emailed` ADD PRIMARY KEY(`sys_emailed_id`); 
+ALTER TABLE `sys_emailed` CHANGE `sys_emailed_id` `sys_emailed_id` INT NOT NULL AUTO_INCREMENT; 
+ALTER TABLE `sys_emails` ADD PRIMARY KEY(`sys_email_id`); 
+ALTER TABLE `sys_emails` CHANGE `sys_email_id` `sys_email_id` INT NOT NULL AUTO_INCREMENT; 
+ALTER TABLE `sys_emailed` ADD `invoice_template_id` INT NULL DEFAULT NULL AFTER `sys_email_id`; 
+INSERT INTO `sys_emails` (`sys_email_id`, `org_id`, `email_type`, `active`, `narrative`, `time_stamp`) VALUES (4, '0', 'INVOICE', '1', NULL, CURRENT_TIMESTAMP);
+ALTER TABLE `orders` ADD `checked_today` VARCHAR(50) NOT NULL DEFAULT 'NILL' AFTER `enable_tax_information`; 
+
+-- CRONTABS
+-- */30 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/reminders.php //EVERY 30 MINUTES
+
+-- */2 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/email.php  //EVERY 2 MINUTES
+
+*/30 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/reminders.php
+
+*/2 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/email.php

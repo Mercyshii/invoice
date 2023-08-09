@@ -204,7 +204,13 @@ $profile_percentage = $this->CI->profile_percentage();
 <script src="<?= base_url() ?>assets/vendor/sweetalert2/dist/sweetalert2.min.js"></script>
 <script src="<?= base_url() ?>assets/js/plugins-init/sweetalert.init.js"></script>
 
-<script src="<?= base_url() ?>assets/vendor/ckeditor/ckeditor.js"></script>
+<script>
+  ClassicEditor
+    .create(document.querySelector('.ckeditor'))
+    .catch(error => {
+      console.error(error);
+    });
+</script>
 
 <script src="<?= base_url() ?>assets/js/custom.js"></script>
 <script src="<?= base_url() ?>assets/js/deznav-init.js"></script>

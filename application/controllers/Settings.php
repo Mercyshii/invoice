@@ -698,4 +698,150 @@ class Settings extends MY_Controller {
         redirect(site_url('sys/index'));
     }
     // DEFAULT SETTINGS CREATE END
+
+    // EMAIL REMINDERS START
+    public function email_reminders() {
+        # email reminders
+        $this->data['page'] = 'Email Reminders';
+        $this->data['table'] = true;
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['reminders'] = $this->db->where('org_id', $_SESSION['orgid'])->get('email_reminder_templates')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('settings/email_reminders', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function enable_email_reminders () {
+        if($this->db->update('orgs', array("invoice_reminders" => 1), array('org_id' => $_SESSION['orgid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Success! Email reminders updated.</div>');
+            redirect(site_url('settings/email_reminders'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('settings/email_reminders'));
+        }
+    }
+    public function disable_email_reminders () {
+        if($this->db->update('orgs', array("invoice_reminders" => 0), array('org_id' => $_SESSION['orgid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Success! Email reminders disabled.</div>');
+            redirect(site_url('settings/email_reminders'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('settings/email_reminders'));
+        }
+    }
+
+    public function add_template () {
+        if(isset($_POST)) {
+            $permitted_chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZJSHUDYFSIHUFISDHFUIDHFUIHIHHHCSOIDNCOINIDCO';
+            $reference       =  substr(str_shuffle($permitted_chars), 0, 15);
+
+            $form_data = array(
+                'reference' => $reference,
+                'org_id' => $_SESSION['orgid'],
+                'number_of_days' => $_POST['number_of_days'],
+                'before_after' => $_POST['timing'],
+                'subject' => $_POST['subject'],
+                'email_body' => $_POST['body'],
+                'active' => $_POST['active'],
+            );
+            if($this->db->insert('email_reminder_templates', $form_data)){
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Reminder added successfully.</div>');
+                redirect(site_url('settings/email_reminders'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/email_reminders'));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            redirect(site_url('settings/email_reminders'));
+        }
+    }
+
+    public function activate_template($code) {
+        $id = $this->decryptStringArray($code);
+        $active = $this->db->where('id', $id)->get('email_reminder_templates')->row('active');
+        if($active == 1) {
+            // deactivate
+            if($this->db->update('email_reminder_templates', array('active' => 0), array('id' => $id))) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Reminder Template DISABLED.</div>');
+                redirect(site_url('settings/email_reminders'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/email_reminders'));
+            }
+        } else {
+            // activate
+            if($this->db->update('email_reminder_templates', array('active' => 1), array('id' => $id))) {
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Reminder Template ENABLED Successfully.</div>');
+                redirect(site_url('settings/email_reminders'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/email_reminders'));
+            }
+        }
+    }
+
+    public function delete_email_template ($code) {
+        $id = $this->decryptStringArray($code);
+        if($this->db->delete('email_reminder_templates', array('id' => $id, 'org_id' => $_SESSION['orgid']))) {
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Reminder Template DELETED.</div>');
+            redirect(site_url('settings/email_reminders'));
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+            redirect(site_url('settings/email_reminders'));
+        }
+    }
+
+    public function get_reminder_template () {
+        $resp = array('resp'=>0, 'message'=>'Action prohibited!');
+        if(isset($_POST['code'])) {
+            $id = $this->decryptStringArray($_POST['code']);
+            $dt = $this->db->where('id', $id)->get('email_reminder_templates')->row();
+            if($dt) {
+                $resp = array(
+                    'resp' => 1,
+                    'message' => "Something found",
+                    'code' => $this->encryptStringArray($dt->id),
+                    'reference' => $dt->reference,
+                    'active' => $dt->active,
+                    'number_of_days' => $dt->number_of_days,
+                    'timing' => $dt->before_after,                    
+                    'subject' => $dt->subject,
+                    'body' => $dt->email_body,
+                );
+            } else {
+                $resp = array('resp' => 0, 'message'=>'Data not found!');
+            }
+        }
+
+        echo json_encode($resp);
+    }
+
+    public function update_template () {
+        if(isset($_POST)) {
+            $id = $this->decryptStringArray($_POST['code']);
+            // $dt = $this->db->where('id', $id)->get('email_reminder_templates')->row();
+            $form_data = array(
+                'number_of_days' => $_POST['number_of_days'],
+                'before_after' => $_POST['timing'],
+                'subject' => $_POST['subject'],
+                'email_body' => $_POST['body'],
+                'active' => $_POST['active'],
+            );
+            if($this->db->update('email_reminder_templates', $form_data, array('id' => $id, 'org_id' => $_SESSION['orgid']))){
+                $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Reminder UPDATED Successfully.</div>');
+                redirect(site_url('settings/email_reminders'));
+            } else {
+                $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
+                redirect(site_url('settings/email_reminders'));
+            }
+        } else {
+            $this->session->set_flashdata('alert', '<div class="alert alert-warning alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            redirect(site_url('settings/email_reminders'));
+        }
+    }
+
+
 }
