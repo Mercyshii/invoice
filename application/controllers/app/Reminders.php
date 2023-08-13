@@ -168,4 +168,129 @@ class Reminders extends MY_Controller
             echo "Na Nilikuwarn!";
         }
     }
+
+    // create recurrent invoices
+    public function recurrent_invoices () {
+        $date = date('Y-m-d');
+        $today = date('d');
+        $month = date('m');
+        $check = date('Ymd');
+        $monthly_invoices = $this->db
+                    ->where("transaction_type_id = 12 AND status_id IN (1,2) AND recurrent_day = '$today' AND recurrent_frequency = 'Monthly' AND checked_today <> '$check' ")
+                    ->limit(200)
+                    ->get('orders')->result();
+        $annual_invoices = $this->db
+                    ->where("transaction_type_id = 12 AND status_id IN (1,2) AND recurrent_day = '$today' AND recurrent_month = '$month' AND recurrent_frequency = 'Annually' AND checked_today <> '$check' ")
+                    ->limit(200)
+                    ->get('orders')->result();
+        foreach($monthly_invoices as $dtm) {
+            $reference = $this->order_reference();
+            $added_days = $dtm->due_days;
+            $due_date = date('Y-m-d', strtotime($date. ' + '.$added_days.' days'));
+
+            $form_data = array(                
+                'org_id' => $dtm->org_id,
+                'transaction_type_id' => 11,
+                'user_id' => $dtm->user_id,
+                'client_id' => $dtm->client_id,
+                'status_id' => 2,
+                'bill_no' => $reference,
+                'reference' => null,
+                'order_date' => $date,
+                'due_date' => $due_date,
+
+                'order_balance' => $dtm->order_balance,
+                'sub_total' => $dtm->sub_total,
+                'tax_amount' => $dtm->tax_amount,
+                'discount_amount' => $dtm->discount_amount,
+                'discount_type' => $dtm->discount_type,
+                'discount_field' => $dtm->discount_field,
+                'narrative' => $dtm->narrative,
+            );
+
+            if($this->db->insert('orders', $form_data)){
+                $insert_id = $this->db->insert_id();
+                $code = $this->encryptStringArray($insert_id);
+                $this->db->update('orders', array('checked_today' => $check));
+
+                $order_items = array();
+                $orderitems = $this->db->where('order_id', $dtm->order_id)->get('order_items')->result();
+                foreach($orderitems as $oi) {
+                    $order_items[] = array(
+                        'transaction_type_id' => 11,
+                        'org_id' => $dtm->org_id,
+                        'order_id' => $insert_id,
+                        'item_id' => $oi->item_id,
+                        'qty' => $oi->qty,
+                        'tax_type_id' => $oi->tax_type_id,
+                        'tax_amount' => $oi->tax_amount,
+                        'buying_price' => $oi->buying_price,
+                        'unit_price' => $oi->unit_price,
+                        'total_amount' => $oi->total_amount,
+                    );
+                }
+
+                if(count($order_items) > 0) $this->db->insert_batch('order_items', $order_items);
+
+                echo '<br>-New recurrent invoice ' . $reference;
+            } else {
+                echo '<br>-New recurrent invoice FAILED!!!' . $reference;
+            }
+        }
+
+        foreach($annual_invoices as $dtm) {
+            $reference = $this->order_reference();
+            $added_days = $dtm->due_days;
+            $due_date = date('Y-m-d', strtotime($date. ' + '.$added_days.' days'));
+
+            $form_data = array(                
+                'org_id' => $dtm->org_id,
+                'transaction_type_id' => 11,
+                'user_id' => $dtm->user_id,
+                'client_id' => $dtm->client_id,
+                'status_id' => 2,
+                'bill_no' => $reference,
+                'reference' => null,
+                'order_date' => $date,
+                'due_date' => $due_date,
+
+                'order_balance' => $dtm->order_balance,
+                'sub_total' => $dtm->sub_total,
+                'tax_amount' => $dtm->tax_amount,
+                'discount_amount' => $dtm->discount_amount,
+                'discount_type' => $dtm->discount_type,
+                'discount_field' => $dtm->discount_field,
+                'narrative' => $dtm->narrative,
+            );
+
+            if($this->db->insert('orders', $form_data)){
+                $insert_id = $this->db->insert_id();
+                $code = $this->encryptStringArray($insert_id);
+                $this->db->update('orders', array('checked_today' => $check));
+
+                $order_items = array();
+                $orderitems = $this->db->where('order_id', $dtm->order_id)->get('order_items')->result();
+                foreach($orderitems as $oi) {
+                    $order_items[] = array(
+                        'transaction_type_id' => 11,
+                        'org_id' => $dtm->org_id,
+                        'order_id' => $insert_id,
+                        'item_id' => $oi->item_id,
+                        'qty' => $oi->qty,
+                        'tax_type_id' => $oi->tax_type_id,
+                        'tax_amount' => $oi->tax_amount,
+                        'buying_price' => $oi->buying_price,
+                        'unit_price' => $oi->unit_price,
+                        'total_amount' => $oi->total_amount,
+                    );
+                }
+
+                if(count($order_items) > 0) $this->db->insert_batch('order_items', $order_items);
+
+                echo '<br>-New recurrent invoice ' . $reference;
+            } else {
+                echo '<br>-New recurrent invoice FAILED!!!' . $reference;
+            }
+        }
+    }
 }

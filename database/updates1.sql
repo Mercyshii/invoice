@@ -256,3 +256,16 @@ ALTER TABLE `orders` ADD `checked_today` VARCHAR(50) NOT NULL DEFAULT 'NILL' AFT
 */30 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/reminders.php
 
 */2 * * * * root /usr/bin/wget -O – https://app.invoicesasa.com/crons/email.php
+
+-- 10.08.2023
+INSERT INTO `transaction_types` (`transaction_type_id`, `org_id`, `transaction_type_name`, `active`, `narrative`, `time_stamp`) VALUES ('12', '1', 'RECURRENT INVOICE', '1', NULL, CURRENT_TIMESTAMP);
+ALTER TABLE `orders` ADD `recurrent_origin` VARCHAR(50) NULL DEFAULT NULL AFTER `narrative`; 
+
+ALTER TABLE
+    `orders` ADD `due_days` INT DEFAULT 0 AFTER `due_date`,
+    ADD `recurrent_frequency` ENUM('Monthly', 'Annually') NULL DEFAULT NULL AFTER `due_days`,
+    ADD `recurrent_day` INT NULL DEFAULT NULL AFTER `recurrent_type`,
+    ADD `recurrent_month` INT NULL DEFAULT NULL AFTER `recurrent_day`;
+
+
+

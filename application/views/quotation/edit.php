@@ -123,8 +123,8 @@ $reference = $CI->order_reference();
 									<!-- loop -->
 									<?php
 									$x = $subtotals = 0;
-									$items = $this->quote->quote_items($quote_header->order_id);
-									foreach ($items as $dt) {
+									$order_items = $this->quote->quote_items($quote_header->order_id);
+									foreach ($order_items as $dt) {
 										$x++;
 										$subtotals += $dt->unit_price * $dt->qty;
 									?>

@@ -114,6 +114,171 @@ class Invoice extends MY_Controller {
         exit();
     }
 
+    public function new_recurrent () {
+        #user profile
+        $this->data['page'] = 'New Recurrent Invoice';
+        $this->session->set_userdata('referred_from', current_url());
+
+        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('invoice/new_recurrent', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function add_recurrent() {
+
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        if(isset($_POST)) {
+            $order_reference = $this->order_reference();
+            $recurrent_month = null;
+            if($_POST['frequency'] == 'Annually') {
+                $recurrent_month = $_POST['recurrent_month'];
+            }
+
+            $form_data = array(                
+                'org_id' => $_SESSION['orgid'],
+                'transaction_type_id' => 12,
+                'user_id' => $_SESSION['userid'],
+                'client_id' => $_POST['client'],
+                'status_id' => $_POST['status'],
+                'bill_no' => $order_reference,
+                'reference' => null,
+                'order_date' => date('Y-m-d'),
+                'recurrent_frequency' => $_POST['frequency'],
+                'recurrent_day' => $_POST['recurrent_day'],
+                'due_days' => $_POST['due_days'],
+                'recurrent_month' => $recurrent_month,
+
+                'order_balance' => $_POST['subtotal'],
+                'sub_total' => $_POST['subtotal'],
+                'tax_amount' => $_POST['taxtotal'],
+                'discount_amount' => $_POST['totaldiscount'],
+                'discount_type' => $_POST['discount_type'],
+                'discount_field' => $_POST['discount_val'],
+                'narrative' => $_POST['narrative'],
+            );
+            if(isset($_POST['item'])) {
+                if($this->db->insert('orders', $form_data)){
+                    $insert_id = $this->db->insert_id();
+                    $code = $this->encryptStringArray($insert_id);
+
+                    $order_items = array();
+                    for($x = 0; $x < count($_POST['item']); $x++) {
+                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $order_items[] = array(
+                            'transaction_type_id' => 11,
+                            'org_id' => $_SESSION['orgid'],
+                            'order_id' => $insert_id,
+                            'item_id' => $_POST['item'][$x],
+                            'qty' => $_POST['qty'][$x],
+                            'tax_type_id' => $_POST['tax_type'][$x],
+                            'tax_amount' => $_POST['tax_rate'][$x],
+                            'buying_price' => $buying_price,
+                            'unit_price' => $_POST['unit_price'][$x],
+                            'total_amount' => $_POST['sub_total'][$x],
+                        );
+                    }
+
+                    $this->db->insert_batch('order_items', $order_items);
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully created.</div>');
+                    $resp = array('resp' => 1, 'message' => 'Recurrent Invoice Created', 'code' => $code);
+                } else {
+                    $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+                }
+            } else {
+                $resp = array('resp' => 0, 'message' => 'No items added to cart.');
+            }
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Action prohibited.');
+        }
+
+        echo json_encode($resp);
+    }
+    public function recurrent () {
+        #user profile
+        $this->data['page'] = 'Recurrent Invoices';
+        $this->data['table'] = true;
+        $this->session->set_userdata('referred_from', current_url());
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('invoice/list_recurrent', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function all_recurrent_invoices()
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->invoice->get_rinvoice_datatables();
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $pp = ($r->recurrent_frequency == 'Annually') ? '/' . date('M', strtotime('2023/' . $r->recurrent_month . '/1')) : '';
+            $frequency = $r->recurrent_day . '' . $pp . ' ' . $r->recurrent_frequency;
+
+            $data[] = array(
+                ++$x,
+                '<a href="'.site_url('invoice/profile/' . $this->encryptStringArray($r->order_id, 2)).'">'.$r->bill_no.'</a>',
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                $frequency,
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2),
+
+                '<div class="dropdown"><button class="btn btn-primary tp-btn-light sharp" type="button" data-bs-toggle="dropdown"><span class="fs--1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                    <circle fill="#000000" cx="5" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="12" cy="12" r="2"></circle>
+                                    <circle fill="#000000" cx="19" cy="12" r="2"></circle>
+                                </g>
+                            </svg></span></button>
+                    <div class="dropdown-menu dropdown-menu-end border py-0">
+                        <div class="py-2">
+                            <a class="dropdown-item" href="'.site_url('invoice/profile/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-eye"></i> View</a>
+                            <a class="dropdown-item" href="'.site_url('invoice/redit/' . $this->encryptStringArray($r->order_id, 2)).'"><i class="fa-solid fa-edit"></i> Edit</a>
+                            <a class="dropdown-item text-danger" href="#!" onclick=delete_invoice("'.$this->encryptStringArray($r->order_id, 2).'")><i class="fa-solid fa-trash"></i> Delete</a>
+                        </div>
+                    </div>
+                </div>'
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->invoice->rinvoice_count(),
+            "recordsFiltered" => $this->invoice->count_rinvoice_filtered(),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+
     public function profile ($code) {
         #user profile
         $this->data['page'] = 'Invoice profile';
@@ -148,7 +313,7 @@ class Invoice extends MY_Controller {
             $this->load->view('reports/template_two', $this->data);
         elseif($this->data['org']->default_invoice_template == 4)
             $this->load->view('reports/template_three', $this->data);
-        elseif($this->data['org']->default_invoice_template == 5)
+        elseif($thisfrequency->data['org']->default_invoice_template == 5)
             $this->load->view('reports/template_four', $this->data);
         elseif($this->data['org']->default_invoice_template == 6)
             $this->load->view('reports/template_five', $this->data);
@@ -183,6 +348,24 @@ class Invoice extends MY_Controller {
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('invoice/edit', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function redit ($code) {
+        #user profile
+        $this->data['page'] = 'Edit Recurrent Invoice';
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['invoice_header'] = $this->invoice->this_invoice($order_id);
+        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('invoice/redit', $this->data);
         $this->load->view('inc/footer');
     }
 
@@ -324,6 +507,85 @@ class Invoice extends MY_Controller {
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully updated.</div>');
                     $resp = array('resp' => 1, 'message' => 'Receipt updated', 'code' => $code, 'whereto' => $redirect_link);
+
+                } else {
+                    $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+                }
+            } else {
+                $resp = array('resp' => 0, 'message' => 'No items added to cart.');
+            }
+        } else {
+            // $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            $resp = array('resp' => 0, 'message' => 'Action prohibited.');
+        }
+
+        echo json_encode($resp);
+    }
+    
+    public function update_rinvoice($code) {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $order_id = $this->decryptStringArray($code);
+        $order = $this->db->where('order_id', $order_id)->get('orders')->row();
+
+        if(isset($_POST)) {
+            $recurrent_month = null;
+            if($_POST['frequency'] == 'Annually') {
+                $recurrent_month = $_POST['recurrent_month'];
+            }
+            
+            $form_data = array(                
+                'user_id' => $_SESSION['userid'],
+                'client_id' => $_POST['client'],
+                'status_id' => $_POST['status'],
+                'reference' => null,
+                'recurrent_frequency' => $_POST['frequency'],
+                'recurrent_day' => $_POST['recurrent_day'],
+                'due_days' => $_POST['due_days'],
+                'recurrent_month' => $recurrent_month,
+
+                'sub_total' => $_POST['subtotal'],
+                'tax_amount' => $_POST['taxtotal'],
+                'discount_amount' => $_POST['totaldiscount'],
+                'discount_type' => $_POST['discount_type'],
+                'discount_field' => $_POST['discount_val'],
+                'narrative' => $_POST['narrative'],
+            );
+            if(isset($_POST['item'])) {
+                if($this->db->update('orders', $form_data, array('order_id' => $order_id))){
+
+                    $this->db->delete('order_items', array('order_id' => $order_id));
+
+                    $order_items = array();
+                    for($x = 0; $x < count($_POST['item']); $x++) {
+                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $order_items[] = array(
+                            'transaction_type_id' => $order->transaction_type_id,
+                            'org_id' => $_SESSION['orgid'],
+                            'order_id' => $order_id,
+                            'item_id' => $_POST['item'][$x],
+                            'qty' => $_POST['qty'][$x],
+                            'tax_type_id' => $_POST['tax_type'][$x],
+                            'tax_amount' => $_POST['tax_rate'][$x],
+                            'buying_price' => $buying_price,
+                            'unit_price' => $_POST['unit_price'][$x],
+                            'total_amount' => $_POST['sub_total'][$x],
+                        );
+                    }
+
+                    $this->db->insert_batch('order_items', $order_items);
+
+
+                    $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
+                    $message = 'Recurrent invoice template updated.';
+
+                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> '.$message.'</div>');
+                    $resp = array('resp' => 1, 'message' => $message, 'code' => $code, 'whereto' => $redirect_link);
 
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');

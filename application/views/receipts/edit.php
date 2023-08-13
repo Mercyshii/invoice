@@ -117,8 +117,8 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									<!-- loop -->
 									<?php
 									$x = $subtotals = 0;
-									$items = $this->receipt->receipt_items($receipt_header->order_id);
-									foreach ($items as $dt) {
+									$order_items = $this->receipt->receipt_items($receipt_header->order_id);
+									foreach ($order_items as $dt) {
 										$x++;
 										$subtotals += $dt->unit_price * $dt->qty;
 									?>

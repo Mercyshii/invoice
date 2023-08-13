@@ -30,6 +30,18 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 <div class="content-body">
 	<!-- row -->
 	<div class="container-fluid">
+
+		<div class="row">
+			<div class="col-md-12 col-xs-12">
+				<div class="card">
+					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
+						<h4 class="heading mb-0"><?= $page ?></h4>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<div class="row">
 			<div class="col-xl-12">
 				<?php
@@ -43,9 +55,9 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 
 		<div class="row">
 			<div class="col-md-12">
-				<div class="card mt-3">
+				<div class="card">
 					<div class="card-header">
-						<?= $page ?>
+						<?= $invoice_header->transaction_type_name ?> /
 						<strong><?= date('d-m-Y H:i:s', strtotime($invoice_header->time_stamp)) ?></strong>
 						<span class="float-end"><strong>Status:</strong> <?= $invoice_header->status_name ?></span>
 					</div>
@@ -72,9 +84,14 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<div class="col-sm-12">
 										<h6>INVOICE</h6>
 										<div> Ref# <strong><?= $invoice_header->bill_no ?></strong> </div>
-										<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
+										<?php if ($invoice_header->transaction_type_id != 12) : ?>
+											<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
+										<?php endif; ?>
 									</div>
 									<div class="col-sm-9">
+										<?php if ($invoice_header->transaction_type_id == 12) : ?>
+											<div class="text-primary"><u> Frequency: <strong><?= $invoice_header->recurrent_day; ?> <?= ($invoice_header->recurrent_frequency == 'Annually') ? '/ ' . date('M', strtotime('2023/' . $invoice_header->recurrent_month . '/1')) : '' ?> <?= $invoice_header->recurrent_frequency ?></strong> </u></div>
+										<?php endif; ?>
 										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong>
 									</div>
 								</div>
@@ -174,11 +191,17 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 								</table>
 							</div>
 							<div class="col-lg-12">
-								<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
-								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/thermal_print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
-								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
-								<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Invoice <i class="fa fa-edit"></i></a>
-								<?php if ($paying_balance > 0) : ?>
+								<?php if ($invoice_header->transaction_type_id != 12) { ?>
+									<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
+									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/thermal_print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
+									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
+									<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Invoice <i class="fa fa-edit"></i></a>
+								<?php } else {
+								?>
+									<a href="<?= site_url('invoice/redit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
+								<?php
+								}; ?>
+								<?php if ($paying_balance > 0 && $invoice_header->transaction_type_id != 12) : ?>
 									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-sm btn-dark float-end" style="margin-right: 10px;">Receive Payment <i class="las la-hand-holding-usd"></i></a>
 									<?php endif; ?>
 							</div>

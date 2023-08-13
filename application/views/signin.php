@@ -3,22 +3,22 @@
 
 <head>
 	<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="keywords" content="">
-    <meta name="author" content="">
-    <meta name="robots" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Invoice Sasa:Sales Management">
-    <meta property="og:title" content="Invoice Sasa:Sales Management">
-    <meta property="og:description" content="Invoice Sasa:Sales Management">
-    <meta property="og:image" content="<?= base_url('assets/invoice_sasa_logo.png') ?>">
-    <meta name="format-detection" content="telephone=no">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="keywords" content="">
+	<meta name="author" content="">
+	<meta name="robots" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Invoice Sasa:Sales Management">
+	<meta property="og:title" content="Invoice Sasa:Sales Management">
+	<meta property="og:description" content="Invoice Sasa:Sales Management">
+	<meta property="og:image" content="<?= base_url('assets/invoice_sasa_logo.png') ?>">
+	<meta name="format-detection" content="telephone=no">
 
 	<!-- PAGE TITLE HERE -->
 	<title>Invoice Sasa</title>
 
 	<!-- FAVICONS ICON -->
-	<link rel="shortcut icon" type="image/png" href="<?=base_url('assets/images/favicon.png')?>">
+	<link rel="shortcut icon" type="image/png" href="<?= base_url('assets/images/favicon.png') ?>">
 	<link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
 	<link href="<?= base_url() ?>assets/vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
 	<link href="<?= base_url() ?>assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
@@ -204,7 +204,7 @@
 																	<input type="checkbox" class="form-check-input" id="term_conditions" name="term_conditions">
 																	<label class="form-check-label d-unset" for="check2">I agree to the</label>
 																</span>
-																<label><a href="#">Terms of Service </a>&amp; <a href="#">Privacy Policy</a></label>
+																<label><a href="#!" onclick="window.open('https://invoicesasa.com/terms-of-use-and-privacy-policy','Terms & Conditions','width=500')">Terms of Service </a>&amp; <a href="#!"  onclick="window.open('https://invoicesasa.com/terms-of-use-and-privacy-policy','Terms & Conditions','width=500')">Privacy Policy</a></label>
 															</div>
 															<div class="form-group clearfix text-left">
 																<button class="btn btn-primary outline gray" data-bs-toggle="tab" data-bs-target="#nav-sign" type="button" role="tab" aria-controls="nav-sign" aria-selected="true">Back</button>
@@ -239,6 +239,7 @@
 		</div>
 		<!-- Content END-->
 	</div>
+
 
 	<!--**********************************
 	Scripts
@@ -302,7 +303,7 @@
 		});
 	</script>
 
-<script>
+	<script>
 		$(document).ready(function() {
 
 			$('#forgot_password').on('submit', function(event) {
