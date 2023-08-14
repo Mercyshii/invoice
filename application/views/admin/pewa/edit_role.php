@@ -35,13 +35,13 @@ if ($role->permission == null) {
                 <div class="col-sm-6">
                     <h1 class="m-0 text-dark">
                         <button class="pull-left backbtn" title="Back" onclick="window.history.back()"><i class="fa fa-arrow-left" aria-hidden="true"> </i></button>
-                        <?=$page; ?>
+                        <?= $page; ?>
                     </h1>
                 </div><!-- /.col -->
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
-                        <li class="breadcrumb-item active"><?=$page; ?></li>
+                        <li class="breadcrumb-item active"><?= $page; ?></li>
                     </ol>
                 </div><!-- /.col -->
             </div><!-- /.row -->
@@ -158,19 +158,6 @@ if ($role->permission == null) {
                                                             </td>
                                                         </tr>
 
-                                                        <!-- SHIFT -->
-                                                        <tr>
-                                                                <td><?= $i++; ?></td>
-                                                                <td>Work Shift</td>
-                                                                <td> </td>
-                                                                <td>
-                                                                    <input type="hidden" name="module[shift]" value="on">
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="shift" id='shift_edit' name="permission[shift_edit]" <?php if (in_array('shift_edit', $permission)) echo 'checked'; ?> > Open/Close
-                                                                        </label></div>
-                                                                </td>
-                                                            </tr>
-
                                                         <!-- SYSTEM ROLES -->
                                                         <tr>
                                                             <td><?= $i++; ?></td>
@@ -272,29 +259,29 @@ if ($role->permission == null) {
 
                                                         <!-- LPO -->
                                                         <tr>
-                                                                <td><?= $i++; ?></td>
-                                                                <td>LPO</td>
-                                                                <td>
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="lpo" id="lpo" onclick="select_all('lpo')"> Select all
-                                                                        </label></div>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="hidden" name="module[lpo]" value="on">
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="lpo" id='lpo_add' name="permission[lpo_add]" <?php if (in_array('lpo_add', $permission)) echo 'checked'; ?>> Add
-                                                                        </label></div>
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="lpo" id='lpo_edit' name="permission[lpo_edit]" <?php if (in_array('lpo_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                        </label></div>
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="lpo" id='lpo_view' name="permission[lpo_view]" <?php if (in_array('lpo_view', $permission)) echo 'checked'; ?>> View
-                                                                        </label></div>
-                                                                    <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="lpo" id='lpo_delete' name="permission[lpo_delete]" <?php if (in_array('lpo_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                        </label></div>
-                                                                </td>
-                                                            </tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>LPO</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="lpo" id="lpo" onclick="select_all('lpo')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[lpo]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="lpo" id='lpo_add' name="permission[lpo_add]" <?php if (in_array('lpo_add', $permission)) echo 'checked'; ?>> Add
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="lpo" id='lpo_edit' name="permission[lpo_edit]" <?php if (in_array('lpo_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="lpo" id='lpo_view' name="permission[lpo_view]" <?php if (in_array('lpo_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="lpo" id='lpo_delete' name="permission[lpo_delete]" <?php if (in_array('lpo_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -356,10 +343,62 @@ if ($role->permission == null) {
                                                                         <input type="checkbox" class="sale" id='sale_payment' name="permission[sale_payment]" <?php if (in_array('sale_payment', $permission)) echo 'checked'; ?>> Sale payment
                                                                     </label></div>
                                                                 <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="sale" id='extend_credit' name="permission[extend_credit]" <?php if (in_array('extend_credit', $permission)) echo 'checked'; ?>> Extend Credit
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
                                                                         <input type="checkbox" class="sale" id='void_sale' name="permission[void_sale]" <?php if (in_array('void_sale', $permission)) echo 'checked'; ?>> Void Sale
                                                                     </label></div>
                                                                 <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="sale" id='void_sale' name="permission[sale_complementary]" <?php if (in_array('sale_complementary', $permission)) echo 'checked'; ?>> Complementary Sale
+                                                                        <input type="checkbox" class="sale" id='reprint_receipt' name="permission[reprint_receipt]" <?php if (in_array('reprint_receipt', $permission)) echo 'checked'; ?>> Reprint Receipt
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="sale" id='sale_complementary' name="permission[sale_complementary]" <?php if (in_array('sale_complementary', $permission)) echo 'checked'; ?>> Complementary Sale
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- QUOTES -->
+                                                        <tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>Quotations</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="quotations" id="quotations" onclick="select_all('quotations')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[quotations]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="quotations" id='quote_add' name="permission[quote_add]" <?php if (in_array('quote_add', $permission)) echo 'checked'; ?>> Add
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="quotations" id='quote_edit' name="permission[quote_edit]" <?php if (in_array('quote_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="quotations" id='quote_view' name="permission[quote_view]" <?php if (in_array('quote_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="quotations" id='quote_delete' name="permission[quote_delete]" <?php if (in_array('quote_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- INVOICE -->
+                                                        <tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>Invoices</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="invoices" id="invoices" onclick="select_all('invoices')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[invoices]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="invoices" id='invoice_view' name="permission[invoice_view]" <?php if (in_array('invoice_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="invoices" id="invoice_delete" name="permission[invoice_delete]" <?php if (in_array('invoice_delete', $permission)) echo 'checked'; ?>> Delete
                                                                     </label></div>
                                                             </td>
                                                         </tr>
@@ -374,7 +413,7 @@ if ($role->permission == null) {
                                                                     </label></div>
                                                             </td>
                                                             <td>
-                                                                <input type="hidden" name="module[sale]" value="on">
+                                                                <input type="hidden" name="module[returns]" value="on">
                                                                 <div class="checkbox"><label>
                                                                         <input type="checkbox" class="returns" id='returns_add' name="permission[returns_add]" <?php if (in_array('returns_add', $permission)) echo 'checked'; ?>> Add
                                                                     </label></div>
@@ -504,185 +543,171 @@ if ($role->permission == null) {
                                                                         <input type="checkbox" class="stocks" id='stock_delete' name="permission[stock_delete]" <?php if (in_array('stock_delete', $permission)) echo 'checked'; ?>> Delete
                                                                     </label></div>
                                                                 <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="stocks" id='stock_override' name="permission[stock_override]" <?php if (in_array('stock_override', $permission)) echo 'checked'; ?>> Stock Override
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
                                                                         <input type="checkbox" class="stocks" id='stock_reconciliation' name="permission[stock_reconciliation]" <?php if (in_array('stock_reconciliation', $permission)) echo 'checked'; ?>> Reconciliation
                                                                     </label></div>
                                                                 <div class="checkbox"><label>
                                                                         <input type="checkbox" class="stocks" id='stock_move' name="permission[stock_move]" <?php if (in_array('stock_move', $permission)) echo 'checked'; ?>> Move Stock
                                                                     </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="stocks" id='multistore_vew' name="permission[multistore_vew]" <?php if (in_array('multistore_vew', $permission)) echo 'checked'; ?>> Multi-store stock view
+                                                                    </label></div>
                                                             </td>
                                                         </tr>
 
-                                                        <!-- WASTE -->
-                                                        <tr>
+                                                        <?php if ($CI->module('Recipe')) : ?>
+                                                            <!-- RECIPE -->
+                                                            <tr>
                                                                 <td><?= $i++; ?></td>
-                                                                <td>Waste</td>
+                                                                <td>Recipe</td>
                                                                 <td>
                                                                     <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="wastes" id="wastes" onclick="select_all('wastes')"> Select all
+                                                                            <input type="checkbox" class="recipe" id="recipe" onclick="select_all('recipe')"> Select all
                                                                         </label></div>
                                                                 </td>
                                                                 <td>
-                                                                    <input type="hidden" name="module[wastes]" value="on">
+                                                                    <input type="hidden" name="module[recipe]" value="on">
                                                                     <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="wastes" id='waste_add' name="permission[waste_add]" <?php if (in_array('waste_add', $permission)) echo 'checked'; ?>> Add
+                                                                            <input type="checkbox" class="recipe" id='recipe_add' name="permission[recipe_add]" <?php if (in_array('recipe_add', $permission)) echo 'checked'; ?>> Add
                                                                         </label></div>
                                                                     <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="wastes" id='waste_edit' name="permission[waste_edit]" <?php if (in_array('waste_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                            <input type="checkbox" class="recipe" id='recipe_edit' name="permission[recipe_edit]" <?php if (in_array('recipe_edit', $permission)) echo 'checked'; ?>> Edit
                                                                         </label></div>
                                                                     <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="wastes" id='waste_view' name="permission[waste_view]" <?php if (in_array('waste_view', $permission)) echo 'checked'; ?>> View
+                                                                            <input type="checkbox" class="recipe" id='recipe_view' name="permission[recipe_view]" <?php if (in_array('recipe_view', $permission)) echo 'checked'; ?>> View
                                                                         </label></div>
                                                                     <div class="checkbox"><label>
-                                                                            <input type="checkbox" class="wastes" id='waste_delete' name="permission[waste_delete]" <?php if (in_array('waste_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                            <input type="checkbox" class="recipe" id='recipe_delete' name="permission[recipe_delete]" <?php if (in_array('recipe_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                        </label></div>
+                                                                </td>
+                                                            </tr>
+                                                        <?php endif; ?>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <br />
+
+                                            <?php if ($CI->module('rooms')) : ?>
+                                                <button type="button" data-toggle="collapse" data-target="#roomz" class="btn btn-orange btn-action tb_title"><span class="pull-left fa fa-angle-down"></span> Rooms</button> <br />
+                                                <div id="roomz" class="col-md-12 table-responsive collapse" style="padding: 0">
+                                                    <table class="table table-condensed table-striped">
+                                                        <thead class="bg-primary">
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Role Name</th>
+                                                                <th>Select All</th>
+                                                                <th>Permissons</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <!-- ROOMS -->
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td>Rooms</td>
+                                                                <td>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id="room" onclick="select_all('items')"> Select all
+                                                                        </label></div>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="hidden" name="module[room]" value="on">
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id='room_add' name="permission[room_add]" <?php if (in_array('room_add', $permission)) echo 'checked'; ?>> Add
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id='room_edit' name="permission[room_edit]" <?php if (in_array('room_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id='room_view' name="permission[room_view]" <?php if (in_array('room_view', $permission)) echo 'checked'; ?>> View
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id='room_delete' name="permission[room_delete]" <?php if (in_array('room_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="room" id='room_configs' name="permission[room_configs]" <?php if (in_array('room_configs', $permission)) echo 'checked'; ?>> Room Configs
                                                                         </label></div>
                                                                 </td>
                                                             </tr>
 
-                                                        <!-- RECIPE -->
-                                                        <tr>
-                                                            <td><?= $i++; ?></td>
-                                                            <td>Recipe</td>
-                                                            <td>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="recipe" id="recipe" onclick="select_all('recipe')"> Select all
-                                                                    </label></div>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden" name="module[recipe]" value="on">
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="recipe" id='recipe_add' name="permission[recipe_add]" <?php if (in_array('recipe_add', $permission)) echo 'checked'; ?>> Add
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="recipe" id='recipe_edit' name="permission[recipe_edit]" <?php if (in_array('recipe_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="recipe" id='recipe_view' name="permission[recipe_view]" <?php if (in_array('recipe_view', $permission)) echo 'checked'; ?>> View
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="recipe" id='recipe_delete' name="permission[recipe_delete]" <?php if (in_array('recipe_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                    </label></div>
-                                                            </td>
-                                                        </tr>
+                                                            <!-- BOOKINGS -->
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td>Bookings</td>
+                                                                <td>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="bookings" id="bookings" onclick="select_all('bookings')"> Select all
+                                                                        </label></div>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="hidden" name="module[bookings]" value="on">
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="bookings" id='bookings_add' name="permission[bookings_add]" <?php if (in_array('bookings_add', $permission)) echo 'checked'; ?>> Add
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="bookings" id='bookings_edit' name="permission[bookings_edit]" <?php if (in_array('bookings_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="bookings" id='bookings_delete' name="permission[bookings_delete]" <?php if (in_array('bookings_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="bookings" id='bookings_view' name="permission[bookings_view]" <?php if (in_array('bookings_view', $permission)) echo 'checked'; ?>> View
+                                                                        </label></div>
+                                                                </td>
+                                                            </tr>
 
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <br />
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <br />
+                                            <?php endif ?>
 
-                                            <button type="button" data-toggle="collapse" data-target="#roomz" class="btn btn-orange btn-action tb_title"><span class="pull-left fa fa-angle-down"></span> Rooms</button> <br />
-                                            <div id="roomz" class="col-md-12 table-responsive collapse" style="padding: 0">
-                                                <table class="table table-condensed table-striped">
-                                                    <thead class="bg-primary">
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>Role Name</th>
-                                                            <th>Select All</th>
-                                                            <th>Permissons</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <!-- ROOMS -->
-                                                        <tr>
-                                                            <td><?= $i++; ?></td>
-                                                            <td>Rooms</td>
-                                                            <td>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id="room" onclick="select_all('items')"> Select all
-                                                                    </label></div>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden" name="module[room]" value="on">
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id='room_add' name="permission[room_add]" <?php if (in_array('room_add', $permission)) echo 'checked'; ?>> Add
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id='room_edit' name="permission[room_edit]" <?php if (in_array('room_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id='room_view' name="permission[room_view]" <?php if (in_array('room_view', $permission)) echo 'checked'; ?>> View
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id='room_delete' name="permission[room_delete]" <?php if (in_array('room_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="room" id='room_configs' name="permission[room_configs]" <?php if (in_array('room_configs', $permission)) echo 'checked'; ?>> Room Configs
-                                                                    </label></div>
-                                                            </td>
-                                                        </tr>
+                                            <?php if ($CI->module('payroll')) : ?>
+                                                <button type="button" data-toggle="collapse" data-target="#payrolls" class="btn btn-orange btn-action tb_title"><span class="pull-left fa fa-angle-down"></span> Payroll</button> <br />
+                                                <div id="payrolls" class="col-md-12 table-responsive collapse" style="padding: 0">
+                                                    <table class="table table-condensed table-striped">
+                                                        <thead class="bg-primary">
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Role Name</th>
+                                                                <th>Select All</th>
+                                                                <th>Permissons</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <!-- PAYROLL -->
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td>Payroll</td>
+                                                                <td>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="payroll" id="payroll" onclick="select_all('payroll')"> Select all
+                                                                        </label></div>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="hidden" name="module[payroll]" value="on">
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="payroll" id='payroll_add' name="permission[payroll_add]" <?php if (in_array('payroll_add', $permission)) echo 'checked'; ?>> Add
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="payroll" id='payroll_edit' name="permission[payroll_edit]" <?php if (in_array('payroll_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="payroll" id='payroll_view' name="permission[payroll_view]" <?php if (in_array('payroll_view', $permission)) echo 'checked'; ?>> View
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="payroll" id='payroll_delete' name="permission[payroll_delete]" <?php if (in_array('payroll_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                        </label></div>
+                                                                </td>
+                                                            </tr>
 
-                                                        <!-- BOOKINGS -->
-                                                        <tr>
-                                                            <td><?= $i++; ?></td>
-                                                            <td>Bookings</td>
-                                                            <td>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="bookings" id="bookings" onclick="select_all('bookings')"> Select all
-                                                                    </label></div>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden" name="module[bookings]" value="on">
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="bookings" id='bookings_add' name="permission[bookings_add]" <?php if (in_array('bookings_add', $permission)) echo 'checked'; ?>> Add
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="bookings" id='bookings_edit' name="permission[bookings_edit]" <?php if (in_array('bookings_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="bookings" id='bookings_delete' name="permission[bookings_delete]" <?php if (in_array('bookings_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="bookings" id='bookings_view' name="permission[bookings_view]" <?php if (in_array('bookings_view', $permission)) echo 'checked'; ?>> View
-                                                                    </label></div>
-                                                            </td>
-                                                        </tr>
-
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <br />
-
-                                            <button type="button" data-toggle="collapse" data-target="#payrolls" class="btn btn-orange btn-action tb_title"><span class="pull-left fa fa-angle-down"></span> Payroll</button> <br />
-                                            <div id="payrolls" class="col-md-12 table-responsive collapse" style="padding: 0">
-                                                <table class="table table-condensed table-striped">
-                                                    <thead class="bg-primary">
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>Role Name</th>
-                                                            <th>Select All</th>
-                                                            <th>Permissons</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <!-- PAYROLL -->
-                                                        <tr>
-                                                            <td><?= $i++; ?></td>
-                                                            <td>Payroll</td>
-                                                            <td>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="payroll" id="payroll" onclick="select_all('payroll')"> Select all
-                                                                    </label></div>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden" name="module[payroll]" value="on">
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="payroll" id='payroll_add' name="permission[payroll_add]" <?php if (in_array('payroll_add', $permission)) echo 'checked'; ?>> Add
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="payroll" id='payroll_edit' name="permission[payroll_edit]" <?php if (in_array('payroll_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="payroll" id='payroll_view' name="permission[payroll_view]" <?php if (in_array('payroll_view', $permission)) echo 'checked'; ?>> View
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="payroll" id='payroll_delete' name="permission[payroll_delete]" <?php if (in_array('payroll_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                    </label></div>
-                                                            </td>
-                                                        </tr>
-
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <br />
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <br />
+                                            <?php endif; ?>
 
                                             <button type="button" data-toggle="collapse" data-target="#notifications" class="btn btn-orange btn-action tb_title"><span class="pull-left fa fa-angle-down"></span> Notifications</button> <br />
                                             <div id="notifications" class="col-md-12 table-responsive collapse" style="padding: 0">
@@ -739,6 +764,23 @@ if ($role->permission == null) {
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        <!-- ACC. GENERAL VIEW -->
+                                                        <tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>General View</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="general_accounting" id="general_accounting" onclick="select_all('general_accounting_view')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[general_accounting]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="general_accounting" id='general_accounting_view' name="permission[general_accounting_view]" <?php if (in_array('general_accounting_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
+
                                                         <!-- PETTY CASH -->
                                                         <tr>
                                                             <td><?= $i++; ?></td>
@@ -845,6 +887,33 @@ if ($role->permission == null) {
                                                                     </label></div>
                                                                 <div class="checkbox"><label>
                                                                         <input type="checkbox" class="income" id='income_delete' name="permission[income_delete]" <?php if (in_array('income_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
+
+
+                                                        <!-- ACCOUNTS -->
+                                                        <tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>Accounts</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="accounts" id="accounts" onclick="select_all('accounts')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[accounts]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="accounts" id='accounts_add' name="permission[accounts_add]" <?php if (in_array('accounts_add', $permission)) echo 'checked'; ?>> Add
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="accounts" id='accounts_edit' name="permission[accounts_edit]" <?php if (in_array('accounts_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="accounts" id='accounts_view' name="permission[accounts_view]" <?php if (in_array('accounts_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="accounts" id='accounts_delete' name="permission[accounts_delete]" <?php if (in_array('accounts_delete', $permission)) echo 'checked'; ?>> Delete
                                                                     </label></div>
                                                             </td>
                                                         </tr>
@@ -1050,31 +1119,33 @@ if ($role->permission == null) {
                                                             </td>
                                                         </tr>
 
-                                                        <!-- STAFF -->
-                                                        <tr>
-                                                            <td><?= $i++; ?></td>
-                                                            <td>Staff</td>
-                                                            <td>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="staff" id="staff" onclick="select_all('staff')"> Select all
-                                                                    </label></div>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden" name="module[staff]" value="on">
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="staff" id='staff_add' name="permission[staff_add]" <?php if (in_array('staff_add', $permission)) echo 'checked'; ?>> Add
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="staff" id='staff_edit' name="permission[staff_edit]" <?php if (in_array('staff_edit', $permission)) echo 'checked'; ?>> Edit
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="staff" id='staff_delete' name="permission[staff_delete]" <?php if (in_array('staff_delete', $permission)) echo 'checked'; ?>> Delete
-                                                                    </label></div>
-                                                                <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="staff" id='staff_view' name="permission[staff_view]" <?php if (in_array('staff_view', $permission)) echo 'checked'; ?>> View
-                                                                    </label></div>
-                                                            </td>
-                                                        </tr>
+                                                        <?php if ($CI->module('payroll')) : ?>
+                                                            <!-- STAFF -->
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td>Staff</td>
+                                                                <td>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="staff" id="staff" onclick="select_all('staff')"> Select all
+                                                                        </label></div>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="hidden" name="module[staff]" value="on">
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="staff" id='staff_add' name="permission[staff_add]" <?php if (in_array('staff_add', $permission)) echo 'checked'; ?>> Add
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="staff" id='staff_edit' name="permission[staff_edit]" <?php if (in_array('staff_edit', $permission)) echo 'checked'; ?>> Edit
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="staff" id='staff_delete' name="permission[staff_delete]" <?php if (in_array('staff_delete', $permission)) echo 'checked'; ?>> Delete
+                                                                        </label></div>
+                                                                    <div class="checkbox"><label>
+                                                                            <input type="checkbox" class="staff" id='staff_view' name="permission[staff_view]" <?php if (in_array('staff_view', $permission)) echo 'checked'; ?>> View
+                                                                        </label></div>
+                                                                </td>
+                                                            </tr>
+                                                        <?php endif; ?>
 
                                                         <!-- CUSTOMERS -->
                                                         <tr>
@@ -1152,13 +1223,13 @@ if ($role->permission == null) {
                                                             <td>General Reports</td>
                                                             <td>
                                                                 <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="reports" id="reports" onclick="select_all('reports')"> Select all
+                                                                        <input type="checkbox" class="g_reports" id="g_reports" onclick="select_all('g_reports')"> Select all
                                                                     </label></div>
                                                             </td>
                                                             <td>
-                                                                <input type="hidden" name="module[reports]" value="on">
+                                                                <input type="hidden" name="module[g_reports]" value="on">
                                                                 <div class="checkbox"><label>
-                                                                        <input type="checkbox" class="reports" id='reports_view' name="permission[reports_view]" <?php if (in_array('reports_view', $permission)) echo 'checked'; ?>> View
+                                                                        <input type="checkbox" class="g_reports" id='reports_view' name="permission[reports_view]" <?php if (in_array('reports_view', $permission)) echo 'checked'; ?>> View
                                                                     </label></div>
                                                             </td>
                                                         </tr>
@@ -1176,6 +1247,23 @@ if ($role->permission == null) {
                                                                 <input type="hidden" name="module[debtmanagement]" value="on">
                                                                 <div class="checkbox"><label>
                                                                         <input type="checkbox" class="debtmanagement" id='debtmanagement_view' name="permission[debtmanagement_view]" <?php if (in_array('debtmanagement_view', $permission)) echo 'checked'; ?>> View
+                                                                    </label></div>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- AUDIT TRAIL -->
+                                                        <tr>
+                                                            <td><?= $i++; ?></td>
+                                                            <td>Audit Trail</td>
+                                                            <td>
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="audittrail" id="audittrail" onclick="select_all('audittrail')"> Select all
+                                                                    </label></div>
+                                                            </td>
+                                                            <td>
+                                                                <input type="hidden" name="module[audittrail]" value="on">
+                                                                <div class="checkbox"><label>
+                                                                        <input type="checkbox" class="audittrail" id='audit_view' name="permission[audit_view]" <?php if (in_array('audit_view', $permission)) echo 'checked'; ?>> View
                                                                     </label></div>
                                                             </td>
                                                         </tr>

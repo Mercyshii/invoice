@@ -552,15 +552,9 @@ $CI = &get_instance();
                                 <span class="nav-text"><u>ADMINISTRATION</u></span>
                             </a>
                             <ul aria-expanded="false">
-                                <!-- <li><a href="#!">Roles</a></li> -->
+                                <!-- <li><a href="<?= site_url('portal/pewa') ?>">Roles</a></li> -->
                                 <li><a href="<?= site_url('portal/admin/subscribers') ?>">Subscribers</a></li>
-                                <li><a class="has-arrow" href="javascript:void(0);" aria-expanded="false">Payments</a>
-                                    <ul aria-expanded="false">
-                                        <li><a href="<?= site_url('portal/admin/mpesa_payments');?>">MPesa payments</a></li>
-                                        <li><a href="<?= site_url('portal/admin/subscriptions');?>">All subscriptions</a></li>
-                                    </ul>
-                                </li>
-
+                                <li><a href="<?= site_url('portal/admin/subscriptions') ?>">Subscriptions</a></li>
                             </ul>
                         </li>
                     <?php endif; ?>

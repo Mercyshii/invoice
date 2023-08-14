@@ -277,22 +277,22 @@ $CI = &get_instance();
 												</div>
 												<div class="col-sm-12 m-b30">
 													<label class="form-label">Receipt Disclaimer <small><i>(Appears at the receipt's footer) Max. 500 characters</i></small></label>
-													<textarea type="text" maxlength="500" class="form-control" name="receipt_disclaimer" placeholder="Leave blank of not applicable"><?= $company->receipt_disclaimer ?></textarea>
+													<textarea type="text" maxlength="500" class="form-control" name="receipt_disclaimer" placeholder="Leave blank if not applicable"><?= $company->receipt_disclaimer ?></textarea>
 												</div>
 
 												<div class="col-sm-12 m-b30">
 													<label class="form-label">Invoice Disclaimer <small><i>(Appears at the invoice's footer) Max. 500 characters</i></small></label>
-													<textarea type="text" maxlength="500" class="form-control" name="invoice_disclaimer" placeholder="Leave blank of not applicable"><?= $company->invoice_disclaimer ?></textarea>
+													<textarea type="text" maxlength="500" class="form-control" name="invoice_disclaimer" placeholder="Leave blank if not applicable"><?= $company->invoice_disclaimer ?></textarea>
 												</div>
 
 												<div class="col-sm-12 m-b30">
 													<label class="form-label">Quotation Disclaimer <small><i>(Appears at the quotation's footer) Max. 500 characters</i></small></label>
-													<textarea type="text" maxlength="500" class="form-control" name="quote_disclaimer" placeholder="Leave blank of not applicable"><?= $company->quote_disclaimer ?></textarea>
+													<textarea type="text" maxlength="500" class="form-control" name="quote_disclaimer" placeholder="Leave blank if not applicable"><?= $company->quote_disclaimer ?></textarea>
 												</div>
 
 												<div class="col-sm-12 m-b30">
 													<label class="form-label">Purchase Order Disclaimer <small><i>(Appears at the P.O's footer) Max. 700 characters</i></small></label>
-													<textarea type="text" maxlength="500" class="form-control" name="purchase_disclaimer" placeholder="e.g. Payment Terms. Leave blank of not applicable"><?= $company->purchase_disclaimer ?></textarea>
+													<textarea type="text" maxlength="500" class="form-control" name="purchase_disclaimer" placeholder="e.g. Payment Terms. Leave blank if not applicable"><?= $company->purchase_disclaimer ?></textarea>
 												</div>
 
 											</div>
