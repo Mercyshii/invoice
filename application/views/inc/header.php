@@ -544,7 +544,7 @@ $CI = &get_instance();
                         </ul>
                     </li>
 
-                    <?php if ($_SESSION['orgid'] <= 2 !! $_SESSION['userid'] == 8) : ?>
+                    <?php if ($_SESSION['orgid'] <= 2 || $_SESSION['userid'] == 8) : ?>
                         <li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
                                 <div class="menu-icon">
                                     <span class="fa-solid fa-cog fa-rg" fill="none"></span>
