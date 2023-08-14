@@ -311,7 +311,7 @@ $CI = &get_instance();
 												<h4>User profile picture</h4>
 												<div class="author-profile" style="text-align: left;">
 													<div class="author-media">
-														<img src="<?= base_url() ?>assets/images/<?= $user->profile_picture ?>" alt="<?= $_SESSION['firstname'] ?>" style="max-height: 150px;">
+														<img src="<?= base_url() ?>assets/images/<?= $user->profile_picture ?>" alt="<?= $user->firstname ?>" style="max-height: 150px;">
 													</div>
 												</div>
 												<form class="form" action="<?= site_url('users/update_profile_picture') ?>" method="post" enctype="multipart/form-data">
@@ -329,7 +329,7 @@ $CI = &get_instance();
 												<h4>Company logo</h4>
 												<div class="author-profile" style="text-align: left;">
 													<div class="author-media">
-														<img src="<?= base_url() ?>assets/images/company/<?= $company->logo ?>" alt="<?= $_SESSION['firstname'] ?>" style="max-height: 150px;">
+														<img src="<?= base_url() ?>assets/images/company/<?= $company->logo ?>" alt="<?= $user->firstname ?>" style="max-height: 150px;">
 													</div>
 												</div>
 												<form class="form" action="<?= site_url('users/update_logo') ?>" method="post" enctype="multipart/form-data">
