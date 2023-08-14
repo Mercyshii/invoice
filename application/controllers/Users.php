@@ -69,8 +69,21 @@ class Users extends MY_Controller {
             redirect(site_url('users/profile'));
         }
 
+        $user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
+        $active = $user->active;
+
         $dob = $_POST['dob'];
         if($_POST['dob'] == '') $dob = null;
+
+        $user_id = $_SESSION['userid'];
+        if(isset($_POST['code'])) {
+            $user_id = $this->decryptStringArray($_POST['code']);
+        } 
+
+        if(isset($_POST['active'])) {
+            $active = $_POST['active'];
+        }
+        
 
         $form_data = array(
             'firstname' => $_POST['first_name'],
@@ -80,16 +93,25 @@ class Users extends MY_Controller {
             'gender' => $_POST['gender'],
             'country_id' => $_POST['country'],
             'dob' => $dob,
+            'active' => $active,
             'entity_address' => $_POST['address'],
             'occupation' => $_POST['occupation'],
         );
-        if($this->db->update('entitys', $form_data, array('entity_id' => $_SESSION['userid']))) {
+        if($this->db->update('entitys', $form_data, array('entity_id' => $user_id))) {
 
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
     }
 
@@ -98,6 +120,12 @@ class Users extends MY_Controller {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button>Action prohibited.</div>');
             redirect(site_url('users/profile'));
         }
+
+        $user_id = $_SESSION['userid'];
+        if(isset($_POST['code'])) {
+            $user_id = $this->decryptStringArray($_POST['code']);
+        } 
+        $org_id = $this->db->where('entity_id', $user_id)->get('entitys')->row('org_id');
 
         $form_data = array(
             'org_name' => $_POST['name'],
@@ -117,17 +145,31 @@ class Users extends MY_Controller {
             'quote_disclaimer' => $_POST['quote_disclaimer'],
             'purchase_disclaimer' => $_POST['purchase_disclaimer'],
         );
-        if($this->db->update('orgs', $form_data, array('org_id' => $_SESSION['orgid']))) {
+        if($this->db->update('orgs', $form_data, array('org_id' => $org_id))) {
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
     }
 
     public function update_logo () {
-        $p_picture = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row('logo');
+        $user_id = $_SESSION['userid'];
+        if(isset($_POST['code'])) {
+            $user_id = $this->decryptStringArray($_POST['code']);
+        } 
+
+        $org_id = $this->db->where('entity_id', $user_id)->get('entitys')->row('org_id');
+        $p_picture = $this->db->where('org_id', $org_id)->get('orgs')->row('logo');
 
         $file = $_FILES["picture"]["name"];      #get the file name
         $config['upload_path']   = './assets/images/company';
@@ -141,7 +183,11 @@ class Users extends MY_Controller {
 
         if ( ! $this->upload->do_upload('picture'))  {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger">'.$this->upload->display_errors().'</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
         
         $profile_picture = array('upload_data' => $this->upload->data());
@@ -152,20 +198,33 @@ class Users extends MY_Controller {
         $form_data = array(
             "logo" => $file
         );
-        if($this->db->update('orgs', $form_data, array('org_id' => $_SESSION['orgid']))){
+        if($this->db->update('orgs', $form_data, array('org_id' => $org_id))){
             unlink('./assets/images/company/' .$p_picture);
 
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
         else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
     }
 
     public function update_profile_picture () {
-        $p_picture = $this->db->where('entity_id', $_SESSION['userid'])->get('entitys')->row('profile_picture');
+        $user_id = $_SESSION['userid'];
+        if(isset($_POST['code'])) {
+            $user_id = $this->decryptStringArray($_POST['code']);
+        } 
+        $org_id = $this->db->where('entity_id', $user_id)->get('entitys')->row('org_id');
+        $p_picture = $this->db->where('entity_id', $org_id)->get('entitys')->row('profile_picture');
 
         $file = $_FILES["picture"]["name"];      #get the file name
         $config['upload_path']   = './assets/images/';
@@ -179,7 +238,11 @@ class Users extends MY_Controller {
 
         if ( ! $this->upload->do_upload('picture'))  {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger">'.$this->upload->display_errors().'</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
         
         $profile_picture = array('upload_data' => $this->upload->data());
@@ -190,36 +253,65 @@ class Users extends MY_Controller {
         $form_data = array(
             "profile_picture" => $file
         );
-        if($this->db->update('entitys', $form_data, array('entity_id' => $_SESSION['userid']))){
+        if($this->db->update('entitys', $form_data, array('entity_id' => $org_id))){
             unlink('./assets/images/' .$p_picture);
 
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Changes successfully saved.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
         else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
     }
 
     public function password_change () {
+        $user_id = $_SESSION['userid'];
+        if(isset($_POST['code'])) {
+            $user_id = $this->decryptStringArray($_POST['code']);
+        } 
+
         if(!isset($_POST)) {
-            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
-            redirect(site_url('users/profile'));
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
 
         if($_POST['password'] != $_POST['cpassword']) {
-            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Password DOES NOT match.</div>');
-            redirect(site_url('users/profile'));
+            $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Password DOES NOT match.</div>');
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
 
         $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-        if($this->db->update('entitys', array('password' => $password), array('entity_id' => $_SESSION['userid']))) {
+        if($this->db->update('entitys', array('password' => $password), array('entity_id' => $user_id))) {
             $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Password successfully changed.</div>');
-            redirect(site_url('users/profile'));//
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         } else {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Failed! Try again later.</div>');
-            redirect(site_url('users/profile'));
+            if(isset($_POST['code'])) {
+                redirect(site_url('portal/admin/user_profile/' . $_POST['code']));
+            } else {
+                redirect(site_url('users/profile'));
+            }
         }
     }
 

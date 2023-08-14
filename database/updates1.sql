@@ -264,8 +264,11 @@ ALTER TABLE `orders` ADD `recurrent_origin` VARCHAR(50) NULL DEFAULT NULL AFTER 
 ALTER TABLE
     `orders` ADD `due_days` INT DEFAULT 0 AFTER `due_date`,
     ADD `recurrent_frequency` ENUM('Monthly', 'Annually') NULL DEFAULT NULL AFTER `due_days`,
-    ADD `recurrent_day` INT NULL DEFAULT NULL AFTER `recurrent_type`,
+    ADD `recurrent_day` INT NULL DEFAULT NULL AFTER `recurrent_frequency`,
     ADD `recurrent_month` INT NULL DEFAULT NULL AFTER `recurrent_day`;
 
-
+-- 14.08.2023
+TRUNCATE `mpesa_callbacks`;
+ALTER TABLE `mpesa_callbacks` ADD PRIMARY KEY(`mpesa_callback_id`); 
+ALTER TABLE `mpesa_callbacks` CHANGE `mpesa_callback_id` `mpesa_callback_id` INT NOT NULL AUTO_INCREMENT; 
 

@@ -34,6 +34,12 @@ $profile_percentage = $this->CI->profile_percentage();
         Scripts
     ***********************************-->
 
+<script>
+  function goBack() {
+    window.history.back();
+  }
+</script>
+
 <!-- Required vendors -->
 <script src="<?= base_url() ?>assets/vendor/global/global.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
@@ -289,13 +295,10 @@ $profile_percentage = $this->CI->profile_percentage();
   </script>
 
   <script>
-    function goBack() {
-      window.history.back();
-    }
-  </script>
+    <?php endif; ?>
 
-<?php endif; ?>
+      <
+      /body>
 
-</body>
-
-</html>
+      <
+      /html>

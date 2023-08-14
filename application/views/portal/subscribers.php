@@ -47,7 +47,7 @@ $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows(
 							</span>
 							<div class="media-body">
 								<p class="mb-1">Revenue</p>
-								<h4 class="mb-0"><?=number_format($revenue)?></h4>
+								<h4 class="mb-0"><?= number_format($revenue) ?></h4>
 							</div>
 						</div>
 					</div>
@@ -66,7 +66,7 @@ $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows(
 							</span>
 							<div class="media-body">
 								<p class="mb-1">Total Users</p>
-								<h4 class="mb-0"><?=$users_count?></h4>
+								<h4 class="mb-0"><?= $users_count ?></h4>
 							</div>
 						</div>
 					</div>
@@ -87,7 +87,7 @@ $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows(
 							</span>
 							<div class="media-body">
 								<p class="mb-1">Companies & Businesses</p>
-								<h4 class="mb-0"><?=$orgs_count?></h4>
+								<h4 class="mb-0"><?= $orgs_count ?></h4>
 							</div>
 						</div>
 					</div>
@@ -106,7 +106,7 @@ $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows(
 							</span>
 							<div class="media-body">
 								<p class="mb-1">User Clients</p>
-								<h4 class="mb-0"><?=$clients_count?></h4>
+								<h4 class="mb-0"><?= $clients_count ?></h4>
 							</div>
 						</div>
 					</div>
@@ -125,7 +125,7 @@ $clients_count = $this->db->group_by('company_phone')->get('clients')->num_rows(
 										<tr>
 											<th>No.</th>
 											<th>Full Name</th>
-											<th>Company</th>
+											<th>Business</th>
 											<th>Status</th>
 											<th>Country</th>
 											<th>Personal Phone</th>

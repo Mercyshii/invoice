@@ -70,7 +70,7 @@ class Auth_model extends CI_Model
                     }
                 }
                 elseif($rw->active != 1){
-                    //email not verified
+                    #account suspended
                     return 200;
                 }
             }

@@ -536,7 +536,7 @@ $CI = &get_instance();
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="<?= site_url('settings/invoice_templates') ?>">Invoice templates</a></li>
-                            <li><a href="<?= site_url('settings/email_reminders') ?>">Email reminders</a></li>
+                            <li><a href="<?= site_url('settings/email_reminders') ?>">Email reminders <span class="badge badge-danger badge-xs ms-1">NEW</span></a></li>
                             <li><a href="<?= site_url('settings/tax_types') ?>">Tax Types</a></li>
                             <li><a href="<?= site_url('settings/product_categories') ?>">Product categories</a></li>
                             <li><a href="<?= site_url('settings/product_units') ?>">Product units</a></li>
@@ -552,8 +552,15 @@ $CI = &get_instance();
                                 <span class="nav-text"><u>ADMINISTRATION</u></span>
                             </a>
                             <ul aria-expanded="false">
-                                <!-- <li><a href="<?= site_url('settings/invoice_templates') ?>">Roles</a></li> -->
+                                <!-- <li><a href="#!">Roles</a></li> -->
                                 <li><a href="<?= site_url('portal/admin/subscribers') ?>">Subscribers</a></li>
+                                <li><a class="has-arrow" href="javascript:void(0);" aria-expanded="false">Payments</a>
+                                    <ul aria-expanded="false">
+                                        <li><a href="<?= site_url('portal/admin/mpesa_payments');?>">MPesa payments</a></li>
+                                        <li><a href="<?= site_url('portal/admin/subscriptions');?>">All subscriptions</a></li>
+                                    </ul>
+                                </li>
+
                             </ul>
                         </li>
                     <?php endif; ?>
