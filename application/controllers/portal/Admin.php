@@ -78,52 +78,6 @@ class Admin extends MY_Controller
     }
 
     // PAYMEMTS START
-    public function mpesa_payments()
-    {
-        #user profile
-        $this->data['page'] = 'MPesa Payments';
-        $this->data['table'] = true;
-        $this->session->set_userdata('referred_from', current_url());
-
-        $this->load->view('inc/header', $this->data);
-        $this->load->view('portal/mpesa_payments', $this->data);
-        $this->load->view('inc/footer');
-    }
-    public function all_mpesa_payments()
-    {
-        // Datatables Variables
-        $draw = intval($this->input->get("draw"));
-        $start = intval($this->input->get("start"));
-        $length = intval($this->input->get("length"));
-
-        $mpesa = $this->admin->get_mpesa_datatables();
-
-        $data = array();
-        $x = 0;
-        foreach ($mpesa as $dt) {
-            $data[] = array(
-                ($dt->TransactionDate == null) ? '~' : date('Y-m-d H:i:s', strtotime($dt->TransactionDate)),
-                ($dt->MpesaReceiptNumber == null) ? '~' : $dt->MpesaReceiptNumber,
-                ($dt->ThirdPartyTransID == null) ? '~' : $dt->ThirdPartyTransID,
-                ($dt->Amount == null) ? '~' : $dt->Amount,
-                $dt->payment_status,
-                $dt->ResultCode,
-                ($dt->MiddleName == null) ? '~' : $dt->MiddleName,
-                ($dt->org_name == null) ? '~' : $dt->org_name,
-                $dt->time_stamp
-            );
-        }
-
-        $output = array(
-            "draw" => $draw,
-            "recordsTotal" => $this->admin->mpesa_count(),
-            "recordsFiltered" => $this->admin->count_mpesa_filtered(),
-            "data" => $data
-        );
-
-        echo json_encode($output);
-        exit();
-    }
 
     public function subscriptions()
     {
