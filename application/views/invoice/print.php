@@ -83,7 +83,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<div>Tax ID: <?= $org->vat_no ?></div>
 								</div>
 								<div class="mt-1 col-xl-4 col-lg-4 col-md-4 col-sm-12">
-									<h6>To:</h6>
+									<h6><?=(isset($page_tag)) ? 'Deliver To:' : 'To:'?></h6>
 									<div> <strong><?= $invoice_header->company_name ?></strong> </div>
 									<div>Attn: <?= $invoice_header->contact_person_name ?></div>
 									<div><?= $invoice_header->address ?>, <?= $invoice_header->city ?></div>
@@ -91,9 +91,9 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<div>Phone: <?= $invoice_header->company_phone ?></div>
 								</div>
 								<div class="mt-1 col-xl-4 col-lg-4 col-md-4 col-sm-12">
-									<h6>INVOICE</h6>
+									<h6><?=(isset($page_tag)) ? $page : $order->transaction_type_name?></h6>
 									<div> Ref# <strong><?= $invoice_header->bill_no ?></strong> </div>
-									<div> Invoice date: <strong><?= date('d-m-Y', strtotime($invoice_header->order_date)) ?></strong> </div>
+									<div> <?=(isset($page_tag)) ? 'Order' : 'Invoice '?> date: <strong><?= date('d-m-Y', strtotime($invoice_header->order_date)) ?></strong> </div>
 									<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
 									<div>
 										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong>

@@ -261,7 +261,6 @@ class Receipts extends MY_Controller {
     }
 
     public function print ($code) {
-        #user profile
         $this->session->set_userdata('referred_from', current_url());
         $order_id = $this->decryptStringArray($code);
 
@@ -269,6 +268,33 @@ class Receipts extends MY_Controller {
         $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
         $this->data['items'] = $this->receipt->receipt_items($order_id);
         $this->data['page'] = 'Receipt';
+        
+        $this->data['order'] = $this->data['receipt_header'];
+        if($this->data['org']->default_invoice_template == 1)
+            $this->load->view('receipts/print', $this->data);
+        elseif($this->data['org']->default_invoice_template == 2)
+            $this->load->view('reports/template_one', $this->data);
+        elseif($this->data['org']->default_invoice_template == 3)
+            $this->load->view('reports/template_two', $this->data);
+        elseif($this->data['org']->default_invoice_template == 4)
+            $this->load->view('reports/template_three', $this->data);
+        elseif($this->data['org']->default_invoice_template == 5)
+            $this->load->view('reports/template_four', $this->data);
+        elseif($this->data['org']->default_invoice_template == 6)
+            $this->load->view('reports/template_five', $this->data);
+        else
+            $this->load->view('receipts/print', $this->data);
+    }
+
+    public function delivery_note ($code) {       
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['receipt_header'] = $this->receipt->this_receipt($order_id);
+        $this->data['items'] = $this->receipt->receipt_items($order_id);
+        $this->data['page'] = 'DELIVERY NOTE';
+        $this->data['page_tag'] = 'delivery_note';
         
         $this->data['order'] = $this->data['receipt_header'];
         if($this->data['org']->default_invoice_template == 1)

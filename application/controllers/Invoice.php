@@ -313,7 +313,7 @@ class Invoice extends MY_Controller {
             $this->load->view('reports/template_two', $this->data);
         elseif($this->data['org']->default_invoice_template == 4)
             $this->load->view('reports/template_three', $this->data);
-        elseif($thisfrequency->data['org']->default_invoice_template == 5)
+        elseif($this->data['org']->default_invoice_template == 5)
             $this->load->view('reports/template_four', $this->data);
         elseif($this->data['org']->default_invoice_template == 6)
             $this->load->view('reports/template_five', $this->data);
@@ -331,6 +331,34 @@ class Invoice extends MY_Controller {
         $this->data['page'] = 'Invoice ' . $this->data['invoice_header']->bill_no;
        
         $this->load->view('invoice/print_thermal', $this->data);
+    }
+
+    public function delivery_note ($code) {
+        #user profile
+        $this->session->set_userdata('referred_from', current_url());
+        $order_id = $this->decryptStringArray($code);
+
+        $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $this->data['invoice_header'] = $this->invoice->this_invoice($order_id);
+        $this->data['items'] = $this->invoice->invoice_items($order_id);
+        $this->data['page'] = 'DELIVERY NOTE';
+        $this->data['page_tag'] = 'delivery_note';
+       
+        $this->data['order'] = $this->data['invoice_header'];
+        if($this->data['org']->default_invoice_template == 1)
+            $this->load->view('invoice/print', $this->data);
+        elseif($this->data['org']->default_invoice_template == 2)
+            $this->load->view('reports/template_one', $this->data);
+        elseif($this->data['org']->default_invoice_template == 3)
+            $this->load->view('reports/template_two', $this->data);
+        elseif($this->data['org']->default_invoice_template == 4)
+            $this->load->view('reports/template_three', $this->data);
+        elseif($this->data['org']->default_invoice_template == 5)
+            $this->load->view('reports/template_four', $this->data);
+        elseif($this->data['org']->default_invoice_template == 6)
+            $this->load->view('reports/template_five', $this->data);
+        else
+            $this->load->view('invoice/print', $this->data);
     }
 
     public function edit ($code) {

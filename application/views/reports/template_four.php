@@ -120,7 +120,7 @@ if (isset($page_type)) {
               </div>
             </div>
           </div>
-          <h2 class="tm_f16 tm_section_heading tm_accent_border_20 tm_mb0"><span class="tm_accent_bg_10 tm_radius_0 tm_curve_35 tm_border tm_accent_border_20 tm_border_bottom_0 tm_accent_color"><span><?= $order->transaction_type_name ?> To</span></span></h2>
+          <h2 class="tm_f16 tm_section_heading tm_accent_border_20 tm_mb0"><span class="tm_accent_bg_10 tm_radius_0 tm_curve_35 tm_border tm_accent_border_20 tm_border_bottom_0 tm_accent_color"><span><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?> To</span></span></h2>
           <div class="tm_table tm_style1 tm_mb30">
             <div class="tm_border  tm_accent_border_20 tm_border_top_0">
               <div class="tm_table_responsive">

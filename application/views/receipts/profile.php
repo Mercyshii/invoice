@@ -175,6 +175,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 							</div>
 							<div class="col-lg-12">
 								<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
+								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('receipts/delivery_note/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Delivery Note','width=1200px')" title="Delivery Note" style="margin-right: 10px;">D. Note <i class="las la-truck"></i></button>
 								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('receipts/thermal_print/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Receipt','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
 								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('receipts/print/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>','Receipt','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('receipts/edit/' . $this->CI->encryptStringArray($receipt_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>

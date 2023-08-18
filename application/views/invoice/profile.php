@@ -86,7 +86,8 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<div> Ref# <strong><?= $invoice_header->bill_no ?></strong> </div>
 										<?php if ($invoice_header->transaction_type_id != 12) : ?>
 											<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
-										<?php endif; ?>
+										<?php endif; ?>                           
+
 									</div>
 									<div class="col-sm-9">
 										<?php if ($invoice_header->transaction_type_id == 12) : ?>
@@ -193,6 +194,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 							<div class="col-lg-12">
 								<?php if ($invoice_header->transaction_type_id != 12) { ?>
 									<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
+									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/delivery_note/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Delivery Note','width=1200px')" title="Delivery Note" style="margin-right: 10px;">D. Note <i class="las la-truck"></i></button>
 									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/thermal_print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
 									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 									<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Invoice <i class="fa fa-edit"></i></a>

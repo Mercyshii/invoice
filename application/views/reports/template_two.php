@@ -83,7 +83,7 @@ if (isset($page_type)) {
           </div>
           <div class="tm_invoice_info tm_mb10">
             <div class="tm_invoice_info_left">
-              <p class="tm_mb2"><b>Bill To:</b></p>
+              <p class="tm_mb2"><b><?=(isset($page_tag)) ? 'Deliver ' : 'Bill '?> To:</b></p>
               <p>
                 <b class="tm_f16 tm_primary_color"><?= $order->company_name ?></b> <br>
                 <b>Attn:</b> <?= $order->contact_person_name ?> <br>
@@ -93,10 +93,10 @@ if (isset($page_type)) {
               </p>
             </div>
             <div class="tm_invoice_info_right">
-              <div class="tm_ternary_color tm_f50 tm_text_uppercase tm_text_center tm_invoice_title tm_mb15 tm_mobile_hide"><?= $order->transaction_type_name ?></div>
+              <div class="tm_ternary_color tm_f50 tm_text_uppercase tm_text_center tm_invoice_title tm_mb15 tm_mobile_hide"><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?></div>
               <div class="tm_grid_row tm_col_3 tm_invoice_info_in tm_gray_bg tm_round_border" style="border: none !important;">
                 <div>
-                  <span>Bill Date:</span> <br>
+                  <span><?=(isset($page_tag)) ? 'Order ' : 'Bill '?> Date:</span> <br>
                   <b class="tm_primary_color"><?= date('d M Y', strtotime($order->order_date)) ?></b>
                 </div>
                 <div>

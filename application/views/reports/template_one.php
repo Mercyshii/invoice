@@ -54,20 +54,20 @@ if (isset($page_type)) {
               <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo"></div>
             </div>
             <div class="tm_invoice_right tm_text_right">
-              <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= $order->transaction_type_name ?></div>
+              <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?></div>
             </div>
           </div>
           <div class="tm_invoice_info tm_mb20">
             <div class="tm_invoice_seperator tm_gray_bg"></div>
             <div class="tm_invoice_info_list">
-              <p class="tm_invoice_number tm_m0">Bill No: <b class="tm_primary_color">#<?= $order->bill_no ?></b></p>
+              <p class="tm_invoice_number tm_m0"><?=(isset($page_tag)) ? 'Order ' : 'Bill '?> No: <b class="tm_primary_color">#<?= $order->bill_no ?></b></p>
               <p class="tm_invoice_date tm_m0">Date: <b class="tm_primary_color"><?= date('d-m-Y', strtotime($order->order_date)) ?></b></p>
               <p class="tm_invoice_date tm_m0">Due: <b class="tm_primary_color"><?= date('d-m-Y', strtotime($order->due_date)) ?></b></p>
             </div>
           </div>
           <div class="tm_invoice_head tm_mb10">
             <div class="tm_invoice_left">
-              <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
+              <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'Deliver ' : 'Bill '?> To:</b></p>
               <p>
                 <b><?= $order->company_name ?></b><br>
                 <b>Attn:</b> <?= $order->contact_person_name ?> <br>
@@ -77,7 +77,7 @@ if (isset($page_type)) {
               </p>
             </div>
             <div class="tm_invoice_right tm_text_right">
-              <p class="tm_mb2"><b class="tm_primary_color">Pay To:</b></p>
+              <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'From:' : 'Pay To:'?></b></p>
               <p>
                 <b class="tm_f16 tm_primary_color"><?= $org->org_name ?></b> <br>
                 <?= $org->address ?>, <?= $country ?> <br>

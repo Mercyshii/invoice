@@ -64,15 +64,15 @@ if (isset($page_type)) {
                 <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo"></div>
               </div>
               <div class="tm_invoice_right tm_text_right">
-                <b class="tm_f30 tm_medium tm_primary_color"><?= $order->transaction_type_name ?></b>
-                <p class="tm_m0"><b class="tm_medium tm_primary_color">Bill No:</b> #<?= $order->bill_no ?></p>
+                <b class="tm_f30 tm_medium tm_primary_color"><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?></b>
+                <p class="tm_m0"><b class="tm_medium tm_primary_color"><?=(isset($page_tag)) ? 'Order No:' : 'Bill No:'?></b> #<?= $order->bill_no ?></p>
                 <p class="tm_m0"><b class="tm_medium tm_primary_color">Date:</b> <?= date('d/m/Y', strtotime($order->order_date)) ?></p>
                 <p class="tm_m0"><b class="tm_medium tm_primary_color">Due:</b> <?= date('d/m/Y', strtotime($order->due_date)) ?></p>
               </div>
             </div>
             <div class="tm_grid_row tm_col_2 tm_invoice_info_in tm_round_border tm_mb30">
               <div class="tm_border_right tm_border_none_sm">
-                <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
+                <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'Deliver to:' : 'Bill to:'?></b></p>
                 <p class="tm_m0">
                   <?= $order->company_name ?><br>
                   <b>Attn:</b> <?= $order->contact_person_name ?> <br />
@@ -82,7 +82,7 @@ if (isset($page_type)) {
                 </p>
               </div>
               <div>
-                <p class="tm_mb2"><b class="tm_primary_color">Pay To:</b></p>
+                <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'From:' : 'Pay To:'?></b></p>
                 <p class="tm_m0">
                   <?= $org->org_name ?> <br>
                   <?= $org->address ?>, <?= $country ?> <br />

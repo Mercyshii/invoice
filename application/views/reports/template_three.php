@@ -73,7 +73,7 @@ if (isset($page_type)) {
               <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo"></div>
             </div>
             <div class="tm_invoice_right tm_text_right">
-              <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= $order->transaction_type_name ?></div>
+              <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?></div>
             </div>
           </div>
           <div class="tm_invoice_info tm_mb20">
@@ -81,15 +81,15 @@ if (isset($page_type)) {
               <img src="<?= base_url() ?>assets/invoice_templates/img/arrow_bg.svg" alt="">
             </div>
             <div class="tm_invoice_info_list">
-              <p class="tm_invoice_number tm_m0">Bill No: <b class="tm_primary_color txtp">#<?= $order->bill_no ?></b></p>
-              <p class="tm_invoice_date tm_m0">Bill Date: <b class="tm_primary_colo txtpr"><?= date('d.m.Y', strtotime($order->order_date)) ?></b></p>
+              <p class="tm_invoice_number tm_m0"><?=(isset($page_tag)) ? 'Order No:' : 'Bill No:'?></b> #<?= $order->bill_no ?> <b class="tm_primary_color txtp">#<?= $order->bill_no ?></b></p>
+              <p class="tm_invoice_date tm_m0"><?=(isset($page_tag)) ? 'Order ' : 'Bill '?></b> #<?= $order->bill_no ?> Date: <b class="tm_primary_colo txtpr"><?= date('d.m.Y', strtotime($order->order_date)) ?></b></p>
               <p class="tm_invoice_date tm_m0">Due Date: <b class="tm_primary_color txtp"><?= date('d.m.Y', strtotime($order->due_date)) ?></b></p>
               <div class="tm_invoice_info_list_bg tm_accent_bg_10"></div>
             </div>
           </div>
           <div class="tm_invoice_head tm_mb10">
             <div class="tm_invoice_left">
-              <p class="tm_mb2"><b class="tm_primary_color">Bill To:</b></p>
+              <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'From:' : 'Bill To:'?></b></p>
               <p>
                 <?= $order->company_name ?><br>
                 <b>Attn:</b> <?= $order->contact_person_name ?><br>
@@ -100,7 +100,7 @@ if (isset($page_type)) {
 
             </div>
             <div class="tm_invoice_right tm_text_right">
-              <p class="tm_mb2"><b class="tm_primary_color">Pay To:</b></p>
+              <p class="tm_mb2"><b class="tm_primary_color"><?=(isset($page_tag)) ? 'Deliver to:' : 'Pay to:'?></b> #<?= $order->bill_no ?></b></p>
               <p>
                 <?= $org->org_name ?> <br>
                 <?= $org->address ?>, <?= $country ?><br>
