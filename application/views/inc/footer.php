@@ -294,11 +294,7 @@ $profile_percentage = $this->CI->profile_percentage();
     });
   </script>
 
-  <script>
     <?php endif; ?>
+    </body>
 
-      <
-      /body>
-
-      <
-      /html>
+</html>

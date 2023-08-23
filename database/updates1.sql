@@ -272,3 +272,6 @@ TRUNCATE `mpesa_callbacks`;
 ALTER TABLE `mpesa_callbacks` ADD PRIMARY KEY(`mpesa_callback_id`); 
 ALTER TABLE `mpesa_callbacks` CHANGE `mpesa_callback_id` `mpesa_callback_id` INT NOT NULL AUTO_INCREMENT; 
 
+-- 23.08.2023
+UPDATE `company` SET `subscription_fee` = '199' WHERE `company`.`id` = 1; 
+

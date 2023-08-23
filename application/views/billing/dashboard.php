@@ -267,26 +267,13 @@ $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription
 										</li>
 										<li>
 											<label style="width:100%">
-												<div class="timeline-panel mt-2" style="border: 1px solid #f02727a1;">
-													<div class="form-check custom-checkbox checkbox-warning check-lg me-3">
-														<input type="radio" name="plan" value="60" class="form-check-input" id="customCheckBox2" required="">
-													</div>
-													<div class="media-body">
-														<h5 class="mb-0">60 day plan</h5>
-														<small class="">@ KES <?= number_format($subscription_fee * 2) ?></small>
-													</div>
-												</div>
-											</label>
-										</li>
-										<li>
-											<label style="width:100%">
 												<div class="timeline-panel mt-2 pb-3" style="border: 1px solid #32c5cc;">
 													<div class="form-check custom-checkbox checkbox-info check-lg me-3">
 														<input type="radio" name="plan" value="90" class="form-check-input" id="customCheckBox4" required="">
 													</div>
 													<div class="media-body">
 														<h5 class="mb-0">90 day plan</h5>
-														<small class="">@ KES <?= number_format($subscription_fee * 3) ?></small>
+														<small class="">@ KES <?= number_format(($subscription_fee * 3) - 100) ?></small>
 													</div>
 												</div>
 											</label>

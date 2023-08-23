@@ -87,10 +87,8 @@ class Billing extends MY_Controller
             $subscription_fee = $this->db->where('id', 1)->get('company')->row('subscription_fee');
             $plan = $_POST['plan'];
             $amount = $subscription_fee;
-            if ($plan == 60) {
-                $amount = $subscription_fee * 2;
-            } elseif ($plan == 90) {
-                $amount = $subscription_fee * 3;
+            if ($plan == 90) {
+                $amount = ($subscription_fee * 3) - 100;
             }
 
             $permitted_chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZJIPOSAAAAAABBBBBBDDDDDDDZZZZZZZZZYYYYYYYRRRRRRRSJJJJJJHDIUNDEUCGVSKHIUYKJGYSUGXSXYLSGYXSXJKHKYSBXSLGXJWPJINBWBXYUBXOIUHBWJJJSKSHGUGYUDWHOWHDYGDWBIUDWGWXUYGVXAYGXAXYXV';
