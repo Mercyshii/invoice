@@ -37,7 +37,7 @@
 		<!-- Content -->
 		<div class="browse-job login-style3">
 			<!-- Coming Soon -->
-			<div class="bg-img-fix overflow-hidden" style="background:#fff url(<?= base_url('assets/images/background/bg6.jpg') ?>); height: 100vh;">
+			<div class="bg-img-fix overflow-hidden" style="background:#fff url(<?= base_url('assets/images/background/back.jpg') ?>); background-position: center; background-repeat: no-repeat; background-size: cover;">
 				<div class="row gx-0">
 					<div class="col-xl-4 col-lg-5 col-md-6 col-sm-12 vh-100 bg-white" style="overflow-y: scroll;">
 						<div id="mCSB_1" class="mCustomScrollBox mCS-light mCSB_vertical mCSB_inside" style="max-height: 653px;" tabindex="0">
