@@ -101,7 +101,7 @@ $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 			<div class="col-md-3">
 				<div class="card">
 					<div class="card-body">
-						<h4 class="heading mb-0">Quide codes</h4>
+						<h4 class="heading mb-0">Guide codes</h4>
 						<p class="text-info"><i class="las la-info-circle"></i> Use the codes below to build your template</p>
 						<div class="row">
 							<div class="col-md-12 col-xs-12" class="table-responsive" style="overflow: scroll;">
