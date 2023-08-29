@@ -216,8 +216,9 @@ $CI = &get_instance();
                                                 </form>
                                             </div>
                                         </div>
-                                        <a class="all-notification" href="tel:+254748238288"> Phone: +254 748 238 288 <i class="ti-arrow-end"></i></a>
-                                        <a class="all-notification" href="mailto:info@invoicesasa.com"> Email: info@invoicesasa.com <i class="ti-arrow-end"></i></a>
+                                        <a class="all-notification" href="tel:+254748238288"> Phone: +254 748 238 288</a>
+                                        <a class="all-notification" href="mailto:info@invoicesasa.com"> Email: info@invoicesasa.com </a>
+                                        <a class="all-notification" href="https://youtu.be/kxQWnvbQqo4" target="_blank">YouTube Tutorial <i style="font-size: 20px; margin-left: unset;" class="lab la-youtube"></i></a>
                                     </div>
                                 </li>
 
