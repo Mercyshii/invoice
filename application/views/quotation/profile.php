@@ -92,7 +92,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
 											<td class="left strong"><?= $dt->item_name ?></td>
-											<td class="right"><?= $CI->default_currency()->currency_code . ' ' . number_format($dt->unit_price, 2) ?></td>
+											<td class="right"><?= $CI->order_currency($quote_header->order_id) . ' ' . number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
 											<td class="right"><?= $dt->total_amount ?></td>
@@ -146,8 +146,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 	</div>
 </div>
 
-<!--**********************************
-            Content body end **************** -->
+<!--********************************** Content body end ****************-->
 
 <div class="modal fade" id="email">
 	<div class="modal-dialog modal-lg" role="document">
@@ -198,7 +197,6 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 		</div>
 	</div>
 </div>
-
 
 <script>
 	$("#send").click(function() {

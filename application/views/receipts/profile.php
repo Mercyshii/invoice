@@ -329,6 +329,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
 		$("#send").attr("disabled", true);
 	});
+
 	function get_payment(ex) {
 		$.ajax({
 			url: '<?php echo site_url('receipt/get_payment'); ?>',

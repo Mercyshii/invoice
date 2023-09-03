@@ -7,16 +7,6 @@ $CI = &get_instance();
 <div class="content-body">
 	<!-- row -->
 	<div class="container-fluid">
-		<div class="row">
-			<div class="col-xl-12">
-				<?php
-				if (isset($_SESSION['alert'])) {
-					echo $_SESSION['alert'];
-					unset($_SESSION['alert']);
-				}
-				?>
-			</div>
-		</div>
 
 		<div class="row">
 			<div class="col-md-12 col-xs-12">
@@ -26,6 +16,17 @@ $CI = &get_instance();
 						<h4 class="heading mb-0"><?= $page ?></h4>
 					</div>
 				</div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-xl-12">
+				<?php
+				if (isset($_SESSION['alert'])) {
+					echo $_SESSION['alert'];
+					unset($_SESSION['alert']);
+				}
+				?>
 			</div>
 		</div>
 

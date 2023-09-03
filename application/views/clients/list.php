@@ -7,6 +7,19 @@ $CI = &get_instance();
 <div class="content-body">
 	<!-- row -->
 	<div class="container-fluid">
+
+		<div class="row">
+			<div class="col-md-12 col-xs-12">
+				<div class="card">
+					<div class="card-header border-0">
+						<button class="pull-left backbtn" title="Back" onclick="goBack()"><i class="fa-solid fa-arrow-circle-left" aria-hidden="true"> </i></button>
+						<h4 class="heading mb-0"><?= $page ?></h4>
+						<button type="button" data-bs-toggle="modal" data-bs-target="#addClient" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-plus me-2"></i> Add new</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<div class="row">
 			<div class="col-xl-12">
 				<?php
@@ -22,8 +35,7 @@ $CI = &get_instance();
 			<div class="col-md-12">
 				<div class="card">
 					<div class="card-header border-0">
-						<h4 class="heading mb-0"><?= $page ?></h4>
-						<button type="button" data-bs-toggle="modal" data-bs-target="#addClient" class="btn btn-primary btn-sm float-end"><i class="fa-solid fa-plus me-2"></i> Add new</button>
+						<h4 class="heading mb-0"><?= $page . ' List' ?></h4>
 					</div>
 					<div class="card-body p-0">
 						<div class="row p-4">
@@ -52,7 +64,9 @@ $CI = &get_instance();
 										?>
 											<tr>
 												<td><?= ++$x ?></td>
-												<td><?= $dt->company_name ?></td>
+												<td>
+													<a href="<?= site_url('clients/profile/' . $this->CI->encryptStringArray($dt->client_id, 2)) ?>"><?= $dt->company_name ?></a>
+												</td>
 												<td><?= $dt->company_phone ?></td>
 												<td><?= $dt->company_email ?></td>
 												<td><?= $dt->contact_person_name ?></td>
@@ -74,6 +88,8 @@ $CI = &get_instance();
 														<div class="dropdown-menu dropdown-menu-end border py-0">
 															<div class="py-2">
 																<a class="dropdown-item" href="#!" data-bs-toggle="modal" data-bs-target="#editClient<?= $x ?>"><i class="fa-solid fa-edit"></i> Edit</a>
+																<a class="dropdown-item" href="<?= site_url('clients/profile/' . $this->CI->encryptStringArray($dt->client_id, 2)) ?>"><i class="fa-solid fa-eye"></i> View profile</a>
+																<a class="dropdown-item" href="#!" onclick="return_to_lead('<?= $this->CI->encryptStringArray($dt->client_id, 2) ?>')"><i class="fa-solid fa-exchange"></i> Convert to lead</a>
 																<a class="dropdown-item text-danger" href="#!" onclick="delete_client('<?= $this->CI->encryptStringArray($dt->client_id, 2) ?>')"><i class="fa-solid fa-trash"></i> Delete</a>
 															</div>
 														</div>
@@ -254,6 +270,58 @@ $CI = &get_instance();
 </div>
 
 <script>
+	function return_to_lead(ex) {
+		Swal.fire({
+			title: 'Are you sure?',
+			text: 'This client will be converted back to lead',
+			type: 'warning',
+			icon: 'warning',
+			showCancelButton: true,
+			confirmButtonColor: '#3085d6',
+			cancelButtonColor: '#d33',
+			confirmButtonText: 'Yes, convert client!',
+			cancelButtonText: 'No, cancel plx!',
+			confirmButtonClass: 'confirm-class',
+			cancelButtonClass: 'cancel-class',
+		}).then((result) => {
+			if (result.value == true) {
+				$.ajax({
+					url: '<?php echo site_url('clients/convert_to_lead'); ?>',
+					type: 'POST',
+					data: {
+						code: ex,
+					},
+					success: function(resp) {
+						var obj = JSON.parse(resp);
+						if (obj.resp == "1") {
+							swal(
+								'Converted!',
+								obj.message,
+								'success'
+							);
+							setTimeout(function() {
+								location.reload();
+							}, 3000);
+						} else {
+							swal(
+								'Failed',
+								obj.message + ' :)',
+								'error'
+							);
+						}
+					}
+				});
+
+			} else {
+				swal(
+					'Cancelled',
+					'You are safe :)',
+					'error'
+				);
+			}
+		});
+	}
+	
 	function delete_client(ex) {
 		Swal.fire({
 			title: 'Are you sure?',

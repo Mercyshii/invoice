@@ -21,6 +21,7 @@ class Clients extends MY_Controller {
             #echo "Success";
             $this->load->model('Majorselects');
             $this->load->model('Mailing');
+            $this->load->model('Client_Model', 'client');
             
             $this->data['active_user'] = $this->Majorselects->get_user();
         }
@@ -29,18 +30,46 @@ class Clients extends MY_Controller {
     public function list () {
         #user profile
         $this->data['page'] = 'Clients';
+        $this->data['table'] = true;
         $this->session->set_userdata('referred_from', current_url());
 
         $this->data['clients'] = $this->db->select('a.*, b.name as country_name')
                                             ->from('clients as a')
                                             ->join('countries as b','a.country_id = b.country_id')
                                             ->where('a.org_id', $_SESSION['orgid'])
+                                            ->where('a.is_lead', false)
                                             ->get()->result();
 
         $this->data['countries'] = $this->db->get('countries')->result();
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('clients/list', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function profile ($id) {
+        #user profile
+        $this->data['page'] = 'Client Profile';
+        $this->data['table'] = true;
+        $this->session->set_userdata('referred_from', current_url());
+
+        $client_id = $this->decryptStringArray($id);
+
+        $this->data['dt'] = $this->db->select('a.*, b.name as country_name')
+                                            ->from('clients as a')
+                                            ->join('countries as b','a.country_id = b.country_id')
+                                            ->where('a.client_id', $client_id)
+                                            ->get()->row();
+
+        $this->data['followups'] = $this->db
+                                        ->where("user_id", $_SESSION['userid'])
+                                        ->where("client_id", $client_id)
+                                        ->get('follow_ups')->result();
+        
+        $this->data['transactions'] = $this->client->order_header($_SESSION['orgid'], $_SESSION['userid'], $client_id);
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('leads/profile', $this->data);
         $this->load->view('inc/footer');
     }
 
@@ -100,7 +129,8 @@ class Clients extends MY_Controller {
                 'zip_code' => $_POST['zip_code'],
                 'city' => $_POST['city'],
                 'address' => $_POST['address'],
-                'country_id' => $_POST['country']
+                'country_id' => $_POST['country'],
+                'is_lead' => false,
             );
             if($this->db->insert('clients', $form_data)){
                 $insertID = $this->db->insert_id();
@@ -159,6 +189,25 @@ class Clients extends MY_Controller {
             $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
             redirect(site_url('clients/list'));
         }
+    }
+
+    public function convert_to_lead () {
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+
+        $code = $_POST['code'];
+        $id = $this->decryptStringArray($code, 2);
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if($this->db->update('clients', array('is_lead' => true), array('client_id' => $id))) {
+            $resp = array('resp' => 1, 'message' => 'Client converted back to lead.');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+
+        echo json_encode($resp);
     }
 
     public function delete () {

@@ -40,8 +40,7 @@ class Billing extends MY_Controller
         $this->load->view('inc/footer');
     }
 
-    public function update_payment_mode()
-    {
+    public function update_payment_mode() {
         if (isset($_POST)) {
             $from_data = array(
                 "payment_phone" => $_POST['phone_number'],
@@ -63,8 +62,7 @@ class Billing extends MY_Controller
         }
     }
 
-    public function pay_sasa()
-    {
+    public function pay_sasa() {
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
         if (isset($_POST['plan'])) {
             $last_expiry = date("Y-m-d H:i:s");

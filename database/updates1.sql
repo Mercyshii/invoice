@@ -275,3 +275,17 @@ ALTER TABLE `mpesa_callbacks` CHANGE `mpesa_callback_id` `mpesa_callback_id` INT
 -- 23.08.2023
 UPDATE `company` SET `subscription_fee` = '199' WHERE `company`.`id` = 1; 
 
+-- 30.08.2023
+ALTER TABLE `clients` ADD `is_lead` BOOLEAN NOT NULL DEFAULT FALSE AFTER `client_id`; 
+
+CREATE TABLE `follow_ups`(
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `org_id` INT NOT NULL,
+    `user_id` INT NOT NULL,
+    `client_id` INT NOT NULL,
+    `followup_date` DATE NOT NULL,
+    `narrative` VARCHAR(300) NOT NULL,
+    `date_modified` TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `time_stamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY(`id`)
+);

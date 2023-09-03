@@ -56,8 +56,7 @@ $CI = &get_instance();
 													<div class="modal-content">
 														<div class="modal-header">
 															<h5 class="modal-title">Edit item category</h5>
-															<button type="button" class="btn-close" data-bs-dismiss="modal">
-															</button>
+															<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 														</div>
 														<div class="modal-body">
 															<form class="form" action="<?= site_url('settings/update_category/' . $this->CI->encryptStringArray($cat->cat_id, 2)) ?>" method="post">
