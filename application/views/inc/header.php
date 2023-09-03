@@ -356,8 +356,8 @@ $CI = &get_instance();
                             <span class="nav-text">Client Management</span>
                         </a>
                         <ul aria-expanded="false">
-                            <li><a href="<?= site_url('clients/list') ?>">Clients</a></li>
-                            <li><a href="<?= site_url('leads/list') ?>">Leads</a></li>
+                            <li><a href="<?= site_url('clients/list') ?>">My Clients</a></li>
+                            <li><a href="<?= site_url('leads/list') ?>">My Leads</a></li>
                         </ul>
                     </li>
 

@@ -29,7 +29,7 @@ class Leads extends MY_Controller {
     
     public function list () {
         #user profile
-        $this->data['page'] = 'Leads';
+        $this->data['page'] = 'My Leads';
         $this->data['table'] = true;
         $this->session->set_userdata('referred_from', current_url());
 

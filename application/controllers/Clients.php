@@ -29,7 +29,7 @@ class Clients extends MY_Controller {
     
     public function list () {
         #user profile
-        $this->data['page'] = 'Clients';
+        $this->data['page'] = 'My Clients';
         $this->data['table'] = true;
         $this->session->set_userdata('referred_from', current_url());
 
