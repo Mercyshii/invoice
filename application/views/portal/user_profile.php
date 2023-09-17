@@ -44,7 +44,6 @@ $CI = &get_instance();
 					->where("org_id", $user->org_id)
 					->get()->num_rows();
 				?>
-				?>
 			</div>
 			<div class="col-xl-3 col-lg-4">
 				<div class="clearfix">
