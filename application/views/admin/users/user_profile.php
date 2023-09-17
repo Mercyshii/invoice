@@ -111,23 +111,6 @@ $CI = &get_instance();
                                                     <td class="rm_border_top bd_left"><?php echo $id_passport; ?></td>
                                                 </tr>
                                               
-                                
-                                                <!-- <tr>
-                                                    <td class="rm_border_top pd_right"><b><b>Organization</b></b></td>
-                                                    <td class="rm_border_top bd_left"><?php echo $org_name; ?></td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="rm_border_top pd_right"><b><b>Station</b></b></td>
-                                                    <td class="rm_border_top bd_left"><?php echo $station_name; ?></td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="rm_border_top pd_right"><b><b>Department</b></b></td>
-                                                    <td class="rm_border_top bd_left"><?php echo $department_name; ?></td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="rm_border_top pd_right"><b><b>Sub Department</b></b></td>
-                                                    <td class="rm_border_top bd_left"><?php echo $sub_department_name; ?></td>
-                                                </tr> -->
                                                 <tr>
                                                     <td class="rm_border_top pd_right"><b><b>Active</b></b></td>
                                                     <td class="rm_border_top bd_left"><?php if ($active == 1) echo "Yes";

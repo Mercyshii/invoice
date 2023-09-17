@@ -28,11 +28,22 @@ $CI = &get_instance();
 					->where("transaction_type_id = 1")
 					->where("org_id", $user->org_id)
 					->get()->row('sub_total');
+				$receipt_count = $this->db->select('order_id')
+					->from('orders')
+					->where("transaction_type_id = 1")
+					->where("org_id", $user->org_id)
+					->get()->num_rows();
 				$pos = $this->db->select_sum('sub_total')
 					->from('orders')
 					->where("transaction_type_id = 2")
 					->where("org_id", $user->org_id)
 					->get()->row('sub_total');
+				$pos_count = $this->db->select('order_id')
+					->from('orders')
+					->where("transaction_type_id = 2")
+					->where("org_id", $user->org_id)
+					->get()->num_rows();
+				?>
 				?>
 			</div>
 			<div class="col-xl-3 col-lg-4">
@@ -59,7 +70,7 @@ $CI = &get_instance();
 								<div class="accordion-item">
 									<h2 class="accordion-header" id="headingOne1">
 										<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne1" aria-expanded="true" aria-controls="collapseOne1">
-											My Business
+											Business Overview
 										</button>
 									</h2>
 									<div id="collapseOne1" class="accordion-collapse collapse show" aria-labelledby="headingOne1" data-bs-parent="#accordionExample1">
@@ -77,14 +88,14 @@ $CI = &get_instance();
 														<i class="fa-solid fa-bar-chart"></i>
 														<div>
 															<h6>Receipts</h6>
-															<span><?= number_format($receipts, 2) ?></span>
+															<span><?= number_format($receipts, 2) ?> <sup class="text-danger"><?=$receipt_count?></sup></span>
 														</div>
 													</li>
 													<li>
 														<i class="fa-solid fa-eraser"></i>
 														<div>
 															<h6>Purchase Orders</h6>
-															<span><?= number_format($pos, 2) ?></span>
+															<span><?= number_format($pos, 2) ?> <sup class="text-danger"><?=$pos_count?></sup></span>
 														</div>
 													</li>
 													<!-- <li class="second-head">Social Networks</li>
