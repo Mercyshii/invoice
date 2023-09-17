@@ -61,11 +61,11 @@ function fullCalender(){
 			  nowIndicator: true,
 		   events: [
 				{
-				  title: 'All Day Event',
+				  title: 'Invoice SaSa',
 				  start: '2021-02-01'
 				},
 				{
-				  title: 'Long Event',
+				  title: 'Invoice SASA 2',
 				  start: '2021-02-07',
 				  end: '2021-02-10',
 				  className: "bg-danger"

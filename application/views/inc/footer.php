@@ -42,7 +42,88 @@ $profile_percentage = $this->CI->profile_percentage();
 
 <!-- Required vendors -->
 <script src="<?= base_url() ?>assets/vendor/global/global.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script> -->
+<script src="<?= base_url() ?>assets/vendor/moment/moment.min.js"></script>
+<?php if ($page == 'Calendar') : ?>
+  <script src="<?= base_url() ?>assets/vendor/fullcalendar/js/main.min.js"></script>
+  <script>
+    var calendar_events = null;
+
+    function fullCalender(calendar_events) {
+
+      /* initialize the external events
+      	-----------------------------------------------------------------*/
+
+      var containerEl = document.getElementById('external-events');
+      if ($('#external-events').length > 0) {
+        new FullCalendar.Draggable(containerEl, {
+          itemSelector: '.external-event',
+          eventData: function(eventEl) {
+            return {
+              title: eventEl.innerText.trim()
+            }
+          }
+
+        });
+      }
+      /* initialize the calendar
+      -----------------------------------------------------------------*/
+
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+
+        selectable: true,
+        selectMirror: true,
+        select: function(arg) {
+          var title = prompt('Event Title:');
+          if (title) {
+            calendar.addEvent({
+              title: title,
+              start: arg.start,
+              end: arg.end,
+              allDay: arg.allDay
+            })
+          }
+          calendar.unselect()
+        },
+
+        editable: false,
+        droppable: false, // this allows things to be dropped onto the calendar
+        drop: function(arg) {
+          // is the "remove after drop" checkbox checked?
+          if (document.getElementById('drop-remove').checked) {
+            // if so, remove the element from the "Draggable Events" list
+            arg.draggedEl.parentNode.removeChild(arg.draggedEl);
+          }
+        },
+        initialDate: '<?= date('Y-m-d') ?>',
+        weekNumbers: true,
+        navLinks: true, // can click day/week names to navigate views
+        editable: false,
+        selectable: false,
+        nowIndicator: false,
+        events: calendar_events
+      });
+      calendar.render();
+      // alert(calendar_events);
+    }
+
+    jQuery(window).on('load', function() {
+      $.ajax({
+          url: "<?= site_url('calendar/general_calendar'); ?>",
+          success: function(resp_data) {
+            fullCalender(JSON.parse(resp_data));
+          }
+        });
+    });
+  </script>
+<?php endif; ?>
+
 <script src="<?= base_url() ?>assets/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 <script src="<?= base_url() ?>assets/vendor/select2/js/select2.full.min.js"></script>
 <script src="<?= base_url() ?>assets/js/plugins-init/select2-init.js"></script>
@@ -164,23 +245,27 @@ $profile_percentage = $this->CI->profile_percentage();
 <?php endif; ?>
 
 <!-- For Datatables -->
-<script>
-  $(function() {
-    $("#example1").DataTable({
-      "responsive": true,
-      "autoWidth": false,
-    });
-    $('#example2').DataTable({
-      "paging": true,
-      "lengthChange": false,
-      "searching": false,
-      "ordering": true,
-      "info": true,
-      "autoWidth": false,
-      "responsive": true,
-    });
-  });
-</script>
+<?php if (isset($table)) : ?>
+  <?php if ($table) : ?>
+    <script>
+      $(function() {
+        $("#example1").DataTable({
+          "responsive": true,
+          "autoWidth": false,
+        });
+        $('#example2').DataTable({
+          "paging": true,
+          "lengthChange": false,
+          "searching": false,
+          "ordering": true,
+          "info": true,
+          "autoWidth": false,
+          "responsive": true,
+        });
+      });
+    </script>
+  <?php endif; ?>
+<?php endif; ?>
 
 <!-- Apex Chart -->
 
@@ -294,7 +379,7 @@ $profile_percentage = $this->CI->profile_percentage();
     });
   </script>
 
-    <?php endif; ?>
-    </body>
+<?php endif; ?>
+</body>
 
 </html>
