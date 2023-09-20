@@ -87,14 +87,14 @@ $CI = &get_instance();
 														<i class="fa-solid fa-bar-chart"></i>
 														<div>
 															<h6>Receipts</h6>
-															<span><?= number_format($receipts, 2) ?> <sup class="text-danger"><?=$receipt_count?></sup></span>
+															<span><?= number_format($receipts, 2) ?> <sup class="text-danger"><?= $receipt_count ?></sup></span>
 														</div>
 													</li>
 													<li>
 														<i class="fa-solid fa-eraser"></i>
 														<div>
 															<h6>Purchase Orders</h6>
-															<span><?= number_format($pos, 2) ?> <sup class="text-danger"><?=$pos_count?></sup></span>
+															<span><?= number_format($pos, 2) ?> <sup class="text-danger"><?= $pos_count ?></sup></span>
 														</div>
 													</li>
 													<!-- <li class="second-head">Social Networks</li>
@@ -123,7 +123,10 @@ $CI = &get_instance();
 						<div class="default-tab">
 							<ul class="nav nav-tabs" role="tablist">
 								<li class="nav-item">
-									<a class="nav-link active" data-bs-toggle="tab" href="#personalinfo"><i class="la la-users me-2"></i> Personal information</a>
+									<a class="nav-link active" data-bs-toggle="tab" href="#subscriptions"><i class="la la-money me-2"></i> Subscriptions</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" data-bs-toggle="tab" href="#personalinfo"><i class="la la-users me-2"></i> Personal information</a>
 								</li>
 								<li class="nav-item">
 									<a class="nav-link" data-bs-toggle="tab" href="#company"><i class="la la-building me-2"></i> Company details</a>
@@ -136,7 +139,53 @@ $CI = &get_instance();
 								</li>
 							</ul>
 							<div class="tab-content">
-								<div class="tab-pane fade show active" id="personalinfo" role="tabpanel">
+								<div class="tab-pane fade show active" id="subscriptions" role="tabpanel">
+									<div class="pt-4">
+										<h4>Subscription list</h4>
+										<div class="row">
+											<div class="col-md-12 table-responsive">
+												<table id="example1" class="table table-sm table-stripped table-hover">
+													<thead>
+														<tr>
+															<th>#.Reference</th>
+															<th>Amount</th>
+															<th>Plan</th>
+															<th>Expiry Date</th>
+															<th>Status</th>
+															<th>Timestamp</th>
+														</tr>
+													</thead>
+													<tbody>
+														<?php
+														$subs = $this->db->where('org_id', $user->org_id)->get('subscriptions')->result();
+														foreach ($subs as $s) {
+															// DD/MM/YYYY HH:mm
+														?>
+															<tr>
+																<td><?= $s->reference ?></td>
+																<td><?= $s->amount ?></td>
+																<td><?= $s->plan ?></td>
+																<td>
+																	<input type="text" class="form-control min-date" onchange="set_newdate(<?= $s->id ?>)" id="date_<?= $s->id ?>" value="<?= date('d/m/Y H:i', strtotime($s->expiry)) ?>" style="border:unset !important;" />
+																</td>
+																<td>
+																	<?php
+																	if ($s->paid == 1) echo '<span class="text-success">Paid <i class="fa fa-check"></i></span>';
+																	else echo '<span class="text-danger">Unpaid <i class="fa fa-close"></i></span>';
+																	?>
+																</td>
+																<td><?= date('d-m-Y H:i:s', strtotime($s->time_stamp)) ?></td>
+															</tr>
+														<?php
+														}
+														?>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane fade" id="personalinfo">
 									<div class="pt-4">
 										<h4>Edit personal information</h4>
 										<form class="form" action="<?= site_url('users/update_profile') ?>" method="post">
@@ -389,3 +438,32 @@ $CI = &get_instance();
 <!--**********************************
             Content body end
         ***********************************-->
+
+<script>
+	function set_newdate(e) {
+		$.ajax({
+			url: '<?php echo site_url('portal/admin/set_newdate'); ?>',
+			type: 'POST',
+			data: {
+				dt: $('#date_' + e).val(),
+				id: e
+			},
+			success: function(resp) {
+				var obj = JSON.parse(resp);
+				if (obj.resp == "1") {
+					swal(
+						'Success',
+						obj.message,
+						'success'
+					);
+				} else {
+					swal(
+						'Failed',
+						obj.message + ' :)',
+						'error'
+					);
+				}
+			}
+		});
+	}
+</script>

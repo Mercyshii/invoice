@@ -115,14 +115,43 @@ $profile_percentage = $this->CI->profile_percentage();
 
     jQuery(window).on('load', function() {
       $.ajax({
-          url: "<?= site_url('calendar/general_calendar'); ?>",
-          success: function(resp_data) {
-            fullCalender(JSON.parse(resp_data));
-          }
-        });
+        url: "<?= site_url('calendar/general_calendar'); ?>",
+        success: function(resp_data) {
+          fullCalender(JSON.parse(resp_data));
+        }
+      });
     });
   </script>
 <?php endif; ?>
+
+
+<?php if($page == 'User Profile'):?>
+<!-- Daterangepicker -->
+<script src="<?= base_url() ?>assets/vendor/bootstrap-daterangepicker/daterangepicker.js"></script>
+<!-- clockpicker -->
+<script src="<?= base_url() ?>assets/vendor/clockpicker/js/bootstrap-clockpicker.min.js"></script>
+<!-- asColorPicker -->
+<script src="<?= base_url() ?>assets/vendor/jquery-asColor/jquery-asColor.min.js"></script>
+<script src="<?= base_url() ?>assets/vendor/jquery-asGradient/jquery-asGradient.min.js"></script>
+<script src="<?= base_url() ?>assets/vendor/jquery-asColorPicker/js/jquery-asColorPicker.min.js"></script>
+<!-- Material color picker -->
+<script src="<?= base_url() ?>assets/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+<!-- pickdate -->
+<script src="<?= base_url() ?>assets/vendor/pickadate/picker.js"></script>
+<script src="<?= base_url() ?>assets/vendor/pickadate/picker.time.js"></script>
+<script src="<?= base_url() ?>assets/vendor/pickadate/picker.date.js"></script>
+<!-- Daterangepicker -->
+<script src="<?= base_url() ?>assets/js/plugins-init/bs-daterange-picker-init.js"></script>
+<!-- Clockpicker init -->
+<script src="<?= base_url() ?>assets/js/plugins-init/clock-picker-init.js"></script>
+<!-- asColorPicker init -->
+<script src="<?= base_url() ?>assets/js/plugins-init/jquery-asColorPicker.init.js"></script>
+<!-- Material color picker init -->
+<script src="<?= base_url() ?>assets/js/plugins-init/material-date-picker-init.js"></script>
+<!-- Pickdate -->
+<script src="<?= base_url() ?>assets/js/plugins-init/pickadate-init.js"></script>
+<?php endif;?>
+
 
 <script src="<?= base_url() ?>assets/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 <script src="<?= base_url() ?>assets/vendor/select2/js/select2.full.min.js"></script>

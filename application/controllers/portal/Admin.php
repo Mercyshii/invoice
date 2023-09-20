@@ -144,6 +144,19 @@ class Admin extends MY_Controller
         $this->load->view('inc/footer');
     }
 
+    public function set_newdate () {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        $id = $_POST['id'];
+        $new_date = $_POST['dt'];
+        if($this->db->update('subscriptions', array('expiry' => $new_date), array('id' => $id))) {
+            $resp = array('resp' => 1, 'message' => 'Plan date changed');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
+        }
+
+        echo json_encode($resp);
+    }
+
     public function tickets()
     {
         #user profile
