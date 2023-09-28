@@ -166,7 +166,7 @@ $CI = &get_instance();
 																<td><?= $s->amount ?></td>
 																<td><?= $s->plan ?></td>
 																<td>
-																	<input type="text" class="form-control min-date" onchange="set_newdate(<?= $s->id ?>)" id="date_<?= $s->id ?>" value="<?= date('d/m/Y H:i', strtotime($s->expiry)) ?>" style="border:unset !important;" />
+																	<input type="text" class="form-control min-date" onchange="set_newdate(<?= $s->id ?>)" id="date_<?= $s->id ?>" value="<?= date('Y-m-d H:i', strtotime($s->expiry)) ?>" style="border:unset !important;" />
 																</td>
 																<td>
 																	<?php

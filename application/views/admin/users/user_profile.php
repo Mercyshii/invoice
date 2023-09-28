@@ -77,7 +77,6 @@ $CI = &get_instance();
             </div>
 
             <div class="row">
-
                
                     <div class="col-md-5 col-sm-12">
                         <div class="card card-outline card-warning">

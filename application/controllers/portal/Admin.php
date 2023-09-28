@@ -147,9 +147,15 @@ class Admin extends MY_Controller
     public function set_newdate () {
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
         $id = $_POST['id'];
-        $new_date = $_POST['dt'];
+        if(isset($_POST['dt'])) {
+            // $new_date = $_POST['dt'];
+            $ndate = str_replace("/","-",$_POST['dt']);
+            $new_date = date('Y-m-d H:i', strtotime($ndate));
+        } else {
+            $new_date = date('Y-m-d H:i');
+        }
         if($this->db->update('subscriptions', array('expiry' => $new_date), array('id' => $id))) {
-            $resp = array('resp' => 1, 'message' => 'Plan date changed');
+            $resp = array('resp' => 1, 'message' => 'Plan date changed' . $new_date);
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
         }
