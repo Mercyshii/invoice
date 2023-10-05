@@ -15,6 +15,7 @@ $CI = &get_instance();
 					echo $_SESSION['alert'];
 					unset($_SESSION['alert']);
 				}
+				$segment_id = $this->uri->segment(4);
 				$user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
 				$company = $this->db->where('org_id', $user->org_id)->get('orgs')->row();
 				// SELECT SUM(amount) FROM `subscriptions` where paid = 1 
@@ -31,6 +32,26 @@ $CI = &get_instance();
 				$receipt_count = $this->db->select('order_id')
 					->from('orders')
 					->where("transaction_type_id = 1")
+					->where("org_id", $user->org_id)
+					->get()->num_rows();
+				$invoices = $this->db->select_sum('sub_total')
+					->from('orders')
+					->where("transaction_type_id = 11")
+					->where("org_id", $user->org_id)
+					->get()->row('sub_total');
+				$invoice_count = $this->db->select('order_id')
+					->from('orders')
+					->where("transaction_type_id = 11")
+					->where("org_id", $user->org_id)
+					->get()->num_rows();
+				$quotations = $this->db->select_sum('sub_total')
+					->from('orders')
+					->where("transaction_type_id = 10")
+					->where("org_id", $user->org_id)
+					->get()->row('sub_total');
+				$quotation_count = $this->db->select('order_id')
+					->from('orders')
+					->where("transaction_type_id = 10")
 					->where("org_id", $user->org_id)
 					->get()->num_rows();
 				$pos = $this->db->select_sum('sub_total')
@@ -86,23 +107,39 @@ $CI = &get_instance();
 													<li>
 														<i class="fa-solid fa-bar-chart"></i>
 														<div>
-															<h6>Receipts</h6>
-															<span><?= number_format($receipts, 2) ?> <sup class="text-danger"><?= $receipt_count ?></sup></span>
+															<a href="<?= site_url('portal/admin/usr_receipts/' . $segment_id) ?>">
+																<h6>Receipts</h6>
+																<span><?= number_format($receipts, 2) ?> <sup class="text-danger"><?= $receipt_count ?></sup></span>
+															</a>
+														</div>
+													</li>
+													<li>
+														<i class="fa-solid fa-globe"></i>
+														<div>
+															<a href="<?= site_url('portal/admin/usr_invoices/' . $segment_id) ?>">
+																<h6>Invoices</h6>
+																<span><?= number_format($invoices, 2) ?> <sup class="text-danger"><?= $invoice_count ?></sup></span>
+															</a>
+														</div>
+													</li>
+													<li>
+														<i class="fa-solid fa-edit"></i>
+														<div>
+															<a href="<?= site_url('portal/admin/usr_quotations/' . $segment_id) ?>">
+																<h6>Quotations</h6>
+																<span><?= number_format($quotations, 2) ?> <sup class="text-danger"><?= $quotation_count ?></sup></span>
+															</a>
 														</div>
 													</li>
 													<li>
 														<i class="fa-solid fa-eraser"></i>
 														<div>
-															<h6>Purchase Orders</h6>
-															<span><?= number_format($pos, 2) ?> <sup class="text-danger"><?= $pos_count ?></sup></span>
+															<a href="<?= site_url('portal/admin/usr_pos/' . $segment_id) ?>">
+																<h6>Purchase Orders</h6>
+																<span><?= number_format($pos, 2) ?> <sup class="text-danger"><?= $pos_count ?></sup></span>
+															</a>
 														</div>
 													</li>
-													<!-- <li class="second-head">Social Networks</li>
-													<div>
-														<a href="javascript:void(0)" class="btn btn-block bg-facebook mb-2"><i class="fa-brands fa-facebook-f me-2"></i>Facebook</a>
-														<a href="javascript:void(0)" class="btn btn-block bg-whatsapp mb-2"><i class="fa-brands fa-whatsapp me-2"></i>WhatsApp</a>
-														<a href="javascript:void(0)" class="btn btn-block bg-skype mb-2"><i class="fa-brands fa-skype me-2"></i>Skype</a>
-													</div> -->
 												</ul>
 											</div>
 

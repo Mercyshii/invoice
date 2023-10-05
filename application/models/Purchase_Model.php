@@ -17,11 +17,9 @@ class Purchase_Model extends CI_Model
     );
     var $order4 = array('a.order_id' => 'desc'); // default order
 
-    public function _get_purchase_datatables_query()
+    public function _get_purchase_datatables_query($orgid = null)
     {
         $i = 0;
-
-        $orgid = (isset($_GET['orgid'])) ? $_GET['orgid'] : null;
         $from_date = (isset($_GET['from_date'])) ? date('Y-m-d', strtotime($_GET['from_date'])) : null;
         $to_date = (isset($_GET['to_date'])) ? date('Y-m-d', strtotime($_GET['to_date'])) : null;
 
@@ -35,7 +33,9 @@ class Purchase_Model extends CI_Model
         $this->db->join('status as d', 'a.status_id = d.status_id');
         $this->db->where("a.transaction_type_id = 2");
 
-        $orgid = $_SESSION['orgid'];
+        if($orgid == null) {
+            $orgid = $_SESSION['orgid'];
+        }
 
         if ($orgid != null) {
             $this->db->where("a.org_id", $orgid);
@@ -70,27 +70,27 @@ class Purchase_Model extends CI_Model
             $this->db->order_by(key($order), $order[key($order)]);
         }
     }
-    function get_purchase_datatables()
+    function get_purchase_datatables($orgid = null)
     {
-        $this->_get_purchase_datatables_query();
+        $this->_get_purchase_datatables_query($orgid);
         if ($_GET['length'] >= 0) {
             $this->db->limit($_GET['length'], $_GET['start']);
         }
         $query = $this->db->get();
         return $query->result();
     }
-    public function purchase_count()
+    public function purchase_count($orgid = null)
     {
-        $orgid = $_SESSION['orgid'];
+        if($orgid == null) $orgid = $_SESSION['orgid'];
         $this->db->select('order_id');
         $this->db->from('orders');
         $this->db->where("transaction_type_id IN (2)");
         $this->db->where("org_id", $orgid);
         return  $this->db->get()->num_rows();
     }
-    function count_purchase_filtered()
+    function count_purchase_filtered($orgid = null)
     {
-        $this->_get_purchase_datatables_query();
+        $this->_get_purchase_datatables_query($orgid);
         $query = $this->db->get();
         return $query->num_rows();
     }

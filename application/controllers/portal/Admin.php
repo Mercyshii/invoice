@@ -22,6 +22,10 @@ class Admin extends MY_Controller
             $this->load->model('Majorselects');
             $this->load->model('Mailing');
             $this->load->model('Admin_Model', 'admin');
+            $this->load->model('Invoice_Model', 'invoice');
+            $this->load->model('Quotation_Model', 'quote');
+            $this->load->model('Receipt_Model', 'receipt');
+            $this->load->model('Purchase_Model', 'po');
             $this->data['active_user'] = $this->Majorselects->get_user();
         }
     }
@@ -227,4 +231,245 @@ class Admin extends MY_Controller
         echo json_encode($output);
         exit();
     }
+
+
+    // INVOICES START
+    public function usr_invoices ($segment_id) {
+        $user_id = $this->decryptStringArray($segment_id);
+        $user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
+        
+        $this->data['page'] = $user->firstname.' Invoices';
+        $this->data['table'] = true;
+        $this->data['usr'] = $user;
+        $this->session->set_userdata('referred_from', current_url());
+       
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('portal/usr_invoices', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function all_invoices($orgid)
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->invoice->get_invoice_datatables($orgid);
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                $r->bill_no,
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2)
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->invoice->invoice_count($orgid),
+            "recordsFiltered" => $this->invoice->count_invoice_filtered($orgid),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+    // INVOICES END
+
+    // QUOTATIONS START
+    public function usr_quotations ($segment_id) {
+        $user_id = $this->decryptStringArray($segment_id);
+        $user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
+        
+        $this->data['page'] = $user->firstname.' Quotations';
+        $this->data['table'] = true;
+        $this->data['usr'] = $user;
+        $this->session->set_userdata('referred_from', current_url());
+        
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('portal/usr_quotations', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function all_quotations($orgid)
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        // $sales = $this->Business_Model->sales();
+        $sales = $this->quote->get_quotes_datatables($orgid);
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                $r->bill_no,
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2)
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->quote->quotes_count($orgid),
+            "recordsFiltered" => $this->quote->count_quotes_filtered($orgid),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+    // QUOTATIONS END
+
+    // RECEIPTS START
+    public function usr_receipts ($segment_id) {
+        $user_id = $this->decryptStringArray($segment_id);
+        $user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
+        
+        $this->data['page'] = $user->firstname.' Receipts';
+        $this->data['table'] = true;
+        $this->data['usr'] = $user;
+        $this->session->set_userdata('referred_from', current_url());
+        
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('portal/usr_receipts', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function all_receipts($orgid)
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->receipt->get_receipts_datatables($orgid);
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                $r->bill_no,
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->discount_amount, 2),
+                number_format($r->sub_total, 2)
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->receipt->receipts_count($orgid),
+            "recordsFiltered" => $this->receipt->count_receipts_filtered($orgid),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+    // RECEIPTS END
+
+    // PURCHASE ORDER START
+    public function usr_pos ($segment_id) {
+        $user_id = $this->decryptStringArray($segment_id);
+        $user = $this->db->where('entity_id', $user_id)->get('entitys')->row();
+        
+        $this->data['page'] = $user->firstname.' Purchase Orders';
+        $this->data['table'] = true;
+        $this->data['usr'] = $user;
+        $this->session->set_userdata('referred_from', current_url());
+        
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('portal/usr_pos', $this->data);
+        $this->load->view('inc/footer');
+    }
+    
+    public function all_pos($orgid)
+    {
+        // Datatables Variables
+        $draw = intval($this->input->get("draw"));
+        $start = intval($this->input->get("start"));
+        $length = intval($this->input->get("length"));
+
+        $sales = $this->po->get_purchase_datatables($orgid);
+
+        $data = array();
+        $x = 0;
+        foreach ($sales as $r) {
+            $data[] = array(
+                ++$x,
+                $r->bill_no,
+
+                '<i class="fa fa-home"></i> '.$r->company_name.'
+                <br />
+                <i class="fa fa-user"></i> '. $r->contact_person_name,
+
+                '<i class="fa fa-phone"></i> '.$r->contact_person_email.'
+                <br />
+                <i class="fa fa-envelope"></i> '.$r->contact_person_email,
+
+                date('d-m-Y', strtotime($r->order_date)),
+                date('d-m-Y', strtotime($r->due_date)),
+                $r->status_name,
+                number_format($r->tax_amount, 2),
+                number_format($r->sub_total, 2)
+            );
+        }
+
+        $output = array(
+            "draw" => $draw,
+            "recordsTotal" => $this->po->purchase_count($orgid),
+            "recordsFiltered" => $this->po->count_purchase_filtered($orgid),
+            "data" => $data
+        );
+
+        echo json_encode($output);
+        exit();
+    }
+    // PURCHASE ORDER END
 }
