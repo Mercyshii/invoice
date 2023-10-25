@@ -80,16 +80,16 @@ class Quotation_Model extends CI_Model
         $query = $this->db->get();
         return $query->result();
     }
-    public function quotes_count($orgid)
+    public function quotes_count($orgid = null)
     {
         if($orgid == null) $orgid = $_SESSION['orgid'];
         $this->db->select('order_id');
         $this->db->from('orders');
         $this->db->where("transaction_type_id IN (10)");
-        $this->db->where("org_id", $orgid);
+        if($orgid != null) $this->db->where("org_id", $orgid);
         return  $this->db->get()->num_rows();
     }
-    function count_quotes_filtered($orgid)
+    function count_quotes_filtered($orgid  = null)
     {
         $this->_get_quotes_datatables_query($orgid);
         $query = $this->db->get();
