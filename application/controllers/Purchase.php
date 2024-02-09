@@ -35,7 +35,7 @@ class Purchase extends MY_Controller {
 
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
        
         $this->load->view('inc/header', $this->data);
         $this->load->view('purchase/new', $this->data);
@@ -230,7 +230,7 @@ class Purchase extends MY_Controller {
         $this->data['purchase_header'] = $this->po->this_purchase($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
-        $this->data['tax_types'] = $this->db->order_by('tax_type_name asc')->get('tax_types')->result();
+        $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
        
         $this->load->view('inc/header', $this->data);
