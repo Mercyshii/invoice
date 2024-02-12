@@ -445,7 +445,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 					$("#qty" + e).val(obj.qty);
 					$("#tax_rate" + e).val(obj.tax_rate);
 					$("#unit_price" + e).val(obj.unit_price);
-					$("#sub_total" + e).val(obj.sub_total);
+					$("#sub_total" + e).val(obj.sub_total.toFixed(2));
 
 					update_total();
 				}
