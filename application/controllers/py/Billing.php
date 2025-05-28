@@ -394,5 +394,4 @@ class Billing extends MY_Controller
         // $phone = trim($phonecode.(int)$phone);
         // echo $phone;
     }
-
 }
