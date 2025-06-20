@@ -101,7 +101,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									?>
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
-											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left strong"><?= $dt->item_name.''.$dt->description ?></td>
 											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
@@ -322,6 +322,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 		</div>
 	</div>
 </div>
+
 
 
 <script>

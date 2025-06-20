@@ -88,7 +88,7 @@ class Sys extends MY_Controller
             $qty = ($_POST['qty'] != '' && $_POST['qty'] != 0) ? $_POST['qty'] : 1;
             $tax_type_id = $_POST['tax_type'];
             $tax_type = $this->db->where('tax_type_id', $tax_type_id)->get('tax_types')->row();
-            $item = $this->db->where("org_id = '$_SESSION[orgid]' AND item_id = '$id' ")->get('items')->row();
+            $item = $this->db->where("org_id = '$_SESSION[orgid]' AND item_name = '$id' ")->get('items')->row();
             if($item) {
                 $tax_amount = $item->selling_price * $qty * ($tax_type->tax_rate/100);
                 $subtotal = $item->selling_price * $qty * (($tax_type->tax_rate/100) + 1);
@@ -97,11 +97,31 @@ class Sys extends MY_Controller
                     'message' => 'Item available',
                     'qty' => $qty,
                     'unit_price' => (int)$item->selling_price,
-                    'tax_rate' => $tax_amount,
+                    'tax_rate' => $tax_amount,  // This is wrong - storing tax_amount in tax_rate field
                     'sub_total' => $subtotal,
                 );
             } else {
                 $resp = array('resp' => 0, 'message' => 'Item not found');
+            }
+        }
+
+        echo json_encode($resp);
+    }
+
+    public function get_tax_rate() {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if(isset($_POST)) {
+            $tax_type_id = $_POST['tax_type'];
+            $tax_type = $this->db->where('tax_type_id', $tax_type_id)->get('tax_types')->row();
+            if($tax_type) {
+                $resp = array(
+                    'resp' => 1,
+                    'message' => 'Tax rate found',
+                    'tax_amount' => $tax_amount,
+                    'tax_rate' => $tax_type->tax_rate,
+                );
+            } else {
+                $resp = array('resp' => 0, 'message' => 'Tax type not found');
             }
         }
 

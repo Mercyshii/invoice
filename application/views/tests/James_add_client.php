@@ -33,6 +33,14 @@
         .submit-btn:hover {
             background-color: #45a049;
         }
+        .cancel-btn {
+            background-color:rgb(50, 52, 153);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -47,31 +55,27 @@
         
         <form action="<?php echo site_url('py/James_tests/save_client'); ?>" method="POST">
             <div class="form-group">
-                <label for="company_name">Company Name:</label>
+                <label for="company_name">Company's Name:</label>
                 <input type="text" id="company_name" name="company_name" required>
             </div>
             
             <div class="form-group">
-                <label for="contact_person_name">Contact Person Name:</label>
+                <label for="contact_person_name">Client's Name:</label>
                 <input type="text" id="contact_person_name" name="contact_person_name" required>
             </div>
             
             <div class="form-group">
-                <label for="contact_person_phone">Contact Person Phone:</label>
+                <label for="contact_person_phone">Contact's Phone:</label>
                 <input type="tel" id="contact_person_phone" name="contact_person_phone" required>
             </div>
             
             <div class="form-group">
-                <label for="contact_person_email">Contact Person Email:</label>
+                <label for="contact_person_email">Contact's Email:</label>
                 <input type="email" id="contact_person_email" name="contact_person_email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="org_id">org_ID:</label>
-                <input type="text" id="org_id" name="org_id" required>
             </div>
             
             <button type="submit" class="submit-btn">Add Client</button>
+            <button type="button" class="cancel-btn"><a href="<?= site_url('py/James_tests/clients_list') ?>" style="color: white; text-decoration: none;">Cancel</a></button>
         </form>
     </div>
 </body>

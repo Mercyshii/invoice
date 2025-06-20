@@ -51,6 +51,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 */
 $route['default_controller'] = 'sys/signin';
 $route['py/James_tests/(:any)'] = 'py/James_tests/$1';
+$route['clients/(:any)'] = 'clients/$1';
 $route['(:any)'] = 'sys/index/$1';
 $route['404_override'] = 'my404';
 $route['translate_uri_dashes'] = FALSE;

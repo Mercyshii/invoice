@@ -78,20 +78,15 @@ $CI = &get_instance();
 									<div class="row item-row" id="row1">
 										<div class="col-md-3 col-sm-12">
 											<label>Item</label>
-											<select class="form-control single-select" name="item[]" id="item1" onchange="get_item(1)" required>
-												<option value="">Select item</option>
-												<?php
-												foreach ($items as $it) {
-												?>
-													<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>
-												<?php
-												}
-												?>
-											</select>
+											<input type="text" class="form-control" name="item[]" id="item1" minlength="2" maxlength="150" required placeholder="Enter item name">
+										</div>
+										<div class="col-md-3 col-sm-12">
+											<label>Description</label>
+											<input type="text" class="form-control" name="description[]" id="description1"  maxlength="300" placeholder="Enter item description">
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Tax Type</label>
-											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="get_item(1)" required>
+											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="update_row_total(1)" required>
 												<?php
 												foreach ($tax_types as $tt) {
 												?>
@@ -107,11 +102,11 @@ $CI = &get_instance();
 										</div>
 										<div class="col-md-1 col-sm-6">
 											<label>Qty</label>
-											<input type="number" step="0.01" class="form-control qty" required value="1" onchange="get_item(1)" onkeyup="get_item(1)" name="qty[]" id="qty1" />
+											<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="update_row_total(1)" onkeyup="update_row_total(1)" value="1" id="qty1" />
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Unit Price</label>
-											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" readonly />
+											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" type="number" step="0.01" min="0" onchange="update_row_total(1)" onkeyup="update_row_total(1)" />
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Subtotal (+Tax)</label>
@@ -290,14 +285,15 @@ $CI = &get_instance();
 		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
 			'<div class="col-md-3 col-sm-12">' +
 			'<label>Item</label>' +
-			'<select class="form-control single-select" name="item[]" id="item' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			'<option value="">Select item</option>' +
-			<?php foreach ($items as $it) : ?> '<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" minlength="2" maxlength="150" required placeholder="Enter item name">' +
+			'</div>' +
+			'<div class="col-md-3 col-sm-12">' +
+			'<label>Description</label>' +
+			'<input type="text" class="form-control" name="description[]" id="description' + xrow + '"  maxlength="300" placeholder="Enter item description">' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
-			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="update_row_total(' + xrow + ')" required>' +
 			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
 			<?php endforeach; ?> '</select>' +
 			'</div>' +
@@ -307,11 +303,11 @@ $CI = &get_instance();
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Qty</label>' +
-			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(' + xrow + ')" onkeyup="get_item(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
+			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Unit Price</label>' +
-			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" readonly />' +
+			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" />' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Subtotal (+Tax)</label>' +
@@ -325,46 +321,22 @@ $CI = &get_instance();
 		$(".single-select").select2();
 	}
 
-	function get_item(e) {
-		var code = $('#item' + e).val();
-		var tax_type = $('#tax_type' + e).val();
-		var qty = $('#qty' + e).val();
+	function update_row_total(e) {
+		var qty = parseFloat($('#qty' + e).val()) || 0;
+		var unit_price = parseFloat($('#unit_price' + e).val()) || 0;
+		var tax_type_id = $('#tax_type' + e).val();
+		var tax_rate = 0;
 
-		if (code == null || code == '') {
-			toastr["error"]("Item not selected");
-			return;
-		}
+		// Find tax rate from tax_types PHP array
+		<?php foreach ($tax_types as $tt) : ?>
+		if (tax_type_id == '<?= $tt->tax_type_id ?>') tax_rate = <?= (float)$tt->tax_rate ?>;
+		<?php endforeach; ?>
 
-		$.ajax({
-			url: '<?php echo site_url('sys/get_item'); ?>',
-			type: 'POST',
-			cache: false,
-			data: {
-				code: code,
-				tax_type: tax_type,
-				qty: qty,
-			},
-			success: function(data) {
-				//console.log("Resp: " + data);
-				var obj = JSON.parse(data);
-				if (obj.resp == '0') {
-					//no data available. reset form
-					swal(
-						'Failed',
-						obj.message,
-						'error'
-					);
-				} else {
-					//data available
-					$("#qty" + e).val(obj.qty);
-					$("#tax_rate" + e).val(obj.tax_rate);
-					$("#unit_price" + e).val(obj.unit_price);
-					$("#sub_total" + e).val(obj.sub_total.toFixed(2));
-
-					update_total();
-				}
-			}
-		});
+		var subtotal = qty * unit_price;
+		var tax_amount = subtotal * (tax_rate / 100);
+		$('#tax_rate' + e).val(tax_amount.toFixed(2));
+		$('#sub_total' + e).val((subtotal + tax_amount).toFixed(2));
+		update_total();
 	}
 </script>
 <script>

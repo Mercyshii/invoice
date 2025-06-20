@@ -234,12 +234,12 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 		</div>
 		<div class="row">
 
-			<div class="col-xl-8">
+			<div class="">
 				<div class="card">
-					<div class="card-body p-0">
+					<div class="card-body">
 						<div class="table-responsive active-projects">
 							<div class="tbl-caption">
-								<h4 class="heading mb-0">Best Seller</h4>
+								<h4 class="heading mb-0" style="width: 100%;">Best Seller</h4>
 							</div>
 							<table id="projects-tbl" class="table">
 								<thead>
@@ -300,6 +300,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 				</div>
 			</div>
 
+			<!-- New Products 
 			<div class="col-xl-4">
 				<div class="card">
 					<div class="card-header border-0">
@@ -346,7 +347,7 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 				</div>
 			</div>
 		</div>
-
+-->
 		<div class="row">
 			<div class="col-xl-8">
 				<div class="card">
@@ -368,10 +369,10 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 									<?php
 									$sold_items = $this->db->select('a.unit_price, SUM(a.qty) as qty, SUM(total_amount) as total_amount, b.item_id, b.item_name, b.image, b.barcode, b.time_stamp as registration_date, c.unit_name')
 										->from('order_items as a')
-										->join('items as b', 'a.item_id = b.item_id')
+										->join('items as b', 'a.item_name = b.item_name')
 										->join('units as c', 'b.unit_id = c.unit_id', 'left')
 										->where("a.org_id = '$_SESSION[orgid]' AND a.transaction_type_id = 11")
-										->group_by('a.item_id')
+										->group_by('a.item_name')
 										->limit(5)
 										->get()->result();
 

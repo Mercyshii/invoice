@@ -326,14 +326,14 @@ $CI = &get_instance();
                             <span class="nav-text">Dashboard</span>
                         </a>
                     </li>
-                    <li>
+                    <!-- <li>
                         <a href="<?= site_url('settings/products') ?>" class="" aria-expanded="false">
                             <div class="menu-icon">
                                 <span class="fa-solid fa-coffee fa-rg" fill="none"></span>
                             </div>
                             <span class="nav-text">Products</span>
                         </a>
-                    </li>
+                    </li> -->
                     <li>
                         <a href="<?= site_url('receipts/new') ?>" class="" aria-expanded="false">
                             <div class="menu-icon">

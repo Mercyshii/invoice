@@ -210,23 +210,41 @@ class Clients extends MY_Controller {
         echo json_encode($resp);
     }
 
-    public function delete () {
+    public function delete() {
+        header('Content-Type: application/json');
+        
         if(!$this->license()) {
-            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
-            echo json_encode($resp);
-            exit();
+            echo json_encode(array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.'));
+            return;
         }
 
-        $code = $_POST['code'];
-        $id = $this->decryptStringArray($code, 2);
-        $resp = array('resp' => 0, 'message' => 'Action prohibited');
-        if($this->db->delete('clients', array('client_id' => $id, 'org_id' => $_SESSION['orgid']))) {
-            $resp = array('resp' => 1, 'message' => 'Client deleted');
-        } else {
-            $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        if(!isset($_POST['code'])) {
+            echo json_encode(array('resp' => 0, 'message' => 'Invalid request parameters.'));
+            return;
         }
 
-        echo json_encode($resp);
+        try {
+            $code = $_POST['code'];
+            $id = $this->decryptStringArray($code, 2);
+            
+            if(!$id) {
+                echo json_encode(array('resp' => 0, 'message' => 'Invalid client ID.'));
+                return;
+            }
+
+            if($this->db->delete('clients', array('client_id' => $id, 'org_id' => $_SESSION['orgid']))) {
+                if($this->db->affected_rows() > 0) {
+                    echo json_encode(array('resp' => 1, 'message' => 'Client deleted successfully.'));
+                } else {
+                    echo json_encode(array('resp' => 0, 'message' => 'Client not found or already deleted.'));
+                }
+            } else {
+                echo json_encode(array('resp' => 0, 'message' => 'Database error occurred.'));
+            }
+        } catch (Exception $e) {
+            log_message('error', 'Delete client error: ' . $e->getMessage());
+            echo json_encode(array('resp' => 0, 'message' => 'An error occurred while deleting the client.'));
+        }
     }
 
 }

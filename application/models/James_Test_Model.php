@@ -8,11 +8,6 @@ class James_Test_Model extends CI_Model
         $this->load->database();
     }
 
-   public function get_users () {
-     return $this->db->select('firstname, secondname, phone, email')
-                    ->from('entitys')
-                    ->get()->result();
-   }
 
    public function get_clients () {
     return $this->db->select('company_name, contact_person_name, client_id, contact_person_phone, contact_person_email, city')
@@ -20,49 +15,59 @@ class James_Test_Model extends CI_Model
     ->get()->result();
    }
 
-   public function get_companies () {
-    return $this->db->select('company_name, phone, email, subscription_fee')
-    ->from('company')
-    ->get()->result();
-   }
+
 
    public function add_client($data) {
-       return $this->db->insert('clients', $data);
+       try {
+           // Log the incoming data
+           log_message('debug', 'Attempting to add client with data: ' . json_encode($data));
+
+           // Ensure all required fields are present
+           $required_fields = ['company_name', 'contact_person_name', 'contact_person_phone', 'contact_person_email', 'org_id'];
+           foreach ($required_fields as $field) {
+               if (!isset($data[$field]) || empty($data[$field])) {
+                   log_message('error', 'Missing required field: ' . $field);
+                   return false;
+               }
+           }
+
+           $result = $this->db->insert('clients', $data);
+           
+           if (!$result) {
+               log_message('error', 'Database error: ' . $this->db->error()['message']);
+               return false;
+           }
+
+           log_message('debug', 'Successfully added client with ID: ' . $this->db->insert_id());
+           return true;
+
+       } catch (Exception $e) {
+           log_message('error', 'Exception while adding client: ' . $e->getMessage());
+           return false;
+       }
    }
 
-   public function add_company($data) {
-       return $this->db->insert('company', $data);
-   }
-
-   public function add_user($data) {
-       return $this->db->insert('entitys', $data);
-   }  
-   public function selete_user($id) {
-    $this->db->from('entitys');
-   }
 
    public function delete_clients($id) {
        // Check if client exists first
-       $client = $this->db->where('client_id', $id)->get('clients')->row();
+       $client = $this->db->where('client_id', $id)
+                         ->get('clients')
+                         ->row();
+
        if (!$client) {
            return false;
        }
+
        return $this->db->delete('clients', array('client_id' => $id));
    }
-   public function update_user_field($identifier, $field, $new_value)
-    {
-        // Allowed fields for security
-        $allowed_fields = ['contact_person_name', 'company_name', 'city', 'company_email'];
+  
+   public function get_client_by_id($id) {
+       return $this->db->get_where('clients', array('client_id' => $id))->row();
+   }
 
-        if (in_array($field, $allowed_fields)) {
-            // Find the user by their email (or you can use ID if preferred)
-            $this->db->where('company_email', $identifier);
-            return $this->db->update('clients', [$field => $new_value]);
-        } else {
-            return false; // Invalid field
-        }
-    }
-
-
+   public function update_client($client_id, $data) {
+       $this->db->where('client_id', $client_id);
+       return $this->db->update('clients', $data);
+   }
 
 }

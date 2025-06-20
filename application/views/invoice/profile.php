@@ -119,7 +119,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									?>
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
-											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left strong"><?= $dt->item_name.'<br>'.$dt->description ?></td>
 											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>

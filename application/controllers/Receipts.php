@@ -418,6 +418,7 @@ class Receipts extends MY_Controller {
         $reference = $this->order_reference();
 
         if(isset($_POST)) {
+            $order_tax_total = array_sum($_POST['tax_rate']); // This is the sum of all item tax amounts
             $form_data = array(                
                 'org_id' => $_SESSION['orgid'],
                 'transaction_type_id' => 1,
@@ -432,7 +433,7 @@ class Receipts extends MY_Controller {
 
                 'order_balance' => $_POST['subtotal'],
                 'sub_total' => $_POST['subtotal'],
-                'tax_amount' => $_POST['taxtotal'],
+                'tax_amount' => $order_tax_total,
                 'discount_amount' => $_POST['totaldiscount'],
                 'discount_type' => $_POST['discount_type'],
                 'discount_field' => $_POST['discount_val'],
@@ -446,21 +447,22 @@ class Receipts extends MY_Controller {
                     // handle order items
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
                         $order_items[] = array(
-                            'transaction_type_id' => 11,
+                            'transaction_type_id' => 1,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $insert_id,
-                            'item_id' => $_POST['item'][$x],
+                            'item_name' => $_POST['item'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
                     }
-                    $this->db->insert_batch('order_items', $order_items);
+                    $result = $this->db->insert_batch('order_items', $order_items);
+                    if (!$result) {
+                        log_message('error', 'Order items insert failed: ' . print_r($this->db->error(), true));
+                    }
 
                     // handle payments
                     $payments = array();
@@ -565,22 +567,24 @@ class Receipts extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $buying_price = $this->db->where('item_name', $_POST['item'][$x])->get('items')->row('buying_price');
                         $order_items[] = array(
                             'transaction_type_id' => $order->transaction_type_id,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
-                            'item_id' => $_POST['item'][$x],
+                            'item_name' => $_POST['item'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
                     }
 
-                    $this->db->insert_batch('order_items', $order_items);
+                    $result = $this->db->insert_batch('order_items', $order_items);
+                    if (!$result) {
+                        log_message('error', 'Order items insert failed: ' . print_r($this->db->error(), true));
+                    }
 
                     $redirect_link = site_url('receipts/list');
                     $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');

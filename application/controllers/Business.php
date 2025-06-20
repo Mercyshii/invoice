@@ -1519,7 +1519,12 @@ $c=0;
            $this->db->trans_complete(); 
            $this->session->set_flashdata('alert', '<div class="alert alert-success">Invocie Created Successfully. <span aria-hidden="true" class="close" data-dismiss="alert" aria-label="Close">&times;</span></div>');
            redirect(site_url('Business/sales'));
-            }      
+            } else {
+                log_message('error', 'Failed to insert order items: ' . print_r($order_data, true));
+                $this->session->set_flashdata('alert', '<div class="alert alert-danger">Failed to add order items. Please check the logs for more details.</div>');
+                $this->db->trans_complete();
+                redirect(site_url('Business/sales'));
+            }
         
     }}
     ## Place order end

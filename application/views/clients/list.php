@@ -343,35 +343,41 @@ $CI = &get_instance();
 					data: {
 						code: ex,
 					},
+					dataType: 'json',
 					success: function(resp) {
-						var obj = JSON.parse(resp);
-						if (obj.resp == "1") {
-							swal(
+						if (resp.resp == "1") {
+							Swal.fire(
 								'Deleted!',
-								obj.message,
+								resp.message,
 								'success'
 							);
 							setTimeout(function() {
 								location.reload();
 							}, 3000);
 						} else {
-							swal(
+							Swal.fire(
 								'Failed',
-								obj.message + ' :)',
+								resp.message,
 								'error'
 							);
 						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Delete error:', error);
+						Swal.fire(
+							'Error',
+							'Failed to delete client. Please try again.',
+							'error'
+						);
 					}
 				});
-
 			} else {
-				swal(
+				Swal.fire(
 					'Cancelled',
-					'You are safe :)',
+					'Your client is safe :)',
 					'error'
 				);
 			}
 		});
-
 	}
 </script>
