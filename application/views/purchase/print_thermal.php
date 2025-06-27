@@ -110,6 +110,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 							<thead>
 								<tr>
 									<th class="border-bottom">ITEM</th>
+									<th class="border-bottom">DESCRIPTION</th>
 									<th class="border-bottom">QTY</th>
 									<th class="border-bottom">PRICE</th>
 									<th class="border-bottom">AMOUNT<small>(+Tax)</small></th>
@@ -124,6 +125,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								?>
 									<tr class="service">
 										<td><?= $dt->item_name ?></td>
+										<td><?= isset($dt->description) ? $dt->description : '' ?></td>
 										<td class="center"><?= $dt->qty ?></td>
 										<td><?= number_format($dt->unit_price, 2) ?></td>
 										<td class="right"><?= $dt->total_amount ?></td>

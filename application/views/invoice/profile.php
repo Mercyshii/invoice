@@ -10,7 +10,8 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->get()->result();
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $invoice_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $invoice_header->sub_total - $total_payments;
+$grand_total = $invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount;
+$paying_balance = $grand_total - $total_payments;
 ?>
 <!--**********************************
             Content body start
@@ -55,9 +56,9 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 
 		<div class="row">
 			<div class="col-md-12">
-				<div class="card">
+				<div class="card mt-3">
 					<div class="card-header">
-						<?= $invoice_header->transaction_type_name ?> /
+						<?= $page ?>
 						<strong><?= date('d-m-Y H:i:s', strtotime($invoice_header->time_stamp)) ?></strong>
 						<span class="float-end"><strong>Status:</strong> <?= $invoice_header->status_name ?></span>
 					</div>
@@ -86,14 +87,13 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<div> Ref# <strong><?= $invoice_header->bill_no ?></strong> </div>
 										<?php if ($invoice_header->transaction_type_id != 12) : ?>
 											<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
-										<?php endif; ?>                           
-
+										<?php endif; ?>
 									</div>
 									<div class="col-sm-9">
 										<?php if ($invoice_header->transaction_type_id == 12) : ?>
 											<div class="text-primary"><u> Frequency: <strong><?= $invoice_header->recurrent_day; ?> <?= ($invoice_header->recurrent_frequency == 'Annually') ? '/ ' . date('M', strtotime('2023/' . $invoice_header->recurrent_month . '/1')) : '' ?> <?= $invoice_header->recurrent_frequency ?></strong> </u></div>
 										<?php endif; ?>
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -104,6 +104,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<tr>
 										<th class="center">#</th>
 										<th>Item</th>
+										<th>Description</th>
 										<th class="right">Unit Cost</th>
 										<th class="center">Qty</th>
 										<th class="center">Tax</th>
@@ -119,7 +120,8 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									?>
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
-											<td class="left strong"><?= $dt->item_name.'<br>'.$dt->description ?></td>
+											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left"><?= $dt->description ?></td>
 											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
@@ -143,19 +145,19 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<tbody>
 										<tr>
 											<td class="left"><strong>Subtotal</strong></td>
-											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($subtotal, 2) ?></td>
+											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>Discount (<?= ($invoice_header->discount_type == 'flat') ? 'flat' : $invoice_header->discount_field . '%' ?>)</strong></td>
 											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->discount_amount, 2) ?></td>
 										</tr>
 										<tr>
-											<td class="left"><strong>Tax(VAT)</strong></td>
+											<td class="left"><strong>Tax</strong></td>
 											<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->tax_amount, 2) ?></td>
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount, 2) ?></strong></td>
 										</tr>
 
 										<?php
@@ -197,7 +199,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/delivery_note/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Delivery Note','width=1200px')" title="Delivery Note" style="margin-right: 10px;">D. Note <i class="las la-truck"></i></button>
 									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/thermal_print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
 									<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('invoice/print/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>','Invoice','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
-									<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Invoice <i class="fa fa-edit"></i></a>
+									<a href="<?= site_url('invoice/edit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
 								<?php } else {
 								?>
 									<a href="<?= site_url('invoice/redit/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>

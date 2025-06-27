@@ -12,6 +12,8 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->where('a.order_id', $quote_header->order_id)
 	->get()->result();
 $total_payments = 0;
+
+$grand_total = $quote_header->sub_total + $quote_header->tax_amount - $quote_header->discount_amount;
 ?>
 
 <head>
@@ -94,7 +96,7 @@ $total_payments = 0;
 									<div> Quote date: <strong><?= date('d-m-Y', strtotime($quote_header->order_date)) ?></strong> </div>
 									<div> Due date: <strong><?= date('d-m-Y', strtotime($quote_header->due_date)) ?></strong> </div>
 									<div>
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -119,7 +121,10 @@ $total_payments = 0;
 										?>
 											<tr>
 												<td class="center"><?= ++$x ?>.</td>
-												<td class="left strong"><?= $dt->item_name ?></td>
+												<td class="left strong">
+													<?= $dt->item_name ?>
+													<?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
+												</td>
 												<td class="right"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 												<td class="center"><?= $dt->qty ?></td>
 												<td class="center"><?= $dt->tax_amount ?></td>
@@ -155,7 +160,7 @@ $total_payments = 0;
 											</tr>
 											<tr>
 												<td class="left"><strong>TOTAL</strong></td>
-												<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 											</tr>
 
 											<?php

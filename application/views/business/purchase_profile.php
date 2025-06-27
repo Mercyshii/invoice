@@ -182,6 +182,7 @@ $CI = &get_instance();
                                                 <thead>
                                                     <tr>
                                                         <td class="td"><b>Item</b></td>
+                                                        <td><b>Description</b></td>
                                                         <td><b>Qty</b></td>
                                                         <td><b>Unit Price</b></td>
                                                         <td><b>Tax (%)</b></td>
@@ -209,6 +210,9 @@ $CI = &get_instance();
                                                                 }
                                                                 ?>
                                                             </select>
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" class="form-control input-sm" name="description[]" value="<?php echo isset($itm->description) ? $itm->description : ''; ?>" readonly />
                                                         </td>
                                                         <td><input type="number" class="form-control input-sm" onchange="qty(<?php echo $x; ?>)" name="qty[]" id="qty_<?php echo $x; ?>" value="<?php echo $itm->qty; ?>" /></td>
                                                         <td>
@@ -681,6 +685,7 @@ $CI = &get_instance();
             <?php endforeach; ?> +
             "</select> " +
             "</td> " +
+            "<td><input type='text' class='form-control input-sm' name='description[]' value='<?php echo isset($itm->description) ? $itm->description : ''; ?>' readonly /></td> " +
             "<td><input type='number' class='form-control input-sm' onchange=qty('" + $rowno + "') name='qty[]' id='qty_" + $rowno + "' value='1' ></td> " +
             "<td> " +
             "<input type='text' class='form-control input-sm' onkeyup='set_amount(" + $rowno + ")' name='rate[]' id='rate_" + $rowno + "' > " +

@@ -1,5 +1,13 @@
 <?php
 $CI = &get_instance();
+$this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, a.item_name")
+    ->from('order_items as a')
+    ->join('orders as b', 'a.order_id = b.order_id')
+    ->where("a.transaction_type_id IN (2,9) AND a.org_id = '$_SESSION[orgid]'")
+    ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
+    ->group_by('a.item_name')
+    ->order_by('a.item_name asc')
+    ->get()->result();
 ?>
 <!--**********************************
             Content body start
@@ -60,7 +68,7 @@ $CI = &get_instance();
                                         <tr class="headings">
                                             <th>No.</th>
                                             <th>ITEM NAME</th>
-                                            <th>BARCODE</th>
+                                            <!-- <th>BARCODE</th> -->
                                             <th>QTY</th>
                                             <th>AMOUNT</th>
                                         </tr>
@@ -73,7 +81,7 @@ $CI = &get_instance();
                                             <tr>
                                                 <td><?= ++$x ?>.</td>
                                                 <td><?= $dt->item_name ?></td>
-                                                <td><?= $dt->barcode ?></td>
+                                                <!-- <td><?= isset($dt->barcode) ? $dt->barcode : '' ?></td> -->
                                                 <td><?= $dt->total_qty ?></td>
                                                 <td><?= number_format($dt->total_amount) ?></td>
                                             </tr>
@@ -83,7 +91,7 @@ $CI = &get_instance();
 
                                         <tr>
                                             <td></td>
-                                            <th colspan="3">Total sales</th>
+                                            <th colspan="2">Total sales</th>
                                             <td><u><?= number_format($total_sales) ?></u></td>
                                         </tr>
 

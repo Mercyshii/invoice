@@ -17,6 +17,11 @@ $logo = base_url('assets/images/company/' . $org->logo);
 if (isset($page_type)) {
   if ($page_type == 'email') $logo = 'assets/images/company/' . $org->logo;
 }
+
+$subtotal = 0;
+foreach ($items as $dt) {
+    $subtotal += $dt->unit_price * $dt->qty;
+}
 ?>
 
 <head>
@@ -115,7 +120,9 @@ if (isset($page_type)) {
             <div class="tm_invoice_info_right">
               <div class="tm_border tm_accent_border_20 tm_radius_0 tm_accent_bg_10 tm_curve_35 tm_text_center">
                 <div>
-                  <b class="tm_accent_color tm_f26 tm_medium tm_body_lineheight">Total: <?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></b>
+                  <b class="tm_accent_color tm_f26 tm_medium tm_body_lineheight">
+                    Total: <?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount, 2) ?>
+                  </b>
                 </div>
               </div>
             </div>
@@ -169,7 +176,10 @@ if (isset($page_type)) {
                       $subtotal += $dt->unit_price * $dt->qty;
                     ?>
                       <tr>
-                        <td class="tm_width_5 tm_accent_border_20"><?= ++$x ?>. <?= $dt->item_name ?></td>
+                        <td class="tm_width_5 tm_accent_border_20">
+                          <?= ++$x ?>. <?= $dt->item_name ?>
+                          <?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
+                        </td>
                         <td class="tm_width_2 tm_accent_border_20"><?= $CI->order_currency($order->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
                         <td class="tm_width_1 tm_accent_border_20"><?= $dt->qty ?></td>
                         <td class="tm_width_1 tm_accent_border_20"><?= $dt->tax_amount ?></td>
@@ -204,10 +214,13 @@ if (isset($page_type)) {
                     </tr>
                     <tr class="tm_accent_border_20 tm_border">
                       <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_accent_bg_10">Grand Total </td>
-                      <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_text_right tm_accent_bg_10"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
+                      <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_text_right tm_accent_bg_10">
+                        <?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount, 2) ?>
+                      </td>
                     </tr>
 
                     <?php
+                    $total_payments = 0;
                     $xy = 0;
                     foreach ($payments as $pay) {
                       $total_payments += $pay->payment_amount;
@@ -230,7 +243,9 @@ if (isset($page_type)) {
 
                     <tr class="tm_accent_border_20 tm_border">
                       <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_accent_bg_10">Balance</td>
-                      <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_text_right tm_accent_bg_10"><strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
+                      <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_text_right tm_accent_bg_10">
+                        <strong><?= $CI->order_currency($order->order_id) ?> <?= number_format(($subtotal + $order->tax_amount - $order->discount_amount) - $total_payments, 2) ?></strong>
+                      </td>
                     </tr>
 
                   </tbody>

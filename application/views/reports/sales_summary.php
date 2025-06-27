@@ -60,7 +60,7 @@ $CI = &get_instance();
                                         <tr class="headings">
                                             <th>No.</th>
                                             <th>ITEM NAME</th>
-                                            <th>BARCODE</th>
+                                            <!--<th>BARCODE</th>-->
                                             <th>QTY</th>
                                             <th>AMOUNT</th>
                                         </tr>
@@ -73,7 +73,7 @@ $CI = &get_instance();
                                             <tr>
                                                 <td><?= ++$x ?>.</td>
                                                 <td><?= $dt->item_name ?></td>
-                                                <td><?= $dt->barcode ?></td>
+                                                <!--<td><?= $dt->barcode ?></td>-->
                                                 <td><?= $dt->total_qty ?></td>
                                                 <td><?= number_format($dt->total_amount) ?></td>
                                             </tr>
@@ -83,7 +83,7 @@ $CI = &get_instance();
 
                                         <tr>
                                             <td></td>
-                                            <th colspan="3">Total sales</th>
+                                            <th colspan="2">Total sales</th>
                                             <td><u><?= number_format($total_sales) ?></u></td>
                                         </tr>
 

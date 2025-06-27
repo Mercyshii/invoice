@@ -10,7 +10,8 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->get()->result();
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $purchase_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $purchase_header->sub_total - $total_payments;
+$grand_total = $purchase_header->sub_total + $purchase_header->tax_amount - (isset($purchase_header->discount_amount) ? $purchase_header->discount_amount : 0);
+$paying_balance = $grand_total - $total_payments;
 ?>
 <!--**********************************
             Content body start
@@ -72,7 +73,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 										<div> PO date: <strong><?= date('d-m-Y', strtotime($purchase_header->order_date)) ?></strong> </div>
 									</div>
 									<div class="col-sm-9">
-										<span>Please pay exact amount: <strong class="d-block"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($purchase_header->sub_total, 2) ?></strong>
+										<span>Please pay exact amount: <strong class="d-block"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -130,7 +131,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($purchase_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 										</tr>
 
 										<?php
@@ -171,7 +172,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('purchase/thermal_print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=600px')" style="margin-right: 10px;">Print (thermal printer) <i class="fa fa-print"></i></button>
 								<button class="btn btn-dark btn-sm float-end" onclick="window.open('<?= site_url('purchase/print/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>','Purchase Order','width=1200px')" style="margin-right: 10px;">Print (A4 size) <i class="fa fa-print"></i></button>
 								<a href="<?= site_url('purchase/edit/' . $this->CI->encryptStringArray($purchase_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit <i class="fa fa-edit"></i></a>
-								<?php if ($purchase_header->sub_total > $total_payments) : ?>
+								<?php if ($grand_total > $total_payments) : ?>
 									<button type="button" data-bs-toggle="modal" data-bs-target="#receivePayment" class="btn btn-dark btn-sm float-end" style="margin-right: 10px;">Make Payment <i class="las la-hand-holding-usd"></i></a>
 									<?php endif; ?>
 							</div>
@@ -188,7 +189,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
     Content body end 
 ***********************-->
 
-<?php if ($purchase_header->sub_total > $total_payments) : ?>
+<?php if ($grand_total > $total_payments) : ?>
 	<div class="modal fade" id="receivePayment">
 		<div class="modal-dialog modal-lg" role="document">
 			<div class="modal-content">
@@ -215,7 +216,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 							</div>
 							<div class="col-md-6">
 								<label>Amount paying <i class="text-danger">*</i></label>
-								<input type="number" step="0.01" min="0" max="<?= $purchase_header->sub_total - $total_payments ?>" required class="form-control" value="<?= $purchase_header->sub_total - $total_payments ?>" placeholder="enter paid amount" name="amount_paying">
+								<input type="number" step="0.01" min="0" max="<?= $grand_total - $total_payments ?>" required class="form-control" value="<?= $grand_total - $total_payments ?>" placeholder="enter paid amount" name="amount_paying">
 							</div>
 							<div class="col-md-6">
 								<label>Reference <small>(payment reference code)</small></label>

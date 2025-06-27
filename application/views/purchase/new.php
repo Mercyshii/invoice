@@ -40,6 +40,7 @@ $reference = $CI->order_reference();
 					</div>
 					<div class="card-body p-4">
 						<form id="purchase_form" onsubmit="event.preventDefault(); submit_purchase();">
+							<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>" />
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
 									<label>P.O Number <i class="text-danger">*</i></label>
@@ -76,49 +77,40 @@ $reference = $CI->order_reference();
 							<div class="row">
 								<div class="col-md-12" id="items_list">
 									<div class="row item-row" id="row1">
-										<div class="col-md-3 col-sm-12">
+										<div class="col-md-2 col-sm-12">
 											<label>Item</label>
-											<select class="form-control single-select" name="item[]" id="item1" onchange="get_item(1)" required>
-												<option value="">Select item</option>
-												<?php
-												foreach ($items as $it) {
-												?>
-													<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>
-												<?php
-												}
-												?>
-											</select>
+											<input type="text" class="form-control" name="item[]" id="item1" minlength="2" maxlength="150" required placeholder="Enter item name">
+										</div>
+										<div class="col-md-3 col-sm-12">
+											<label>Description</label>
+											<textarea class="form-control" name="description[]" id="description1" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"></textarea>
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Tax Type</label>
-											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="get_item(1)" required>
-												<?php
-												foreach ($tax_types as $tt) {
-												?>
+											<select class="form-control single-select" name="tax_type[]" id="tax_type1" required>
+												<?php foreach ($tax_types as $tt) { ?>
 													<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>
-												<?php
-												}
-												?>
+												<?php } ?>
 											</select>
 										</div>
 										<div class="col-md-1 col-sm-6">
-											<label>Tax Rate</label>
+											<label>Tax Amount</label>
 											<input type="text" class="form-control tax_rate" required name="tax_rate[]" id="tax_rate1" readonly />
 										</div>
 										<div class="col-md-1 col-sm-6">
 											<label>Qty</label>
-											<input type="number" step="0.01" class="form-control qty" required value="1" onchange="get_item(1)" onkeyup="get_item(1)" name="qty[]" id="qty1" />
+											<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty1" />
 										</div>
-										<div class="col-md-2 col-sm-6">
+										<div class="col-md-1 col-sm-5">
 											<label>Unit Price</label>
-											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" readonly />
+											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" type="number" step="0.01" min="0" />
 										</div>
-										<div class="col-md-2 col-sm-6">
-											<label>Subtotal (+Tax)</label>
-											<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
-										</div>
-										<div class="col-md-1">
-											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>
+										<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">
+											<div style="width: 100%;">
+												<label>Subtotal (+Tax)</label>
+												<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
+											</div>
+											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>
 										</div>
 									</div>
 								</div>
@@ -179,88 +171,128 @@ $reference = $CI->order_reference();
         ***********************************-->
 
 <script>
+	var TAX_RATES = {
+	<?php foreach ($tax_types as $tt): ?>
+		"<?= $tt->tax_type_id ?>": <?= (float)$tt->tax_rate ?>,
+	<?php endforeach; ?>
+	};
+</script>
+<script>
 	var xrow = 1;
 
 	function add_item() {
 		xrow = xrow + 1;
-		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
-			'<div class="col-md-3 col-sm-12">' +
+		var new_row = document.createElement('div');
+		new_row.className = 'row item-row';
+		new_row.id = 'row' + xrow;
+
+		new_row.innerHTML = '<div class="col-md-2 col-sm-12">' +
 			'<label>Item</label>' +
-			'<select class="form-control single-select" name="item[]" id="item' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			'<option value="">Select item</option>' +
-			<?php foreach ($items as $it) : ?> '<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" minlength="2" maxlength="150" required placeholder="Enter item name">' +
+			'</div>' +
+			'<div class="col-md-3 col-sm-12">' +
+			'<label>Description</label>' +
+			'<textarea class="form-control" name="description[]" id="description' + xrow + '" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"></textarea>' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
-			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" required>' +
+			'<?php foreach ($tax_types as $tt) { ?>' +
+			'<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
+			'<?php } ?>' +
+			'</select>' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
-			'<label>Tax Rate</label>' +
+			'<label>Tax Amount</label>' +
 			'<input type="text" class="form-control tax_rate" required name="tax_rate[]" id="tax_rate' + xrow + '" readonly />' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Qty</label>' +
-			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(' + xrow + ')" onkeyup="get_item(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
+			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty' + xrow + '" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-1 col-sm-5">' +
 			'<label>Unit Price</label>' +
-			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" readonly />' +
+			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">' +
+			'<div style="width: 100%;">' +
 			'<label>Subtotal (+Tax)</label>' +
 			'<input class="form-control sub_total" required name="sub_total[]" id="sub_total' + xrow + '" readonly />' +
 			'</div>' +
-			'<div class="col-md-1">' +
-			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>' +
+			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>' +
-			'</div>');
+			'</div>';
 
+		$("#items_list").append(new_row);
 		$(".single-select").select2();
+		attachChangeListeners();
+		calculateTotalsAjax();
 	}
 
-	function get_item(e) {
-		var code = $('#item' + e).val();
-		var tax_type = $('#tax_type' + e).val();
-		var qty = $('#qty' + e).val();
+	function attachChangeListeners() {
+		$("#items_list").find('input[name="unit_price[]"], input[name="qty[]"], select[name="tax_type[]"]').off('input change').on('input change', function() {
+			calculateTotalsAjax();
+		});
+		$("#items_list").find('select[name="tax_type[]"]').off('change.taxrate').on('change.taxrate', function() {
+			var rate = $(this).find('option:selected').text().match(/([0-9]+)%/);
+			var taxRate = rate ? rate[1] : 0;
+			$(this).closest('.item-row').find('.tax_rate').val(taxRate);
+		});
+	}
 
-		if (code == null || code == '') {
-			toastr["error"]("Item not selected");
-			return;
-		}
-
+	function calculateTotalsAjax() {
+		var items = [];
+		var qtys = [];
+		var unit_prices = [];
+		var tax_types = [];
+		$('.item-row').each(function() {
+			items.push($(this).find('input[name="item[]"]').val());
+			qtys.push($(this).find('input[name="qty[]"]').val());
+			unit_prices.push($(this).find('input[name="unit_price[]"]').val());
+			tax_types.push($(this).find('select[name="tax_type[]"]').val());
+		});
 		$.ajax({
-			url: '<?php echo site_url('sys/get_item'); ?>',
+			url: '<?php echo site_url(); ?>purchase/calculate_totals',
 			type: 'POST',
-			cache: false,
 			data: {
-				code: code,
-				tax_type: tax_type,
-				qty: qty,
+				item: items,
+				qty: qtys,
+				unit_price: unit_prices,
+				tax_type: tax_types
 			},
-			success: function(data) {
-				//console.log("Resp: " + data);
-				var obj = JSON.parse(data);
-				if (obj.resp == '0') {
-					//no data available. reset form
-					swal(
-						'Failed',
-						obj.message,
-						'error'
-					);
-				} else {
-					//data available
-					$("#qty" + e).val(obj.qty);
-					$("#tax_rate" + e).val(obj.tax_rate);
-					$("#unit_price" + e).val(obj.unit_price);
-					$("#sub_total" + e).val(obj.sub_total.toFixed(2));
-
-					update_total();
+			success: function(response) {
+				var obj = {};
+				try { obj = JSON.parse(response); } catch (e) { return; }
+				$('#subtotal').html(obj.subtotal);
+				$('#isubtotal').val(obj.subtotal);
+				$('#taxtotal').html(obj.tax);
+				$('#itaxtotal').val(obj.tax);
+				$('#grandtotal').html(obj.grandtotal);
+				$('#igrandtotal').val(obj.grandtotal);
+				if (obj.items) {
+					$('.item-row').each(function(i) {
+						$(this).find('.tax_rate').val(obj.items[i] ? obj.items[i].tax : '');
+						$(this).find('.sub_total').val(obj.items[i] ? obj.items[i].total : '');
+					});
 				}
 			}
 		});
+	}
+
+	$(document).ready(function() {
+		attachChangeListeners();
+		calculateTotalsAjax();
+	});
+
+	function delete_row(btn) {
+		$(btn).closest('.item-row').remove();
+		attachChangeListeners();
+		calculateTotalsAjax();
+	}
+
+	function autoResize(textarea) {
+		textarea.style.height = 'auto';
+		textarea.style.height = (textarea.scrollHeight) + 'px';
 	}
 </script>
 <script>

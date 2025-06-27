@@ -10,7 +10,8 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->get()->result();
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $receipt_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $receipt_header->sub_total - $total_payments;
+$grand_total = $receipt_header->sub_total + $receipt_header->tax_amount - $receipt_header->discount_amount;
+$paying_balance = $grand_total - $total_payments;
 ?>
 <!--**********************************
             Content body start
@@ -75,7 +76,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 										<div> Due date: <strong><?= date('d-m-Y', strtotime($receipt_header->due_date)) ?></strong> </div>
 									</div>
 									<div class="col-sm-9">
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -86,6 +87,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									<tr>
 										<th class="center">#</th>
 										<th>Item</th>
+										<th>Description</th>
 										<th class="right">Unit Cost</th>
 										<th class="center">Qty</th>
 										<th class="center">Tax</th>
@@ -101,7 +103,8 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									?>
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
-											<td class="left strong"><?= $dt->item_name.''.$dt->description ?></td>
+											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left"><?= $dt->description ?></td>
 											<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
@@ -137,7 +140,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 										</tr>
 
 										<?php

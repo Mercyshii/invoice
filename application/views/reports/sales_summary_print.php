@@ -154,7 +154,7 @@ $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
             <tr class="headings">
               <th>No.</th>
               <th>ITEM NAME</th>
-              <th>BARCODE</th>
+              <!--<th>BARCODE</th>-->
               <th>QTY</th>
               <th>AMOUNT</th>
             </tr>
@@ -167,7 +167,7 @@ $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
               <tr>
                 <td><?= ++$x ?>.</td>
                 <td><?= $dt->item_name ?></td>
-                <td><?= $dt->barcode ?></td>
+                <!--<td><?= $dt->barcode ?></td>-->
                 <td><?= $dt->total_qty ?></td>
                 <td><?= number_format($dt->total_amount) ?></td>
               </tr>
@@ -177,7 +177,7 @@ $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
 
             <tr>
               <td></td>
-              <th colspan="3">Total sales</th>
+              <th colspan="2">Total sales</th>
               <td><u><?= number_format($total_sales) ?></u></td>
             </tr>
           </tbody>

@@ -2,6 +2,7 @@
 $CI = &get_instance();
 $reference = $CI->order_reference();
 $country = $this->db->where('country_id', $org->country_id)->get('countries')->row('name');
+$grand_total = $quote_header->sub_total + $quote_header->tax_amount - $quote_header->discount_amount;
 ?>
 <!--**********************************
             Content body start
@@ -65,7 +66,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 										<div> Due date: <strong><?= date('d-m-Y', strtotime($quote_header->due_date)) ?></strong> </div>
 									</div>
 									<div class="col-sm-9">
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -76,6 +77,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 									<tr>
 										<th class="center">#</th>
 										<th>Item</th>
+										<th>Description</th>
 										<th class="right">Unit Cost</th>
 										<th class="center">Qty</th>
 										<th class="center">Tax</th>
@@ -92,6 +94,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
 											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left"><?= $dt->description ?></td>
 											<td class="right"><?= $CI->order_currency($quote_header->order_id) . ' ' . number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
@@ -127,7 +130,7 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 										</tr>
 										<tr>
 											<td class="left"><strong>TOTAL</strong></td>
-											<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($quote_header->sub_total, 2) ?></strong></td>
+											<td class="right"><strong><?= $CI->order_currency($quote_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 										</tr>
 									</tbody>
 								</table>

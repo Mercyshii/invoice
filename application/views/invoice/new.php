@@ -15,6 +15,10 @@ $reference = $CI->order_reference();
 		border-top: 1px solid #F3F0EC;
 		padding: 10px;
 	}
+
+	.rgfont {
+		font-size: 13px !important;
+	}
 </style>
 
 <div class="content-body">
@@ -40,13 +44,14 @@ $reference = $CI->order_reference();
 					</div>
 					<div class="card-body p-4">
 						<form id="invoice_form" onsubmit="event.preventDefault(); submit_invoice();">
+							<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>" />
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
-									<label>Invoice Number</label>
+									<label>Invoice Number <i class="text-danger">*</i></label>
 									<input type="text" class="form-control" maxlength="20" minlength="3" required name="invoice_number" value="<?= $reference ?>" placeholder="e.g INV/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Client/Company Name</label>
+									<label>Client/Company Name <i class="text-danger">*</i></label>
 									<select class="form-control single-select" name="client" id="client" onchange="customer_option(this)" required>
 										<option value="">Select client</option>
 										<option value="new">REGISTER NEW CLIENT</option>
@@ -60,16 +65,16 @@ $reference = $CI->order_reference();
 									</select>
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Invoice Date</label>
-									<input type="date" class="form-control" required name="invoice_date" />
+									<label>Invoice Date <i class="text-danger">*</i></label>
+									<input type="date" class="form-control" required name="invoice_date" value="<?= date('Y-m-d') ?>" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>Due Date</label>
-									<input type="date" class="form-control" required name="due_date" />
+									<label>Due Date <i class="text-danger">*</i></label>
+									<input type="date" class="form-control" required name="due_date" value="<?= date('Y-m-d') ?>" />
 								</div>
 								<div class="col-md-3 col-sm-6">
-									<label>LPO Number <small>(if available)</small></label>
-									<input type="text" maxlength="20" class="form-control" name="lpo_number" placeholder="LPO number from customer" />
+									<label>LPO Number</label>
+									<input type="text" class="form-control" name="lpo_number" placeholder="LPO number from customer" />
 								</div>
 							</div>
 							<hr />
@@ -81,8 +86,9 @@ $reference = $CI->order_reference();
 							<div class="row">
 								<div class="col-md-12" id="items_list">
 									<div class="row item-row" id="row1">
-										<div class="col-md-3 col-sm-12">
+										<div class="col-md-2 col-sm-12">
 											<label>Item</label>
+											<!--
 											<select class="form-control single-select" name="item[]" id="item1" onchange="get_item(1)" required>
 												<option value="">Select item</option>
 												<?php
@@ -93,10 +99,16 @@ $reference = $CI->order_reference();
 												}
 												?>
 											</select>
+											-->
+											<input type="text" class="form-control" name="item[]" id="item1" required />
+										</div>
+										<div class="col-md-2 col-sm-12">
+											<label>Description</label>
+											<textarea class="form-control" name="description[]" id="description1" rows="1"></textarea>
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Tax Type</label>
-											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="get_item(1)" required>
+											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="update_row_total(1)" required>
 												<?php
 												foreach ($tax_types as $tt) {
 												?>
@@ -112,18 +124,18 @@ $reference = $CI->order_reference();
 										</div>
 										<div class="col-md-1 col-sm-6">
 											<label>Qty</label>
-											<input type="number" step="0.01" class="form-control qty" required value="1" onchange="get_item(1)" onkeyup="get_item(1)" name="qty[]" id="qty1" />
+											<input type="number" step="0.01" class="form-control qty" required value="1" onchange="update_row_total(1)" onkeyup="update_row_total(1)" name="qty[]" id="qty1" />
 										</div>
-										<div class="col-md-2 col-sm-6">
+										<div class="col-md-1 col-sm-6">
 											<label>Unit Price</label>
-											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" readonly />
+											<input type="number" step="0.01" class="form-control unit_price" required name="unit_price[]" id="unit_price1" onchange="update_row_total(1)" onkeyup="update_row_total(1)" />
 										</div>
-										<div class="col-md-2 col-sm-6">
-											<label>Subtotal (+Tax)</label>
-											<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
-										</div>
-										<div class="col-md-1">
-											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>
+										<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">
+											<div style="width: 100%;">
+												<label>Subtotal (+Tax)</label>
+												<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
+											</div>
+											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>
 										</div>
 									</div>
 								</div>
@@ -197,6 +209,7 @@ $reference = $CI->order_reference();
 <!--**********************************
             Content body end
         ***********************************-->
+
 <div id="reg_section"></div>
 
 <script>
@@ -220,18 +233,18 @@ $reference = $CI->order_reference();
 	function add_item() {
 		xrow = xrow + 1;
 		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
-			'<div class="col-md-3 col-sm-12">' +
+			'<div class="col-md-2 col-sm-12">' +
 			'<label>Item</label>' +
-			'<select class="form-control single-select" name="item[]" id="item' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			'<option value="">Select item</option>' +
-			<?php foreach ($items as $it) : ?> '<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" required />' +
+			'</div>' +
+			'<div class="col-md-2 col-sm-12">' +
+			'<label>Description</label>' +
+			'<textarea class="form-control" name="description[]" id="description' + xrow + '" rows="1"></textarea>' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
-			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="update_row_total(' + xrow + ')" required>' +
+			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' + <?php endforeach; ?> '</select>' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Tax Rate</label>' +
@@ -239,18 +252,18 @@ $reference = $CI->order_reference();
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Qty</label>' +
-			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(' + xrow + ')" onkeyup="get_item(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
+			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-1 col-sm-6">' +
 			'<label>Unit Price</label>' +
-			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" readonly />' +
+			'<input type="number" step="0.01" class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">' +
+			'<div style="width: 100%;">' +
 			'<label>Subtotal (+Tax)</label>' +
 			'<input class="form-control sub_total" required name="sub_total[]" id="sub_total' + xrow + '" readonly />' +
 			'</div>' +
-			'<div class="col-md-1">' +
-			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>' +
+			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>' +
 			'</div>');
 
@@ -310,7 +323,7 @@ $reference = $CI->order_reference();
 		$("#submit_btn").attr("disabled", true);
 
 		$.ajax({
-			url: '<?php echo site_url(); ?>invoice/add', //this is the submit URL
+			url: '<?php echo site_url(); ?>invoice/add',
 			type: 'POST',
 			data: $('#invoice_form').serialize(),
 			success: function(response) {
@@ -345,3 +358,19 @@ $reference = $CI->order_reference();
 	}
 </script>
 <script src="<?= base_url() ?>assets/js/quote.js"></script>
+<script>
+	function update_row_total(e) {
+		var qty = parseFloat($('#qty' + e).val()) || 0;
+		var unit_price = parseFloat($('#unit_price' + e).val()) || 0;
+		var tax_type_id = $('#tax_type' + e).val();
+		var tax_rate = 0;
+		<?php foreach ($tax_types as $tt) : ?>
+		if (tax_type_id == '<?= $tt->tax_type_id ?>') tax_rate = <?= (float)$tt->tax_rate ?>;
+		<?php endforeach; ?>
+		var subtotal = qty * unit_price;
+		var tax_amount = subtotal * (tax_rate / 100);
+		$('#tax_rate' + e).val(tax_amount.toFixed(2));
+		$('#sub_total' + e).val((subtotal + tax_amount).toFixed(2));
+		update_total();
+	}
+</script>

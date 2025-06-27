@@ -119,29 +119,20 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										$subtotals += $dt->unit_price * $dt->qty;
 									?>
 										<div class="row item-row" id="row<?= $x ?>">
-											<div class="col-md-3 col-sm-12">
+											<div class="col-md-2 col-sm-12">
 												<label>Item</label>
-												<select class="form-control single-select" name="item[]" id="item<?= $x ?>" onchange="get_item(<?= $x ?>)" required>
-													<option value="">Select item</option>
-													<?php
-													foreach ($items as $it) {
-													?>
-														<option value="<?= $it->item_id ?>" <?= ($dt->item_id == $it->item_id) ? 'selected' : '' ?>> <?= $it->item_name ?> </option>
-													<?php
-													}
-													?>
-												</select>
+												<input type="text" class="form-control" name="item[]" id="item<?= $x ?>" minlength="2" maxlength="150" required placeholder="Enter item name" value="<?= htmlspecialchars($dt->item_name) ?>" />
+											</div>
+											<div class="col-md-3 col-sm-12">
+												<label>Description</label>
+												<textarea class="form-control" name="description[]" id="description<?= $x ?>" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"><?= htmlspecialchars($dt->description) ?></textarea>
 											</div>
 											<div class="col-md-2 col-sm-6">
 												<label>Tax Type</label>
-												<select class="form-control single-select" name="tax_type[]" id="tax_type<?= $x ?>" onchange="get_item(<?= $x ?>)" required>
-													<?php
-													foreach ($tax_types as $tt) {
-													?>
+												<select class="form-control single-select" name="tax_type[]" id="tax_type<?= $x ?>" onchange="get_item(<?= $x ?>, 'tax')" required>
+													<?php foreach ($tax_types as $tt) { ?>
 														<option value="<?= $tt->tax_type_id ?>" <?= ($dt->tax_type_id == $tt->tax_type_id) ? 'selected' : '' ?>> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>
-													<?php
-													}
-													?>
+													<?php } ?>
 												</select>
 											</div>
 											<div class="col-md-1 col-sm-6">
@@ -150,18 +141,18 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 											</div>
 											<div class="col-md-1 col-sm-6">
 												<label>Qty</label>
-												<input type="number" step="0.01" class="form-control qty" required onchange="get_item(<?= $x ?>)" onkeyup="get_item(<?= $x ?>)" name="qty[]" id="qty<?= $x ?>" value="<?= $dt->qty ?>" />
+												<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(<?= $x ?>, 'qty')" onkeyup="get_item(<?= $x ?>, 'qty')" value="<?= $dt->qty ?>" id="qty<?= $x ?>" />
 											</div>
-											<div class="col-md-2 col-sm-6">
+											<div class="col-md-1 col-sm-5">
 												<label>Unit Price</label>
-												<input class="form-control unit_price" required name="unit_price[]" id="unit_price<?= $x ?>" readonly value="<?= $dt->unit_price ?>" />
+												<input class="form-control unit_price" required name="unit_price[]" id="unit_price<?= $x ?>" type="number" step="0.01" min="0" onchange="get_item(<?= $x ?>, 'price')" onkeyup="get_item(<?= $x ?>, 'price')" value="<?= $dt->unit_price ?>" />
 											</div>
-											<div class="col-md-2 col-sm-6">
-												<label>Subtotal (+Tax)</label>
-												<input class="form-control sub_total" required name="sub_total[]" id="sub_total<?= $x ?>" readonly value="<?= $dt->total_amount ?>" />
-											</div>
-											<div class="col-md-1">
-												<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>
+											<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">
+												<div style="width: 100%;">
+													<label>Subtotal (+Tax)</label>
+													<input class="form-control sub_total" required name="sub_total[]" id="sub_total<?= $x ?>" readonly value="<?= $dt->total_amount ?>" />
+												</div>
+												<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>
 											</div>
 										</div>
 									<?php
@@ -374,18 +365,18 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 	function add_item() {
 		xrow = xrow + 1;
 		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
-			'<div class="col-md-3 col-sm-12">' +
+			'<div class="col-md-2 col-sm-12">' +
 			'<label>Item</label>' +
-			'<select class="form-control single-select" name="item[]" id="item' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			'<option value="">Select item</option>' +
-			<?php foreach ($items as $it) : ?> '<option value="<?= $it->item_id ?>"> <?= $it->item_name ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" minlength="2" maxlength="150" required placeholder="Enter item name">' +
+			'</div>' +
+			'<div class="col-md-3 col-sm-12">' +
+			'<label>Description</label>' +
+			'<textarea class="form-control" name="description[]" id="description' + xrow + '" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"></textarea>' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
 			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ')" required>' +
-			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' + <?php endforeach; ?> '</select>' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Tax Rate</label>' +
@@ -395,63 +386,90 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 			'<label>Qty</label>' +
 			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="get_item(' + xrow + ')" onkeyup="get_item(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-1 col-sm-5">' +
 			'<label>Unit Price</label>' +
-			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" readonly />' +
+			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" onchange="get_item(' + xrow + ', \"price\")" onkeyup="get_item(' + xrow + ', \"price\")" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">' +
+			'<div style="width: 100%;">' +
 			'<label>Subtotal (+Tax)</label>' +
 			'<input class="form-control sub_total" required name="sub_total[]" id="sub_total' + xrow + '" readonly />' +
 			'</div>' +
-			'<div class="col-md-1">' +
-			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>' +
+			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>' +
 			'</div>');
-
 		$(".single-select").select2();
 	}
 
-	function get_item(e) {
+	function get_item(e, trigger) {
 		var code = $('#item' + e).val();
-		var tax_type = $('#tax_type' + e).val();
-		var qty = $('#qty' + e).val();
+		var tax_type_id = $('#tax_type' + e).val();
+		var qty = parseFloat($('#qty' + e).val()) || 0;
+		var unit_price = parseFloat($('#unit_price' + e).val()) || 0;
+		var tax_rate = 0;
+		// Find tax rate from tax_types PHP array
+		<?php foreach ($tax_types as $tt) : ?>
+		if (tax_type_id == '<?= $tt->tax_type_id ?>') tax_rate = <?= (float)$tt->tax_rate ?>;
+		<?php endforeach; ?>
 
-		if (code == null || code == '') {
-			toastr["error"]("Item not selected");
+		// If trigger is 'tax', 'qty', or 'price', just update tax and subtotal fields
+		if (trigger === 'tax' || trigger === 'qty' || trigger === 'price') {
+			var item_subtotal = qty * unit_price;
+			var item_tax = item_subtotal * (tax_rate / 100);
+			$('#tax_rate' + e).val(item_tax.toFixed(2));
+			$('#sub_total' + e).val((item_subtotal + item_tax).toFixed(2));
+			update_total();
 			return;
 		}
 
+		// Only call AJAX when item name changes
+		if (!code) {
+			toastr["error"]("Item not selected");
+			return;
+		}
 		$.ajax({
 			url: '<?php echo site_url('sys/get_item'); ?>',
 			type: 'POST',
 			cache: false,
 			data: {
 				code: code,
-				tax_type: tax_type,
+				tax_type: tax_type_id,
 				qty: qty,
 			},
 			success: function(data) {
-				//console.log("Resp: " + data);
 				var obj = JSON.parse(data);
 				if (obj.resp == '0') {
-					//no data available. reset form
-					swal(
-						'Failed',
-						obj.message,
-						'error'
-					);
+					swal('Failed', obj.message, 'error');
 				} else {
-					//data available
 					$("#qty" + e).val(obj.qty);
 					$("#tax_rate" + e).val(obj.tax_rate);
 					$("#unit_price" + e).val(obj.unit_price);
 					$("#sub_total" + e).val(obj.sub_total.toFixed(2));
-
 					update_total();
 				}
 			}
 		});
 	}
+
+	// Update event handlers for item, tax_type, qty, unit_price fields
+	$(document).ready(function() {
+		$(document).on('change', 'input[name="item[]"]', function() {
+			var e = $(this).attr('id').replace('item', '');
+			get_item(e, 'item');
+		});
+		$(document).on('change', 'select[name="tax_type[]"]', function() {
+			var e = $(this).attr('id').replace('tax_type', '');
+			get_item(e, 'tax');
+		});
+		$(document).on('input change', 'input[name="qty[]"]', function() {
+			var e = $(this).attr('id').replace('qty', '');
+			get_item(e, 'qty');
+		});
+		$(document).on('input change', 'input[name="unit_price[]"]', function() {
+			var e = $(this).attr('id').replace('unit_price', '');
+			get_item(e, 'price');
+		});
+	});
 </script>
 <script>
 	function submit_invoice() {

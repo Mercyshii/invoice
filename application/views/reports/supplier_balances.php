@@ -46,7 +46,7 @@ $CI = &get_instance();
                                         ?>
                                             <tr>
                                                 <td><?= ++$x ?>.</td>
-                                                <td><?= $dt->company_name_name ?></td>
+                                                <td><?= $dt->company_name ?></td>
                                                 <td><?= $dt->contact_person_name ?></td>
                                                 <td><?= $dt->total_value ?></td>
                                                 <td><?= $dt->total_balance ?></td>

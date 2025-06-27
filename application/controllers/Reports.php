@@ -126,15 +126,14 @@ class Reports extends MY_Controller {
 
         $from_date = $this->data['from_date'];
         $to_date = $this->data['to_date'];
-        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, c.item_name, c.barcode")
-                                        ->from('order_items as a')
-                                        ->join('orders as b', 'a.order_id = b.order_id')
-                                        ->join('items as c', 'a.item_id = c.item_id')
-                                        ->where("a.transaction_type_id IN (1,11) AND a.org_id = '$_SESSION[orgid]'")
-                                        ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
-                                        ->group_by('a.item_id')
-                                        ->order_by('c.item_name asc')
-                                        ->get()->result();
+       $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, a.item_name")
+                                ->from('order_items as a')
+                                ->join('orders as b', 'a.order_id = b.order_id')
+                                ->where("a.transaction_type_id IN (1,11) AND a.org_id = '$_SESSION[orgid]'")
+                                ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
+                                ->group_by('a.item_name')
+                                ->order_by('a.item_name asc')
+                                ->get()->result();
     
         $this->load->view('inc/header', $this->data);
         $this->load->view('reports/sales_summary', $this->data);
@@ -146,16 +145,14 @@ class Reports extends MY_Controller {
         $this->data['from_date'] = $from_date;
         $this->data['to_date'] = $to_date;
 
-        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, c.item_name, c.barcode")
-                                        ->from('order_items as a')
-                                        ->join('orders as b', 'a.order_id = b.order_id')
-                                        ->join('items as c', 'a.item_id = c.item_id')
-                                        ->where("a.transaction_type_id IN (1,11) AND a.org_id = '$_SESSION[orgid]'")
-                                        ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
-                                        ->group_by('a.item_id')
-                                        ->order_by('c.item_name asc')
-                                        ->get()->result();
-    
+       $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, a.item_name")
+                                ->from('order_items as a')
+                                ->join('orders as b', 'a.order_id = b.order_id')
+                                ->where("a.transaction_type_id IN (1,11) AND a.org_id = '$_SESSION[orgid]'")
+                                ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
+                                ->group_by('a.item_name')
+                                ->order_by('a.item_name asc')
+                                ->get()->result();
         $this->load->view('reports/sales_summary_print', $this->data);
     }
 
@@ -173,14 +170,13 @@ class Reports extends MY_Controller {
 
         $from_date = $this->data['from_date'];
         $to_date = $this->data['to_date'];
-        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, c.item_name, c.barcode")
+        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, a.item_name")
                                         ->from('order_items as a')
                                         ->join('orders as b', 'a.order_id = b.order_id')
-                                        ->join('items as c', 'a.item_id = c.item_id')
                                         ->where("a.transaction_type_id IN (2,9) AND a.org_id = '$_SESSION[orgid]'")
                                         ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
-                                        ->group_by('a.item_id')
-                                        ->order_by('c.item_name asc')
+                                        ->group_by('a.item_name')
+                                        ->order_by('a.item_name asc')
                                         ->get()->result();
     
         $this->load->view('inc/header', $this->data);
@@ -193,14 +189,13 @@ class Reports extends MY_Controller {
         $this->data['from_date'] = $from_date;
         $this->data['to_date'] = $to_date;
 
-        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, c.item_name, c.barcode")
+        $this->data['sales'] = $this->db->select("sum(a.total_amount) as total_amount, sum(a.qty) as total_qty, b.order_date, a.item_name")
                                         ->from('order_items as a')
                                         ->join('orders as b', 'a.order_id = b.order_id')
-                                        ->join('items as c', 'a.item_id = c.item_id')
                                         ->where("a.transaction_type_id IN (2,9) AND a.org_id = '$_SESSION[orgid]'")
                                         ->where("b.order_date BETWEEN '$from_date' AND '$to_date'")
-                                        ->group_by('a.item_id')
-                                        ->order_by('c.item_name asc')
+                                        ->group_by('a.item_name')
+                                        ->order_by('a.item_name asc')
                                         ->get()->result();
     
         $this->load->view('reports/purchase_summary_print', $this->data);
@@ -220,7 +215,7 @@ class Reports extends MY_Controller {
         $this->load->view('reports/stock_balances', $this->data);
         $this->load->view('inc/footer');
     }
-    public function stock_balances_print () {
+    /*public function stock_balances_print () {
         $this->data['page'] = 'Stock Balances';
 
         $this->data['items'] = $this->db->select("a.item_name, a.barcode, a.selling_price, a.available_qty, b.unit_name")
@@ -231,7 +226,7 @@ class Reports extends MY_Controller {
                                         ->get()->result();
     
         $this->load->view('reports/stock_balances_print', $this->data);
-    }
+    } */
 
     public function supplier_balances () {
         $this->data['page'] = 'Supplier Balances';

@@ -561,25 +561,10 @@ class Majorselects extends CI_Model
         #get the order details
         $this->db->select ('
             a.*,
-
-            b.category_id, b.unit_id, b.brand_id, b.brand_model_id, b.attribute_id, b.tax_type_id, b.imei_one, b.imei_two,
-            b.capacity, b.model_year, b.color_id, b.item_name, b.buying_price, b.selling_price, b.image, b.narrative,
-            b.availability, b.active, b.barcode, b.for_bar, b.hscode,
-
-            c.color_name,
-            d.unit_name,
-            e.brand_name, 
-            g.tax_type_name,
-
-            h.firstname, h.secondname, h.lastname, h.phone
+            g.tax_type_name
         ');
         $this->db->from('order_items as a');
-        $this->db->join('items as b', 'b.item_id = a.item_id');
-        $this->db->join('colors as c', 'c.color_id = b.color_id', 'left');
-        $this->db->join('units as d', 'd.unit_id = b.unit_id','left');
-        $this->db->join('brands as e', 'e.brand_id = b.brand_id', 'left');
-        $this->db->join('tax_types as g', 'g.tax_type_id = b.tax_type_id','left');
-        $this->db->join('entitys as h', 'h.entity_id = a.entity_id','left');
+        $this->db->join('tax_types as g', 'g.tax_type_id = a.tax_type_id','left');
         $this->db->where("a.order_id = '".$id."' ");
 
         // get only specific items if set

@@ -123,7 +123,10 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									$subtotal += $dt->unit_price * $dt->qty;
 								?>
 									<tr class="service">
-										<td><?= $dt->item_name ?></td>
+										<td>
+											<?= $dt->item_name ?>
+											<?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
+										</td>
 										<td class="center"><?= $dt->qty ?></td>
 										<td><?= number_format($dt->unit_price, 2) ?></td>
 										<td class="right"><?= $dt->total_amount ?></td>
@@ -155,7 +158,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 							</tr>
 							<tr>
 								<td class="left"><strong>TOTAL</strong></td>
-								<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount, 2) ?></strong></td>
 							</tr>
 
 							<?php

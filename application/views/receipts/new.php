@@ -43,6 +43,7 @@ $CI = &get_instance();
 					</div>
 					<div class="card-body p-4">
 						<form id="receipt_form" onsubmit="event.preventDefault(); submit_receipt();">
+							<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>" />
 							<div class="row">
 								<div class="col-md-6 col-sm-6" id="existing_customer">
 									<label>Customer/Company <i class="text-danger">*</i> <i><small class="text-info">You can select <b>REGISTER NEW CLIENT</b> to add a new customer</small></i></label>
@@ -76,13 +77,13 @@ $CI = &get_instance();
 							<div class="row">
 								<div class="col-md-12" id="items_list">
 									<div class="row item-row" id="row1">
-										<div class="col-md-3 col-sm-12">
+										<div class="col-md-2 col-sm-12">
 											<label>Item</label>
 											<input type="text" class="form-control" name="item[]" id="item1" minlength="2" maxlength="150" required placeholder="Enter item name">
 										</div>
 										<div class="col-md-3 col-sm-12">
 											<label>Description</label>
-											<input type="text" class="form-control" name="description[]" id="description1"  maxlength="300" placeholder="Enter item description">
+											<textarea class="form-control" name="description[]" id="description1" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"></textarea>
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Tax Type</label>
@@ -104,16 +105,16 @@ $CI = &get_instance();
 											<label>Qty</label>
 											<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="update_row_total(1)" onkeyup="update_row_total(1)" value="1" id="qty1" />
 										</div>
-										<div class="col-md-2 col-sm-6">
+										<div class="col-md-1 col-sm-5">
 											<label>Unit Price</label>
 											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" type="number" step="0.01" min="0" onchange="update_row_total(1)" onkeyup="update_row_total(1)" />
 										</div>
-										<div class="col-md-2 col-sm-6">
-											<label>Subtotal (+Tax)</label>
-											<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
-										</div>
-										<div class="col-md-1">
-											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>
+										<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">
+											<div style="width: 100%;">
+												<label>Subtotal (+Tax)</label>
+												<input class="form-control sub_total" required name="sub_total[]" id="sub_total1" readonly />
+											</div>
+											<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>
 										</div>
 									</div>
 								</div>
@@ -282,20 +283,25 @@ $CI = &get_instance();
 
 	function add_item() {
 		xrow = xrow + 1;
-		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
-			'<div class="col-md-3 col-sm-12">' +
+		var new_row = document.createElement('div');
+		new_row.className = 'row item-row';
+		new_row.id = 'row' + xrow;
+
+		new_row.innerHTML = '<div class="col-md-2 col-sm-12">' +
 			'<label>Item</label>' +
 			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" minlength="2" maxlength="150" required placeholder="Enter item name">' +
 			'</div>' +
 			'<div class="col-md-3 col-sm-12">' +
 			'<label>Description</label>' +
-			'<input type="text" class="form-control" name="description[]" id="description' + xrow + '"  maxlength="300" placeholder="Enter item description">' +
+			'<textarea class="form-control" name="description[]" id="description' + xrow + '" maxlength="300" placeholder="Enter item description" rows="1" oninput="autoResize(this)"></textarea>' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
 			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="update_row_total(' + xrow + ')" required>' +
-			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
-			<?php endforeach; ?> '</select>' +
+			'<?php foreach ($tax_types as $tt) { ?>' +
+			'<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
+			'<?php } ?>' +
+			'</select>' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Tax Rate</label>' +
@@ -305,19 +311,20 @@ $CI = &get_instance();
 			'<label>Qty</label>' +
 			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" value="1" id="qty' + xrow + '" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-1 col-sm-5">' +
 			'<label>Unit Price</label>' +
 			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" />' +
 			'</div>' +
-			'<div class="col-md-2 col-sm-6">' +
+			'<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">' +
+			'<div style="width: 100%;">' +
 			'<label>Subtotal (+Tax)</label>' +
 			'<input class="form-control sub_total" required name="sub_total[]" id="sub_total' + xrow + '" readonly />' +
 			'</div>' +
-			'<div class="col-md-1">' +
-			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger close-btn"><i class="fa-solid fa-trash"></i></button>' +
+			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>' +
-			'</div>');
+			'</div>';
 
+		$("#items_list").append(new_row);
 		$(".single-select").select2();
 	}
 
@@ -337,6 +344,11 @@ $CI = &get_instance();
 		$('#tax_rate' + e).val(tax_amount.toFixed(2));
 		$('#sub_total' + e).val((subtotal + tax_amount).toFixed(2));
 		update_total();
+	}
+
+	function autoResize(textarea) {
+		textarea.style.height = 'auto';
+		textarea.style.height = (textarea.scrollHeight) + 'px';
 	}
 </script>
 <script>

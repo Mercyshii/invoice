@@ -11,9 +11,10 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
 	->where('a.order_id', $invoice_header->order_id)
 	->get()->result();
-$total_payments = $paying_balance = 0;
+$total_payments = $grand_total = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $invoice_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $invoice_header->sub_total - $total_payments;
+$grand_total = $invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount;
+$paying_balance = $grand_total - $total_payments;
 ?>
 
 <head>
@@ -96,7 +97,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 									<div> <?=(isset($page_tag)) ? 'Order' : 'Invoice '?> date: <strong><?= date('d-m-Y', strtotime($invoice_header->order_date)) ?></strong> </div>
 									<div> Due date: <strong><?= date('d-m-Y', strtotime($invoice_header->due_date)) ?></strong> </div>
 									<div>
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->default_currency()->currency_code ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -106,6 +107,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<tr>
 											<th class="center">#</th>
 											<th>Item</th>
+											<th>Description</th>
 											<th class="right">Unit Cost</th>
 											<th class="center">Qty</th>
 											<th class="center">Tax</th>
@@ -121,7 +123,12 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										?>
 											<tr>
 												<td class="center"><?= ++$x ?>.</td>
-												<td class="left strong"><?= $dt->item_name ?></td>
+												<td class="left strong">
+													<?= $dt->item_name ?>
+												</td>
+												<td class="left">
+													<?= !empty($dt->description) ? $dt->description : '' ?>
+												</td>
 												<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($dt->unit_price, 2) ?></td>
 												<td class="center"><?= $dt->qty ?></td>
 												<td class="center"><?= $dt->tax_amount ?></td>
@@ -145,7 +152,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 										<tbody>
 											<tr>
 												<td class="left"><strong>Subtotal</strong></td>
-												<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($subtotal, 2) ?></td>
+												<td class="right"><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></td>
 											</tr>
 											<tr>
 												<td class="left"><strong>Discount (<?= ($invoice_header->discount_type == 'flat') ? 'flat' : $invoice_header->discount_field . '%' ?>)</strong></td>
@@ -157,7 +164,7 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 											</tr>
 											<tr>
 												<td class="left"><strong>TOTAL</strong></td>
-												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount, 2) ?></strong></td>
 											</tr>
 
 											<?php

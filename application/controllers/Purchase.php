@@ -249,6 +249,48 @@ class Purchase extends MY_Controller {
         }
 
         if(isset($_POST)) {
+            // Backend calculation of totals
+            $items = isset($_POST['item']) ? $_POST['item'] : [];
+            $qtys = isset($_POST['qty']) ? $_POST['qty'] : [];
+            $unit_prices = isset($_POST['unit_price']) ? $_POST['unit_price'] : [];
+            $tax_types = isset($_POST['tax_type']) ? $_POST['tax_type'] : [];
+            $descriptions = isset($_POST['description']) ? $_POST['description'] : [];
+
+            $sub_total = 0;
+            $tax_total = 0;
+            $order_items = array();
+
+            for($x = 0; $x < count($items); $x++) {
+                $qty = floatval($qtys[$x]);
+                $unit_price = floatval($unit_prices[$x]);
+                $tax_type_id = $tax_types[$x];
+                $description = isset($descriptions[$x]) ? $descriptions[$x] : '';
+
+                // Fetch tax rate from DB
+                $tax_type_row = $this->db->where('tax_type_id', $tax_type_id)->get('tax_types')->row();
+                $tax_rate = $tax_type_row ? floatval($tax_type_row->tax_rate) : 0;
+
+                $item_subtotal = $qty * $unit_price;
+                $item_tax = $item_subtotal * ($tax_rate / 100);
+                $item_total = $item_subtotal + $item_tax;
+
+                $sub_total += $item_subtotal;
+                $tax_total += $item_tax;
+
+                $order_items[] = array(
+                    'transaction_type_id' => 2,
+                    'org_id' => $_SESSION['orgid'],
+                    'order_id' => null, // to be set after order insert
+                    'item_name' => $items[$x],
+                    'description' => $description,
+                    'qty' => $qty,
+                    'tax_type_id' => $tax_type_id,
+                    'tax_amount' => $item_tax,
+                    'unit_price' => $unit_price,
+                    'total_amount' => $item_total,
+                );
+            }
+
             $form_data = array(                
                 'org_id' => $_SESSION['orgid'],
                 'transaction_type_id' => 2,
@@ -260,36 +302,21 @@ class Purchase extends MY_Controller {
                 'order_date' => $_POST['purchase_date'],
                 'due_date' => $_POST['purchase_date'],
                 'lpo_number' => $_POST['quote_number'],
-
-                'sub_total' => $_POST['subtotal'],
-                'tax_amount' => $_POST['taxtotal'],
-                'order_balance' => $_POST['subtotal'],
-                // 'discount_amount' => $_POST['totaldiscount'],
-                // 'discount_type' => $_POST['discount_type'],
-                // 'discount_field' => $_POST['discount_val'],
+                'sub_total' => $sub_total,
+                'tax_amount' => $tax_total,
+                'order_balance' => $sub_total,
                 'narrative' => $_POST['narrative'],
             );
-            if(isset($_POST['item'])) {
+            if(count($order_items) > 0) {
                 if($this->db->insert('orders', $form_data)){
                     $insert_id = $this->db->insert_id();
                     $code = $this->encryptStringArray($insert_id);
 
-                    $order_items = array();
-                    for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
-                        $order_items[] = array(
-                            'transaction_type_id' => 2,
-                            'org_id' => $_SESSION['orgid'],
-                            'order_id' => $insert_id,
-                            'item_id' => $_POST['item'][$x],
-                            'qty' => $_POST['qty'][$x],
-                            'tax_type_id' => $_POST['tax_type'][$x],
-                            'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
-                            'unit_price' => $_POST['unit_price'][$x],
-                            'total_amount' => $_POST['sub_total'][$x],
-                        );
+                    // Set order_id for each item
+                    foreach ($order_items as &$oi) {
+                        $oi['order_id'] = $insert_id;
                     }
+                    unset($oi);
 
                     $this->db->insert_batch('order_items', $order_items);
 
@@ -346,16 +373,14 @@ class Purchase extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
                         $order_items[] = array(
                             'transaction_type_id' => $order->transaction_type_id,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
-                            'item_id' => $_POST['item'][$x],
+                            'item_name' => $_POST['item'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
@@ -592,5 +617,50 @@ class Purchase extends MY_Controller {
         
     }
     // PAYMENTS END
+
+    public function calculate_totals() {
+        $items = isset($_POST['item']) ? $_POST['item'] : [];
+        $qtys = isset($_POST['qty']) ? $_POST['qty'] : [];
+        $unit_price = isset($_POST['unit_price']) ? $_POST['unit_price'] : [];
+        $tax_types = isset($_POST['tax_type']) ? $_POST['tax_type'] : [];
+
+        $sub_total = 0;
+        $tax_total = 0;
+        $grand_total = 0;
+        $item_results = [];
+
+        for($x = 0; $x < count($items); $x++) {
+            $qty = floatval($qtys[$x]);
+            $unit_price_val = floatval($unit_price[$x]);
+            $tax_type_id = $tax_types[$x];
+
+            // Fetch tax rate from DB
+            $tax_type_row = $this->db->where('tax_type_id', $tax_type_id)->get('tax_types')->row();
+            $tax_rate = $tax_type_row ? floatval($tax_type_row->tax_rate) : 0;
+            if ($tax_rate != 0 && $tax_rate != 16) $tax_rate = 0; // Only allow 0 or 16
+
+            $item_subtotal = $qty * $unit_price_val;
+            $item_tax = $item_subtotal * ($tax_rate / 100);
+            $item_total = $item_subtotal + $item_tax;
+
+            $sub_total += $item_subtotal;
+            $tax_total += $item_tax;
+
+            $item_results[] = [
+                'subtotal' => round($item_subtotal, 2),
+                'tax' => round($item_tax, 2),
+                'total' => round($item_total, 2),
+                'tax_rate' => $tax_rate
+            ];
+        }
+        $grand_total = $sub_total + $tax_total;
+        echo json_encode([
+            'subtotal' => round($sub_total, 2),
+            'tax' => round($tax_total, 2),
+            'grandtotal' => round($grand_total, 2),
+            'items' => $item_results
+        ]);
+        exit();
+    }
 
 }

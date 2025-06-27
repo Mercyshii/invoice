@@ -50,3 +50,11 @@ CREATE TRIGGER `restore_items_count` AFTER DELETE ON `order_items`
     END IF;
    
   END
+
+
+
+
+
+
+  CREATE TRIGGER `orders_autoincrement` AFTER INSERT ON `orders`
+ FOR EACH ROW UPDATE orgs SET orders_autoincrement = orders_autoincrement + 1 WHERE org_id = NEW.org_id

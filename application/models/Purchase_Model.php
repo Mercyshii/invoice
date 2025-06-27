@@ -123,10 +123,8 @@ class Purchase_Model extends CI_Model
     public function purchase_items($order_id)
     {
         #all quotations
-        $this->db->select("a.*,
-                            b.item_name, b.barcode, c.tax_type_name");
+        $this->db->select("a.*, c.tax_type_name");
         $this->db->from('order_items as a');
-        $this->db->join('items as b', 'a.item_id = b.item_id');
         $this->db->join('tax_types as c', 'a.tax_type_id = c.tax_type_id');
         $this->db->where("a.order_id", $order_id);
         $result = $this->db->get();

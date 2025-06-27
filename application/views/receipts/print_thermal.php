@@ -10,7 +10,14 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->get()->result();
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $receipt_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $receipt_header->sub_total - $total_payments;
+$subtotal = 0;
+$items = $this->receipt->receipt_items($receipt_header->order_id);
+foreach ($items as $dt) {
+	$subtotal += $dt->unit_price * $dt->qty;
+}
+$grand_total = $subtotal + $receipt_header->tax_amount - $receipt_header->discount_amount;
+$total_payments = 0;
+$paying_balance = $grand_total - $total_payments;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -123,7 +130,10 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									$subtotal += $dt->unit_price * $dt->qty;
 								?>
 									<tr class="service">
-										<td><?= $dt->item_name ?></td>
+										<td>
+											<?= $dt->item_name ?>
+											<?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
+										</td>
 										<td class="center"><?= $dt->qty ?></td>
 										<td><?= number_format($dt->unit_price, 2) ?></td>
 										<td class="right"><?= $dt->total_amount ?></td>
@@ -155,7 +165,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 							</tr>
 							<tr>
 								<td class="left"><strong>TOTAL</strong></td>
-								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 							</tr>
 
 							<?php

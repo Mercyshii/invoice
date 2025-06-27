@@ -13,7 +13,9 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->get()->result();
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $purchase_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $purchase_header->sub_total - $total_payments;
+$grand_total = $purchase_header->sub_total + $purchase_header->tax_amount - (isset($purchase_header->discount_amount) ? $purchase_header->discount_amount : 0);
+$paying_balance = $grand_total - $total_payments;
+$subtotal_tax_inclusive = $purchase_header->sub_total + $purchase_header->tax_amount;
 ?>
 
 <head>
@@ -95,7 +97,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 									<div> Ref# <strong><?= $purchase_header->bill_no ?></strong> </div>
 									<div> P.O date: <strong><?= date('d-m-Y', strtotime($purchase_header->order_date)) ?></strong> </div>
 									<div>
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($purchase_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -105,6 +107,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 										<tr>
 											<th class="center">#</th>
 											<th>Item</th>
+											<th>Description</th>
 											<th class="right">Unit Cost</th>
 											<th class="center">Qty</th>
 											<th class="center">Tax</th>
@@ -121,6 +124,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 											<tr>
 												<td class="center"><?= ++$x ?>.</td>
 												<td class="left strong"><?= $dt->item_name ?></td>
+												<td class="left"><?= isset($dt->description) ? $dt->description : '' ?></td>
 												<td class="right"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 												<td class="center"><?= $dt->qty ?></td>
 												<td class="center"><?= $dt->tax_amount ?></td>
@@ -144,7 +148,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 										<tbody>
 											<tr>
 												<td class="left"><strong>Subtotal</strong></td>
-												<td class="right"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
+												<td class="right"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($subtotal_tax_inclusive, 2) ?></td>
 											</tr>
 											<tr>
 												<td class="left"><strong>Tax(VAT)</strong></td>
@@ -152,7 +156,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 											</tr>
 											<tr>
 												<td class="left"><strong>TOTAL</strong></td>
-												<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($purchase_header->sub_total, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 											</tr>
 
 											<?php

@@ -11,9 +11,10 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
 	->where('a.order_id', $receipt_header->order_id)
 	->get()->result();
-$total_payments = $paying_balance = 0;
-$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $receipt_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $receipt_header->sub_total - $total_payments;
+	$total_payments = $paying_balance = 0;
+	$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $receipt_header->order_id)->get('order_payments')->row('payment_amount');
+	$grand_total = $receipt_header->sub_total + $receipt_header->tax_amount - $receipt_header->discount_amount;
+	$paying_balance = $grand_total - $total_payments;
 ?>
 
 <head>
@@ -95,7 +96,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 									<div> Ref# <strong><?= $receipt_header->bill_no ?></strong> </div>
 									<div> <?= (isset($page_tag)) ? 'Order' : 'Receipt ' ?> date: <strong><?= date('d-m-Y', strtotime($receipt_header->order_date)) ?></strong> </div>
 									<div>
-										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong>
+										<span>Please send exact amount: <strong class="d-block"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong>
 									</div>
 								</div>
 							</div>
@@ -156,7 +157,7 @@ $paying_balance = $receipt_header->sub_total - $total_payments;
 											</tr>
 											<tr>
 												<td class="left"><strong>TOTAL</strong></td>
-												<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->sub_total, 2) ?></strong></td>
+												<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 											</tr>
 
 											<?php

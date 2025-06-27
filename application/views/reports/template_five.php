@@ -115,7 +115,10 @@ if (isset($page_type)) {
                       ?>
                         <tr>
                           <td class="tm_width_1"><?= ++$x ?>. </td>
-                          <td class="tm_width_4"><?= $dt->item_name ?> </td>
+                          <td class="tm_width_7">
+                          <?= ++$x ?> <?= $dt->item_name ?>
+                          <?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
+                        </td>
                           <td class="tm_width_2"><?= $CI->order_currency($order->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
                           <td class="tm_width_2"><?= $dt->qty ?></td>
                           <td class="tm_width_2"><?= $dt->tax_amount ?></td>
@@ -151,7 +154,9 @@ if (isset($page_type)) {
                       </tr>
                       <tr>
                         <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_gray_bg tm_radius_6_0_0_6">Grand Total </td>
-                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0"><?= $CI->order_currency($order->order_id) ?> <?= number_format($order->sub_total, 2) ?></td>
+                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0">
+                          <?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount, 2) ?>
+                        </td>
                       </tr>
 
                       <?php
@@ -177,7 +182,7 @@ if (isset($page_type)) {
 
                       <tr>
                         <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_gray_bg tm_radius_6_0_0_6"><strong>Balance</strong></td>
-                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0"><strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
+                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0"><strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount - $total_payments, 2) ?></strong></td>
                       </tr>
 
                     </tbody>

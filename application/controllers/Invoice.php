@@ -174,16 +174,16 @@ class Invoice extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
                         $order_items[] = array(
                             'transaction_type_id' => 11,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $insert_id,
-                            'item_id' => $_POST['item'][$x],
+                            'item_name' => $_POST['item'][$x],
+                            'description' => isset($_POST['description'][$x]) ? $_POST['description'][$x] : '',
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
+                            'buying_price' => 0,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
@@ -287,6 +287,7 @@ class Invoice extends MY_Controller {
 
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['invoice_header'] = $this->invoice->this_invoice($order_id);
+        $this->data['items'] = $this->invoice->invoice_items($order_id);
         $this->data['payment_modes'] = $this->db->where('org_id', $_SESSION['orgid'])->get('payment_modes')->result();
        
         $this->load->view('inc/header', $this->data);
@@ -398,17 +399,70 @@ class Invoice extends MY_Controller {
     }
 
     public function add() {
-
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
-
         if(!$this->license()) {
             $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
             echo json_encode($resp);
             exit();
         }
-
         if(isset($_POST)) {
-            $form_data = array(                
+            $items = $_POST['item'];
+            $qtys = $_POST['qty'];
+            $unit_prices = $_POST['unit_price'];
+            $tax_types = $_POST['tax_type'];
+            $descriptions = $_POST['description'];
+            $discount_type = $_POST['discount_type'];
+            $discount_val = floatval($_POST['discount_val']);
+            $order_items = array();
+            $sub_total = 0;
+            $tax_total = 0;
+            for($x = 0; $x < count($items); $x++) {
+                $qty = floatval($qtys[$x]);
+                $unit_price = floatval($unit_prices[$x]);
+                $tax_type_id = $tax_types[$x];
+                $item_subtotal = $qty * $unit_price;
+                $tax_rate = 0;
+                $tax_type = $this->Majorselects->this_tax_type($tax_type_id);
+                if ($tax_type && isset($tax_type[0]->tax_rate)) {
+                    $tax_rate = floatval($tax_type[0]->tax_rate);
+                }
+                $item_tax = $item_subtotal * ($tax_rate / 100);
+                $item_total = $item_subtotal + $item_tax;
+                $sub_total += $item_subtotal;
+                $tax_total += $item_tax;
+                $buying_price = $this->db->where('item_id', $items[$x])->get('items')->row('buying_price');
+                $order_items[] = array(
+                    'transaction_type_id' => 11,
+                    'org_id' => $_SESSION['orgid'],
+                    'order_id' => null, // will set after insert
+                    'item_name' => $items[$x],
+                    'description' => $descriptions[$x],
+                    'qty' => $qty,
+                    'tax_type_id' => $tax_type_id,
+                    'tax_amount' => $item_tax,
+                    'buying_price' => 0,
+                    'unit_price' => $unit_price,
+                    'total_amount' => $item_total,
+                );
+            }
+            // Calculate discount
+            $discount_amount = 0;
+            if ($discount_type == 'percent') {
+                $discount_amount = ($sub_total + $tax_total) * ($discount_val / 100);
+            } else {
+                $discount_amount = $discount_val;
+            }
+            $grand_total = $sub_total + $tax_total - $discount_amount;
+            $total_paid = 0;
+            if (isset($_POST['paid_amount'])) {
+                for ($x = 0; $x < count($_POST['paid_amount']); $x++) {
+                    if ((int)$_POST['paid_amount'][$x] > 0) {
+                        $total_paid += $_POST['paid_amount'][$x];
+                    }
+                }
+            }
+            $balance = $grand_total - $total_paid;
+            $form_data = array(
                 'org_id' => $_SESSION['orgid'],
                 'transaction_type_id' => 11,
                 'user_id' => $_SESSION['userid'],
@@ -419,39 +473,20 @@ class Invoice extends MY_Controller {
                 'order_date' => $_POST['invoice_date'],
                 'due_date' => $_POST['due_date'],
                 'lpo_number' => $_POST['lpo_number'],
-
-                'order_balance' => $_POST['subtotal'],
-                'sub_total' => $_POST['subtotal'],
-                'tax_amount' => $_POST['taxtotal'],
-                'discount_amount' => $_POST['totaldiscount'],
-                'discount_type' => $_POST['discount_type'],
-                'discount_field' => $_POST['discount_val'],
+                'order_balance' => $balance,
+                'sub_total' => $sub_total,
+                'tax_amount' => $tax_total,
+                'discount_amount' => $discount_amount,
+                'discount_type' => $discount_type,
+                'discount_field' => $discount_val,
                 'narrative' => $_POST['narrative'],
             );
-            if(isset($_POST['item'])) {
+            if(count($order_items) > 0) {
                 if($this->db->insert('orders', $form_data)){
                     $insert_id = $this->db->insert_id();
                     $code = $this->encryptStringArray($insert_id);
-
-                    $order_items = array();
-                    for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
-                        $order_items[] = array(
-                            'transaction_type_id' => 11,
-                            'org_id' => $_SESSION['orgid'],
-                            'order_id' => $insert_id,
-                            'item_id' => $_POST['item'][$x],
-                            'qty' => $_POST['qty'][$x],
-                            'tax_type_id' => $_POST['tax_type'][$x],
-                            'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
-                            'unit_price' => $_POST['unit_price'][$x],
-                            'total_amount' => $_POST['sub_total'][$x],
-                        );
-                    }
-
+                    foreach ($order_items as &$oi) { $oi['order_id'] = $insert_id; }
                     $this->db->insert_batch('order_items', $order_items);
-
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully created.</div>');
                     $resp = array('resp' => 1, 'message' => 'Invoice created', 'code' => $code);
                 } else {
@@ -463,7 +498,6 @@ class Invoice extends MY_Controller {
         } else {
             $resp = array('resp' => 0, 'message' => 'Action prohibited.');
         }
-
         echo json_encode($resp);
     }
 
@@ -474,12 +508,66 @@ class Invoice extends MY_Controller {
             echo json_encode($resp);
             exit();
         }
-
         $order_id = $this->decryptStringArray($code);
         $order = $this->db->where('order_id', $order_id)->get('orders')->row();
-
         if(isset($_POST)) {
-            $form_data = array(                
+            $items = $_POST['item'];
+            $qtys = $_POST['qty'];
+            $unit_prices = $_POST['unit_price'];
+            $tax_types = $_POST['tax_type'];
+            $descriptions = $_POST['description'];
+            $discount_type = $_POST['discount_type'];
+            $discount_val = floatval($_POST['discount_val']);
+            $order_items = array();
+            $sub_total = 0;
+            $tax_total = 0;
+            for($x = 0; $x < count($items); $x++) {
+                $qty = floatval($qtys[$x]);
+                $unit_price = floatval($unit_prices[$x]);
+                $tax_type_id = $tax_types[$x];
+                $item_subtotal = $qty * $unit_price;
+                $tax_rate = 0;
+                $tax_type = $this->Majorselects->this_tax_type($tax_type_id);
+                if ($tax_type && isset($tax_type[0]->tax_rate)) {
+                    $tax_rate = floatval($tax_type[0]->tax_rate);
+                }
+                $item_tax = $item_subtotal * ($tax_rate / 100);
+                $item_total = $item_subtotal + $item_tax;
+                $sub_total += $item_subtotal;
+                $tax_total += $item_tax;
+                $buying_price = $this->db->where('item_id', $items[$x])->get('items')->row('buying_price');
+                $order_items[] = array(
+                    'transaction_type_id' => $order->transaction_type_id,
+                    'org_id' => $_SESSION['orgid'],
+                    'order_id' => $order_id,
+                    'item_name' => $items[$x],
+                    'description' => $descriptions[$x],
+                    'qty' => $qty,
+                    'tax_type_id' => $tax_type_id,
+                    'tax_amount' => $item_tax,
+                    'buying_price' => 0,
+                    'unit_price' => $unit_price,
+                    'total_amount' => $item_total,
+                );
+            }
+            // Calculate discount
+            $discount_amount = 0;
+            if ($discount_type == 'percent') {
+                $discount_amount = ($sub_total + $tax_total) * ($discount_val / 100);
+            } else {
+                $discount_amount = $discount_val;
+            }
+            $grand_total = $sub_total + $tax_total - $discount_amount;
+            $total_paid = 0;
+            if (isset($_POST['paid_amount'])) {
+                for ($x = 0; $x < count($_POST['paid_amount']); $x++) {
+                    if ((int)$_POST['paid_amount'][$x] > 0) {
+                        $total_paid += $_POST['paid_amount'][$x];
+                    }
+                }
+            }
+            $balance = $grand_total - $total_paid;
+            $form_data = array(
                 'user_id' => $_SESSION['userid'],
                 'client_id' => $_POST['client'],
                 'status_id' => $_POST['status'],
@@ -487,55 +575,31 @@ class Invoice extends MY_Controller {
                 'reference' => null,
                 'order_date' => $_POST['invoice_date'],
                 'due_date' => $_POST['due_date'],
-
-                'sub_total' => $_POST['subtotal'],
-                'tax_amount' => $_POST['taxtotal'],
-                'discount_amount' => $_POST['totaldiscount'],
-                'discount_type' => $_POST['discount_type'],
-                'discount_field' => $_POST['discount_val'],
+                'sub_total' => $sub_total,
+                'tax_amount' => $tax_total,
+                'discount_amount' => $discount_amount,
+                'discount_type' => $discount_type,
+                'discount_field' => $discount_val,
                 'narrative' => $_POST['narrative'],
+                'order_balance' => $balance,
             );
-            if(isset($_POST['item'])) {
+            if(count($order_items) > 0) {
                 if($this->db->update('orders', $form_data, array('order_id' => $order_id))){
-
                     $this->db->delete('order_items', array('order_id' => $order_id));
-
-                    $order_items = array();
-                    for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
-                        $order_items[] = array(
-                            'transaction_type_id' => $order->transaction_type_id,
-                            'org_id' => $_SESSION['orgid'],
-                            'order_id' => $order_id,
-                            'item_id' => $_POST['item'][$x],
-                            'qty' => $_POST['qty'][$x],
-                            'tax_type_id' => $_POST['tax_type'][$x],
-                            'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
-                            'unit_price' => $_POST['unit_price'][$x],
-                            'total_amount' => $_POST['sub_total'][$x],
-                        );
-                    }
-
                     $this->db->insert_batch('order_items', $order_items);
-
                     $redirect_link = site_url('receipts/list');
                     $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
-                    $balance = $_POST['subtotal'] - $total_paid;
+                    $balance = $grand_total - $total_paid;
                     if($balance > 0) {
-                        // some pending bill. Redirect this to invoices
                         $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11, 'order_balance' => $balance), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
                         $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
                     } else {
-                        // bill cleared. Change status
                         $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
                         $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
                     }
-
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully updated.</div>');
-                    $resp = array('resp' => 1, 'message' => 'Receipt updated', 'code' => $code, 'whereto' => $redirect_link);
-
+                    $resp = array('resp' => 1, 'message' => 'Invoice updated', 'code' => $code, 'whereto' => $redirect_link);
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
                 }
@@ -543,10 +607,8 @@ class Invoice extends MY_Controller {
                 $resp = array('resp' => 0, 'message' => 'No items added to cart.');
             }
         } else {
-            // $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Action prohibited.</div>');
             $resp = array('resp' => 0, 'message' => 'Action prohibited.');
         }
-
         echo json_encode($resp);
     }
     
@@ -600,7 +662,7 @@ class Invoice extends MY_Controller {
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
+                            'buying_price' => 0,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );

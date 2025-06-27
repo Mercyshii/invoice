@@ -107,11 +107,25 @@ class MY_Controller extends CI_Controller
   public function order_reference()
   {
     $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
-    $new_id = str_pad(($org->orders_autoincrement + 1), 3, '0', STR_PAD_LEFT);
     $initial = $org->org_initial;
     $y = date('y');
     $m = str_pad(date('m'), 2, '0', STR_PAD_LEFT);
-    return $initial . $y . $m . $new_id;
+    $max_attempts = 10;
+    $attempt = 0;
+    do {
+        $new_id = str_pad(($org->orders_autoincrement + rand(1, 999)), 3, '0', STR_PAD_LEFT);
+        $reference = $initial . $y . $m . $new_id;
+        $exists = $this->db->where('org_id', $_SESSION['orgid'])
+                          ->where('bill_no', $reference)
+                          ->get('orders')
+                          ->num_rows();
+        $attempt++;
+    } while ($exists > 0 && $attempt < $max_attempts);
+    if ($exists > 0) {
+        // fallback: use timestamp
+        $reference = $initial . $y . $m . time();
+    }
+    return $reference;
   }
 
   public function profile_percentage()

@@ -159,9 +159,11 @@ class Quotation extends MY_Controller {
 
      public function send_email ($code) {
 
-        $id = $this->decryptStringArray($code, 2);
+       /* $id = $this->decryptStringArray($code, 2);
         $order_id = $id;
-        $payment = $this->db->where('id', $id)->get('order_payments')->row();
+        $payment = $this->db->where('id', $id)->get('order_payments')->row();  */
+      
+        $order_id = $this->decryptStringArray($code);
 
         $order = $this->quote->this_quote($order_id);
 
@@ -269,17 +271,18 @@ class Quotation extends MY_Controller {
                             'transaction_type_id' => 10,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $insert_id,
-                            'item_name' => $_POST['item_name'][$x],
+                            'item_name' => $_POST['item'][$x],
+                            'description' => $_POST['description'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
+                            'buying_price' => 0,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
                     }
 
-                    $this->db->insert_batch('order_items', $order_items);
+                     $this->db->insert_batch('order_items', $order_items);
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully created.</div>');
                     $resp = array('resp' => 1, 'message' => 'Quotation created', 'code' => $code);
@@ -347,11 +350,12 @@ class Quotation extends MY_Controller {
                             'transaction_type_id' => $transaction_type_id,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
-                            'item_name' => $_POST['item_name'][$x],
+                            'item_name' => $_POST['item'][$x],
+                            'description' => $_POST['description'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
-                            'buying_price' => $buying_price,
+                            'buying_price' => 0,
                             'unit_price' => $_POST['unit_price'][$x],
                             'total_amount' => $_POST['sub_total'][$x],
                         );
@@ -412,6 +416,22 @@ class Quotation extends MY_Controller {
             $resp = array('resp' => 1, 'message' => 'Quote converted to Invoice');
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+        }
+        echo json_encode($resp);
+    }
+
+    public function delete_item() {
+        $resp = array('resp' => 0, 'message' => 'Action prohibited');
+        if(!$this->license()) {
+            $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
+            echo json_encode($resp);
+            exit();
+        }
+        $item_id = $this->input->post('item_id');
+        if ($item_id && $this->db->delete('order_items', array('id' => $item_id))) {
+            $resp = array('resp' => 1, 'message' => 'Item deleted');
+        } else {
+            $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
         }
         echo json_encode($resp);
     }
