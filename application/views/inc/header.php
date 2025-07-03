@@ -408,6 +408,7 @@ $CI = &get_instance();
                             <!-- <li><a href="<?= site_url('reports/stock_balances') ?>">Stock balances</a></li> -->
                             <li><a href="<?= site_url('reports/purchase_summary') ?>">Purchase summary</a></li>
                             <li><a href="<?= site_url('reports/supplier_balances') ?>">Supplier balances</a></li>
+                            <li><a href="<?= site_url('reports/customer_balances') ?>">Customer balances</a></li>
                         </ul>
                     </li>
 

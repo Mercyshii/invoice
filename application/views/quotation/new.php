@@ -348,4 +348,13 @@ $reference = $CI->order_reference();
 		});
 	}
 </script>
+<script>
+	function delete_row(e) {
+		var row = e.closest('.item-row');
+		if (row) {
+			row.remove();
+			if (typeof update_total === 'function') update_total();
+		}
+	}
+</script>
 <script src="<?= base_url() ?>assets/js/quote.js"></script>

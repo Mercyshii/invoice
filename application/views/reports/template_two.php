@@ -13,6 +13,10 @@ $total_payments = 0;
 foreach ($payments as $pay) {
     $total_payments += $pay->payment_amount;
 }
+$subtotal = 0;
+foreach ($items as $dt) {
+    $subtotal += $dt->unit_price * $dt->qty;
+}
 $grand_total = $subtotal + $order->tax_amount - $order->discount_amount;
 $paying_balance = $order->sub_total - $total_payments;
 

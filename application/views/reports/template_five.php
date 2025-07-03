@@ -9,9 +9,15 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
   ->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
   ->where('a.order_id', $order->order_id)
   ->get()->result();
-$total_payments = $paying_balance = 0;
-$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $order->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $order->sub_total - $total_payments;
+$total_payments = 0;
+foreach ($payments as $pay) {
+    $total_payments += $pay->payment_amount;
+}
+$subtotal = 0;
+foreach ($items as $dt) {
+    $subtotal += $dt->unit_price * $dt->qty;
+}
+$grand_total = $subtotal + $order->tax_amount - $order->discount_amount;
 
 $logo = base_url('assets/images/company/' . $org->logo);
 if (isset($page_type)) {
@@ -108,15 +114,14 @@ if (isset($page_type)) {
                     </thead>
                     <tbody>
                       <?php
-                      $x = $subtotal = 0;
-                      // $items = $this->receipt->receipt_items($order->order_id);
+                      $x = 0;
                       foreach ($items as $dt) {
                         $subtotal += $dt->unit_price * $dt->qty;
                       ?>
                         <tr>
                           <td class="tm_width_1"><?= ++$x ?>. </td>
                           <td class="tm_width_7">
-                          <?= ++$x ?> <?= $dt->item_name ?>
+                          <?= $dt->item_name ?>
                           <?php if (!empty($dt->description)) { echo '<br><small>' . $dt->description . '</small>'; } ?>
                         </td>
                           <td class="tm_width_2"><?= $CI->order_currency($order->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
@@ -155,14 +160,13 @@ if (isset($page_type)) {
                       <tr>
                         <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_gray_bg tm_radius_6_0_0_6">Grand Total </td>
                         <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0">
-                          <?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount, 2) ?>
+                          <?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total, 2) ?>
                         </td>
                       </tr>
 
                       <?php
                       $xy = 0;
                       foreach ($payments as $pay) {
-                        $total_payments += $pay->payment_amount;
                         $xy++;
                         if ($xy == 1) {
                           echo '<tr><th  class="tm_border_top_0 tm_f18 tm_radius_6_0_0_6" colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
@@ -182,7 +186,7 @@ if (isset($page_type)) {
 
                       <tr>
                         <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_gray_bg tm_radius_6_0_0_6"><strong>Balance</strong></td>
-                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0"><strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal + $order->tax_amount - $order->discount_amount - $total_payments, 2) ?></strong></td>
+                        <td class="tm_width_3 tm_border_top_0 tm_bold tm_f18 tm_primary_color tm_text_right tm_gray_bg tm_radius_0_6_6_0"><strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total - $total_payments, 2) ?></strong></td>
                       </tr>
 
                     </tbody>

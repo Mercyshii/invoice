@@ -5,11 +5,14 @@ $reference = $CI->order_reference();
 $payments = $this->db->select('a.*, b.payment_mode_name')
 	->from('order_payments as a')
 	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id', 'left')
-	->where('a.order_id', $quote_header->order_id)
+	->where('a.order_id', $invoice_header->order_id)
 	->get()->result();
-$total_payments = $paying_balance = 0;
-$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $quote_header->order_id)->get('order_payments')->row('payment_amount');
-$paying_balance = $quote_header->sub_total - $total_payments;
+$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $invoice_header->order_id)->get('order_payments')->row('payment_amount');
+if ($total_payments === null) {
+	$total_payments = 0;
+}
+$grand_total = $invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount;
+$paying_balance = $grand_total - $total_payments;
 ?>
 <!--**********************************
             Content body start
@@ -53,7 +56,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 							<div class="row">
 								<div class="col-md-3 col-sm-6">
 									<label>Invoice Number</label>
-									<input type="text" class="form-control" readonly value="<?= $quote_header->bill_no ?>" placeholder="e.g INV/001/0202" />
+									<input type="text" class="form-control" readonly value="<?= $invoice_header->bill_no ?>" placeholder="e.g INV/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Client/Company Name</label>
@@ -62,7 +65,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 										<?php
 										foreach ($clients as $cl) {
 										?>
-											<option value="<?= $cl->client_id ?>" <?= ($quote_header->client_id == $cl->client_id) ? 'selected' : '' ?>> <?= $cl->company_name . ' [' . $cl->contact_person_name . ']' ?> </option>
+											<option value="<?= $cl->client_id ?>" <?= ($invoice_header->client_id == $cl->client_id) ? 'selected' : '' ?>> <?= $cl->company_name . ' [' . $cl->contact_person_name . ']' ?> </option>
 										<?php
 										}
 										?>
@@ -70,16 +73,16 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Invoice Date</label>
-									<input type="date" class="form-control" required name="invoice_date" value="<?= $quote_header->order_date ?>" />
+									<input type="date" class="form-control" required name="invoice_date" value="<?= $invoice_header->order_date ?>" />
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Due Date</label>
-									<input type="date" class="form-control" required name="due_date" value="<?= $quote_header->due_date ?>" />
+									<input type="date" class="form-control" required name="due_date" value="<?= $invoice_header->due_date ?>" />
 								</div>
 
 								<div class="col-md-3 col-sm-6">
 									<label>LPO Number <small>(if available)</small></label>
-									<input type="text" maxlength="20" class="form-control" name="lpo_number" value="<?= $quote_header->lpo_number ?>" placeholder="LPO number from customer" />
+									<input type="text" maxlength="20" class="form-control" name="lpo_number" value="<?= $invoice_header->lpo_number ?>" placeholder="LPO number from customer" />
 								</div>
 
 								<div class="col-md-3 col-sm-6">
@@ -88,7 +91,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 										<?php
 										foreach ($statuses as $stat) {
 										?>
-											<option value="<?= $stat->status_id ?>" <?= ($stat->status_id == $quote_header->status_id) ? 'selected' : '' ?>><?= $stat->status_name ?></option>
+											<option value="<?= $stat->status_id ?>" <?= ($stat->status_id == $invoice_header->status_id) ? 'selected' : '' ?>><?= $stat->status_name ?></option>
 										<?php
 										}
 										?>
@@ -107,7 +110,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 									<!-- loop -->
 									<?php
 									$x = $subtotals = 0;
-									$order_items = $this->invoice->invoice_items($quote_header->order_id);
+									$order_items = $this->invoice->invoice_items($invoice_header->order_id);
 									foreach ($order_items as $dt) {
 										$x++;
 										$subtotals += $dt->unit_price * $dt->qty;
@@ -173,8 +176,8 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 											<tr>
 												<td colspan="2">Tax</td>
 												<td>
-													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"><?= number_format($quote_header->tax_amount, 2) ?></span>
-													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $quote_header->tax_amount ?>" />
+													<?= $CI->default_currency()->currency_code ?> <span id="taxtotal"><?= number_format($invoice_header->tax_amount, 2) ?></span>
+													<input type="hidden" name="taxtotal" id="itaxtotal" value="<?= $invoice_header->tax_amount ?>" />
 												</td>
 											</tr>
 											<tr>
@@ -185,18 +188,18 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 											<tr>
 												<td>
 													<select class="form-control" name="discount_type" id="discount_type" onchange="update_total()">
-														<option value="flat" <?= ($quote_header->discount_type == 'flat') ? 'selected' : '' ?>>Flat</option>
-														<option value="percent" <?= ($quote_header->discount_type == 'percent') ? 'selected' : '' ?>>Percent</option>
+														<option value="flat" <?= ($invoice_header->discount_type == 'flat') ? 'selected' : '' ?>>Flat</option>
+														<option value="percent" <?= ($invoice_header->discount_type == 'percent') ? 'selected' : '' ?>>Percent</option>
 													</select>
 												</td>
-												<td><input type="number" step="0.01" min="0" onkeyup="update_total()" onchange="update_total()" class="form-control" name="discount_val" id="disc" value="<?= $quote_header->discount_field ?>" /></td>
-												<td><input readonly class="form-control" id="totaldiscount" name="totaldiscount" value="<?= $quote_header->discount_amount ?>" /></td>
+												<td><input type="number" step="0.01" min="0" onkeyup="update_total()" onchange="update_total()" class="form-control" name="discount_val" id="disc" value="<?= $invoice_header->discount_field ?>" /></td>
+												<td><input readonly class="form-control" id="totaldiscount" name="totaldiscount" value="<?= $invoice_header->discount_amount ?>" /></td>
 											</tr>
 											<tr>
 												<td colspan="2">Grand Total</td>
 												<td>
-													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"><?= number_format($quote_header->sub_total + $quote_header->tax_amount - $quote_header->discount_amount, 2) ?></span>
-													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $quote_header->sub_total + $quote_header->tax_amount - $quote_header->discount_amount ?>" />
+													<?= $CI->default_currency()->currency_code ?> <span id="grandtotal"><?= number_format($grand_total, 2) ?></span>
+													<input type="hidden" name="grandtotal" id="igrandtotal" value="<?= $grand_total ?>" />
 												</td>
 											</tr>
 
@@ -235,12 +238,12 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 								</div>
 								<div class="col-md-12">
 									<label>Invoice Note:</label>
-									<textarea class="form-control" name="narrative" maxlength="300" placeholder="Write something here..."><?= $quote_header->narrative ?></textarea>
+									<textarea class="form-control" name="narrative" maxlength="300" placeholder="Write something here..."><?= $invoice_header->narrative ?></textarea>
 								</div>
 								<div class="col-md-12">
 									<br />
 									<button type="submit" id="submit_btn" class="btn btn-primary float-end"><i class="las la-check-square"></i> Update Invoice</button>
-									<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;"><i class="las la-eye"></i> Invoice Profile</a>
+									<a href="<?= site_url('invoice/profile/' . $this->CI->encryptStringArray($invoice_header->order_id, 2)) ?>" class="btn btn-info float-end" style="margin-right: 10px;"><i class="las la-eye"></i> Invoice Profile</a>
 								</div>
 							</div>
 						</form>
@@ -271,6 +274,8 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 <!--**********************************
             Content body end
         ***********************************-->
+
+<script src="<?= base_url('assets/vendor/global/global.min.js') ?>"></script>
 
 <script>
 	function get_payment(ex) {
@@ -346,8 +351,11 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 
 	function add_item() {
 		xrow = xrow + 1;
-		$("#items_list").append('<div class="row item-row" id="row' + xrow + '">' +
-			'<div class="col-md-2 col-sm-12">' +
+		var new_row = document.createElement('div');
+		new_row.className = 'row item-row';
+		new_row.id = 'row' + xrow;
+
+		new_row.innerHTML = '<div class="col-md-2 col-sm-12">' +
 			'<label>Item</label>' +
 			'<input type="text" class="form-control" name="item[]" id="item' + xrow + '" minlength="2" maxlength="150" required placeholder="Enter item name">' +
 			'</div>' +
@@ -379,8 +387,9 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 			'</div>' +
 			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>' +
-			'</div>');
+			'</div>';
 
+		document.getElementById('items_list').appendChild(new_row);
 		$(".single-select").select2();
 	}
 
@@ -389,11 +398,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 		var tax_type = $('#tax_type' + e).val();
 		var qty = $('#qty' + e).val();
 
-		if (code == null || code == '') {
-			toastr["error"]("Item not selected");
-			return;
-		}
-
+		// No longer prompt or error if item not found; just update tax fields
 		$.ajax({
 			url: '<?php echo site_url('sys/get_item'); ?>',
 			type: 'POST',
@@ -404,22 +409,20 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 				qty: qty,
 			},
 			success: function(data) {
-				//console.log("Resp: " + data);
 				var obj = JSON.parse(data);
 				if (obj.resp == '0') {
-					//no data available. reset form
-					swal(
-						'Failed',
-						obj.message,
-						'error'
-					);
+					// No error, just clear or reset fields as needed
+					$("#tax_rate" + e).val('');
+					$("#sub_total" + e).val('');
+					// Optionally, keep qty and unit_price as is
+					update_total();
+					return;
 				} else {
 					//data available
 					$("#qty" + e).val(obj.qty);
 					$("#tax_rate" + e).val(obj.tax_rate);
 					$("#unit_price" + e).val(obj.unit_price);
 					$("#sub_total" + e).val(obj.sub_total.toFixed(2));
-
 					update_total();
 				}
 			}
@@ -437,7 +440,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 		$("#submit_btn").attr("disabled", true);
 
 		$.ajax({
-			url: '<?php echo site_url(); ?>invoice/update_invoice/' + '<?= $this->CI->encryptStringArray($quote_header->order_id, 2) ?>', //this is the submit URL
+			url: '<?php echo site_url(); ?>invoice/update_invoice/' + '<?= $this->CI->encryptStringArray($invoice_header->order_id, 2) ?>', //this is the submit URL
 			type: 'POST',
 			data: $('#invoice_form').serialize(),
 			success: function(response) {
@@ -475,11 +478,12 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 <script src="<?= base_url('assets/js/quote.js') ?>"></script>
 
 <script>
-	function delete_row(btn) {
+	function delete_row(e, order_item_id) {
+		console.log('delete_row called with order_item_id:', order_item_id);
 		Swal.fire({
 			title: 'Are you sure?',
 			text: 'Do you want to delete this item?',
-			icon: 'warning',
+			type: 'warning',
 			showCancelButton: true,
 			confirmButtonColor: '#3085d6',
 			cancelButtonColor: '#d33',
@@ -487,7 +491,7 @@ $paying_balance = $quote_header->sub_total - $total_payments;
 			cancelButtonText: 'No, cancel',
 		}).then((result) => {
 			if (result.value) {
-				var $row = $(btn).closest('.item-row');
+				var $row = $(e).closest('.item-row');
 				$row.remove();
 				update_total();
 			}

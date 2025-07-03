@@ -138,6 +138,14 @@ $grand_total = $quote_header->sub_total + $quote_header->tax_amount - $quote_hea
 							<div class="col-lg-12">
 								<button class="btn btn-outline-dark btn-sm float-end" title="Share through email ?" data-bs-toggle="modal" data-bs-target="#email"><i class="fa-solid fa-envelope"></i></button>
 								<button class="btn btn-info btn-sm float-end" onclick="window.open('<?= site_url('quotation/print/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>','Quote','width=1200px')">Print Quote <i class="fa fa-print"></i></button>
+								<?php if ($quote_header->transaction_type_id == 10): // Only show if still a quote ?>
+								<form method="post" action="<?= site_url('quotation/convert_to_invoice') ?>" style="display:inline;">
+									<input type="hidden" name="code" value="<?= $this->CI->encryptStringArray($quote_header->order_id, 2) ?>">
+									<button type="submit" class="btn btn-success btn-sm float-end" style="margin-right: 10px;">
+										<i class="fa fa-exchange-alt"></i> Convert to Invoice
+									</button>
+								</form>
+								<?php endif; ?>
 								<a href="<?= site_url('quotation/edit/' . $this->CI->encryptStringArray($quote_header->order_id, 2)) ?>" class="btn btn-sm btn-primary float-end" style="margin-right: 10px;">Edit Quote <i class="fa fa-edit"></i></a>
 							</div>
 						</div>

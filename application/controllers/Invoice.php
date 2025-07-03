@@ -587,16 +587,16 @@ class Invoice extends MY_Controller {
                 if($this->db->update('orders', $form_data, array('order_id' => $order_id))){
                     $this->db->delete('order_items', array('order_id' => $order_id));
                     $this->db->insert_batch('order_items', $order_items);
-                    $redirect_link = site_url('receipts/list');
-                    $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
-                    $balance = $grand_total - $total_paid;
                     if($balance > 0) {
+                        // Still an invoice
                         $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11, 'order_balance' => $balance), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
-                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
-                    } else {
-                        $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
                         $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
+                    } else {
+                        // Convert to receipt
+                        $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
+                        $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
+                        $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
                     }
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Invoice successfully updated.</div>');
                     $resp = array('resp' => 1, 'message' => 'Invoice updated', 'code' => $code, 'whereto' => $redirect_link);

@@ -217,7 +217,10 @@ class Quotation extends MY_Controller {
         $this->data['page'] = 'Edit Quote';
         $this->session->set_userdata('referred_from', current_url());
         $order_id = $this->decryptStringArray($code);
-
+        if (!$order_id || !is_numeric($order_id)) {
+            show_error('Invalid or expired link. Please try again from the quotations list.', 400);
+            return;
+        }
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['quote_header'] = $this->quote->this_quote($order_id);
         $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
@@ -266,12 +269,23 @@ class Quotation extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $item_name = trim($_POST['item'][$x]);
+                        $item = $this->db->where('item_name', $item_name)->where('org_id', $_SESSION['orgid'])->get('items')->row();
+                        if (!$item) {
+                            $this->db->insert('items', [
+                                'item_name' => $item_name,
+                                'org_id' => $_SESSION['orgid'],
+                                'active' => 1
+                            ]);
+                            $item_id = $this->db->insert_id();
+                        } else {
+                            $item_id = $item->item_id;
+                        }
                         $order_items[] = array(
                             'transaction_type_id' => 10,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $insert_id,
-                            'item_name' => $_POST['item'][$x],
+                            'item_name' => $item_name,
                             'description' => $_POST['description'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
@@ -285,7 +299,7 @@ class Quotation extends MY_Controller {
                      $this->db->insert_batch('order_items', $order_items);
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully created.</div>');
-                    $resp = array('resp' => 1, 'message' => 'Quotation created', 'code' => $code);
+                    $resp = array('resp' => 1, 'message' => 'Quotation created', 'code' => $code, 'whereto' => site_url('quotation/profile/' . $code));
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
                 }
@@ -345,12 +359,23 @@ class Quotation extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
+                        $item_name = trim($_POST['item'][$x]);
+                        $item = $this->db->where('item_name', $item_name)->where('org_id', $_SESSION['orgid'])->get('items')->row();
+                        if (!$item) {
+                            $this->db->insert('items', [
+                                'item_name' => $item_name,
+                                'org_id' => $_SESSION['orgid'],
+                                'active' => 1
+                            ]);
+                            $item_id = $this->db->insert_id();
+                        } else {
+                            $item_id = $item->item_id;
+                        }
                         $order_items[] = array(
                             'transaction_type_id' => $transaction_type_id,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
-                            'item_name' => $_POST['item'][$x],
+                            'item_name' => $item_name,
                             'description' => $_POST['description'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
@@ -363,8 +388,13 @@ class Quotation extends MY_Controller {
 
                     $this->db->insert_batch('order_items', $order_items);
 
-                    $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully updated.</div>');
-                    $resp = array('resp' => 1, 'message' => 'Quote updated', 'code' => $code);
+                    if ($convert_quote == 'yes') {
+                        $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully converted to Invoice.</div>');
+                        $resp = array('resp' => 1, 'message' => 'Quote converted to Invoice', 'code' => $code, 'whereto' => site_url('invoice/profile/' . $code));
+                    } else {
+                        $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully updated.</div>');
+                        $resp = array('resp' => 1, 'message' => 'Quote updated', 'code' => $code, 'whereto' => site_url('quotation/profile/' . $code));
+                    }
                 } else {
                     $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
                 }
@@ -401,7 +431,12 @@ class Quotation extends MY_Controller {
     public function convert_to_invoice () {
         if(!$this->license()) {
             $resp = array('resp' => 0, 'message' => 'Renew your subscription first, under Billing.');
-            echo json_encode($resp);
+            if ($this->input->is_ajax_request()) {
+                echo json_encode($resp);
+            } else {
+                $this->session->set_flashdata('alert', $resp['message']);
+                redirect('quotation/profile/' . $this->input->post('code'));
+            }
             exit();
         }
         
@@ -412,12 +447,24 @@ class Quotation extends MY_Controller {
 
         if($this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11), array('order_id' => $id))) {
             $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $id));
-
             $resp = array('resp' => 1, 'message' => 'Quote converted to Invoice');
+            $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Quote successfully converted to Invoice.</div>');
+            // Redirect to invoice profile if not AJAX
+            if ($this->input->is_ajax_request()) {
+                echo json_encode($resp);
+            } else {
+                redirect('invoice/profile/' . $code);
+            }
+            return;
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
+            if ($this->input->is_ajax_request()) {
+                echo json_encode($resp);
+            } else {
+                $this->session->set_flashdata('alert', $resp['message']);
+                redirect('quotation/profile/' . $code);
+            }
         }
-        echo json_encode($resp);
     }
 
     public function delete_item() {
@@ -434,6 +481,46 @@ class Quotation extends MY_Controller {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later.');
         }
         echo json_encode($resp);
+    }
+
+    public function calculate_totals() {
+        $items = $this->input->post('item');
+        $qtys = $this->input->post('qty');
+        $unit_prices = $this->input->post('unit_price');
+        $tax_types = $this->input->post('tax_type');
+        $discount_type = $this->input->post('discount_type');
+        $discount_val = floatval($this->input->post('discount_val'));
+        $sub_total = 0;
+        $tax_total = 0;
+        $CI = &get_instance();
+        for ($x = 0; $x < count($items); $x++) {
+            $qty = floatval($qtys[$x]);
+            $unit_price = floatval($unit_prices[$x]);
+            $tax_type_id = $tax_types[$x];
+            $item_subtotal = $qty * $unit_price;
+            $tax_rate = 0;
+            $tax_type = $CI->Majorselects->this_tax_type($tax_type_id);
+            if ($tax_type && isset($tax_type[0]->tax_rate)) {
+                $tax_rate = floatval($tax_type[0]->tax_rate);
+            }
+            $item_tax = $item_subtotal * ($tax_rate / 100);
+            $sub_total += $item_subtotal;
+            $tax_total += $item_tax;
+        }
+        $discount_amount = 0;
+        if ($discount_type == 'percent') {
+            $discount_amount = ($sub_total + $tax_total) * ($discount_val / 100);
+        } else {
+            $discount_amount = $discount_val;
+        }
+        $grand_total = $sub_total + $tax_total - $discount_amount;
+        echo json_encode([
+            'sub_total' => $sub_total,
+            'tax_total' => $tax_total,
+            'discount_amount' => $discount_amount,
+            'grand_total' => $grand_total
+        ]);
+        exit();
     }
 
 }

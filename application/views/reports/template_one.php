@@ -117,7 +117,6 @@ if (isset($page_type)) {
                         <td class="tm_width_1"><?= $dt->tax_amount ?></td>
                         <td class="tm_width_2 tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= $dt->total_amount ?></td>
                       </tr>
-                      </tr>
                     <?php
                     }
                     ?>

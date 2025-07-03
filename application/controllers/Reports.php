@@ -201,7 +201,7 @@ class Reports extends MY_Controller {
         $this->load->view('reports/purchase_summary_print', $this->data);
     }
 
-    public function stock_balances () {
+   /* public function stock_balances () {
         $this->data['page'] = 'Stock Balances';
 
         $this->data['items'] = $this->db->select("a.item_name, a.barcode, a.selling_price, a.available_qty, b.unit_name")
@@ -215,7 +215,7 @@ class Reports extends MY_Controller {
         $this->load->view('reports/stock_balances', $this->data);
         $this->load->view('inc/footer');
     }
-    /*public function stock_balances_print () {
+    public function stock_balances_print () {
         $this->data['page'] = 'Stock Balances';
 
         $this->data['items'] = $this->db->select("a.item_name, a.barcode, a.selling_price, a.available_qty, b.unit_name")
@@ -226,8 +226,8 @@ class Reports extends MY_Controller {
                                         ->get()->result();
     
         $this->load->view('reports/stock_balances_print', $this->data);
-    } */
-
+    }
+*/
     public function supplier_balances () {
         $this->data['page'] = 'Supplier Balances';
 
@@ -255,6 +255,33 @@ class Reports extends MY_Controller {
                                             ->get()->result();
     
         $this->load->view('reports/supplier_balances_print', $this->data);
+    }
+
+    public function customer_balances() {
+        $this->data['page'] = 'Customer Balances';
+        $this->session->set_userdata('referred_from', current_url());
+        $this->data['customer_balances'] = $this->db->select('c.client_id, c.company_name, c.contact_person_name, SUM(o.order_balance) as balance, SUM(o.sub_total) as total_sales')
+            ->from('clients as c')
+            ->join('orders as o', 'c.client_id = o.client_id AND o.transaction_type_id = 11 AND o.org_id = c.org_id', 'left')
+            ->where('c.org_id', $_SESSION['orgid'])
+            ->group_by('c.client_id')
+            ->having('balance > 0')
+            ->get()->result();
+        $this->load->view('inc/header', $this->data);
+        $this->load->view('reports/customer_balances', $this->data);
+        $this->load->view('inc/footer');
+    }
+
+    public function customer_balances_print() {
+        $this->data['page'] = 'Customer Balances';
+        $this->data['customer_balances'] = $this->db->select('c.client_id, c.company_name, c.contact_person_name, SUM(o.order_balance) as balance, SUM(o.sub_total) as total_sales')
+            ->from('clients as c')
+            ->join('orders as o', 'c.client_id = o.client_id AND o.transaction_type_id = 11 AND o.org_id = c.org_id', 'left')
+            ->where('c.org_id', $_SESSION['orgid'])
+            ->group_by('c.client_id')
+            ->having('balance > 0')
+            ->get()->result();
+        $this->load->view('reports/customer_balances_print', $this->data);
     }
 
 
