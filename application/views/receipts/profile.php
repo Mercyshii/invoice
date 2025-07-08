@@ -329,10 +329,10 @@ $paying_balance = $grand_total - $total_payments;
 
 
 <script>
-	$("#send").click(function() {
-		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
-		$("#send").attr("disabled", true);
-	});
+	// $("#send").click(function() {
+	// 	$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+	// 	$("#send").attr("disabled", true);
+	// });
 
 	function get_payment(ex) {
 		$.ajax({

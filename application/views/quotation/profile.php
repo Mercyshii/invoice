@@ -210,8 +210,8 @@ $grand_total = $quote_header->sub_total + $quote_header->tax_amount - $quote_hea
 </div>
 
 <script>
-	$("#send").click(function() {
-		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
-		$("#send").attr("disabled", true);
-	});
+	// $("#send").click(function() {
+	// 	$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+	// 	$("#send").attr("disabled", true);
+	// });
 </script>

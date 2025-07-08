@@ -27,4 +27,19 @@ class Modal extends CI_Controller {
                 break;
         }
     }
+
+    // Test email sending functionality
+    public function test_send_email()
+    {
+        $this->load->model('Mailing');
+        $to = 'your-email@example.com'; // Replace with your email address
+        $subject = 'Test Email from Modal Controller';
+        $body = '<h3>This is a test email sent from the Modal controller.</h3>';
+        $result = $this->Mailing->send_email($to, $subject, $body);
+        if ($result) {
+            echo 'Email sent successfully!';
+        } else {
+            echo 'Failed to send email.';
+        }
+    }
 }

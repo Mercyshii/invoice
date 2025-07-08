@@ -136,9 +136,9 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 							<div class="row">
 								<div class="col-lg-4 col-sm-5">
 									<h6>Notes:</h6>
-									<p>
-										<?= $receipt_header->narrative ?>
-									</p>
+									<p><b>Notes:</b></p>
+									<br>
+									<?= $receipt_header->narrative ?>
 								</div>
 								<div class="col-lg-4 col-sm-5 ms-auto">
 									<table class="table table-clear">

@@ -139,9 +139,9 @@ $subtotal_tax_inclusive = $purchase_header->sub_total + $purchase_header->tax_am
 							<div class="row">
 								<div class="col-lg-4 col-sm-5">
 									<h6>Notes:</h6>
-									<p>
-										<?= $purchase_header->narrative ?>
-									</p>
+									<p><b>Notes:</b></p>
+									<br>
+									<?= $purchase_header->narrative ?>
 								</div>
 								<div class="col-lg-4 col-sm-5 ms-auto">
 									<table class="table table-clear">

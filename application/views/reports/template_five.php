@@ -140,6 +140,7 @@ if (isset($page_type)) {
               <div class="tm_invoice_footer tm_mb15">
                 <div class="tm_left_footer">
                   <p class="tm_mb2"><b class="tm_primary_color">Notes:</b></p>
+                  <br>
                   <p class="tm_m0"><?= $order->narrative ?></p>
                 </div>
                 <div class="tm_right_footer">

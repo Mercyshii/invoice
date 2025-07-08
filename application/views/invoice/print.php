@@ -141,13 +141,13 @@ $paying_balance = $grand_total - $total_payments;
 								</table>
 							</div>
 							<div class="row">
-								<div class="col-lg-4 col-sm-5">
+								<div class="col-lg-4 col-12 mb-3" style="padding:15px;">
 									<h6>Notes:</h6>
-									<p>
+									<div>
 										<?= $invoice_header->narrative ?>
-									</p>
+									</div>
 								</div>
-								<div class="col-lg-4 col-sm-5 ms-auto">
+								<div class="col-lg-4 col-12 ms-lg-auto">
 									<table class="table table-clear">
 										<tbody>
 											<tr>
@@ -166,7 +166,6 @@ $paying_balance = $grand_total - $total_payments;
 												<td class="left"><strong>TOTAL</strong></td>
 												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($invoice_header->sub_total + $invoice_header->tax_amount - $invoice_header->discount_amount, 2) ?></strong></td>
 											</tr>
-
 											<?php
 											$xy = 0;
 											foreach ($payments as $pay) {
@@ -180,19 +179,21 @@ $paying_balance = $grand_total - $total_payments;
 													<td class="left">
 														<strong><?= $pay->payment_mode_name ?> - <?= $pay->reference ?></strong>
 														<br />
-														<small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
+														<small>
+															<i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i>
+															<a href="#" class="rgp" onclick="get_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title=" Edit ?"><i class="fa fa-edit"></i></a>
+															<a href="#" class="rgd" onclick="delete_payment('<?= $this->CI->encryptStringArray($pay->id, 2) ?>')" title="Delete ?"><i class="fa fa-trash"></i></a>
+														</small>
 													</td>
 													<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 												</tr>
 											<?php
 											}
 											?>
-
 											<tr>
 												<td class="left"><strong>Balance</strong></td>
 												<td class="right"><strong><?= $CI->default_currency()->currency_code ?> <?= number_format($paying_balance, 2) ?></strong></td>
 											</tr>
-
 										</tbody>
 									</table>
 								</div>

@@ -134,13 +134,13 @@ $paying_balance = $grand_total - $total_payments;
 							</table>
 						</div>
 						<div class="row">
-							<div class="col-lg-4 col-sm-5">
+							<div class="col-lg-4 col-12 mb-3">
 								<h6>Notes:</h6>
 								<p>
 									<?= $invoice_header->narrative ?>
 								</p>
 							</div>
-							<div class="col-lg-4 col-sm-5 ms-auto">
+							<div class="col-lg-4 col-12 ms-lg-auto">
 								<table class="table table-clear">
 									<tbody>
 										<tr>
@@ -351,10 +351,10 @@ $paying_balance = $grand_total - $total_payments;
 
 
 <script>
-	$("#send").click(function() {
-		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
-		$("#send").attr("disabled", true);
-	});
+	// $("#send").click(function() {
+	// 	$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+	// 	$("#send").attr("disabled", true);
+	// });
 
 	function get_payment(ex) {
 		$.ajax({

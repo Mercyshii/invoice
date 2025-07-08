@@ -3,17 +3,12 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class Mailing extends CI_Model
 {
-    //send email model
+    // Send email model
     public function send_email($to, $subject, $body, $cat = null, $attachment = null)
     {
-
         $comp = $this->db->where('id', 1)->get('company')->row();
-
         $org = $this->db->where('org_id', 1)->get('orgs')->row();
-        
-        // $this->load->config('email');
         $this->load->library('email');
-
         $config = array();
         $config['useragent'] = 'CodeIgniter';
         $config['protocol'] = $comp->mail_protocol;
@@ -35,19 +30,13 @@ class Mailing extends CI_Model
         $config['bcc_batch_mode'] = FALSE;
         $config['bcc_batch_size'] = 200;
         $this->email->initialize($config);
-
-        // $from = $this->config->item('smtp_user');
         $from = $org->email;
         $fromName = $org->org_name;
-
         $this->email->from($from, $fromName);
         $this->email->to($to);
         $this->email->subject($subject);
         $this->email->message($body);
-
-        if($attachment != null) $this->email->attach($attachment);
-
-        #Send mail
+        if ($attachment != null) $this->email->attach($attachment);
         if ($this->email->send())
             return true;
         else {
@@ -58,14 +47,9 @@ class Mailing extends CI_Model
 
     public function send_email2($to, $from, $subject, $body, $attachment = null)
     {
-
         $comp = $this->db->where('id', 1)->get('company')->row();
-
         $org = $this->db->where('org_id', 1)->get('orgs')->row();
-        
-        // $this->load->config('email');
         $this->load->library('email');
-
         $config = array();
         $config['useragent'] = 'CodeIgniter';
         $config['protocol'] = $comp->mail_protocol;
@@ -87,18 +71,13 @@ class Mailing extends CI_Model
         $config['bcc_batch_mode'] = FALSE;
         $config['bcc_batch_size'] = 200;
         $this->email->initialize($config);
-
-        // $from = $org->email;
+        $from = $org->email;
         $fromName = $org->org_name;
-
         $this->email->from($from, $fromName);
         $this->email->to($to);
         $this->email->subject($subject);
         $this->email->message($body);
-
         if($attachment != null) $this->email->attach($attachment);
-
-        #Send mail
         if ($this->email->send())
             return true;
         else {

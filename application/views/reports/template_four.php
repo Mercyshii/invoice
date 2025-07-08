@@ -195,6 +195,7 @@ foreach ($items as $dt) {
             <div class="tm_invoice_footer tm_mb15 tm_m0_md">
               <div class="tm_left_footer">
                 <p class="tm_mb2"><b class="tm_primary_color">Notes:</b></p>
+                <br>
                 <p class="tm_m0"><?= $order->narrative ?></p>
               </div>
               <div class="tm_right_footer">

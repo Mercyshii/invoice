@@ -13,6 +13,10 @@ $total_payments = 0;
 foreach ($payments as $pay) {
     $total_payments += $pay->payment_amount;
 }
+$subtotal = 0;
+foreach ($items as $dt) {
+    $subtotal += $dt->unit_price * $dt->qty;
+}
 $grand_total = $subtotal + $order->tax_amount - $order->discount_amount;
 $paying_balance = $order->sub_total - $total_payments;
 
@@ -128,6 +132,7 @@ if (isset($page_type)) {
             <div class="tm_invoice_footer tm_border_left tm_border_left_none_md">
               <div class="tm_left_footer tm_padd_left_15_md">
                 <p class="tm_mb2"><b class="tm_primary_color">Notes:</b></p>
+                <br>
                 <p class="tm_m0"><?= $order->narrative ?></p>
               </div>
               <div class="tm_right_footer">

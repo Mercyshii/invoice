@@ -139,9 +139,9 @@ $grand_total = $quote_header->sub_total + $quote_header->tax_amount - $quote_hea
 							<div class="row">
 								<div class="col-lg-4 col-sm-5">
 									<h6>Notes:</h6>
-									<p>
-										<?= $quote_header->narrative ?>
-									</p>
+									<p><b>Notes:</b></p>
+									<br>
+									<?= $quote_header->narrative ?>
 								</div>
 								<div class="col-lg-4 col-sm-5 ms-auto">
 									<table class="table table-clear">
