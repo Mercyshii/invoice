@@ -200,10 +200,14 @@ if (isset($page_type)) {
                     }
                     ?>
 
-                    <tr class="tm_border_top tm_border_bottom">
+                    <?php
+                    $balance = $grand_total - $total_payments;
+                    if ($balance < 0) $balance = 0;
+                    ?>
+                    <tr>
                       <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color">Balance </td>
                       <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right">
-                        <?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total - $total_payments, 2) ?>
+                        <?= $CI->order_currency($order->order_id) ?> <?= number_format($balance, 2) ?>
                       </td>
                     </tr>
 

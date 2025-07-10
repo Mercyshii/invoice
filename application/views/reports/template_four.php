@@ -242,10 +242,15 @@ foreach ($items as $dt) {
                     }
                     ?>
 
+                    <?php
+                    $grand_total = $subtotal + $order->tax_amount - $order->discount_amount;
+                    $balance = $grand_total - $total_payments;
+                    if ($balance < 0) $balance = 0;
+                    ?>
                     <tr class="tm_accent_border_20 tm_border">
                       <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_accent_bg_10">Balance</td>
                       <td class="tm_width_3 tm_bold tm_f16 tm_border_top_0 tm_accent_color tm_text_right tm_accent_bg_10">
-                        <strong><?= $CI->order_currency($order->order_id) ?> <?= number_format(($subtotal + $order->tax_amount - $order->discount_amount) - $total_payments, 2) ?></strong>
+                        <strong><?= $CI->order_currency($order->order_id) ?> <?= number_format($balance, 2) ?></strong>
                       </td>
                     </tr>
 

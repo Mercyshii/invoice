@@ -229,7 +229,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 									</table>
 								</div>
 								<div class="col-md-12">
-									<label>Purchase Order Note:</label>
+									<label>Purchase Order Note / Description:</label>
 									<textarea class="form-control" name="narrative" maxlength="300" placeholder="Write something here..."><?= $purchase_header->narrative ?></textarea>
 								</div>
 								<div class="col-md-12">
@@ -360,7 +360,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
-			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" required>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="update_row_total(' + xrow + ')" required>' +
 			'<?php foreach ($tax_types as $tt) { ?>' +
 			'<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
 			'<?php } ?>' +
@@ -372,11 +372,11 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Qty</label>' +
-			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty' + xrow + '" />' +
+			'<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty' + xrow + '" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" />' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-5">' +
 			'<label>Unit Price</label>' +
-			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" />' +
+			'<input class="form-control unit_price" required name="unit_price[]" id="unit_price' + xrow + '" type="number" step="0.01" min="0" onchange="update_row_total(' + xrow + ')" onkeyup="update_row_total(' + xrow + ')" />' +
 			'</div>' +
 			'<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">' +
 			'<div style="width: 100%;">' +
@@ -386,17 +386,15 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>';
 		document.getElementById('items_list').appendChild(new_row);
-
-		// Set default tax type to Exempt(0%) for the new row
+		// Only set default tax type for new rows, not for existing rows or on every update
 		var exemptId = null;
 		<?php foreach ($tax_types as $tt) { if ((int)$tt->tax_rate === 0) { ?>
 			exemptId = '<?= $tt->tax_type_id ?>';
 		<?php break; } } ?>
 		if (exemptId) {
-			$('#tax_type' + xrow).val(exemptId).trigger('change');
+			$('#tax_type' + xrow).val(exemptId); // Do NOT trigger('change') here
 		}
 
-		// Re-initialize select2 for all .single-select elements
 		if (typeof $().select2 === 'function') {
 			$('.single-select').select2();
 		}
@@ -474,6 +472,23 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 	function autoResize(textarea) {
 		textarea.style.height = 'auto';
 		textarea.style.height = (textarea.scrollHeight) + 'px';
+	}
+</script>
+<script>
+	function update_row_total(e) {
+		var qty = parseFloat($('#qty' + e).val()) || 0;
+		var unit_price = parseFloat($('#unit_price' + e).val()) || 0;
+		var tax_type_id = $('#tax_type' + e).val();
+		var tax_rate = 0;
+		// Find tax rate from tax_types PHP array
+		<?php foreach ($tax_types as $tt) : ?>
+		if (tax_type_id == '<?= $tt->tax_type_id ?>') tax_rate = <?= (float)$tt->tax_rate ?>;
+		<?php endforeach; ?>
+		var subtotal = qty * unit_price;
+		var tax_amount = subtotal * (tax_rate / 100);
+		$('#tax_rate' + e).val(tax_amount.toFixed(2));
+		$('#sub_total' + e).val((subtotal + tax_amount).toFixed(2));
+		// Optionally, call a function to update overall totals if needed
 	}
 </script>
 <script>

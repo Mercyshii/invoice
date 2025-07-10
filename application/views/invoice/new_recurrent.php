@@ -301,6 +301,13 @@ $reference = $CI->order_reference();
 	}
 </script>
 <script>
+	function delete_row(btn) {
+    // Find the closest parent with class 'item-row' and remove it
+    var row = btn.closest('.item-row');
+    if(row) row.remove();
+    update_total && update_total(); // update totals if function exists
+}
+
 	function submit_invoice() {
 		if ($("#grandtotal").html() == '' || $("#grandtotal").html() == null) {
 			toastr["error"]("Items not properly selected");

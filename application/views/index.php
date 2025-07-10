@@ -365,7 +365,9 @@ $defaults_ready = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->r
 									$payments = $this->db->select('sum(a.payment_amount) as payment_amount, b.payment_mode_name')
 										->from('order_payments as a')
 										->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
+										->join('orders as o', 'a.order_id = o.order_id')
 										->where('a.org_id', $_SESSION['orgid'])
+										->where_in('o.transaction_type_id', [1, 11]) // Only sales: receipts and invoices
 										->group_by('a.payment_mode_id')
 										->get()->result();
 									foreach ($payments as $pay) {

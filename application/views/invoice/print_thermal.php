@@ -6,18 +6,18 @@ $country = $this->db->where('country_id', $org->country_id)->get('countries')->r
 $payments = $this->db->select('a.*, b.payment_mode_name')
 	->from('order_payments as a')
 	->join('payment_modes as b', 'a.payment_mode_id = b.payment_mode_id')
-	->where('a.order_id', $receipt_header->order_id)
+	->where('a.order_id', $invoice_header->order_id)
 	->get()->result();
 $total_payments = $paying_balance = 0;
-$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $receipt_header->order_id)->get('order_payments')->row('payment_amount');
+$total_payments = $this->db->select_sum('payment_amount')->where('order_id', $invoice_header->order_id)->get('order_payments')->row('payment_amount');
 $subtotal = 0;
-$items = $this->receipt->receipt_items($receipt_header->order_id);
+$items = $this->invoice->invoice_items($invoice_header->order_id);
 foreach ($items as $dt) {
 	$subtotal += $dt->unit_price * $dt->qty;
 }
-$grand_total = $subtotal + $receipt_header->tax_amount - $receipt_header->discount_amount;
-$total_payments = 0;
+$grand_total = $subtotal + $invoice_header->tax_amount - $invoice_header->discount_amount;
 $paying_balance = $grand_total - $total_payments;
+if ($paying_balance < 0) $paying_balance = 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -94,7 +94,7 @@ $paying_balance = $grand_total - $total_payments;
 	<div class="container-fluid">
 		<div class="row mt-2" style="text-align:center;">
 			<div class="col-12">
-				<div id="co-name"><?= $org->org_name ?> <b style="float:right !important;">#<?= str_pad($receipt_header->order_id, 4, '0', STR_PAD_LEFT) ?></b></div>
+				<div id="co-name"><?= $org->org_name ?> <b style="float:right !important;">#<?= str_pad($invoice_header->order_id, 4, '0', STR_PAD_LEFT) ?></b></div>
 			</div>
 			<div class="col-12">
 				<?= ($paying_balance > 0) ? 'INVOICE' : 'RECEIPT' ?> <br />
@@ -102,8 +102,8 @@ $paying_balance = $grand_total - $total_payments;
 				<?= $org->address ?> <br>
 				Tel: <?= $org->phone ?><br>
 				PIN: <?= $org->kra_pin ?><br>
-				<u>Code: <b><?php echo $receipt_header->bill_no; ?></b> </u> <br>
-				Date: <?php echo $receipt_header->time_stamp; ?> <br>
+				<u>Code: <b><?php echo $invoice_header->bill_no; ?></b> </u> <br>
+				Date: <?php echo $invoice_header->time_stamp; ?> <br>
 			</div>
 		</div>
 		<!-- end of top section -->
@@ -125,7 +125,7 @@ $paying_balance = $grand_total - $total_payments;
 							<tbody>
 								<?php
 								$x = $subtotal = 0;
-								$items = $this->receipt->receipt_items($receipt_header->order_id);
+								$items = $this->invoice->invoice_items($invoice_header->order_id);
 								foreach ($items as $dt) {
 									$subtotal += $dt->unit_price * $dt->qty;
 								?>
@@ -153,19 +153,19 @@ $paying_balance = $grand_total - $total_payments;
 						<tbody>
 							<tr>
 								<td class="left"><strong>Subtotal</strong></td>
-								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
+								<td class="right"><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($subtotal, 2) ?></td>
 							</tr>
 							<tr>
-								<td class="left"><strong>Discount (<?= ($receipt_header->discount_type == 'flat') ? 'flat' : $receipt_header->discount_field . '%' ?>)</strong></td>
-								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->discount_amount, 2) ?></td>
+								<td class="left"><strong>Discount (<?= ($invoice_header->discount_type == 'flat') ? 'flat' : $invoice_header->discount_field . '%' ?>)</strong></td>
+								<td class="right"><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($invoice_header->discount_amount, 2) ?></td>
 							</tr>
 							<tr>
 								<td class="left"><strong>Tax</strong></td>
-								<td class="right"><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($receipt_header->tax_amount, 2) ?></td>
+								<td class="right"><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($invoice_header->tax_amount, 2) ?></td>
 							</tr>
 							<tr>
 								<td class="left"><strong>TOTAL</strong></td>
-								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($grand_total, 2) ?></strong></td>
 							</tr>
 
 							<?php
@@ -183,7 +183,7 @@ $paying_balance = $grand_total - $total_payments;
 										<br />
 										<small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
 									</td>
-									<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
+									<td class="right"><strong><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></strong></td>
 								</tr>
 							<?php
 							}
@@ -191,7 +191,7 @@ $paying_balance = $grand_total - $total_payments;
 
 							<tr>
 								<td class="left"><strong>Balance</strong></td>
-								<td class="right"><strong><?= $CI->order_currency($receipt_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
+								<td class="right"><strong><?= $CI->order_currency($invoice_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 							</tr>
 						</tbody>
 					</table>
@@ -199,7 +199,7 @@ $paying_balance = $grand_total - $total_payments;
 
 				<div style="border-top:1px dashed gray ;border-bottom: 0; margin-top: 0;margin-bottom: 0; "></div>
 				<div class="row mb-2">
-					<div class="col-xs-12"><b>Customer:</b> <?= $receipt_header->company_name ?> </div>
+					<div class="col-xs-12"><b>Customer:</b> <?= $invoice_header->company_name ?> </div>
 					<div class="col-md-12">
 						<p>
 							Signature/Stamp ....................

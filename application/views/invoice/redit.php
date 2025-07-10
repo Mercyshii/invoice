@@ -360,6 +360,13 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 	}
 </script>
 <script>
+	function delete_row(btn) {
+    // Find the closest parent with class 'item-row' and remove it
+    var row = btn.closest('.item-row');
+    if(row) row.remove();
+    update_total && update_total(); // update totals if function exists
+}
+
 	var xrow = <?= $x ?>;
 
 	function add_item() {
@@ -424,7 +431,6 @@ $paying_balance = $invoice_header->sub_total - $total_payments;
 
 		// Only call AJAX when item name changes
 		if (!code) {
-			toastr["error"]("Item not selected");
 			return;
 		}
 		$.ajax({

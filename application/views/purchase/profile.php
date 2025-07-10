@@ -84,6 +84,7 @@ $paying_balance = $grand_total - $total_payments;
 									<tr>
 										<th class="center">#</th>
 										<th>Item</th>
+										<th>Description</th>
 										<th class="right">Unit Cost</th>
 										<th class="center">Qty</th>
 										<th class="center">Tax</th>
@@ -100,6 +101,7 @@ $paying_balance = $grand_total - $total_payments;
 										<tr>
 											<td class="center"><?= ++$x ?>.</td>
 											<td class="left strong"><?= $dt->item_name ?></td>
+											<td class="left"><?= isset($dt->description) ? htmlspecialchars($dt->description) : '' ?></td>
 											<td class="right"><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($dt->unit_price, 2) ?></td>
 											<td class="center"><?= $dt->qty ?></td>
 											<td class="center"><?= $dt->tax_amount ?></td>
@@ -318,10 +320,10 @@ $paying_balance = $grand_total - $total_payments;
 
 
 <script>
-	$("#send").click(function() {
-		$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
-		$("#send").attr("disabled", true);
-	});
+	// $("#send").click(function() {
+	// 	$('#send').html('').html('Wait while processing <i class="las la-spinner"></i>');
+	// 	$("#send").attr("disabled", true);
+	// });
 	function get_payment(ex) {
 		$.ajax({
 			url: '<?php echo site_url('purchase/get_payment'); ?>',

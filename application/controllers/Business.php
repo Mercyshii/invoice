@@ -1676,6 +1676,7 @@ $paid_am=$or->paid_amount;
      $balance=$total-$io;
      if($balance==0){
         $status=1;
+        $this->db->update('orders', array('transaction_type_id' => 1), array('order_id' => $i_id));
      }elseif($balance < $net_am && $balance !=0){
         $status=2;   
      }else{

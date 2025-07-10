@@ -230,8 +230,7 @@ class Reports extends MY_Controller {
 */
     public function supplier_balances () {
         $this->data['page'] = 'Supplier Balances';
-
-        $this->data['balances'] = $this->db->select("sum(a.order_balance) as total_balance, sum(a.sub_total) as total_value, b.company_name, b.contact_person_name")
+        $this->data['balances'] = $this->db->select("sum(a.order_balance) as total_balance, sum(a.sub_total + a.tax_amount - IFNULL(a.discount_amount,0)) as total_value, b.company_name, b.contact_person_name")
                                             ->from('orders as a')
                                             ->join('clients as b','a.client_id = b.client_id')
                                             ->where("a.transaction_type_id IN (2,9) AND a.org_id = '$_SESSION[orgid]'")
@@ -245,8 +244,7 @@ class Reports extends MY_Controller {
     }
     public function supplier_balances_print () {
         $this->data['page'] = 'Supplier Balances';
-
-        $this->data['balances'] = $this->db->select("sum(a.order_balance) as total_balance, sum(a.sub_total) as total_value, b.company_name, b.contact_person_name")
+        $this->data['balances'] = $this->db->select("sum(a.order_balance) as total_balance, sum(a.sub_total + a.tax_amount - IFNULL(a.discount_amount,0)) as total_value, b.company_name, b.contact_person_name")
                                             ->from('orders as a')
                                             ->join('clients as b','a.client_id = b.client_id')
                                             ->where("a.transaction_type_id IN (2,9) AND a.org_id = '$_SESSION[orgid]'")

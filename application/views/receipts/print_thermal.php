@@ -16,8 +16,8 @@ foreach ($items as $dt) {
 	$subtotal += $dt->unit_price * $dt->qty;
 }
 $grand_total = $subtotal + $receipt_header->tax_amount - $receipt_header->discount_amount;
-$total_payments = 0;
 $paying_balance = $grand_total - $total_payments;
+if ($paying_balance < 0) $paying_balance = 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -11,6 +11,7 @@ $payments = $this->db->select('a.*, b.payment_mode_name')
 $total_payments = $paying_balance = 0;
 $total_payments = $this->db->select_sum('payment_amount')->where('order_id', $purchase_header->order_id)->get('order_payments')->row('payment_amount');
 $paying_balance = $purchase_header->sub_total - $total_payments;
+if ($paying_balance < 0) $paying_balance = 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -159,7 +160,6 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 							<?php
 							$xy = 0;
 							foreach ($payments as $pay) {
-								$total_payments += $pay->payment_amount;
 								$xy++;
 								if ($xy == 1) {
 									echo '<tr><th colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
@@ -177,13 +177,25 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 							}
 							?>
 
+							<?php if ($paying_balance > 0): ?>
 							<tr>
 								<td class="left"><strong>Balance</strong></td>
 								<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 							</tr>
+							<?php endif; ?>
 						</tbody>
 					</table>
 				</div>
+
+				<!-- Narrative/Description Section -->
+				<?php if (!empty($purchase_header->narrative)): ?>
+				<div class="row mb-2">
+					<div class="col-12">
+						<b>Notes:</b>
+						<div><?= nl2br(htmlspecialchars($purchase_header->narrative)) ?></div>
+					</div>
+				</div>
+				<?php endif; ?>
 
 				<div style="border-top:1px dashed gray ;border-bottom: 0; margin-top: 0;margin-bottom: 0; "></div>
 				<div class="row mb-2">

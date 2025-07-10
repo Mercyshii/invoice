@@ -593,7 +593,7 @@ class Invoice extends MY_Controller {
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
                         $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
                     } else {
-                        // Convert to receipt
+                        // Convert to receipt if fully paid after edit
                         $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
                         $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
@@ -653,12 +653,12 @@ class Invoice extends MY_Controller {
 
                     $order_items = array();
                     for($x = 0; $x < count($_POST['item']); $x++) {
-                        $buying_price = $this->db->where('item_id', $_POST['item'][$x])->get('items')->row('buying_price');
                         $order_items[] = array(
                             'transaction_type_id' => $order->transaction_type_id,
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
-                            'item_id' => $_POST['item'][$x],
+                            'item_name' => $_POST['item'][$x],
+                            'description' => $_POST['description'][$x],
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],

@@ -162,7 +162,6 @@ $subtotal_tax_inclusive = $purchase_header->sub_total + $purchase_header->tax_am
 											<?php
 											$xy = 0;
 											foreach ($payments as $pay) {
-												$total_payments += $pay->payment_amount;
 												$xy++;
 												if ($xy == 1) {
 													echo '<tr><th colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th></tr>';
@@ -180,10 +179,12 @@ $subtotal_tax_inclusive = $purchase_header->sub_total + $purchase_header->tax_am
 											}
 											?>
 
+											<?php if ($paying_balance > 0): ?>
 											<tr>
 												<td class="left"><strong>Balance</strong></td>
 												<td class="right"><strong><?= $CI->order_currency($purchase_header->order_id) ?> <?= number_format($paying_balance, 2) ?></strong></td>
 											</tr>
+											<?php endif; ?>
 
 										</tbody>
 									</table>

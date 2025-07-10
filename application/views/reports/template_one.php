@@ -57,12 +57,23 @@ if (isset($page_type)) {
       <div class="tm_invoice tm_style1" id="tm_download_section">
         <div class="tm_invoice_in">
           <div class="tm_invoice_head tm_align_center tm_mb20">
-            <div class="tm_invoice_left">
-              <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px !important;" alt="Logo"></div>
-            </div>
-            <div class="tm_invoice_right tm_text_right">
-              <div class="tm_primary_color tm_f50 tm_text_uppercase"><?= (isset($page_tag)) ? $page : $order->transaction_type_name ?></div>
-            </div>
+            <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; margin-bottom:20px;">
+              <tr>
+                <td style="width:60%; vertical-align:top;">
+                  <div class="tm_logo"><img src="<?= $logo ?>" style="max-width: 200px; height:auto;" alt="Logo"></div>
+                </td>
+                <td style="width:40%; text-align:right; vertical-align:top;">
+                  <div style="font-size:22px; font-weight:bold; text-transform:uppercase; color:<?= $org->text_color ?>; margin-bottom:8px;">
+                    <?= (isset($page_tag)) ? $page : $order->transaction_type_name ?>
+                  </div>
+                  <div style="font-size:14px;">
+                    <?=(isset($page_tag)) ? 'Order ' : 'Bill '?> No: <b><?= $order->bill_no ?></b><br>
+                    Date: <b><?= date('d-m-Y', strtotime($order->order_date)) ?></b><br>
+                    Due: <b><?= date('d-m-Y', strtotime($order->due_date)) ?></b>
+                  </div>
+                </td>
+              </tr>
+            </table>
           </div>
           <div class="tm_invoice_info tm_mb20">
             <div class="tm_invoice_seperator tm_gray_bg"></div>
@@ -130,66 +141,59 @@ if (isset($page_type)) {
               </div>
             </div>
             <div class="tm_invoice_footer tm_border_left tm_border_left_none_md">
-              <div class="tm_left_footer tm_padd_left_15_md">
-                <p class="tm_mb2"><b class="tm_primary_color">Notes:</b></p>
-                <br>
-                <p class="tm_m0"><?= $order->narrative ?></p>
-              </div>
-              <div class="tm_right_footer">
-                <table>
-                  <tbody>
-                    <tr class="tm_gray_bg tm_border_top tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_bold">Subtoal</td>
-                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_text_right tm_border_none tm_bold"><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal, 2) ?></td>
-                    </tr>
-                    <tr class="tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_pt0">Discount (<?= ($order->discount_type == 'flat') ? 'flat' : $order->discount_field . '%' ?>)</td>
-                      <td class="tm_width_3 tm_gray_bg tm_text_right tm_border_none tm_pt0 tm_danger_color">-<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->discount_amount, 2) ?></td>
-                    </tr>
-                    <tr class="tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_border_none tm_pt0">Tax</td>
-                      <td class="tm_width_3 tm_gray_bg tm_primary_color tm_text_right tm_border_none tm_pt0">+<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->tax_amount, 2) ?></td>
-                    </tr>
-                    <tr class="tm_border_top tm_gray_bg tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_primary_color">Grand Total </td>
-                      <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right">
-                        <?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total, 2) ?>
-                      </td>
-                    </tr>
-
-                    <?php
-                    $xy = 0;
-                    foreach ($payments as $pay) {
-                      $total_payments += $pay->payment_amount;
-                      $xy++;
-                      if ($xy == 1) {
-                        echo '<tr class="tm_border_top tm_border_left tm_border_right">
-                                <th class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color" colspan="2" style="text-align: center;"><strong>PAYMENTS</strong></th>
-                              </tr>';
-                      }
-                    ?>
-                      <tr class="tm_border_top tm_border_left tm_border_right">
-                        <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_f16 tm_primary_color">
-                          <?= $pay->payment_mode_name ?> - <?= $pay->reference ?>
-                          <br />
-                          <small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
-                        </td>
-                        <td class="tm_width_3 tm_gray_bg tm_border_top_0 tm_f16 tm_primary_color tm_text_right"><?= $CI->order_currency($order->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></td>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="width:60%; vertical-align:top; padding:8px;">
+                    <b style="color:<?= $org->text_color ?>;">Notes:</b><br>
+                    <div style="font-size:13px; line-height:1.4; padding-top:4px;"> <?= nl2br(htmlspecialchars($order->narrative)) ?> </div>
+                  </td>
+                  <td style="width:40%; vertical-align:top; padding:8px;">
+                    <table width="100%" cellpadding="4" cellspacing="0" style="border-collapse:collapse;">
+                      <tr>
+                        <td style="text-align:right; font-weight:bold;">Subtotal:</td>
+                        <td style="text-align:right; font-weight:bold;"><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal, 2) ?></td>
                       </tr>
-                    <?php
-                    }
-                    ?>
-
-                    <tr class="tm_border_top tm_border_left tm_border_right">
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color">Balance </td>
-                      <td class="tm_width_3 tm_border_top_0 tm_bold tm_f16 tm_primary_color tm_text_right">
-                        <?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total - $total_payments, 2) ?>
-                      </td>
-                    </tr>
-
-                  </tbody>
-                </table>
-              </div>
+                      <tr>
+                        <td style="text-align:right;">Discount (<?= ($order->discount_type == 'flat') ? 'flat' : $order->discount_field . '%' ?>):</td>
+                        <td style="text-align:right; color:#d9534f;">-<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->discount_amount, 2) ?></td>
+                      </tr>
+                      <tr>
+                        <td style="text-align:right;">Tax:</td>
+                        <td style="text-align:right; color:#5bc0de;">+<?= $CI->order_currency($order->order_id) ?> <?= number_format($order->tax_amount, 2) ?></td>
+                      </tr>
+                      <tr>
+                        <td style="text-align:right; font-weight:bold; font-size:15px;">Grand Total:</td>
+                        <td style="text-align:right; font-weight:bold; font-size:15px;"><?= $CI->order_currency($order->order_id) ?> <?= number_format($grand_total, 2) ?></td>
+                      </tr>
+                      <?php
+                      $xy = 0;
+                      foreach ($payments as $pay) {
+                        $total_payments += $pay->payment_amount;
+                        $xy++;
+                        if ($xy == 1) {
+                          echo '<tr><th colspan="2" style="text-align: center; font-weight:bold;">PAYMENTS</th></tr>';
+                        }
+                      ?>
+                        <tr>
+                          <td style="text-align:left; font-size:12px;">
+                            <?= $pay->payment_mode_name ?> - <?= $pay->reference ?><br />
+                            <small><i>Date: <?= date('d-m-Y', strtotime($pay->payment_date)) ?></i></small>
+                          </td>
+                          <td style="text-align:right; font-size:12px;"><?= $CI->order_currency($order->order_id) ?> <?= number_format($pay->payment_amount, 2) ?></td>
+                        </tr>
+                      <?php } ?>
+                      <?php
+                      $balance = $grand_total - $total_payments;
+                      if ($balance < 0) $balance = 0;
+                      ?>
+                      <tr>
+                        <td style="text-align:right; font-weight:bold;">Balance:</td>
+                        <td style="text-align:right; font-weight:bold;"><?= $CI->order_currency($order->order_id) ?> <?= number_format($balance, 2) ?></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </div>
           </div>
           <hr class="tm_mb20">

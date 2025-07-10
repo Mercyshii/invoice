@@ -378,6 +378,7 @@ class Purchase extends MY_Controller {
                             'org_id' => $_SESSION['orgid'],
                             'order_id' => $order_id,
                             'item_name' => $_POST['item'][$x],
+                            'description' => isset($_POST['description'][$x]) ? $_POST['description'][$x] : '',
                             'qty' => $_POST['qty'][$x],
                             'tax_type_id' => $_POST['tax_type'][$x],
                             'tax_amount' => $_POST['tax_rate'][$x],
@@ -390,7 +391,8 @@ class Purchase extends MY_Controller {
 
                     $redirect_link = site_url('purchase/list');
                     $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
-                    $balance = $_POST['subtotal'] - $total_paid;
+                    $grand_total = $_POST['subtotal'] + $_POST['taxtotal'] - (isset($_POST['totaldiscount']) ? $_POST['totaldiscount'] : 0);
+                    $balance = $grand_total - $total_paid;
                     if($balance > 0) {
                         // some pending bill. Redirect this to purchases
                         $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 2, 'order_balance' => $balance), array('order_id' => $order_id));
@@ -461,11 +463,14 @@ class Purchase extends MY_Controller {
             if($this->db->insert('order_payments', $form_data)){
 
                 $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
-                if($total_payment == $order->sub_total) {
-                    // mark order as completed
-                    $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1), array('order_id' => $order_id));
-                    $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
+                $grand_total = $order->sub_total + $order->tax_amount - (isset($order->discount_amount) ? $order->discount_amount : 0);
+                $balance = $grand_total - $total_payment;
+                if(abs($balance) < 0.01) {
+                    $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
+                } else {
+                    $this->db->update('orders', array('order_balance' => $balance), array('order_id' => $order_id));
                 }
+                $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
 
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> purchase payment received.</div>');
                 redirect(site_url('purchase/profile/' . $code));
@@ -491,7 +496,15 @@ class Purchase extends MY_Controller {
         $resp = array('resp' => 0, 'message' => 'Action prohibited');
         $payment = $this->db->where('id', $id)->get('order_payments')->row();
         if($this->db->delete('order_payments', array('id' => $id, 'org_id' => $_SESSION['orgid']))) {
-            $this->db->update('orders', array('status_id' => 2), array('order_id' => $payment->order_id));
+            $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
+            $order = $this->db->where('order_id', $payment->order_id)->get('orders')->row();
+            $grand_total = $order->sub_total + $order->tax_amount - (isset($order->discount_amount) ? $order->discount_amount : 0);
+            $balance = $grand_total - $total_payment;
+            if(abs($balance) < 0.01) {
+                $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $payment->order_id));
+            } else {
+                $this->db->update('orders', array('status_id' => 2, 'order_balance' => $balance), array('order_id' => $payment->order_id));
+            }
             $resp = array('resp' => 1, 'message' => 'Payment deleted');
         } else {
             $resp = array('resp' => 0, 'message' => 'Failed! Try again later');
@@ -582,11 +595,12 @@ class Purchase extends MY_Controller {
             if($this->db->update('order_payments', $form_data, array('id' => $id))){
 
                 $total_payment = $this->db->select_sum('payment_amount')->where('order_id', $payment->order_id)->get('order_payments')->row('payment_amount');
-                if($total_payment == $order->sub_total) {
-                    // mark order as completed
-                    $this->db->update('orders', array('status_id' => 1), array('order_id' => $payment->order_id));
-                } elseif($total_payment > $order->sub_total) {
-                    // revert and tell notify that payments is in excess
+                $grand_total = $order->sub_total + $order->tax_amount - (isset($order->discount_amount) ? $order->discount_amount : 0);
+                $balance = $grand_total - $total_payment;
+                if(abs($balance) < 0.01) {
+                    $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $payment->order_id));
+                } elseif($total_payment > $grand_total) {
+                    // revert and notify
                     $form_data = array(                
                         'payment_mode_id' => $payment->payment_mode,
                         'payment_amount' => $payment->payment_amount,
@@ -600,8 +614,8 @@ class Purchase extends MY_Controller {
 
                     $this->session->set_flashdata('alert', '<div class="alert alert-danger alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Transaction undone because the balance is exceeded.</div>');
                     redirect(site_url('purchase/profile/' . $this->encryptStringArray($payment->order_id)));
-                } elseif ($total_payment < $order->sub_total) {
-                    $balance = $order->sub_total - $total_payment;
+                } elseif ($total_payment < $grand_total) {
+                    $balance = $grand_total - $total_payment;
                     $this->db->update('orders', array('order_balance' => $balance), array('order_id' => $order->order_id));
                 }
                 $this->session->set_flashdata('alert', '<div class="alert alert-success alert-dismissible alert-alt fade show"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="btn-close"></button> Purchase payment updated.</div>');
