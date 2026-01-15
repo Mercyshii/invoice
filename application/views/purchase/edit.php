@@ -51,18 +51,18 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 						<form id="purchase_form" onsubmit="event.preventDefault(); submit_invoice();">
 							<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>" />
 							<div class="row">
-								<div class="col-md-3 col-sm-6">
+							<div class="col-md-3 col-sm-6">
 									<label>P.O Number <i class="text-danger">*</i></label>
-									<input type="text" class="form-control" readonly value="<?= $purchase_header->bill_no ?>" placeholder="e.g PO/001/0202" />
+									<input type="text" class="form-control" maxlength="20" minlength="3" required name="purchase_number" value="<?= $reference ?>" placeholder="e.g PO/001/0202" />
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Supplier/Company Name <i class="text-danger">*</i></label>
-									<select class="form-control single-select" name="client" required>
-										<option value="">Select client</option>
+									<select class="form-control single-select" name="supplier" id="supplier_select" required>
+										<option value="">Select supplier</option>
 										<?php
-										foreach ($clients as $cl) {
+										foreach ($suppliers as $cl) {
 										?>
-											<option value="<?= $cl->client_id ?>" <?= ($purchase_header->client_id == $cl->client_id) ? 'selected' : '' ?>> <?= $cl->company_name . ' [' . $cl->contact_person_name . ']' ?> </option>
+											<option value="<?= $cl->supplier_id ?>"><?= "{$cl->company_name} [{$cl->contact_person_name}]" ?></option>
 										<?php
 										}
 										?>
@@ -133,10 +133,14 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 											</div>
 											<div class="col-md-2 col-sm-6">
 												<label>Tax Type</label>
-												<select class="form-control single-select" name="tax_type[]" id="tax_type<?= $x ?>" required>
-													<?php foreach ($tax_types as $tt) { ?>
+												<select class="form-control single-select" name="tax_type[]" id="tax_type<?= $x ?>" onchange="get_item(<?= $x ?>, 'tax')" required>
+													<?php
+													foreach ($tax_types as $tt) {
+													?>
 														<option value="<?= $tt->tax_type_id ?>" <?= ($dt->tax_type_id == $tt->tax_type_id) ? 'selected' : '' ?>> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>
-													<?php } ?>
+													<?php
+													}
+													?>
 												</select>
 											</div>
 											<div class="col-md-1 col-sm-6">
@@ -360,11 +364,9 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			'</div>' +
 			'<div class="col-md-2 col-sm-6">' +
 			'<label>Tax Type</label>' +
-			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="update_row_total(' + xrow + ')" required>' +
-			'<?php foreach ($tax_types as $tt) { ?>' +
-			'<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
-			'<?php } ?>' +
-			'</select>' +
+			'<select class="form-control single-select" name="tax_type[]" id="tax_type' + xrow + '" onchange="get_item(' + xrow + ', \'tax\')" required>' +
+			<?php foreach ($tax_types as $tt) : ?> '<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>' +
+			<?php endforeach; ?> '</select>' +
 			'</div>' +
 			'<div class="col-md-1 col-sm-6">' +
 			'<label>Tax Amount</label>' +
@@ -386,19 +388,7 @@ $paying_balance = $purchase_header->sub_total - $total_payments;
 			'<button type="button" onclick="delete_row(this)" class="btn btn-xs btn-outline-danger" style="margin-left: 5px;"><i class="fa-solid fa-trash"></i></button>' +
 			'</div>';
 		document.getElementById('items_list').appendChild(new_row);
-		// Only set default tax type for new rows, not for existing rows or on every update
-		var exemptId = null;
-		<?php foreach ($tax_types as $tt) { if ((int)$tt->tax_rate === 0) { ?>
-			exemptId = '<?= $tt->tax_type_id ?>';
-		<?php break; } } ?>
-		if (exemptId) {
-			$('#tax_type' + xrow).val(exemptId); // Do NOT trigger('change') here
-		}
-
-		if (typeof $().select2 === 'function') {
-			$('.single-select').select2();
-		}
-
+		$(".single-select").select2();
 		attachChangeListeners();
 		calculateTotalsAjax();
 	}

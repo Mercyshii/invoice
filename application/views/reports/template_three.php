@@ -57,6 +57,7 @@ if (isset($page_type)) {
     .tm_invoice_number, .tm_invoice_date, .txtp  {
         color: <?= $org->text_color ?> !important;
       }
+    .section-spacing { margin-bottom: 15px !important; }
   </style>
 </head>
 

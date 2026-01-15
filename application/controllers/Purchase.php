@@ -33,10 +33,27 @@ class Purchase extends MY_Controller {
         $this->data['page'] = 'New Purchase Order';
         $this->session->set_userdata('referred_from', current_url());
 
-        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['suppliers'] = $this->db->where('org_id', $_SESSION['orgid'])->get('suppliers')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
-       
+        $this->data['countries'] = $this->db->get('countries')->result();
+        // Generate PO reference (fallback if method not available)
+        if (method_exists($this->po, 'generate_order_reference')) {
+            $this->data['reference'] = $this->po->generate_order_reference();
+        } else {
+            $this->data['reference'] = 'PO/' . date('ymd') . '/' . rand(100,999);
+        }
+        $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $currency_code = 'USD'; // fallback
+
+        if ($org && isset($org->currency_id)) {
+            $currency = $this->db->where('currency_id', $org->currency_id)->get('currencies')->row();
+            if ($currency && isset($currency->currency_code)) {
+                $currency_code = $currency->currency_code;
+            }
+        }
+        $this->data['currency_code'] = $currency_code;
+
         $this->load->view('inc/header', $this->data);
         $this->load->view('purchase/new', $this->data);
         $this->load->view('inc/footer');
@@ -228,11 +245,28 @@ class Purchase extends MY_Controller {
 
         $this->data['org'] = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
         $this->data['purchase_header'] = $this->po->this_purchase($order_id);
-        $this->data['clients'] = $this->db->where('org_id', $_SESSION['orgid'])->get('clients')->result();
+        $this->data['suppliers'] = $this->db->where('org_id', $_SESSION['orgid'])->get('suppliers')->result();
         $this->data['items'] = $this->db->where('org_id', $_SESSION['orgid'])->where('active', 1)->get('items')->result();
         $this->data['tax_types'] = $this->db->where('org_id', $_SESSION['orgid'])->order_by('tax_type_name asc')->get('tax_types')->result();
         $this->data['statuses'] = $this->db->where('status_id > 1')->get('status')->result();
-       
+        $this->data['countries'] = $this->db->get('countries')->result();
+        // Generate PO reference (fallback if method not available)
+        if (method_exists($this->po, 'generate_order_reference')) {
+            $this->data['reference'] = $this->po->generate_order_reference();
+        } else {
+            $this->data['reference'] = 'PO/' . date('ymd') . '/' . rand(100,999);
+        }
+        $org = $this->db->where('org_id', $_SESSION['orgid'])->get('orgs')->row();
+        $currency_code = 'USD'; // fallback
+
+        if ($org && isset($org->currency_id)) {
+            $currency = $this->db->where('currency_id', $org->currency_id)->get('currencies')->row();
+            if ($currency && isset($currency->currency_code)) {
+                $currency_code = $currency->currency_code;
+            }
+        }
+        $this->data['currency_code'] = $currency_code;
+
         $this->load->view('inc/header', $this->data);
         $this->load->view('purchase/edit', $this->data);
         $this->load->view('inc/footer');
@@ -295,7 +329,7 @@ class Purchase extends MY_Controller {
                 'org_id' => $_SESSION['orgid'],
                 'transaction_type_id' => 2,
                 'user_id' => $_SESSION['userid'],
-                'client_id' => $_POST['client'],
+                'supplier_id' => $_POST['supplier'], // changed from client_id
                 'status_id' => 3,
                 'bill_no' => $_POST['purchase_number'],
                 'reference' => null,
@@ -351,7 +385,7 @@ class Purchase extends MY_Controller {
         if(isset($_POST)) {
             $form_data = array(                
                 'user_id' => $_SESSION['userid'],
-                'client_id' => $_POST['client'],
+                'supplier_id' => $_POST['supplier'], // changed from client_id
                 'status_id' => $_POST['status'],
                 'lpo_number' => $_POST['quote_number'],
                 'reference' => null,
@@ -393,13 +427,12 @@ class Purchase extends MY_Controller {
                     $total_paid = $this->db->select_sum('payment_amount')->where('order_id', $order_id)->get('order_payments')->row('payment_amount');
                     $grand_total = $_POST['subtotal'] + $_POST['taxtotal'] - (isset($_POST['totaldiscount']) ? $_POST['totaldiscount'] : 0);
                     $balance = $grand_total - $total_paid;
+                    // Only update status_id if payment logic requires it, otherwise keep the user's selection
                     if($balance > 0) {
-                        // some pending bill. Redirect this to purchases
-                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 2, 'order_balance' => $balance), array('order_id' => $order_id));
+                        $this->db->update('orders', array('order_balance' => $balance), array('order_id' => $order_id));
                         $redirect_link = site_url('purchase/profile/' . $this->encryptStringArray($order_id));
                     } else {
-                        // bill cleared. Change status
-                        $this->db->update('orders', array('status_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
+                        $this->db->update('orders', array('order_balance' => 0), array('order_id' => $order_id));
                         $redirect_link = site_url('purchase/profile/' . $this->encryptStringArray($order_id));
                     }
 

@@ -64,6 +64,7 @@ foreach ($items as $dt) {
     .tm_accent_border, .tm_bottom_invoice {
       border-color: <?= $org->invoice_template_color ?> !important;
     }
+    .section-spacing { margin-bottom: 15px !important; }
   </style>
 </head>
 
@@ -202,7 +203,7 @@ foreach ($items as $dt) {
                 <table class="tm_mb15 tm_m0_md">
                   <tbody>
                     <tr>
-                      <td class="tm_width_3 tm_primary_color tm_border_none tm_medium">Subtoal</td>
+                      <td class="tm_width_3 tm_primary_color tm_border_none tm_medium">Subtotal</td>
                       <td class="tm_width_3 tm_primary_color tm_text_right tm_border_none tm_medium"><?= $CI->order_currency($order->order_id) ?> <?= number_format($subtotal, 2) ?></td>
                     </tr>
                     <tr>

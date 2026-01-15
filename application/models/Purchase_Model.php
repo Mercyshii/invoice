@@ -28,7 +28,7 @@ class Purchase_Model extends CI_Model
                 c.transaction_type_name,
                 d.status_name");
         $this->db->from('orders as a');
-        $this->db->join('clients as b', 'a.client_id = b.client_id');
+        $this->db->join('suppliers as b', 'a.supplier_id = b.supplier_id');
         $this->db->join('transaction_types as c', 'c.transaction_type_id = a.transaction_type_id');
         $this->db->join('status as d', 'a.status_id = d.status_id');
         $this->db->where("a.transaction_type_id = 2");
@@ -104,7 +104,7 @@ class Purchase_Model extends CI_Model
                             c.transaction_type_name,
                             d.status_name");
         $this->db->from('orders as a');
-        $this->db->join('clients as b', 'a.client_id = b.client_id');
+        $this->db->join('suppliers as b', 'a.supplier_id = b.supplier_id');
         $this->db->join('transaction_types as c', 'c.transaction_type_id = a.transaction_type_id');
         $this->db->join('status as d', 'a.status_id = d.status_id');
         $this->db->where("a.transaction_type_id = 2");
@@ -139,7 +139,7 @@ class Purchase_Model extends CI_Model
                             c.transaction_type_name,
                             d.status_name");
         $this->db->from('orders as a');
-        $this->db->join('clients as b', 'a.client_id = b.client_id');
+        $this->db->join('suppliers as b', 'a.supplier_id = b.supplier_id');
         $this->db->join('transaction_types as c', 'c.transaction_type_id = a.transaction_type_id');
         $this->db->join('status as d', 'a.status_id = d.status_id');
         $this->db->where("a.order_id", $order_id);

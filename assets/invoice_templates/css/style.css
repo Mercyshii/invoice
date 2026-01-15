@@ -1006,7 +1006,7 @@ ul {
 
 .tm_container {
   max-width: 880px;
-  padding: 30px 15px;
+  padding: 15px; /* Reduced from 30px for better print fit */
   margin-left: auto;
   margin-right: auto;
   position: relative;
@@ -1132,42 +1132,61 @@ hr {
 .tm_invoice {
   background: #fff;
   border-radius: 10px;
-  padding: 50px;
+  padding: 30px; /* Reduced from 50px for better print fit */
+  page-break-inside: avoid; /* Prevent breaking within invoice */
 }
 
 .tm_invoice_footer {
-  display: -webkit-box;
-  display: -ms-flexbox;
+  margin-top: 30px !important;
+  clear: both;
+  position: relative;
+  z-index: 2;
+  min-height: 150px; /* Ensure minimum height to accommodate content */
   display: flex;
-}
-
-.tm_invoice_footer table {
-  margin-top: -1px;
+  flex-wrap: wrap; /* Allow wrapping if content overflows */
 }
 
 .tm_invoice_footer .tm_left_footer {
+  clear: both;
+  display: block;
+  margin-top: 0 !important; /* Remove unwanted margin */
   width: 58%;
   padding: 10px 15px;
-  -webkit-box-flex: 0;
-      -ms-flex: none;
-          flex: none;
+  flex: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .tm_invoice_footer .tm_right_footer {
   width: 42%;
+  flex: none;
+  padding: 10px 15px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
-.tm_note {
-  margin-top: 30px;
-  font-style: italic;
+.tm_invoice_footer table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse; /* Prevent double borders */
 }
 
-.tm_font_style_normal {
-  font-style: normal;
+.tm_invoice_footer table td,
+.tm_invoice_footer table th {
+  padding: 8px 15px; /* Consistent padding */
+  vertical-align: top; /* Align content to top */
 }
 
-.tm_sign img {
-  max-height: 45px;
+.tm_invoice_footer .tm_mb2 {
+  margin-bottom: 10px !important; /* Increase spacing between rows */
+}
+
+.tm_invoice_footer .tm_pt0 {
+  padding-top: 0 !important;
+}
+
+.tm_invoice_footer .tm_note {
+  margin-top: 0; /* Adjust note positioning */
 }
 
 .tm_coffee_shop_img {
@@ -1327,6 +1346,7 @@ hr {
   border-bottom: 1px solid #dbdfea;
   padding-bottom: 15px;
   position: relative;
+  z-index: 1; /* Ensure content above background */
 }
 
 .tm_invoice.tm_style2 .tm_invoice_left {
@@ -2054,16 +2074,15 @@ hr {
     width: 100%;
   }
   .tm_invoice_footer {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: reverse;
-        -ms-flex-direction: column-reverse;
-            flex-direction: column-reverse;
+    flex-direction: column;
+    min-height: auto; /* Reset min-height on mobile */
   }
   .tm_invoice_footer .tm_left_footer {
     width: 100%;
     border-top: 1px solid #dbdfea;
     margin-top: -1px;
     padding: 15px 0;
+    margin-bottom: 15px !important; /* Add spacing between stacked elements */
   }
   .tm_invoice.tm_style2 .tm_card_note {
     margin-top: 0;
@@ -2075,16 +2094,10 @@ hr {
     display: none;
   }
   .tm_invoice_footer.tm_type1 {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style2 .tm_invoice_head {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style2 .tm_invoice_head > * {
     width: 100%;
@@ -2096,10 +2109,7 @@ hr {
     text-align: left;
   }
   .tm_invoice.tm_style2 .tm_invoice_info {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style2 .tm_invoice_info > * {
     width: 100%;
@@ -2111,20 +2121,14 @@ hr {
     height: initial;
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_info {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-    -webkit-box-align: start;
-        -ms-flex-align: start;
-            align-items: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
     padding-left: 15px;
     padding-right: 15px;
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator {
     width: 100%;
-    -webkit-transform: initial;
-            transform: initial;
+    transform: initial;
     right: 0;
     top: 0;
   }
@@ -2164,19 +2168,16 @@ hr {
     max-height: 50px;
   }
   .tm_curve_35 {
-    -webkit-transform: skewX(0deg);
-            transform: skewX(0deg);
+    transform: skewX(0deg);
     margin-left: 0;
     margin-right: 0;
   }
   .tm_curve_35 > * {
-    -webkit-transform: inherit;
-            transform: inherit;
+    transform: inherit;
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator,
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator img {
-    -webkit-transform: initial;
-            transform: initial;
+    transform: initial;
   }
   .tm_section_heading .tm_curve_35 {
     margin-left: 0;
@@ -2191,15 +2192,10 @@ hr {
     border: none !important;
   }
   .tm_flex_column_sm {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_align_start_sm {
-    -webkit-box-align: start;
-        -ms-flex-align: start;
-            align-items: flex-start;
+    align-items: flex-start;
   }
   .tm_m0_sm {
     margin-bottom: 0;
@@ -2208,10 +2204,7 @@ hr {
     margin-bottom: 10px;
   }
   .tm_invoice.tm_style1 .tm_invoice_head {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style1 .tm_invoice_head .tm_invoice_left,
   .tm_invoice.tm_style1 .tm_invoice_head .tm_invoice_right {
@@ -2221,29 +2214,23 @@ hr {
     text-align: left;
   }
   .tm_list.tm_style2 li {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_list.tm_style2 li > * {
     padding: 5px 20px;
   }
   .tm_col_2,
   .tm_col_3 {
-    -ms-grid-columns: (1fr)[1];
-        grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, 1fr);
   }
   .tm_col_2_sm {
-    -ms-grid-columns: (1fr)[2];
-        grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .tm_table.tm_style1.tm_type1 {
     padding: 0px 20px;
   }
   .tm_box2_wrap {
-    -ms-grid-columns: (1fr)[1];
-        grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, 1fr);
   }
   .tm_box.tm_style1.tm_type1 {
     max-width: 100%;
@@ -2256,23 +2243,17 @@ hr {
     font-size: 30px;
   }
   .tm_invoice.tm_style1 .tm_invoice_info {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: reverse;
-        -ms-flex-direction: column-reverse;
-            flex-direction: column-reverse;
+    flex-direction: column-reverse;
   }
   .tm_invoice.tm_style1 .tm_invoice_seperator {
-    -webkit-box-flex: 0;
-        -ms-flex: none;
-            flex: none;
+    flex: none;
     width: 100%;
     margin-right: 0;
     min-height: 5px;
   }
   .tm_invoice.tm_style1 .tm_invoice_info_list {
     width: 100%;
-    -ms-flex-wrap: wrap;
-        flex-wrap: wrap;
+    flex-wrap: wrap;
   }
   .tm_invoice.tm_style1 .tm_invoice_seperator + .tm_invoice_info_list {
     margin-bottom: 5px;
@@ -2281,10 +2262,7 @@ hr {
     font-size: 22px;
   }
   .tm_invoice.tm_style1 .tm_box_3 {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style1 .tm_box_3 span br {
     display: none;
@@ -2293,10 +2271,7 @@ hr {
     margin-bottom: 15px;
   }
   .tm_invoice.tm_style1 .tm_box_3 ul li {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
+    flex-direction: column;
   }
   .tm_invoice.tm_style1 .tm_box_3 ul li:not(:last-child) {
     margin-bottom: 5px;
@@ -2369,12 +2344,10 @@ hr {
   }
   .tm_col_4,
   .tm_col_4.tm_col_2_md {
-    -ms-grid-columns: (1fr)[4];
-        grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
   .tm_col_2_md {
-    -ms-grid-columns: (1fr)[2];
-        grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .tm_mb1 {
     margin-bottom: 1px;
@@ -2479,17 +2452,12 @@ hr {
     width: 42%;
   }
   .tm_invoice_footer {
-    -webkit-box-orient: initial;
-    -webkit-box-direction: initial;
-        -ms-flex-direction: initial;
-            flex-direction: initial;
+    flex-direction: initial;
   }
   .tm_invoice_footer .tm_left_footer {
     width: 58%;
     padding: 10px 15px;
-    -webkit-box-flex: 0;
-        -ms-flex: none;
-            flex: none;
+    flex: none;
     border-top: none;
     margin-top: 0px;
   }
@@ -2503,16 +2471,10 @@ hr {
     display: initial;
   }
   .tm_invoice_footer.tm_type1 {
-    -webkit-box-orient: initial;
-    -webkit-box-direction: initial;
-        -ms-flex-direction: initial;
-            flex-direction: initial;
+    flex-direction: initial;
   }
   .tm_invoice.tm_style2 .tm_invoice_head {
-    -webkit-box-orient: initial;
-    -webkit-box-direction: initial;
-        -ms-flex-direction: initial;
-            flex-direction: initial;
+    flex-direction: initial;
   }
   .tm_invoice.tm_style2 .tm_invoice_head > .tm_invoice_left {
     width: 30%;
@@ -2527,10 +2489,7 @@ hr {
     text-align: right;
   }
   .tm_invoice.tm_style2 .tm_invoice_info {
-    -webkit-box-orient: initial;
-    -webkit-box-direction: initial;
-        -ms-flex-direction: initial;
-            flex-direction: initial;
+    flex-direction: initial;
   }
   .tm_invoice.tm_style2 .tm_invoice_info > .tm_invoice_info_left {
     width: 30%;
@@ -2546,20 +2505,14 @@ hr {
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_info {
     padding: 4px 0;
-    -webkit-box-orient: initial;
-    -webkit-box-direction: initial;
-        -ms-flex-direction: initial;
-            flex-direction: initial;
-    -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    flex-direction: initial;
+    align-items: center;
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator {
     top: initial;
     margin-right: 0;
     border-radius: 0;
-    -webkit-transform: skewX(35deg);
-            transform: skewX(35deg);
+    transform: skewX(35deg);
     position: absolute;
     height: 100%;
     width: 57.5%;
@@ -2591,22 +2544,18 @@ hr {
     max-height: 60px;
   }
   .tm_curve_35 {
-    -webkit-transform: skewX(-35deg);
-            transform: skewX(-35deg);
+    transform: skewX(-35deg);
     margin-left: 22px;
     margin-right: 22px;
   }
   .tm_curve_35 > * {
-    -webkit-transform: skewX(35deg);
-            transform: skewX(35deg);
+    transform: skewX(35deg);
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator {
-    -webkit-transform: skewX(35deg);
-            transform: skewX(35deg);
+    transform: skewX(35deg);
   }
   .tm_invoice.tm_style1.tm_type1 .tm_invoice_seperator img {
-    -webkit-transform: skewX(-35deg) translateX(-45px);
-            transform: skewX(-35deg) translateX(-45px);
+    transform: skewX(-35deg) translateX(-45px);
   }
   .tm_section_heading .tm_curve_35 {
     margin-left: 12px;
@@ -2627,4 +2576,3 @@ hr {
     page-break-before: always;
   }
 }
-/*# sourceMappingURL=style.css.map */

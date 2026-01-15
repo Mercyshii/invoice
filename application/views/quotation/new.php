@@ -194,6 +194,63 @@ $reference = $CI->order_reference();
 <!--**********************************
             Content body end
         ***********************************-->
+<!-- Register Client Modal -->
+<div class="modal fade" id="registerClientModal" tabindex="-1" role="dialog" aria-labelledby="registerClientModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerClientModalLabel">Register New Client</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Step 1: Form -->
+        <form id="register_client_form">
+          <div id="register_client_fields">
+            <div class="form-group">
+              <label for="company_name">Company Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="company_name" name="company_name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact_person_name">Contact Person Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="contact_person_name" name="contact_person_name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact_person_email">Contact Person Email</label>
+              <input type="email" class="form-control" id="contact_person_email" name="contact_person_email" />
+            </div>
+            <div class="form-group">
+              <label for="contact_person_phone">Contact Person Phone</label>
+              <input type="text" class="form-control" id="contact_person_phone" name="contact_person_phone" />
+            </div>
+            <div class="form-group">
+              <label for="client_address">Address</label>
+              <input type="text" class="form-control" id="client_address" name="address" />
+            </div>
+            <div class="form-group">
+              <label for="client_city">City</label>
+              <input type="text" class="form-control" id="client_city" name="city" />
+            </div>
+            <button type="button" class="btn btn-primary" id="preview_client_btn">Next</button>
+          </div>
+          <!-- Step 2: Preview -->
+          <div id="register_client_preview" style="display:none;">
+            <h6>To:</h6>
+            <div><strong id="preview_company_name"></strong></div>
+            <div>Attn: <span id="preview_contact_person_name"></span></div>
+            <div><span id="preview_address"></span><span id="preview_city"></span></div>
+            <div>Email: <span id="preview_contact_person_email"></span></div>
+            <div>Phone: <span id="preview_contact_person_phone"></span></div>
+            <br />
+            <button type="button" class="btn btn-secondary" id="back_to_form_btn">Back</button>
+            <button type="submit" class="btn btn-primary">Register Client</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 	var xrow = 1;
 
@@ -356,5 +413,55 @@ $reference = $CI->order_reference();
 			if (typeof update_total === 'function') update_total();
 		}
 	}
+</script>
+<script>
+function customer_option(sel) {
+    if (sel.value === "new") {
+        // Show the register client modal
+        $('#registerClientModal').modal('show');
+        // Optionally reset the select so user can re-select
+        sel.value = "";
+    }
+}
+
+// Enhanced Register Client Modal logic
+$(function() {
+  $('#preview_client_btn').on('click', function(e) {
+    e.preventDefault();
+    // Validate required fields
+    var valid = true;
+    $('#register_client_fields input[required]').each(function() {
+      if ($(this).val().trim() === "") valid = false;
+    });
+    if (!valid) {
+      toastr["warning"]("Please fill all required fields.");
+      return;
+    }
+    // Fill preview fields
+    $('#preview_company_name').text($('#company_name').val());
+    $('#preview_contact_person_name').text($('#contact_person_name').val());
+    $('#preview_address').text($('#client_address').val() ? $('#client_address').val() + ', ' : '');
+    $('#preview_city').text($('#client_city').val());
+    $('#preview_contact_person_email').text($('#contact_person_email').val());
+    $('#preview_contact_person_phone').text($('#contact_person_phone').val());
+    // Show preview, hide form
+    $('#register_client_fields').hide();
+    $('#register_client_preview').show();
+  });
+  $('#back_to_form_btn').on('click', function(e) {
+    e.preventDefault();
+    $('#register_client_preview').hide();
+    $('#register_client_fields').show();
+  });
+  $('#register_client_form').on('submit', function(e) {
+    e.preventDefault();
+    // Collect form data
+    var data = $(this).serialize();
+    // TODO: Implement AJAX to save client to server
+    $('#registerClientModal').modal('hide');
+    toastr["success"]("Client registered (demo only, not saved)");
+    // Optionally, you could add the new client to the dropdown here
+  });
+});
 </script>
 <script src="<?= base_url() ?>assets/js/quote.js"></script>

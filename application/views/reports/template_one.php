@@ -48,6 +48,7 @@ if (isset($page_type)) {
       background-color: <?= $org->invoice_template_color ?> !important;
       color: <?=$org->text_color?> !important;
     }
+    .section-spacing { margin-bottom: 15px !important; }
   </style>
 </head>
 

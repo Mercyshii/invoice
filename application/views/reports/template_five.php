@@ -54,7 +54,7 @@ if (isset($page_type)) {
     hr, .tm_round_border {
       border: 1px solid <?= $org->invoice_template_color ?> !important;
     }
-    
+    .section-spacing { margin-bottom: 15px !important; }
   </style>
 
 </head>

@@ -56,6 +56,7 @@ if (isset($page_type)) {
     .tm_primary_color {
         color: <?= $org->text_color ?> !important;
       }
+    .section-spacing { margin-bottom: 15px !important; }
   </style>
 
 </head>

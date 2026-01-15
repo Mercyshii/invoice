@@ -15,6 +15,10 @@ $reference = $CI->order_reference();
 		border-top: 1px solid #F3F0EC;
 		padding: 10px;
 	}
+
+	.rgfont {
+		font-size: 13px !important;
+	}
 </style>
 
 <div class="content-body">
@@ -48,12 +52,13 @@ $reference = $CI->order_reference();
 								</div>
 								<div class="col-md-3 col-sm-6">
 									<label>Supplier/Company Name <i class="text-danger">*</i></label>
-									<select class="form-control single-select" name="client" required>
-										<option value="">Select client</option>
+									<select class="form-control single-select" name="supplier" id="supplier_select" required>
+										<option value="">Select supplier</option>
+										<option value="add_new">ADD NEW SUPPLIER</option>
 										<?php
-										foreach ($clients as $cl) {
+										foreach ($suppliers as $cl) {
 										?>
-											<option value="<?= $cl->client_id ?>"> <?= $cl->company_name . ' [' . $cl->contact_person_name . ']' ?> </option>
+											<option value="<?= $cl->supplier_id ?>"><?= "{$cl->company_name} [{$cl->contact_person_name}]" ?></option>
 										<?php
 										}
 										?>
@@ -87,7 +92,7 @@ $reference = $CI->order_reference();
 										</div>
 										<div class="col-md-2 col-sm-6">
 											<label>Tax Type</label>
-											<select class="form-control single-select" name="tax_type[]" id="tax_type1" required>
+											<select class="form-control single-select" name="tax_type[]" id="tax_type1" onchange="update_row_total(1)" required>
 												<?php foreach ($tax_types as $tt) { ?>
 													<option value="<?= $tt->tax_type_id ?>"> <?= $tt->tax_type_name . '(' . (int)$tt->tax_rate . '%)' ?> </option>
 												<?php } ?>
@@ -99,11 +104,11 @@ $reference = $CI->order_reference();
 										</div>
 										<div class="col-md-1 col-sm-6">
 											<label>Qty</label>
-											<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty1" />
+											<input type="number" step="0.01" class="form-control qty" required name="qty[]" value="1" id="qty1" onchange="update_row_total(1)" onkeyup="update_row_total(1)" />
 										</div>
 										<div class="col-md-1 col-sm-5">
 											<label>Unit Price</label>
-											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" type="number" step="0.01" min="0" />
+											<input class="form-control unit_price" required name="unit_price[]" id="unit_price1" type="number" step="0.01" min="0" onchange="update_row_total(1)" onkeyup="update_row_total(1)" />
 										</div>
 										<div class="col-md-2 col-sm-6" style="display: flex; align-items: flex-end;">
 											<div style="width: 100%;">
@@ -163,6 +168,77 @@ $reference = $CI->order_reference();
 			</div>
 		</div>
 
+		<!-- Add Supplier Modal -->
+		<div class="modal fade" id="addSupplier">
+			<div class="modal-dialog modal-lg" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Register Supplier/Vendor</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body">
+						<form class="form" action="<?= site_url('suppliers/add') ?>" method="post">
+							<div class="row">
+								<div class="col-md-6">
+									<label>Company name <i class="text-danger">*</i></label>
+									<input type="text" maxlength="50" minlength="3" required class="form-control" placeholder="enter company name" name="company_name">
+								</div>
+								<div class="col-md-6">
+									<label>Company phone or tel <i class="text-danger">*</i></label>
+									<input type="text" maxlength="50" minlength="3" required class="form-control" placeholder="enter phone number" name="company_phone">
+								</div>
+								<div class="col-md-6">
+									<label>Company email </label>
+									<input type="email" maxlength="50" minlength="3" class="form-control" placeholder="enter email address" name="company_email">
+								</div>
+								<div class="col-md-3">
+									<label>Zip Code </label>
+									<input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter zip code" name="zip_code">
+								</div>
+								<div class="col-md-3">
+									<label>City </label>
+									<input type="text" maxlength="10" minlength="3" class="form-control" placeholder="enter city name" name="city">
+								</div>
+								<div class="col-md-6">
+									<label>Full address <i class="text-danger">*</i></label>
+									<input type="text" maxlength="140" minlength="10" required class="form-control" placeholder="enter full address" name="address">
+								</div>
+								<div class="col-md-6">
+									<label>Country <i class="text-danger">*</i></label>
+									<select class="form-control select2" name="country" required>
+										<option value="">~Select country~</option>
+										<?php foreach ($countries as $cn) { ?>
+											<option value="<?= $cn->country_id ?>"> <?= $cn->name ?> </option>
+										<?php } ?>
+									</select>
+								</div>
+								<div class="col-md-12">
+									<br />
+									<h4>Contact person details</h4>
+								</div>
+								<div class="col-md-6">
+									<label>Full name <i class="text-danger">*</i> </label>
+									<input type="text" maxlength="50" minlength="3" required class="form-control" name="contact_person_name">
+								</div>
+								<div class="col-md-6">
+								 label>Phone <i class="text-danger">*</i> </label>
+									<input type="text" maxlength="50" minlength="3" required class="form-control" name="contact_person_phone">
+								</div>
+								<div class="col-md-6">
+									<label>Email </label>
+									<input type="text" maxlength="50" minlength="3" class="form-control" name="contact_person_email">
+								</div>
+								<div class="col-md-12">
+									<br />
+									<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
+									<button type="submit" class="btn btn-primary float-end">Save</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 </div>
 
@@ -172,8 +248,8 @@ $reference = $CI->order_reference();
 
 <script>
 	var TAX_RATES = {
-	<?php foreach ($tax_types as $tt): ?>
-		"<?= $tt->tax_type_id ?>": <?= (float)$tt->tax_rate ?>,
+	<?php foreach ($tax_types as $i => $tt): ?>
+		"<?= $tt->tax_type_id ?>": <?= (float)$tt->tax_rate ?><?= $i < count($tax_types) - 1 ? ',' : '' ?>
 	<?php endforeach; ?>
 	};
 </script>
@@ -223,14 +299,6 @@ $reference = $CI->order_reference();
 			'</div>';
 
 		$("#items_list").append(new_row);
-		// Only set default tax type for new rows, not for existing rows or on every update
-		var exemptId = null;
-		<?php foreach ($tax_types as $tt) { if ((int)$tt->tax_rate === 0) { ?>
-			exemptId = '<?= $tt->tax_type_id ?>';
-		<?php break; } } ?>
-		if (exemptId) {
-			$('#tax_type' + xrow).val(exemptId); // Do NOT trigger('change') here
-		}
 		$(".single-select").select2();
 		attachChangeListeners();
 		calculateTotalsAjax();
@@ -241,7 +309,6 @@ $reference = $CI->order_reference();
 		var unit_price = parseFloat($('#unit_price' + e).val()) || 0;
 		var tax_type_id = $('#tax_type' + e).val();
 		var tax_rate = 0;
-		// Find tax rate from tax_types PHP array
 		<?php foreach ($tax_types as $tt) : ?>
 		if (tax_type_id == '<?= $tt->tax_type_id ?>') tax_rate = <?= (float)$tt->tax_rate ?>;
 		<?php endforeach; ?>
@@ -249,7 +316,7 @@ $reference = $CI->order_reference();
 		var tax_amount = subtotal * (tax_rate / 100);
 		$('#tax_rate' + e).val(tax_amount.toFixed(2));
 		$('#sub_total' + e).val((subtotal + tax_amount).toFixed(2));
-		// Optionally, call a function to update overall totals if needed
+		calculateTotalsAjax();
 	}
 
 	function attachChangeListeners() {
@@ -281,7 +348,8 @@ $reference = $CI->order_reference();
 				item: items,
 				qty: qtys,
 				unit_price: unit_prices,
-				tax_type: tax_types
+				tax_type: tax_types,
+				'<?= $this->security->get_csrf_token_name(); ?>': '<?= $this->security->get_csrf_hash(); ?>'
 			},
 			success: function(response) {
 				var obj = {};
@@ -303,6 +371,31 @@ $reference = $CI->order_reference();
 	}
 
 	$(document).ready(function() {
+		// Initialize Select2 for existing dropdowns
+		$('.single-select').select2();
+
+		// Handle supplier dropdown change to trigger modal
+		$('#supplier_select').on('change', function() {
+			if ($(this).val() === 'add_new') {
+				$('#addSupplier').modal('show');
+				// Reset to default option to prevent form submission with 'add_new'
+				$(this).val('').trigger('change');
+			}
+		});
+
+		// Initialize Select2 for country dropdown when modal is shown
+		$('#addSupplier').on('shown.bs.modal', function() {
+			$(this).find('select[name="country"]').select2({
+				dropdownParent: $('#addSupplier'),
+				width: '100%'
+			});
+		});
+
+		// Destroy Select2 for country dropdown when modal is hidden to prevent conflicts
+		$('#addSupplier').on('hidden.bs.modal', function() {
+			$(this).find('select[name="country"]').select2('destroy');
+		});
+
 		attachChangeListeners();
 		calculateTotalsAjax();
 	});
@@ -318,6 +411,7 @@ $reference = $CI->order_reference();
 		textarea.style.height = (textarea.scrollHeight) + 'px';
 	}
 </script>
+<script src="<?= base_url() ?>assets/js/quote.js"></script>
 <script>
 	function submit_purchase() {
 		if ($("#grandtotal").html() == '' || $("#grandtotal").html() == null) {
@@ -329,11 +423,10 @@ $reference = $CI->order_reference();
 		$("#submit_btn").attr("disabled", true);
 
 		$.ajax({
-			url: '<?php echo site_url(); ?>purchase/add', //this is the submit URL
+			url: '<?php echo site_url(); ?>purchase/add',
 			type: 'POST',
 			data: $('#purchase_form').serialize(),
 			success: function(response) {
-				console.log(response);
 				var obj = JSON.parse(response);
 				if (obj.resp == '1') {
 					Swal.fire({
@@ -357,10 +450,7 @@ $reference = $CI->order_reference();
 					$('#submit_btn').html('').html('<i class="las la-check-square"></i> Submit P.O');
 					$("#submit_btn").removeAttr('disabled');
 				}
-				//action_buttons
-
 			}
 		});
 	}
 </script>
-<script src="<?= base_url() ?>assets/js/quote.js"></script>

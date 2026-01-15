@@ -247,4 +247,33 @@ class Clients extends MY_Controller {
         }
     }
 
+    /**
+     * AJAX endpoint to add a new client and return JSON
+     */
+    public function add_ajax() {
+        if (!isset($_SESSION['orgid'])) {
+            echo json_encode(['success' => false, 'message' => 'Not authenticated.']);
+            return;
+        }
+        $form_data = array(
+            'org_id' => $_SESSION['orgid'],
+            'contact_person_name' => $this->input->post('contact_person_name'),
+            'contact_person_phone' => $this->input->post('contact_person_phone'),
+            'contact_person_email' => $this->input->post('contact_person_email'),
+            'company_name' => $this->input->post('company_name'),
+            // Add more fields as needed
+        );
+        if ($this->db->insert('clients', $form_data)) {
+            $client_id = $this->db->insert_id();
+            $client_text = $form_data['company_name'] . ' [' . $form_data['contact_person_name'] . ']';
+            echo json_encode([
+                'success' => true,
+                'client_id' => $client_id,
+                'client_text' => $client_text
+            ]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to add client.']);
+        }
+    }
+
 }

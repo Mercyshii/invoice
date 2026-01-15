@@ -708,17 +708,49 @@ $CI = &get_instance();
 </script>
 
 <script>
+    function validateSaleForm() {
+        // Check if at least one item row exists
+        if ($('input[name="item[]"]').length === 0) {
+            swal({
+                icon: 'warning',
+                title: 'Warning',
+                text: 'Please add at least one item before submitting.'
+            });
+            return false;
+        }
+        // Check if any required item fields are empty
+        let valid = true;
+        $('input[name="item[]"], input[name="qty[]"], input[name="rate[]"]').each(function() {
+            if ($(this).val().trim() === "") valid = false;
+        });
+        if (!valid) {
+            swal({
+                icon: 'warning',
+                title: 'Warning',
+                text: 'Please fill all required item fields.'
+            });
+            return false;
+        }
+        return true;
+    }
+
     $(function() {
-        $('#place_order_form').on('submit', function(e) {
-            /*for add item*/
+        $('#place_order_form').off('submit').on('submit', function(e) {
+            // Remove any hidden required inputs before validation
+            $(this).find('input[required]').each(function() {
+                if (!$(this).is(':visible')) {
+                    $(this).remove();
+                }
+            });
             e.preventDefault();
+            if (!validateSaleForm()) return;
             if ($("#paid_amount").val() == '' || $("#paid_amount").val() == null) {
                 swal({
                     icon: 'warning',
                     title: 'Warning',
                     text: 'Missing value in payment amount field'
                 });
-                exit();
+                return;
             }
             $.ajax({
                 url: '<?php echo site_url(); ?>business/place_order', //this is the submit URL

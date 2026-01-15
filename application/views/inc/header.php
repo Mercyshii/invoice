@@ -383,6 +383,7 @@ $CI = &get_instance();
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="<?= site_url('clients/list') ?>">My Clients</a></li>
+                            <li><a href="<?= site_url('suppliers/list') ?>">My Suppliers</a></li>
                             <li><a href="<?= site_url('leads/list') ?>">My Leads</a></li>
                         </ul>
                     </li>

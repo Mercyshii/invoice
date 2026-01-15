@@ -588,13 +588,13 @@ class Invoice extends MY_Controller {
                     $this->db->delete('order_items', array('order_id' => $order_id));
                     $this->db->insert_batch('order_items', $order_items);
                     if($balance > 0) {
-                        // Still an invoice
-                        $this->db->update('orders', array('status_id' => 2, 'transaction_type_id' => 11, 'order_balance' => $balance), array('order_id' => $order_id));
+                        // Only update order_balance and transaction_type_id, do not overwrite status_id
+                        $this->db->update('orders', array('order_balance' => $balance, 'transaction_type_id' => 11), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 11), array('order_id' => $order_id));
                         $redirect_link = site_url('invoice/profile/' . $this->encryptStringArray($order_id));
                     } else {
-                        // Convert to receipt if fully paid after edit
-                        $this->db->update('orders', array('status_id' => 1, 'transaction_type_id' => 1, 'order_balance' => 0), array('order_id' => $order_id));
+                        // Only update order_balance and transaction_type_id, do not overwrite status_id
+                        $this->db->update('orders', array('order_balance' => 0, 'transaction_type_id' => 1), array('order_id' => $order_id));
                         $this->db->update('order_items', array('transaction_type_id' => 1), array('order_id' => $order_id));
                         $redirect_link = site_url('receipts/profile/' . $this->encryptStringArray($order_id));
                     }
